@@ -696,7 +696,9 @@ schema = etree.XMLSchema(etree.parse(xsd_path))
 written = []
 for key, decl in decls.items():
     xml = decl._generate_xml()
-    fn = f"{decl.year}-{decl.month}_{decl.declaration_type}_{decl.action}_{key}.xml"
+    # SCB kräver att filnamnet är orgnr_<envelopeId>.xml — namnet byggs av
+    # samma metod som skriver envelopeId, så de inte kan glida isär.
+    fn = decl._se_xml_filename()
     path = os.path.join(OUT, fn)
     with open(path, "wb") as fh:
         fh.write(xml)

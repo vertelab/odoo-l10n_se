@@ -187,6 +187,20 @@ class IntrastatProductDeclaration(models.Model):
                 % self.company_id.name
             )
 
+    def _attach_xml_file(self, xml_bytes, declaration_name):
+        """Name the file the way SCB's receiving system requires.
+
+        The base module names the file ``<period>_<type>_<revision>.xml``. SCB
+        derives the expected envelopeId from the name instead of trusting the
+        one inside the file: everything after ``orgnr_`` must be identical to
+        the envelopeId. Any other name is rejected with error code 1000
+        ("Felaktig namnsättning på XML-fil") before the content is even parsed.
+
+        The name is therefore built from the same method that produces the
+        envelopeId, so the two cannot drift apart.
+        """
+        return super()._attach_xml_file(xml_bytes, self._se_xml_filename())
+
     def _generate_xml(self):
         """Generate the SCB Intrastat XML file (INSTAT/XML version 6.2).
 
@@ -383,8 +397,31 @@ class IntrastatProductDeclaration(models.Model):
         return xml_bytes.getvalue()
 
     def _se_envelope_id(self):
-        """Envelope identifier, AA followed by a sequence number."""
-        return "AA{:06d}".format(self.id or 0)
+        """Envelope identifier — must match the file name.
+
+        SCB's receiving system rejects the whole transmission with error 1000
+        ("Felaktig namnsättning på XML-fil") unless the envelopeId is identical
+        to the part of the file name that follows ``orgnr_``. The file is
+        therefore named ``orgnr_<envelopeId>.xml`` (see _se_xml_filename),
+        and this method is the single source of that value.
+
+        The value must be unique per submission. Organisation number, period
+        and flow identify the report; the revision separates an original from
+        a replacement for the same period, which is exactly what the field is
+        for.
+        """
+        org_nr = self._se_clean_org_nr() or "0000000000"
+        flow = "I" if self.declaration_type == "arrivals" else "U"
+        revision = self.revision or 1
+        return f"{org_nr}_{self.year}{int(self.month):02d}{flow}{revision}"
+
+    def _se_xml_filename(self):
+        """File name for the SCB transfer.
+
+        The receiving system derives the expected envelopeId from this name:
+        everything after ``orgnr_`` must equal the envelopeId inside the file.
+        """
+        return f"orgnr_{self._se_envelope_id()}.xml"
 
     def _se_function_code(self):
         """Map the OCA declaration action onto the INSTAT functionCode.

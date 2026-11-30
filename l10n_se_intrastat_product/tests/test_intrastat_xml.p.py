@@ -150,6 +150,49 @@ class TestIntrastatXml(TransactionCase):
             doc.findtext(".//previousDeclarationId"), "U2026105562193051"
         )
 
+    def test_envelope_id_matches_file_name(self):
+        """The envelopeId must equal the part of the file name after ``orgnr_``.
+
+        SCB's receiving system derives the expected envelopeId from the file
+        name and rejects the whole transmission with error code 1000
+        ("Felaktig namnsättning på XML-fil") when the two differ. That happens
+        before the content is parsed, so no amount of correct data saves the
+        file. First test submission 2026-11-27 was rejected on exactly this.
+        """
+        doc = etree.fromstring(self.declaration._generate_xml())
+        envelope_id = doc.findtext(".//envelopeId")
+        filename = self.declaration._se_xml_filename()
+
+        self.assertTrue(
+            filename.startswith("orgnr_"),
+            f"file name must start with 'orgnr_', got {filename}",
+        )
+        self.assertEqual(
+            filename.removeprefix("orgnr_").removesuffix(".xml"),
+            envelope_id,
+            "the part of the file name after 'orgnr_' must equal the "
+            f"envelopeId ({envelope_id}), got {filename}",
+        )
+
+    def test_envelope_id_is_unique_per_submission(self):
+        """Two submissions must not carry the same envelopeId.
+
+        A flow/period pair identifies a submission, so arrivals and dispatches
+        for the same month differ, and so do two different months.
+        """
+        arrivals = self.declaration.copy(
+            {"declaration_type": "arrivals", "year": 2026, "month": "10"}
+        )
+        self.declaration.write({"year": 2026, "month": "11"})
+        self.assertNotEqual(
+            self.declaration._se_envelope_id(), arrivals._se_envelope_id()
+        )
+
+    def test_envelope_id_carries_the_organisation_number(self):
+        """The organisation number is what makes the name SCB-parseable."""
+        self.company.partner_id.write({"vat": "SE556219305101"})
+        self.assertIn("556219305101", self.declaration._se_envelope_id())
+
     def _hs_code(self):
         HSCode = self.env["hs.code"]
         code = HSCode.search([("local_code", "=", "84137081")], limit=1)
