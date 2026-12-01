@@ -14,11 +14,9 @@ import os
 import subprocess
 import sys
 
-# The SFA database is only reachable over SSH on that host, not over TCP
-# from here. The query is run through ssh and the rows are read from stdin
-# instead — see fetch_rows() below.
-SSH_HOST = '192.168.11.145'
-SSH_DB = 'odoo-sfa-ce-18-se-production'
+
+SSH_HOST = ''
+SSH_DB = ''
 
 OUT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
