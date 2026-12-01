@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate anonymised demo partners from the SFA production database.
+"""Generate anonymised demo partners.
 
 Reads the partners that actually have invoices in 2024-2027, replaces every
 identifying field (name, org number, VAT, address, bank giro) with invented
