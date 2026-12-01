@@ -120,50 +120,50 @@ class account_declaration(models.Model):
     _order = 'date asc'
 
 
-    company_id = fields.Many2one('res.company', string="Company", default=lambda self: self.env.company.id, required=True)
+    company_id = fields.Many2one('res.company', string=_("Company"), default=lambda self: self.env.company.id, required=True)
     name = fields.Char(required=True)
-    date = fields.Date(string='Declaration Date',
-        help="Planned date, date when to report to the Skatteverket or do the declaration. Usually Monday second week "
-             "after period, but check calendar at Skatteverket. (January and August differ.)")
+    date = fields.Date(string=_('Declaration Date'),
+        help=_("Planned date, date when to report to the Skatteverket or do the declaration. Usually Monday second week "
+             "after period, but check calendar at Skatteverket. (January and August differ.)"))
     state = fields.Selection(
         selection=[('draft', 'Draft'), ('confirmed', 'Confirmed'), ('done', 'Done'), ('canceled', 'Canceled')],
         default='draft')
 
     target_move = fields.Selection(
         selection=[('posted', 'All Posted Entries'), ('draft', 'All Unposted Entries'), ('all', 'All Entries')],
-        default='posted', string='Target Moves')
+        default='posted', string=_('Target Moves'))
 
     accounting_method = fields.Selection(
         related='company_id.accounting_method')
 
-    accounting_yearend = fields.Boolean(string="Bokslutsperiod",
-                                        help="I bokslutsperioden skall även utestående fordringar ingå i "
-                                             "momsredovisningen vid kontantmetoden")
+    accounting_yearend = fields.Boolean(string=_("Closing period"),
+                                        help=_("In the closing period, outstanding receivables must also be included in "
+                                             "the VAT return when using the cash method"))
                                              
-    free_text = fields.Text(string='Upplysningstext')
-    report_file = fields.Binary(string="Report-file", readonly=True)
-    move_id = fields.Many2one(comodel_name='account.move', string='Verifikat', readonly=True)
+    free_text = fields.Text(string=_('Disclosure text'))
+    report_file = fields.Binary(string=_("Report-file"), readonly=True)
+    move_id = fields.Many2one(comodel_name='account.move', string=_('Verifikat'), readonly=True)
     skattekonto_move_id = fields.Many2one(
-        comodel_name='account.move', string='Verifikat skattekonto',
+        comodel_name='account.move', string=_('Verifikat skattekonto'),
         readonly=True, copy=False,
-        help="Verifikat som flyttar momsskulden från 2650 "
-             "(Redovisningskonto för moms) till 1630 (Skattekonto). "
-             "Skapas automatiskt när deklarationen beräknas/bekräftas.")
+        help=_("Entry that moves the VAT liability from 2650 "
+             "(VAT payable account) to 1630 (Tax account). "
+             "Created automatically when the declaration is calculated/confirmed."))
     event_id = fields.Many2one(comodel_name='calendar.event', readonly=True)
 
     # --- Skatteverket API fields (shared across all declaration types) ---
     skv_api_status = fields.Selection(
         selection=[('draft', 'Not Submitted'), ('submitted', 'Submitted'),
                    ('error', 'Error'), ('accepted', 'Accepted')],
-        string='SKV API Status',
+        string=_('SKV API Status'),
         default='draft',
-        help="Status of the submission to Skatteverket's API.")
+        help=_("Status of the submission to Skatteverket's API."))
     skv_response = fields.Text(
-        string='SKV Response',
-        help="Response text from Skatteverket API (shown on error).")
+        string=_('SKV Response'),
+        help=_("Response text from Skatteverket API (shown on error)."))
     skv_submitted_date = fields.Datetime(
-        string='SKV Submitted Date',
-        help="When the declaration was submitted to Skatteverket.")
+        string=_('SKV Submitted Date'),
+        help=_("When the declaration was submitted to Skatteverket."))
 
     date_start = fields.Date(required=True)
     date_stop = fields.Date(required=True)
@@ -333,12 +333,12 @@ class account_vat_declaration(models.Model):
         return self.get_next_dates()[1]
 
     
-    vat_momsingavdr = fields.Integer(string='Vat In', default=0, compute="_vat",
-                                     help='Avläsning av transationer från baskontoplanen.')
-    vat_momsutg = fields.Integer(string='Vat Out', default=0, compute="_vat",
-                                 help='Avläsning av transationer från baskontoplanen.')
-    vat_momsbetala = fields.Integer(string='Moms att betala ut (+) eller få tillbaka (-)', default=0, compute="_vat",
-                                    help='Avläsning av skattekonto.')
+    vat_momsingavdr = fields.Integer(string=_('Vat In'), default=0, compute="_vat",
+                                     help=_('Reading of transactions from the base chart of accounts.'))
+    vat_momsutg = fields.Integer(string=_('Vat Out'), default=0, compute="_vat",
+                                 help=_('Reading of transactions from the base chart of accounts.'))
+    vat_momsbetala = fields.Integer(string=_('VAT to pay (+) or reclaim (-)'), default=0, compute="_vat",
+                                    help=_('Reading of the tax account.'))
 
     date = fields.Date(compute='_compute_date', inverse='_inverse_date', store=True)
 
@@ -432,13 +432,13 @@ class account_declaration_line(models.Model):
     _name = 'account.declaration.line'
     _description = 'Lines belonging to account declaration'
 
-    declaration_id = fields.Many2one(comodel_name="account.declaration.line.id", string='Declaration')
-    move_line_ids = fields.Many2many(comodel_name="account.move.line", string='Move Lines')
-    account_type = fields.Char(string='Account Type')
-    balance = fields.Integer(string='Balance')
-    type = fields.Char(string='Type')
-    name = fields.Char(string='Name')
-    level = fields.Integer(string='Level')
+    declaration_id = fields.Many2one(comodel_name="account.declaration.line.id", string=_('Declaration'))
+    move_line_ids = fields.Many2many(comodel_name="account.move.line", string=_('Move Lines'))
+    account_type = fields.Char(string=_('Account Type'))
+    balance = fields.Integer(string=_('Balance'))
+    type = fields.Char(string=_('Type'))
+    name = fields.Char(string=_('Name'))
+    level = fields.Integer(string=_('Level'))
     move_ids = fields.Many2many(comodel_name='account.move')
     vat_declaration_id = fields.Many2one(comodel_name="account.vat.declaration")
 
@@ -451,7 +451,7 @@ class account_move(models.Model):
 
     vat_declaration_id = fields.Many2one(comodel_name="account.vat.declaration")
     full_reconcile_id = fields.Many2one(comodel_name='account.full.reconcile')
-    year_end_move = fields.Boolean(string='Year End Move', default=False)
+    year_end_move = fields.Boolean(string=_('Year End Move'), default=False)
 
 
 

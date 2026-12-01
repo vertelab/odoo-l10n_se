@@ -24,12 +24,12 @@ class account_journal(models.Model):
     _inherit = 'account.journal'
 
     default_credit_account_id = fields.Many2one(comodel_name='account.account', check_company=True, copy=False,
-                                                ondelete='restrict', string='Default Credit Account',
+                                                ondelete='restrict', string=_('Default Credit Account'),
                                                 domain=[('deprecated', '=', False)],
                                                 )
 
     default_debit_account_id = fields.Many2one(comodel_name='account.account', check_company=True, copy=False,
-                                               ondelete='restrict', string='Default Debit Account',
+                                               ondelete='restrict', string=_('Default Debit Account'),
                                                domain=[('deprecated', '=', False)],
                                                )
 

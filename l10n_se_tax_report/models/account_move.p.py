@@ -60,13 +60,13 @@ class AccountMove(models.Model):
                 for line in offenders
             )
             raise UserError(_(
-                "Försäljning till annat EU-land saknar momskod.\n\n"
-                "Rad(er) på konto %(details)s krediteras utan momskod. "
-                "Fält 35 i periodisk sammanställning definieras av momskoden "
-                "VTEU — utan momskod kan raden aldrig hamna i deklarationen.\n\n"
-                "Sätt momskod VTEU på raden. Om raden avsiktligt inte hör "
-                "till fält 35 (rättelseverifikat, intern omföring), stäng av "
-                "varningen under Inställningar → Deklarationsinställningar.",
+                "Sale to another EU country is missing a tax code.\n\n"
+                "Line(s) on account %(details)s are credited without a tax code. "
+                "Box 35 of the periodic compilation is defined by the tax code "
+                "VTEU — without a tax code the line can never reach the declaration.\n\n"
+                "Set tax code VTEU on the line. If the line intentionally does not belong "
+                "to box 35 (correcting entry, internal transfer), turn off "
+                "the warning under Settings → Declaration Settings.",
                 details=details,
             ))
 

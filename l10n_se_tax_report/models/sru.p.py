@@ -37,12 +37,12 @@ _logger = logging.getLogger(__name__)
 class account_declaration_line(models.Model):
     _inherit = 'account.declaration.line'
     
-    is_b = fields.Boolean(string='Är Balansräkning')
-    is_r = fields.Boolean(string='Är Resultaträkning')
+    is_b = fields.Boolean(string=_('Is Balance Sheet'))
+    is_r = fields.Boolean(string=_('Is Income Statement'))
     sru_declaration_id = fields.Many2one(comodel_name='account.sru.declaration')
-    afr_id = fields.Many2one(comodel_name='account.financial.report', string='Finansiella rapporter ID')
+    afr_id = fields.Many2one(comodel_name='account.financial.report', string=_('Finansiella rapporter ID'))
     # Odoo 18 kräver strängnycklar i selection — se account.financial.report.sign.
-    sign = fields.Selection([('1', '+'), ('-1', '-')], string='Sign', default='1', help='Visar balans resultat positiv eller negativ, är INTE samma sign som på finansiella rapport.')
+    sign = fields.Selection([('1', '+'), ('-1', '-')], string=_('Sign'), default='1', help=_('Shows whether the balance result is positive or negative — NOT the same sign as in the financial report.'))
 
     @property
     def sign_int(self):
@@ -69,26 +69,26 @@ class account_sru_declaration(models.Model):
     def _period_stop(self):
         return  self.get_next_periods()[1]
     
-    period_start = fields.Many2one(comodel_name='account.period', string='Start period', required=True, default=_period_start)
-    period_stop = fields.Many2one(comodel_name='account.period', string='Slut period', required=True, default=_period_stop)
+    period_start = fields.Many2one(comodel_name='account.period', string=_('Start period'), required=True, default=_period_start)
+    period_stop = fields.Many2one(comodel_name='account.period', string=_('Slut period'), required=True, default=_period_stop)
     move_ids = fields.One2many(comodel_name='account.move', inverse_name='sru_declaration_id')
     line_ids = fields.One2many(comodel_name='account.declaration.line', inverse_name='sru_declaration_id')
     b_line_ids = fields.One2many(comodel_name='account.declaration.line', compute='_line_ids')
     r_line_ids = fields.One2many(comodel_name='account.declaration.line', compute='_line_ids')
     other_line_ids = fields.One2many(comodel_name='account.declaration.line', search='_search_other_line_ids', compute='_compute_other_line_ids', inverse='_write_other_line_ids')
     report_id = fields.Many2one(comodel_name="account.financial.report", required=True)
-    arets_intakt = fields.Integer(string='Årets intäkt', readonly=True)
-    arets_kostnad = fields.Integer(string='Årets kostnad', readonly=True)
-    arets_resultat = fields.Integer(string='Årets resultat', readonly=True)
-    tillgangar = fields.Integer(string='Tillgångar', readonly=True)
-    eget_kapital_skulder = fields.Integer(string='Eget kapital och skulder', readonly=True)
-    fritt_eget_kapital = fields.Integer(string='Fritt eget kapital', readonly=True)
-    infosru = fields.Binary(string='INFO.SRU', readonly=True)
-    infosru_file_name = fields.Char(string='File Name', default='INFO.SRU')
-    datasru = fields.Binary(string='BLANKETTER.SRU', readonly=True)
-    datasru_file_name = fields.Char(string='File Name', default='BLANKETTER.SRU')
-    upplysningar_1 = fields.Boolean(string='Uppdragstagare (t.ex. redovisningskonsult) har biträtt vid upprättandet av årsredovisningen')
-    upplysningar_2 = fields.Boolean(string='Årsredovisningen har varit föremål för revision')
+    arets_intakt = fields.Integer(string=_('Revenue for the year'), readonly=True)
+    arets_kostnad = fields.Integer(string=_('Cost for the year'), readonly=True)
+    arets_resultat = fields.Integer(string=_('Result for the year'), readonly=True)
+    tillgangar = fields.Integer(string=_('Assets'), readonly=True)
+    eget_kapital_skulder = fields.Integer(string=_('Equity and liabilities'), readonly=True)
+    fritt_eget_kapital = fields.Integer(string=_('Free equity'), readonly=True)
+    infosru = fields.Binary(string=_('INFO.SRU'), readonly=True)
+    infosru_file_name = fields.Char(string=_('File Name'), default='INFO.SRU')
+    datasru = fields.Binary(string=_('BLANKETTER.SRU'), readonly=True)
+    datasru_file_name = fields.Char(string=_('File Name'), default='BLANKETTER.SRU')
+    upplysningar_1 = fields.Boolean(string=_('An engaged party (e.g. an accounting consultant) has assisted in preparing the annual report'))
+    upplysningar_2 = fields.Boolean(string=_('The annual report has been audited'))
     
     # ~ @api.one
     def _line_ids(self):
@@ -262,7 +262,7 @@ class account_sru_declaration(models.Model):
             if b_afr:
                 if len(b_lines) == 0: # do a calculate
                     def calc_kapital():
-                        tillgangar = self.env['account.financial.report'].search([('name', '=', u'Tillgångar'), ('parent_id', '=', b_afr.id)])
+                        tillgangar = self.env['account.financial.report'].search([('name', '=', u'Assets'), ('parent_id', '=', b_afr.id)])
                         if tillgangar:
                             tillgangar_children = self.env['account.financial.report'].search([('parent_id', 'child_of', tillgangar.id), ('type', '=', 'accounts')])
                             sum_tillgangar = 0
@@ -271,7 +271,7 @@ class account_sru_declaration(models.Model):
                             self.tillgangar = sum_tillgangar
                         else:
                             self.tillgangar = 0
-                        eget_kapital_skulder = self.env['account.financial.report'].search([('name', '=', u'Eget kapital och skulder')])
+                        eget_kapital_skulder = self.env['account.financial.report'].search([('name', '=', u'Equity and liabilities')])
                         if eget_kapital_skulder:
                             eget_kapital_skulder_children = self.env['account.financial.report'].search([('parent_id', 'child_of', eget_kapital_skulder.id), ('type', '=', 'accounts')])
                             sum_eget_kapital_skulder = 0
@@ -616,7 +616,7 @@ class account_sru_declaration(models.Model):
                 }
             },
             {
-                u'Årets resultat': ['3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15', '3.16', '3.17', '3.18', '3.19', '3.20', '3.21', '3.22', '3.23', '3.24', '3.25']
+                u'Result for the year': ['3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15', '3.16', '3.17', '3.18', '3.19', '3.20', '3.21', '3.22', '3.23', '3.24', '3.25']
             },
         ]
         self.ensure_one()
@@ -674,7 +674,7 @@ class account_sru_declaration(models.Model):
             u'avsattningar': self.env['account.financial.report'].search([('name', '=', u'Avsättningar')]),
             u'langfristiga_skulder': self.env['account.financial.report'].search([('name', '=', u'Långfristiga skulder (förfaller senare än 12 månader från balansdagen)')]),
             u'kortfristiga_skulder': self.env['account.financial.report'].search([('name', '=', u'Kortfristiga skulder (förfaller inom 12 månader från balansdagen)')]),
-            u'eget_kapital_och_skulder': self.env['account.financial.report'].search([('name', '=', u'Eget kapital och skulder')])
+            u'eget_kapital_och_skulder': self.env['account.financial.report'].search([('name', '=', u'Equity and liabilities')])
         }
         return financial_report_lst.get(name)
 

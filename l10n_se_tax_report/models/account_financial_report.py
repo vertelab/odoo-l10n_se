@@ -23,7 +23,7 @@ It is populated by the SRU import wizard from Skatteverket's own B/R file,
 exactly as before. Nothing else reads it.
 """
 
-from odoo import fields, models
+from odoo import fields, models, _
 
 
 class AccountFinancialReport(models.Model):
@@ -32,10 +32,10 @@ class AccountFinancialReport(models.Model):
     _order = 'sequence, id'
     _parent_store = True
 
-    name = fields.Char(string='Name', required=True, translate=True)
+    name = fields.Char(string=_('Name'), required=True, translate=True)
     parent_id = fields.Many2one(
         comodel_name='account.financial.report',
-        string='Parent',
+        string=_('Parent'),
         index=True,
         ondelete='cascade',
     )
@@ -43,7 +43,7 @@ class AccountFinancialReport(models.Model):
     child_ids = fields.One2many(
         comodel_name='account.financial.report',
         inverse_name='parent_id',
-        string='Children',
+        string=_('Children'),
     )
     type = fields.Selection(
         selection=[
@@ -51,11 +51,11 @@ class AccountFinancialReport(models.Model):
             ('sum', 'Sum'),
             ('account_type', 'Account Type'),
         ],
-        string='Type',
+        string=_('Type'),
         default='accounts',
         required=True,
-        help='"Accounts" is a leaf that holds accounts; "sum" is a heading '
-             'whose value comes from its children.',
+        help=_('"Accounts" is a leaf that holds accounts; "sum" is a heading '
+             'whose value comes from its children.'),
     )
     # Odoo 18 rejects non-string selection keys ("innehåller ett icke
     # str-värde/etikett i urvalet"). The legacy model used (1, -1) ints;
@@ -64,10 +64,10 @@ class AccountFinancialReport(models.Model):
     # should use — see the helper below.
     sign = fields.Selection(
         selection=[('1', 'Positive'), ('-1', 'Negative')],
-        string='Sign',
+        string=_('Sign'),
         default='1',
         required=True,
-        help='Whether this line adds to or subtracts from its parent.',
+        help=_('Whether this line adds to or subtracts from its parent.'),
     )
 
     @property
@@ -77,7 +77,7 @@ class AccountFinancialReport(models.Model):
         return int(self.sign or '1')
     sequence = fields.Integer(default=10)
     level = fields.Integer(
-        string='Level',
+        string=_('Level'),
         compute='_compute_level',
         store=True,
         readonly=False,
@@ -87,30 +87,30 @@ class AccountFinancialReport(models.Model):
         relation='account_financial_report_account_rel',
         column1='report_id',
         column2='account_id',
-        string='Accounts',
+        string=_('Accounts'),
     )
     tax_ids = fields.Many2many(
         comodel_name='account.tax',
         relation='account_financial_report_tax_rel',
         column1='report_id',
         column2='tax_id',
-        string='Taxes',
-        help='Lines are matched on tax as well as on account — a VAT report '
-             'row is a tax, not an account.',
+        string=_('Taxes'),
+        help=_('Lines are matched on tax as well as on account — a VAT report '
+             'row is a tax, not an account.'),
     )
     sru = fields.Char(
-        string='SRU Code',
-        help='The SRU box this line feeds, e.g. 3.24. Used by the SRU export '
-             'for the 3.26/3.27 profit/loss pair.',
+        string=_('SRU Code'),
+        help=_('The SRU box this line feeds, e.g. 3.24. Used by the SRU export '
+             'for the 3.26/3.27 profit/loss pair.'),
     )
     field_code = fields.Char(
-        string='Field Code',
-        help='The #UPPGIFT field code written to BLANKETTER.SRU.',
+        string=_('Field Code'),
+        help=_('The #UPPGIFT field code written to BLANKETTER.SRU.'),
     )
     field_code_neg = fields.Char(
-        string='Field Code (negative)',
-        help='Field code used when the amount is negative, if the blankett '
-             'has a separate box for it.',
+        string=_('Field Code (negative)'),
+        help=_('Field code used when the amount is negative, if the blankett '
+             'has a separate box for it.'),
     )
     display_detail = fields.Selection(
         selection=[
@@ -118,7 +118,7 @@ class AccountFinancialReport(models.Model):
             ('detail_flat', 'Detail flat'),
             ('detail_with_hierarchy', 'Detail with hierarchy'),
         ],
-        string='Display Detail',
+        string=_('Display Detail'),
         default='no_detail',
     )
 

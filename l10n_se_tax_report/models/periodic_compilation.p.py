@@ -24,23 +24,23 @@ class account_periodic_compilation(models.Model):
         comodel_name='account.move',
         inverse_name='periodic_compilation_id')
 
-    pc_file = fields.Binary(string="Periodisk sammanställning", readonly=True)
-    pc_file_name = fields.Char(string="File Name", default="periodisk_sammanstallning.xml")
+    pc_file = fields.Binary(string=_("Periodic Compilation"), readonly=True)
+    pc_file_name = fields.Char(string=_("File Name"), default="periodisk_sammanstallning.xml")
 
     generated_mis_report_id = fields.Many2one(
         comodel_name='mis.report.instance',
-        string='MIS Report Instance',
+        string=_('MIS Report Instance'),
         ondelete='cascade',
         readonly=True,
-        help='Legacy: the MIS Builder instance used before the migration. '
-             'Readable for historical compilations; never written any more.',
+        help=_('Legacy: the MIS Builder instance used before the migration. '
+             'Readable for historical compilations; never written any more.'),
     )
     generated_report_id = fields.Many2one(
         comodel_name='account.report',
-        string='Generated Report',
+        string=_('Generated Report'),
         ondelete='restrict',
         readonly=True,
-        help='The account.report this compilation was computed from.',
+        help=_('The account.report this compilation was computed from.'),
     )
 
     def _invoice_ids_count(self):
@@ -182,7 +182,7 @@ class account_periodic_compilation(models.Model):
     def calculate(self):
         for rec in self:
             if rec.state not in ['draft']:
-                raise UserError(_("Du kan inte beräkna i denna status, ändra till utkast"))
+                raise UserError(_("You cannot calculate in this state, change to draft"))
 
             rec.line_ids.unlink()
             rec.invoice_ids = [(5,)]
@@ -470,7 +470,7 @@ class AccountMove(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
-    pc_vat = fields.Char(string='VAT', related='move_id.partner_id.vat')
+    pc_vat = fields.Char(string=_('VAT'), related='move_id.partner_id.vat')
 
 
 class AccountDeclarationLine(models.Model):
@@ -480,16 +480,16 @@ class AccountDeclarationLine(models.Model):
         comodel_name='account.periodic.compilation')
     partner_id = fields.Many2one(comodel_name='res.partner')
     pc_supplied_goods = fields.Float(
-        string='Levererade varor',
-        help='Value of supplies of goods')
+        string=_('Levererade varor'),
+        help=_('Value of supplies of goods'))
     pc_triangulation = fields.Float(
-        string='Triangulering',
-        help='Value of a triangulation')
+        string=_('Triangulering'),
+        help=_('Value of a triangulation'))
     pc_services_supplied = fields.Float(
-        string='Tillhandahållna tjänster',
-        help='Value of services supplied')
+        string=_('Services supplied'),
+        help=_('Value of services supplied'))
     pc_purchasers_vat = fields.Char(
-        string='Skatt / VAT', related='partner_id.vat')
+        string=_('Skatt / VAT'), related='partner_id.vat')
     # The buyer name must come from the commercial entity, never from the raw
     # ``name`` of the partner on the invoice.
     #
@@ -501,7 +501,7 @@ class AccountDeclarationLine(models.Model):
     # inherited and does show -- the declaration line then prints a VAT number
     # with no buyer name (T/12519).
     pc_name = fields.Char(
-        string='Name', related='partner_id.commercial_partner_id.name')
+        string=_('Name'), related='partner_id.commercial_partner_id.name')
 
     def show_invoice_lines(self):
         """Show invoice lines for this partner within the PC period.

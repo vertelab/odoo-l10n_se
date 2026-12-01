@@ -4,64 +4,149 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0-20231023\n"
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-25 12:49+0000\n"
-"PO-Revision-Date: 2023-10-25 15:04+0200\n"
+"POT-Creation-Date: 2026-12-01 10:57+0000\n"
+"PO-Revision-Date: 2026-12-01 10:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-"X-Generator: Poedit 3.0.1\n"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_financial_report__type
+msgid ""
+"\"Accounts\" is a leaf that holds accounts; \"sum\" is a heading whose value"
+" comes from its children."
+msgstr ""
+"\"Accounts\" är ett löv som håller konton; \"sum\" är en rubrik vars värde "
+"kommer från underliggande rader."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_05
+msgid "05 VAT-liable sales"
+msgstr "05 Momspliktig försäljning"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_10
+msgid "10 Output VAT 25 %"
+msgstr "10 Utgående moms 25 %"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_11
+msgid "11 Output VAT 12 %"
+msgstr "11 Utgående moms 12 %"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_12
+msgid "12 Output VAT 6 %"
+msgstr "12 Utgående moms 6 %"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_30
+msgid "30 Output VAT reverse charge 25 %"
+msgstr "30 Utgående moms omvänd 25 %"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_31
+msgid "31 Output VAT reverse charge 12 %"
+msgstr "31 Utgående moms omvänd 12 %"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_32
+msgid "32 Output VAT reverse charge 6 %"
+msgstr "32 Utgående moms omvänd 6 %"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__box_48
+msgid "48 Input VAT"
+msgstr "48 Ingående moms"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-msgid "<span class=\"o_stat_text\">Betalning</span>"
+msgid ""
+"<span class=\"o_stat_text\">\n"
+"                                        Ingående\n"
+"                                    </span>"
 msgstr ""
+"<span class=\"o_stat_text\">\n"
+"                                        Ingående\n"
+"                                    </span>"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
+msgid ""
+"<span class=\"o_stat_text\">\n"
+"                                        Utgående\n"
+"                                    </span>"
+msgstr ""
+"<span class=\"o_stat_text\">\n"
+"                                        Utgående\n"
+"                                    </span>"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
+msgid ""
+"<span class=\"o_stat_text\">\n"
+"                                        Verifikat\n"
+"                                    </span>"
+msgstr ""
+"<span class=\"o_stat_text\">\n"
+"                                        Verifikat\n"
+"                                    </span>"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "<span class=\"o_stat_text\">Fakturarader</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Fakturarader</span>"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "<span class=\"o_stat_text\">Fakturor</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Fakturor</span>"
 
 #. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-msgid "<span class=\"o_stat_text\">Ingående</span>"
-msgstr ""
+#: model:ir.model.constraint,message:l10n_se_tax_report.constraint_account_financial_report_name_parent_uniq
+msgid "A report line name must be unique within its parent."
+msgstr "En rapportrads namn måste vara unikt inom sin överordnade rad."
 
 #. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-msgid "<span class=\"o_stat_text\">Utgående</span>"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-msgid "<span class=\"o_stat_text\">Verifikat</span>"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-msgid "<span> - </span>"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__find_moves_by_period
-msgid ""
-"A little confusing but vouchers/invoices has dates and which period they "
-"belong to. By default the mis report finds moves based on date. If this is "
-"checked then we find them based on period"
-msgstr ""
-"Fakturor har datum och vilken period de tillhör. Som standard hittar mis "
-"rapporten fakturor  baserat på datum. Om detta är markerat hittar vi dem "
-"baserat på period"
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__skv_api_status__accepted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__skv_api_status__accepted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__skv_api_status__accepted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__skv_api_status__accepted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__skv_api_status__accepted
+msgid "Accepted"
+msgstr "Godkänd"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_account
@@ -69,102 +154,221 @@ msgid "Account"
 msgstr "Konto"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__account_type
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__type__account_type
 msgid "Account Type"
 msgstr "Konto Typ"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_declaration_line_id
 msgid "Account declaration line id"
+msgstr "Konton för deklarationsrad"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+msgid ""
+"Accounting method is not configured for company %s. Set it in Accounting → "
+"Configuration → Settings."
 msgstr ""
+"Redovisningsmetod är inte konfigurerad för bolaget %s. Ange den under "
+"Bokföring → Konfiguration → Inställningar."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__account_ids
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__type__accounts
+msgid "Accounts"
+msgstr "Konton"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_needaction
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_needaction
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Åtgärd krävs"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__ag_betala
-msgid "Ag Betala"
-msgstr ""
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__active
+msgid "Active"
+msgstr "Aktiv"
 
 #. module: l10n_se_tax_report
+#: model:account.journal,name:l10n_se_tax_report.agd_journal
+msgid "Agdjournal"
+msgstr "Arbetsgivardeklaration journal"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__target_move__all
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__target_move__all
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__target_move__all
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__target_move__all
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__target_move__all
 msgid "All Entries"
 msgstr "Alla Fakturor"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__target_move__posted
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__target_move__posted
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__target_move__posted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__target_move__posted
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__target_move__posted
 msgid "All Posted Entries"
 msgstr "Alla Bokförda Fakturor"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__target_move__draft
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__target_move__draft
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__target_move__draft
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__target_move__draft
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__target_move__draft
 msgid "All Unposted Entries"
 msgstr "Alla Fakturor I Utkast"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__accounting_method
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__accounting_method
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__accounting_method
-msgid ""
-"Ange redovisningsmetod, OBS även bolag som tillämpar kontantmetoden skall "
-"välja fakturametoden i sista perioden/bokslutsperioden"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Allmänt"
+msgstr "Allmänt"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__upplysningar_1
+msgid ""
+"An engaged party (e.g. an accounting consultant) has assisted in preparing "
+"the annual report"
+msgstr ""
+"Uppdragstagare (t.ex. redovisningskonsult) har biträtt vid upprättandet av "
+"årsredovisningen"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__agd_journal
 msgid "Arbetsgivardeklaration journal"
-msgstr ""
+msgstr "Arbetsgivardeklaration journal"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__ag_contact
 msgid "Arbetsgivare kontaktperson"
-msgstr ""
+msgstr "Arbetsgivare kontaktperson"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__tillgangar
+msgid "Assets"
+msgstr "Tillgångar"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_attachment_count
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_attachment_count
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_attachment_count
 msgid "Attachment Count"
 msgstr "Antal Bilagor"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__vat_momsbetala
-msgid "Avläsning av skattekonto."
-msgstr ""
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__b_line_ids
+msgid "B Line"
+msgstr "B-rad"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__vat_momsingavdr
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__vat_momsutg
-msgid "Avläsning av transationer från baskontoplanen."
-msgstr ""
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__datasru
+msgid "BLANKETTER.SRU"
+msgstr "BLANKETTER.SRU"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__balance
 msgid "Balance"
 msgstr "Balans"
 
 #. module: l10n_se_tax_report
+#: model:account.report.column,name:l10n_se_tax_report.periodic_compilation_report_col_balance
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_move_line_tree
+msgid "Belopp"
+msgstr "Belopp"
+
+#. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "Beräkna"
-msgstr ""
+msgstr "Beräkna"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__accounting_yearend
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__accounting_yearend
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__accounting_yearend
-msgid "Bokslutsperiod"
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_35
+msgid "Box 35 – Supplies of goods to another EU country"
+msgstr "Fält 35 – Försäljning av varor till annat EU-land"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_36
+msgid "Box 36 – Supplies of goods outside the EU"
+msgstr "Fält 36 – Försäljning av varor utanför EU"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_37
+msgid "Box 37 – Intermediary's acquisition of goods in triangular trade"
+msgstr "Fält 37 – Mellanmans inköp av varor vid trepartshandel"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_38
+msgid "Box 38 – Intermediary's supply of goods in triangular trade"
+msgstr "Fält 38 – Mellanmans försäljning av varor vid trepartshandel"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_39
+msgid ""
+"Box 39 – Supplies of services where the buyer is taxable in another EU "
+"country"
 msgstr ""
+"Fält 39 – Försäljning av tjänster när köparen är skattskyldig i annat EU-"
+"land"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_40
+msgid "Box 40 – Other supplies of services outside the country"
+msgstr "Fält 40 – Övrig försäljning av tjänster omsatta utom landet"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_41
+msgid "Box 41 – Supplies where the buyer is taxable in Sweden"
+msgstr "Fält 41 – Försäljning när köparen är skattskyldig i Sverige"
+
+#. module: l10n_se_tax_report
+#: model:account.report.line,name:l10n_se_tax_report.pc_line_42
+msgid "Box 42 – Other supplies etc."
+msgstr "Fält 42 – Övrig försäljning m.m."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.p.py:0
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__code
+msgid "Box Code"
+msgstr "Rutkod"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
@@ -173,18 +377,44 @@ msgid "Cancel"
 msgstr "Avbryt"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__state__canceled
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__state__canceled
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__state__canceled
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__state__canceled
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__state__canceled
 msgid "Canceled"
 msgstr "Avbruten"
 
 #. module: l10n_se_tax_report
 #. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
 #: code:addons/l10n_se_tax_report/models/moms.py:0
-#, python-format
 msgid "Cannot recalculate."
 msgstr "Kan inte räkna om."
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_company__accounting_method__cash
+msgid "Cash method"
+msgstr "Kontantmetoden"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__child_ids
+msgid "Children"
+msgstr "Underliggande rader"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__accounting_yearend
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__accounting_yearend
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__accounting_yearend
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__accounting_yearend
+msgid "Closing period"
+msgstr "Bokslutsperiod"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_res_company
@@ -192,8 +422,12 @@ msgid "Companies"
 msgstr "Bolag"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__company_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__company_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__company_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__company_id
 msgid "Company"
 msgstr "Bolag"
@@ -209,63 +443,121 @@ msgid "Config Settings"
 msgstr "Inställningar"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid ""
+"Configure your tax declaration journal! It needs to be named Momsjournal, be"
+" of the general/miscellaneous type, and have MOMS as the code."
+msgstr ""
+"Konfigurera din momsjournal! Den måste heta Momsjournal, vara av typen "
+"allmän/övrig och ha koden MOMS."
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__state__confirmed
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__state__confirmed
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__state__confirmed
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__state__confirmed
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__state__confirmed
 msgid "Confirmed"
 msgstr "Bekräfta"
 
 #. module: l10n_se_tax_report
-#: model:ir.model,name:l10n_se_tax_report.model_res_partner
-msgid "Contact"
-msgstr "Kontakt"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__arets_kostnad
+msgid "Cost for the year"
+msgstr "Årets kostnad"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid ""
+"Could not generate eSKD XML file. Please run 'Calculate' first and check MIS"
+" report."
+msgstr ""
+"Kunde inte generera eSKD XML-fil. Kör \"Beräkna\" först och kontrollera MIS-"
+"rapporten."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid ""
+"Could not generate periodic compilation file. Please run 'Calculate' first."
+msgstr ""
+"Kunde inte generera fil för periodisk sammanställning. Kör \"Beräkna\" "
+"först."
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__create_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__create_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id__create_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__create_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__create_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__create_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__create_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__create_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__create_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Skapad av"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__create_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__create_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id__create_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__create_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__create_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__create_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__create_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__create_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__create_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Skapad den"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__date
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__date
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__date_start
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__date_start
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__date_start
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__date_start
+msgid "Date Start"
+msgstr "Startdatum"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__date_stop
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__date_stop
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__date_stop
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__date_stop
+msgid "Date Stop"
+msgstr "Periodens slut"
+
+#. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
-msgid "Date"
-msgstr "Datum"
+msgid "Deadline"
+msgstr "Deadline"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__date
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__date
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__date
-msgid "Declaration Date"
-msgstr "Deklarationsdatum"
-
-#. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-msgid "Reporting Period"
-msgstr "Redovisningsperiod"
-
-#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__declaration_id
 msgid "Declaration"
 msgstr "Deklaration"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__date
+msgid "Declaration Date"
+msgstr "Deklarationsdatum"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_vat_declaration_line_form
@@ -278,29 +570,82 @@ msgid "Declaration Report"
 msgstr "Deklarations Rapport"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/journal.p.py:0
+#: code:addons/l10n_se_tax_report/models/journal.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_journal__default_credit_account_id
 msgid "Default Credit Account"
-msgstr ""
+msgstr "Standardkonto kredit"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/journal.p.py:0
+#: code:addons/l10n_se_tax_report/models/journal.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_journal__default_debit_account_id
 msgid "Default Debit Account"
-msgstr ""
+msgstr "Standardkonto debet"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "Deklarationsinställningar"
+msgstr "Deklarationsinställningar"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.p.py:0
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__description
+msgid "Description"
+msgstr "Beskrivning"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__display_detail__detail_flat
+msgid "Detail flat"
+msgstr "Detalj, platt"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__display_detail__detail_with_hierarchy
+msgid "Detail with hierarchy"
+msgstr "Detalj med hierarki"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__free_text
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__free_text
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__free_text
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__free_text
+msgid "Disclosure text"
+msgstr "Upplysningstext"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__display_detail
+msgid "Display Detail"
+msgstr "Visa detalj"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__display_name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__display_name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id__display_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__display_name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__display_name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__display_name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__display_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__display_name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__display_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__display_name
 msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__state__done
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__state__done
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__state__done
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__state__done
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__state__done
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
@@ -308,8 +653,10 @@ msgid "Done"
 msgstr "Klar"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__state__draft
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__state__draft
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__state__draft
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__state__draft
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__state__draft
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
@@ -317,25 +664,119 @@ msgid "Draft"
 msgstr "Utkast"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__date_stop
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__date_stop
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__date_stop
-msgid "End of Period"
-msgstr "Periodens slut"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid "Du kan inte beräkna i denna status, ändra till utkast"
+msgstr "Du kan inte beräkna i denna status, ändra till utkast"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid "Du kan inte beräkna i denna status, ändra till utkast."
+msgstr "Du kan inte beräkna i denna status, ändra till utkast."
+
+#. module: l10n_se_tax_report
+#: model:ir.model.constraint,message:l10n_se_tax_report.constraint_l10n_se_eskd_mapping_code_uniq
+msgid "Each box code may only map to one eSKD element."
+msgstr "Varje rutkod får bara mappas till ett eSKD-element."
+
+#. module: l10n_se_tax_report
+#: model:ir.model,name:l10n_se_tax_report.model_res_partner
+msgid "Enable Banking API credentials per partner"
+msgstr "Kontakt"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__skattekonto_move_id
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__skattekonto_move_id
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__skattekonto_move_id
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__skattekonto_move_id
+msgid ""
+"Entry that moves the VAT liability from 2650 (VAT payable account) to 1630 "
+"(Tax account). Created automatically when the declaration is "
+"calculated/confirmed."
+msgstr ""
+"Verifikat som flyttar momsskulden från 2650 (Redovisningskonto för moms) "
+"till 1630 (Skattekonto). Skapas automatiskt när deklarationen "
+"beräknas/bekräftas."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__eget_kapital_skulder
+msgid "Equity and liabilities"
+msgstr "Eget kapital och skulder"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__skv_api_status__error
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__skv_api_status__error
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__skv_api_status__error
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__skv_api_status__error
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__skv_api_status__error
+msgid "Error"
+msgstr "Fel"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__event_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__event_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__event_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__event_id
 msgid "Event"
 msgstr "Evenemang"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__accounting_method__invoice
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__accounting_method__invoice
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__accounting_method__invoice
-msgid "Fakturametoden"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid "Fakturarader"
+msgstr "Fakturarader"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid "Fakturarader - %s"
+msgstr "Fakturarader - %s"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid "Fakturor"
+msgstr "Fakturor"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__field_code
+msgid "Field Code"
+msgstr "Fältkod"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__field_code_neg
+msgid "Field Code (negative)"
+msgstr "Fältkod (negativ)"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_financial_report__field_code_neg
+msgid ""
+"Field code used when the amount is negative, if the blankett has a separate "
+"box for it."
 msgstr ""
+"Fältkod som används när beloppet är negativt, om blanketten har en egen ruta"
+" för det."
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__data
@@ -344,158 +785,258 @@ msgid "File"
 msgstr "Fil"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__file_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__pc_file_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__datasru_file_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__infosru_file_name
 msgid "File Name"
-msgstr ""
+msgstr "Filnamn"
+
+#. module: l10n_se_tax_report
+#: model:ir.model,name:l10n_se_tax_report.model_account_financial_report
+msgid "Financial Report (SRU tree)"
+msgstr "Finansiell rapport (SRU-träd)"
 
 #. module: l10n_se_tax_report
 #. odoo-python
+#: code:addons/l10n_se_tax_report/wizard/import_bolagsverket_report.p.py:0
 #: code:addons/l10n_se_tax_report/wizard/import_bolagsverket_report.py:0
-#, python-format
 msgid "Financial Report Lines"
-msgstr ""
+msgstr "Finansiella rapportrader"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_financial_report_balance_result_import
 msgid "Financial report, balance report and result"
-msgstr ""
+msgstr "Finansiell rapport, balansrapport och resultat"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__find_moves_by_period
-msgid "Find Move Based On Period"
-msgstr "Hitta fakturor baserat på period"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__afr_id
+msgid "Finansiella rapporter ID"
+msgstr "Finansiell rapport-ID"
 
 #. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
-msgid "Fiscalyear"
-msgstr ""
+#: model:ir.model,name:l10n_se_tax_report.model_account_fiscal_year
+msgid "Fiscal Year"
+msgstr "Räkenskapsår"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.py:0
+msgid "Fiscal year must have start and end dates."
+msgstr "Räkenskapsåret måste ha start- och slutdatum."
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_follower_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_follower_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Följare"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_partner_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_partner_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Följare (partner)"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__fritt_eget_kapital
+msgid "Free equity"
+msgstr "Fritt eget kapital"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_bank_statement_line__full_reconcile_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move__full_reconcile_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_payment__full_reconcile_id
 msgid "Full Reconcile"
+msgstr "Full avstämning"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_move.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_move.py:0
+msgid ""
+"Försäljning till annat EU-land saknar momskod.\n"
+"\n"
+"Rad(er) på konto %(details)s krediteras utan momskod. Fält 35 i periodisk sammanställning definieras av momskoden VTEU — utan momskod kan raden aldrig hamna i deklarationen.\n"
+"\n"
+"Sätt momskod VTEU på raden. Om raden avsiktligt inte hör till fält 35 (rättelseverifikat, intern omföring), stäng av varningen under Inställningar → Deklarationsinställningar."
 msgstr ""
+"Försäljning till annat EU-land saknar momskod.\n"
+"\n"
+"Rad(er) på konto %(details)s krediteras utan momskod. Fält 35 i periodisk sammanställning definieras av momskoden VTEU — utan momskod kan raden aldrig hamna i deklarationen.\n"
+"\n"
+"Sätt momskod VTEU på raden. Om raden avsiktligt inte hör till fält 35 (rättelseverifikat, intern omföring), stäng av varningen under Inställningar → Deklarationsinställningar."
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_fiscalyear_form
+msgid "Generate Tax Declaration"
+msgstr "Generera momsdeklaration"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__generated_report_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__generated_report_id
+msgid "Generated Report"
+msgstr "Genererad rapport"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
 msgid "Group By"
-msgstr ""
+msgstr "Gruppera efter"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__has_message
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__has_message
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__has_message
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__has_message
 msgid "Has Message"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_res_config_settings__vat_declaration_frequency
-msgid "Hur stor är momsdeklarationsperioden?"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__fiscalyear_id
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__fiscalyear_id
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__fiscalyear_id
-msgid "Håll tom för alla öppna räkenskapsår"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__accounting_yearend
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__accounting_yearend
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__accounting_yearend
-msgid ""
-"I bokslutsperioden skall även utestående fordringar ingå i "
-"momsredovisningen vid kontantmetoden"
-msgstr ""
+msgstr "Har meddelande"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id__id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__infosru
+msgid "INFO.SRU"
+msgstr "INFO.SRU"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__message_needaction
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__message_needaction
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__message_needaction
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Om markerad kräver nya meddelanden din uppmärksamhet."
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__message_has_error
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__message_has_sms_error
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__message_has_error
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__message_has_error
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__message_has_sms_error
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__message_has_error
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
+msgstr "Om markerad har vissa meddelanden leveransfel."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__accounting_yearend
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__accounting_yearend
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__accounting_yearend
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__accounting_yearend
+msgid ""
+"In the closing period, outstanding receivables must also be included in the "
+"VAT return when using the cash method"
 msgstr ""
+"I bokslutsperioden ska även utestående fordringar ingå i momsredovisningen "
+"vid kontantmetoden."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid ""
+"Inga fakturarader är kopplade till %(buyer)s i den periodiska "
+"sammanställningen. Kör 'Beräkna' igen om perioden har ändrats."
+msgstr ""
+"Inga fakturarader är kopplade till %(buyer)s i den periodiska "
+"sammanställningen. Kör 'Beräkna' igen om perioden har ändrats."
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "Inställningar"
-msgstr ""
+msgstr "Inställningar"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__invoice_ids
 msgid "Invoice"
-msgstr ""
+msgstr "Faktura"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__invoice_ids_count
 msgid "Invoice Ids Count"
-msgstr ""
+msgstr "Antal faktura-ID"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_move_line_tree
 msgid "Invoice Line"
-msgstr ""
+msgstr "Fakturarad"
 
 #. module: l10n_se_tax_report
 #: model:ir.actions.act_window,name:l10n_se_tax_report.action_invoice_line
 msgid "Invoice Lines"
-msgstr ""
+msgstr "Fakturarader"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_company__accounting_method__invoice
+msgid "Invoice method"
+msgstr "Fakturametoden"
 
 #. module: l10n_se_tax_report
 #. odoo-python
-#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
-#, python-format
-msgid "Invoices"
-msgstr ""
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__is_b
+msgid "Is Balance Sheet"
+msgstr "Är balansräkning"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_is_follower
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_is_follower
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Är följare"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__is_r
+msgid "Is Income Statement"
+msgstr "Är resultaträkning"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_journal
 msgid "Journal"
-msgstr ""
+msgstr "Journal"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_move
@@ -508,305 +1049,707 @@ msgid "Journal Item"
 msgstr "Transaktion"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__accounting_method__cash
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__accounting_method__cash
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__accounting_method__cash
-msgid "Kontantmetoden"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Kalender"
+msgstr "Kalender"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration____last_update
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line____last_update
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id____last_update
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import____last_update
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import____last_update
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation____last_update
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration____last_update
-msgid "Last Modified on"
-msgstr "Senast redigerad"
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Ladda ner"
+msgstr "Ladda ner"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Ladda ner periodisk sammanställning (eSKD XML)"
+msgstr "Ladda ner periodisk sammanställning (eSKD XML)"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__write_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__write_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id__write_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__write_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__write_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__write_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__write_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__write_uid
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__write_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Senast uppdaterad av"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__write_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__write_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line_id__write_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__write_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__write_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__write_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__write_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__write_date
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__write_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Senast uppdaterad den"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__generated_mis_report_id
+msgid ""
+"Legacy: the MIS Builder instance used before the migration. Readable for "
+"historical compilations; never written any more."
+msgstr ""
+"Äldre: den MIS Builder-instans som användes före migreringen. Läsbar för "
+"historiska sammanställningar; skrivs aldrig mer."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__generated_mis_report_id
+msgid ""
+"Legacy: the MIS Builder instance used before the migration. Readable for "
+"historical declarations; never written any more."
+msgstr ""
+"Äldre: den MIS Builder-instans som användes före migreringen. Läsbar för "
+"historiska deklarationer; skrivs aldrig mer."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_company__vat_declaration_frequency
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_config_settings__vat_declaration_frequency
+msgid "Length of the VAT declaration period."
+msgstr "Längd på momsdeklarationsperioden."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__level
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__level
 msgid "Level"
-msgstr ""
+msgstr "Nivå"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__pc_supplied_goods
 msgid "Levererade varor"
-msgstr ""
+msgstr "Levererade varor"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__line_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__line_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__line_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__line_ids
 msgid "Line"
+msgstr "Rad"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_financial_report__tax_ids
+msgid ""
+"Lines are matched on tax as well as on account — a VAT report row is a tax, "
+"not an account."
 msgstr ""
+"Rader matchas på både moms och konto — en momsrapportrad är en moms, inte "
+"ett konto."
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_declaration_line
 msgid "Lines belonging to account declaration"
-msgstr ""
+msgstr "Rader som hör till kontodeklarationen"
 
 #. module: l10n_se_tax_report
-#: model:ir.model,name:l10n_se_tax_report.model_mis_report_instance
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__generated_mis_report_id
 msgid "MIS Report Instance"
-msgstr ""
+msgstr "MIS-rapportinstans"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_main_attachment_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_main_attachment_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_main_attachment_id
-msgid "Main Attachment"
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "MIS report template used for Periodic Compilation (EU sales list)"
 msgstr ""
+"MIS-rapportmall som används för periodisk sammanställning (EU-"
+"försäljningslista)"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_balance_result_import__message
 msgid "Message"
-msgstr ""
+msgstr "Meddelande"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_has_error
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_has_error
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Leveransfel för meddelande"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Meddelanden"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_vat_declaration
 msgid "Moms Declaration Report"
-msgstr ""
+msgstr "Momsdeklaration"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__vat_momsbetala
-msgid "Moms att betala ut (+) eller få tillbaka (-)"
-msgstr ""
-
-#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
 #: model:ir.actions.act_window,name:l10n_se_tax_report.action_account_moms_declaration
 #: model:ir.ui.menu,name:l10n_se_tax_report.menu_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_moms_calendar
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_moms_tree
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_moms_list
 msgid "Momsdeklaration"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_config_settings__vat_declaration_frequency__month
-msgid "Month"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__move_ids
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__move_ids
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__move_ids
-msgid "Move"
-msgstr ""
+msgstr "Momsdeklaration"
 
 #. module: l10n_se_tax_report
 #. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
 #: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
-#, python-format
-msgid "Move %s is already assigned to %s"
-msgstr ""
+msgid "Momsdeklaration - överföring till skattekonto"
+msgstr "Momsdeklaration - överföring till skattekonto"
+
+#. module: l10n_se_tax_report
+#: model:account.journal,name:l10n_se_tax_report.moms_journal
+msgid "Momsjournal"
+msgstr "Momsjournal"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_company__vat_declaration_frequency__month
+msgid "Month"
+msgstr "Månad"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__move_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__move_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__move_ids
+msgid "Move"
+msgstr "Verifikat"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__move_ids_count
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__move_ids_count
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__move_ids_count
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__move_ids_count
 msgid "Move Ids Count"
-msgstr ""
+msgstr "Antal verifikations-ID"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__move_line_ids_count
+msgid "Move Line Ids Count"
+msgstr "Antal verifikationsrads-ID"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__move_line_ids
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_vat_declaration_line_form
 msgid "Move Lines"
-msgstr ""
+msgstr "Verifikationsrader"
 
 #. module: l10n_se_tax_report
 #: model:ir.ui.menu,name:l10n_se_tax_report.menu_report_authorities
 msgid "Myndighetsrapportering"
-msgstr ""
+msgstr "Myndighetsrapportering"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__pc_name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__name
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__name
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__name
 msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__sign__-1
+msgid "Negative"
+msgstr "Negativ"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid ""
+"No Swedish tax report (account.report) is available. Install l10n_se and "
+"l10n_se_tax_report."
 msgstr ""
+"Ingen svensk skatterapport (account.report) finns. Installera l10n_se och "
+"l10n_se_tax_report."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid ""
+"No Swedish tax report (account.report) is configured. Install l10n_se and "
+"l10n_se_tax_report."
+msgstr ""
+"Ingen svensk skatterapport (account.report) är konfigurerad. Installera "
+"l10n_se och l10n_se_tax_report."
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__display_detail__no_detail
+msgid "No detail"
+msgstr "Ingen detalj"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__skv_api_status__draft
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__skv_api_status__draft
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__skv_api_status__draft
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__skv_api_status__draft
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__skv_api_status__draft
+msgid "Not Submitted"
+msgstr "Ej inlämnad"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_needaction_counter
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_needaction_counter
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Antal åtgärder"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_has_error_counter
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_has_error_counter
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Antal fel"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__message_needaction_counter
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__message_needaction_counter
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Antal meddelanden som kräver åtgärd"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__message_has_error_counter
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__message_has_error_counter
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__other_line_ids
+msgid "Other Line"
+msgstr "Övrig rad"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "PC Report Template"
+msgstr "Mall för periodisk sammanställning"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__parent_id
+msgid "Parent"
+msgstr "Överordnad"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__parent_path
+msgid "Parent Path"
+msgstr "Sökväg till överordnad"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__partner_id
 msgid "Partner"
-msgstr ""
+msgstr "Partner"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__payment_ids_count
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__payment_ids_count
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__payment_ids_count
-msgid "Payment Ids Count"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
 msgid "Period"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_bank_statement_line__periodic_compilation_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__periodic_compilation_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move__periodic_compilation_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_payment__periodic_compilation_id
-#: model:ir.ui.menu,name:l10n_se_tax_report.menu_report_periodic_compilation
-msgid "Periodic Compilation"
-msgstr ""
+msgstr "Period"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
-msgid "Periodic Compilation 123"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.actions.act_window,name:l10n_se_tax_report.action_account_periodic_compilation
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_tree
-msgid "Periodisk sammanställning"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__date
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__date
-#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__date
-msgid ""
-"Planned date, date when to report to the Skatteverket or do the "
-"declaration. Usually Monday second week after period, but check calendar at "
-"Skatteverket. (January and August differ.)"
-msgstr ""
+msgid "Period fr.o.m."
+msgstr "Period fr.o.m."
 
 #. module: l10n_se_tax_report
 #. odoo-python
-#: code:addons/l10n_se_tax_report/models/sru.py:0
-#, python-format
-msgid "Please add fiscal year for %s"
-msgstr ""
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_bank_statement_line__periodic_compilation_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__periodic_compilation_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move__periodic_compilation_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__pc_file
+msgid "Periodic Compilation"
+msgstr "Periodisk sammanställning"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_config_settings__vat_declaration_frequency__quarter
-msgid "Quarter"
+#: model:ir.model,name:l10n_se_tax_report.model_l10n_se_tax_report_periodic_compilation_demo
+msgid "Periodic Compilation Demo Generator"
+msgstr "Demogenerator för periodisk sammanställning"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__pc_report_template_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_config_settings__pc_report_template_id
+msgid "Periodic Compilation Report Template"
+msgstr "Rapportmall för periodisk sammanställning"
+
+#. module: l10n_se_tax_report
+#: model:account.report,name:l10n_se_tax_report.periodic_compilation_report
+#: model:ir.actions.act_window,name:l10n_se_tax_report.action_account_periodic_compilation
+#: model:ir.ui.menu,name:l10n_se_tax_report.menu_report_periodic_compilation
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_calendar
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_tree
+msgid "Periodisk sammanställning"
+msgstr "Periodisk sammanställning"
+
+#. module: l10n_se_tax_report
+#: model:ir.model,name:l10n_se_tax_report.model_account_periodic_compilation
+msgid "Periodisk sammanställning (EU-försäljningslista)"
+msgstr "Periodisk sammanställning (EU-försäljningslista)"
+
+#. module: l10n_se_tax_report
+#: model:ir.actions.server,name:l10n_se_tax_report.ir_cron_periodic_compilation_ir_actions_server
+msgid "Periodisk sammanställning: create next period"
+msgstr "Periodisk sammanställning: skapa nästa period"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__date
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__date
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__date
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__date
+msgid ""
+"Planned date, date when to report to the Skatteverket or do the declaration."
+" Usually Monday second week after period, but check calendar at "
+"Skatteverket. (January and August differ.)"
 msgstr ""
+"Planerat datum, datum då deklarationen ska lämnas till Skatteverket. Oftast "
+"måndagen andra veckan efter perioden, men kontrollera kalendern hos "
+"Skatteverket. (Januari och augusti avviker.)"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+msgid "Please add fiscal year for %s"
+msgstr "Lägg till räkenskapsår för %s"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__sign__1
+msgid "Positive"
+msgstr "Positiv"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_company__vat_declaration_frequency__quarter
+msgid "Quarter"
+msgstr "Kvartal"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__r_line_ids
+msgid "R Line"
+msgstr "R-rad"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid ""
+"Raden tillhör ingen periodisk sammanställning, det finns inga verifikat att "
+"visa."
+msgstr ""
+"Raden tillhör ingen periodisk sammanställning, det finns inga verifikat att "
+"visa."
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "Rader"
-msgstr ""
+msgstr "Rader"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__vat_momsbetala
+msgid "Reading of the tax account."
+msgstr "Avläsning av skattekonto."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__vat_momsingavdr
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__vat_momsutg
+msgid "Reading of transactions from the base chart of accounts."
+msgstr "Avläsning av transaktioner från baskontoplanen."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__accounting_method
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__accounting_method
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__accounting_method
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__accounting_method
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__accounting_method
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_config_settings__accounting_method
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
 msgid "Redovisningsmetod"
-msgstr ""
+msgstr "Redovisningsmetod"
 
 #. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__report_id
+msgid "Report"
+msgstr "Rapport"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_config_settings__pc_report_template_id
+msgid "Report used for Periodic Compilation (EU sales list)."
+msgstr ""
+"Rapport som används för periodisk sammanställning (EU-försäljningslista)."
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "Report used for VAT declarations"
+msgstr "Rapport som används för momsdeklarationer"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_config_settings__vat_report_template_id
+msgid "Report used for VAT declarations."
+msgstr "Rapport som används för momsdeklarationer."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__report_file
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__report_file
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__report_file
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__report_file
 msgid "Report-file"
-msgstr ""
+msgstr "Rapportfil"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__fiscalyear_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__fiscalyear_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__fiscalyear_id
-msgid "Räkenskapsår"
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
+msgid "Reporting Period"
+msgstr "Redovisningsperiod"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__skv_response
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__skv_response
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__skv_response
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__skv_response
+msgid "Response text from Skatteverket API (shown on error)."
+msgstr "Svarstext från Skatteverkets API (visas vid fel)."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__arets_resultat
+msgid "Result for the year"
+msgstr "Årets resultat"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__arets_intakt
+msgid "Revenue for the year"
+msgstr "Årets intäkt"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid "Rounding"
+msgstr "Öresavrundning"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__skv_api_status
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__skv_api_status
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__skv_api_status
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__skv_api_status
+msgid "SKV API Status"
+msgstr "SKV API-status"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+msgid "SKV API submission not implemented for this declaration type."
 msgstr ""
+"Inlämning via SKV API är inte implementerad för denna deklarationstyp."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__skv_response
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__skv_response
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__skv_response
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__skv_response
+msgid "SKV Response"
+msgstr "SKV-svar"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__skv_submitted_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__skv_submitted_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__skv_submitted_date
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__skv_submitted_date
+msgid "SKV Submitted Date"
+msgstr "SKV inlämningsdatum"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__message_has_sms_error
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__message_has_sms_error
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr ""
+msgstr "SMS-leveransfel"
 
 #. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_moms_filter
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
-msgid "Search VAT Declaration"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__sru
+msgid "SRU Code"
+msgstr "SRU-kod"
+
+#. module: l10n_se_tax_report
+#: model:ir.model,name:l10n_se_tax_report.model_account_sru_declaration
+msgid "SRU Declaration Report"
+msgstr "SRU-deklaration"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_move.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_move.py:0
+msgid ""
+"Sale to another EU country is missing a tax code.\n"
+"\n"
+"Line(s) on account %(details)s are credited without a tax code. Box 35 of the periodic compilation is defined by the tax code VTEU — without a tax code the line can never reach the declaration.\n"
+"\n"
+"Set tax code VTEU on the line. If the line intentionally does not belong to box 35 (correcting entry, internal transfer), turn off the warning under Settings → Declaration Settings."
 msgstr ""
+"Försäljning till annat EU-land saknar momskod.\n"
+"\n"
+"Rad(er) på konto %(details)s krediteras utan momskod. Fält 35 i periodisk sammanställning definieras av momskoden VTEU — utan momskod kan raden aldrig hamna i deklarationen.\n"
+"\n"
+"Sätt momskod VTEU på raden. Om raden avsiktligt inte hör till fält 35 (rättelseverifikat, intern omföring), stäng av varningen under Inställningar → Deklarationsinställningar."
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
+msgid "Search Periodic Compilation"
+msgstr "Sök periodisk sammanställning"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
-msgid "Select the vat declaration frequency"
+msgid "Select the VAT declaration frequency"
+msgstr "Välj period för momsdeklarationen"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "Select the accounting method for VAT"
+msgstr "Välj redovisningsmetod för moms"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__sequence
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__sequence
+msgid "Sequence"
+msgstr "Sekvens"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__pc_services_supplied
+msgid "Services supplied"
+msgstr "Tillhandahållna tjänster"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__accounting_method
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__accounting_method
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__accounting_method
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__accounting_method
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_company__accounting_method
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_config_settings__accounting_method
+msgid ""
+"Set the accounting method. Note that companies using the cash method must "
+"still select the invoice method in the final/closing period"
 msgstr ""
+"Ange redovisningsmetod. Observera att även företag som tillämpar "
+"kontantmetoden ska välja fakturametoden i sista perioden/bokslutsperioden."
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report_bolagsverket_import__xml_sheet
 msgid "Sheet"
-msgstr ""
+msgstr "Blad"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "Show Invoice Lines"
-msgstr ""
+msgstr "Visa fakturarader"
 
 #. module: l10n_se_tax_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.l10n_mis_inherit_account_moms_declaration
@@ -814,51 +1757,114 @@ msgid "Show Report"
 msgstr "Visa rapport"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration_line__sign
+msgid ""
+"Shows whether the balance result is positive or negative — NOT the same sign"
+" as in the financial report."
+msgstr ""
+"Visar om balansresultatet är positivt eller negativt — INTE samma tecken som"
+" i den finansiella rapporten."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__sign
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__sign
+msgid "Sign"
+msgstr "Tecken"
+
+#. module: l10n_se_tax_report
 #: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report_bolagsverket_import__xml_sheet__simple
 msgid "Simple"
-msgstr ""
+msgstr "Enkel"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__pc_purchasers_vat
 msgid "Skatt / VAT"
-msgstr ""
+msgstr "Skatt / moms"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_config_settings__vat_declaration_frequency
-msgid "Skattedeklarationsfrekvens"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Skatteverket API"
+msgstr "Skatteverket API"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__period_stop
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__period_stop
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__period_stop
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Skicka till Skatteverket"
+msgstr "Skicka till Skatteverket"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__period_stop
 msgid "Slut period"
-msgstr ""
+msgstr "Slutperiod"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__period_start
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__period_start
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__period_start
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_bank_statement_line__sru_declaration_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__sru_declaration_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move__sru_declaration_id
+msgid "Sru Declaration"
+msgstr "SRU-deklaration"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__period_start
 msgid "Start period"
-msgstr ""
+msgstr "Startperiod"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__state
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__state
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__state
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__state
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_periodic_filter
 msgid "State"
-msgstr ""
+msgstr "Status"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__SumAvgBetala
-msgid "Sumavgbetala"
-msgstr ""
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__skv_api_status
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__skv_api_status
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__skv_api_status
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__skv_api_status
+msgid "Status of the submission to Skatteverket's API."
+msgstr "Status för inlämningen till Skatteverkets API."
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__SumSkAvdr
-msgid "Sumskavdr"
-msgstr ""
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_bokslut__skv_api_status__submitted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_declaration__skv_api_status__submitted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_periodic_compilation__skv_api_status__submitted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_sru_declaration__skv_api_status__submitted
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_vat_declaration__skv_api_status__submitted
+msgid "Submitted"
+msgstr "Inlämnad"
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__account_financial_report__type__sum
+msgid "Sum"
+msgstr "Summa"
+
+#. module: l10n_se_tax_report
+#: model:ir.model,name:l10n_se_tax_report.model_account_se_tax_report_handler
+msgid "Swedish VAT Report Handler"
+msgstr "Hanterare för svensk momsdeklaration"
 
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_ir_config_parameter
@@ -868,11 +1874,15 @@ msgstr "Systemparameter"
 #. module: l10n_se_tax_report
 #: model:ir.model,name:l10n_se_tax_report.model_account_financial_report_bolagsverket_import
 msgid "TODO"
-msgstr ""
+msgstr "TODO"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__target_move
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__target_move
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__target_move
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__target_move
 msgid "Target Moves"
 msgstr "Faktura Filter"
@@ -883,6 +1893,50 @@ msgid "Tax"
 msgstr "Skatt"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__vat_declaration_frequency
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_config_settings__vat_declaration_frequency
+msgid "Tax Declaration Frequency"
+msgstr "Momsdeklarationsperiod"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.py:0
+msgid "Tax Declarations"
+msgstr "Momsdeklarationer"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__tax_ids
+msgid "Taxes"
+msgstr "Moms"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_financial_report__field_code
+msgid "The #UPPGIFT field code written to BLANKETTER.SRU."
+msgstr "Den #UPPGIFT-fältkod som skrivs till BLANKETTER.SRU."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_financial_report__sru
+msgid ""
+"The SRU box this line feeds, e.g. 3.24. Used by the SRU export for the "
+"3.26/3.27 profit/loss pair."
+msgstr ""
+"Den SRU-ruta raden matar, t.ex. 3.24. Används av SRU-exporten för paret "
+"3.26/3.27 (vinst/förlust)."
+
+#. module: l10n_se_tax_report
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration_line__pc_purchasers_vat
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_move_line__pc_vat
 msgid ""
@@ -890,146 +1944,406 @@ msgid ""
 "country format. You can use '/' to indicate that the partner is not subject "
 "to tax."
 msgstr ""
+"Organisationsnummer. Värdet valideras mot landets format. Använd '/' för att"
+" visa att parten inte är skattskyldig."
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__pc_services_supplied
-msgid "Tillhandahållna tjänster"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.p.py:0
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_l10n_se_eskd_mapping__eskd_tag
+msgid "The XML element name the eSKD DTD expects."
+msgstr "Det XML-elementnamn som eSKD-DTD:n förväntar sig."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__generated_report_id
+msgid "The account.report this compilation was computed from."
+msgstr "Den account.report som sammanställningen beräknades från."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__generated_report_id
+msgid "The account.report this declaration was computed from."
+msgstr "Den account.report som deklarationen beräknades från."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_company__pc_report_template_id
+msgid "The account.report used for Periodic Compilation (EU sales list)."
 msgstr ""
+"Den account.report som används för periodisk sammanställning (EU-"
+"försäljningslista)."
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_company__vat_report_template_id
+msgid ""
+"The account.report used for VAT declarations. Defaults to the Swedish tax "
+"report shipped by l10n_se."
+msgstr ""
+"Den account.report som används för momsdeklarationer. Standard är den "
+"svenska skatterapporten från l10n_se."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.p.py:0
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_l10n_se_eskd_mapping__code
+msgid "The account.report.line code, e.g. se_10."
+msgstr "Koden för account.report.line, t.ex. se_10."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
+#: code:addons/l10n_se_tax_report/models/sru.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__upplysningar_2
+msgid "The annual report has been audited"
+msgstr "Årsredovisningen har varit föremål för revision"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_move_line_tree
+msgid "Total"
+msgstr "Totalt"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__pc_triangulation
 msgid "Triangulering"
 msgstr "Tredjepartförsäljning"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__type
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_financial_report__type
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__free_text
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__free_text
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__free_text
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_moms_declaration
 #: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
 msgid "Upplysningstext"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move_line__pc_vat
-msgid "VAT"
-msgstr ""
+msgstr "Upplysningstext"
 
 #. module: l10n_se_tax_report
 #. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
 #: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
-#, python-format
-msgid "VAT Ag"
-msgstr ""
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move_line__pc_vat
+msgid "VAT"
+msgstr "Moms"
 
 #. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "VAT Declaration Frequency"
+msgstr "Momsdeklarationsperiod"
+
+#. module: l10n_se_tax_report
+#: model:ir.actions.server,name:l10n_se_tax_report.ir_cron_vat_declaration_ir_actions_server
+msgid "VAT Declaration: create next period"
+msgstr "Momsdeklaration: skapa nästa period"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__vat_report_template_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_config_settings__vat_report_template_id
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "VAT Report Template"
+msgstr "Mall för momsdeklaration"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid "VAT declaration - transfer to tax account"
+msgstr "Momsdeklaration - överföring till skattekonto"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_fiscalyear.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid ""
+"VAT declaration frequency is not configured. Set it in Accounting → "
+"Configuration → Settings."
+msgstr ""
+"Momsdeklarationsperiod är inte konfigurerad. Ange den under Bokföring → "
+"Konfiguration → Inställningar."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__vat_momsbetala
+msgid "VAT to pay (+) or reclaim (-)"
+msgstr "Moms att betala (+) eller få tillbaka (-)"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration_line__pc_triangulation
 msgid "Value of a triangulation"
-msgstr ""
+msgstr "Värde vid trepartshandel"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration_line__pc_services_supplied
 msgid "Value of services supplied"
-msgstr ""
+msgstr "Värde av tillhandahållna tjänster"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration_line__pc_supplied_goods
 msgid "Value of supplies of goods"
-msgstr ""
+msgstr "Värde av varuleveranser"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_bank_statement_line__vat_declaration_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration_line__vat_declaration_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move__vat_declaration_id
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_payment__vat_declaration_id
 msgid "Vat Declaration"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
-msgid "Vat Declaration Frequency"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__vat_momsingavdr
-msgid "Vat In"
-msgstr ""
-
-#. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__vat_momsutg
-msgid "Vat Out"
-msgstr ""
+msgstr "Momsdeklaration"
 
 #. module: l10n_se_tax_report
 #. odoo-python
-#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__vat_momsingavdr
+msgid "Vat In"
+msgstr "Ingående moms"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__vat_momsutg
+msgid "Vat Out"
+msgstr "Utgående moms"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: code:addons/l10n_se_tax_report/models/sru.p.py:0
 #: code:addons/l10n_se_tax_report/models/sru.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__move_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__move_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__move_id
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__move_id
-#, python-format
 msgid "Verifikat"
+msgstr "Verifikat"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid "Verifikat - %s"
+msgstr "Verifikat - %s"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__skattekonto_move_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__skattekonto_move_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__skattekonto_move_id
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__skattekonto_move_id
+msgid "Verifikat skattekonto"
+msgstr "Verifikat skattekonto"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Visa fakturarader"
+msgstr "Visa fakturarader"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Visa fakturor"
+msgstr "Visa fakturor"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid "Warn on EU goods without tax code"
+msgstr "Varna vid EU-försäljning utan momskod"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_company__pc_warn_supplied_goods_without_tax
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_res_config_settings__pc_warn_supplied_goods_without_tax
+msgid "Warn on EU sales without tax code"
+msgstr "Varna vid EU-försäljning utan momskod"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_config_settings
+msgid ""
+"Warn when a line credits 3106/3108 without a tax code. Box 35 of the "
+"periodic compilation is defined by the VTEU tax code, so such a line can "
+"never reach the declaration."
 msgstr ""
+"Varna när en rad krediterar 3106/3108 utan momskod. Fält 35 i periodisk "
+"sammanställning definieras av momskoden VTEU, så en sådan rad kan aldrig nå "
+"deklarationen."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_report/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_company__pc_warn_supplied_goods_without_tax
+#: model:ir.model.fields,help:l10n_se_tax_report.field_res_config_settings__pc_warn_supplied_goods_without_tax
+msgid ""
+"Warn when a line credits 3106/3108 without a tax code. Box 35 of the "
+"periodic compilation is defined by the tax code VTEU — a line without a tax "
+"code can never reach the declaration."
+msgstr ""
+"Varna när en rad krediterar 3106/3108 utan momskod. Fält 35 i periodisk "
+"sammanställning definieras av momskoden VTEU — en rad utan momskod kan "
+"aldrig hamna i deklarationen."
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__website_message_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_sru_declaration__website_message_ids
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Webbplatsmeddelanden"
 
 #. module: l10n_se_tax_report
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__website_message_ids
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__website_message_ids
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__website_message_ids
 #: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Kommunikationshistorik från webbplatsen"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_config_settings__vat_declaration_frequency__year
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_declaration__skv_submitted_date
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_periodic_compilation__skv_submitted_date
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_sru_declaration__skv_submitted_date
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_vat_declaration__skv_submitted_date
+msgid "When the declaration was submitted to Skatteverket."
+msgstr "När deklarationen lämnades till Skatteverket."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/account_financial_report.p.py:0
+#: code:addons/l10n_se_tax_report/models/account_financial_report.py:0
+#: model:ir.model.fields,help:l10n_se_tax_report.field_account_financial_report__sign
+msgid "Whether this line adds to or subtracts from its parent."
+msgstr "Om raden adderar till eller subtraherar från sin överordnade rad."
+
+#. module: l10n_se_tax_report
+#: model:ir.model.fields.selection,name:l10n_se_tax_report.selection__res_company__vat_declaration_frequency__year
 msgid "Year"
 msgstr "År"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/moms.p.py:0
+#: code:addons/l10n_se_tax_report/models/moms.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_bank_statement_line__year_end_move
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_move__year_end_move
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_payment__year_end_move
 msgid "Year End Move"
 msgstr "Årsavslut"
 
 #. module: l10n_se_tax_report
 #. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
 #: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
-#, python-format
 msgid ""
-"You are missing either a credit account, debit account or a tax account, "
-"please add these"
+"You are missing either a credit account or a debit account on the VAT "
+"journal, please add these"
 msgstr ""
+"Antingen kredit- eller debetkonto saknas på momsjournalen. Lägg till dessa."
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_mis_report_instance__account_vat_declaration_id
-msgid "account vat decaration id"
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid ""
+"You are missing either a credit account, debit account or the tax account "
+"1630, please add these"
 msgstr ""
+"Kreditkonto, debetkonto eller skattekontot 1630 saknas. Lägg till dessa."
 
 #. module: l10n_se_tax_report
-#: model:ir.model,name:l10n_se_tax_report.model_account_periodic_compilation
-msgid "account.periodic.compilation"
-msgstr ""
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.p.py:0
+#: code:addons/l10n_se_tax_report/models/periodic_compilation.py:0
+msgid "You cannot calculate in this state, change to draft"
+msgstr "Du kan inte beräkna i denna status, ändra till utkast"
 
 #. module: l10n_se_tax_report
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_declaration__eskd_file
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_periodic_compilation__eskd_file
-#: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__eskd_file
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid "You cannot calculate in this state, change to draft."
+msgstr "Du kan inte beräkna i denna status, ändra till utkast."
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.p.py:0
+#: code:addons/l10n_se_tax_report/models/eskd_mapping.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report.field_l10n_se_eskd_mapping__eskd_tag
+msgid "eSKD Element"
+msgstr "eSKD-element"
+
+#. module: l10n_se_tax_report
+#: model:ir.model,name:l10n_se_tax_report.model_l10n_se_eskd_mapping
+msgid "eSKD element mapping"
+msgstr "eSKD-elementmappning"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__eskd_file_mis
 msgid "eSKD-file"
-msgstr ""
+msgstr "eSKD-fil"
 
 #. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
 #: model:ir.model.fields,field_description:l10n_se_tax_report.field_account_vat_declaration__generated_mis_report_id
 msgid "mis_report_instance"
-msgstr ""
+msgstr "mis_report_instance"
+
+#. module: l10n_se_tax_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report.view_account_periodic_compilation
+msgid "Öppna kalenderhändelsen för deklarationsdatum"
+msgstr "Öppna kalenderhändelsen för deklarationsdatum"
+
+#. module: l10n_se_tax_report
+#. odoo-python
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.p.py:0
+#: code:addons/l10n_se_tax_report/models/mis_report_generator.py:0
+msgid "Öresavrundning"
+msgstr "Öresavrundning"

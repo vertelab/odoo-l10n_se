@@ -27,7 +27,7 @@
         </record>
 
         <record id="pc_line_35" model="account.report.line">
-            <field name="name">Fält 35 – Försäljning av varor till annat EU-land</field>
+            <field name="name">Box 35 – Supplies of goods to another EU country</field>
             <field name="code">se_35</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">10</field>
@@ -42,7 +42,7 @@
         </record>
 
         <record id="pc_line_36" model="account.report.line">
-            <field name="name">Fält 36 – Försäljning av varor utanför EU</field>
+            <field name="name">Box 36 – Supplies of goods outside the EU</field>
             <field name="code">se_36</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">20</field>
@@ -57,7 +57,7 @@
         </record>
 
         <record id="pc_line_37" model="account.report.line">
-            <field name="name">Fält 37 – Mellanmans inköp av varor vid trepartshandel</field>
+            <field name="name">Box 37 – Intermediary's acquisition of goods in triangular trade</field>
             <field name="code">se_37</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">30</field>
@@ -72,7 +72,7 @@
         </record>
 
         <record id="pc_line_38" model="account.report.line">
-            <field name="name">Fält 38 – Mellanmans försäljning av varor vid trepartshandel</field>
+            <field name="name">Box 38 – Intermediary's supply of goods in triangular trade</field>
             <field name="code">se_38</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">40</field>
@@ -87,7 +87,7 @@
         </record>
 
         <record id="pc_line_39" model="account.report.line">
-            <field name="name">Fält 39 – Försäljning av tjänster när köparen är skattskyldig i annat EU-land</field>
+            <field name="name">Box 39 – Supplies of services where the buyer is taxable in another EU country</field>
             <field name="code">se_39</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">50</field>
@@ -102,7 +102,7 @@
         </record>
 
         <record id="pc_line_40" model="account.report.line">
-            <field name="name">Fält 40 – Övrig försäljning av tjänster omsatta utom landet</field>
+            <field name="name">Box 40 – Other supplies of services outside the country</field>
             <field name="code">se_40</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">60</field>
@@ -117,7 +117,7 @@
         </record>
 
         <record id="pc_line_41" model="account.report.line">
-            <field name="name">Fält 41 – Försäljning när köparen är skattskyldig i Sverige</field>
+            <field name="name">Box 41 – Supplies where the buyer is taxable in Sweden</field>
             <field name="code">se_41</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">70</field>
@@ -132,7 +132,7 @@
         </record>
 
         <record id="pc_line_42" model="account.report.line">
-            <field name="name">Fält 42 – Övrig försäljning m.m.</field>
+            <field name="name">Box 42 – Other supplies etc.</field>
             <field name="code">se_42</field>
             <field name="report_id" ref="periodic_compilation_report"/>
             <field name="sequence">80</field>

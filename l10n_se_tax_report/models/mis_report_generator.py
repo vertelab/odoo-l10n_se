@@ -11,30 +11,30 @@ _logger = logging.getLogger(__name__)
 class account_vat_declaration(models.Model):
     _inherit = 'account.vat.declaration'
 
-    eskd_file_mis = fields.Binary(string="eSKD-file",readonly=True)
+    eskd_file_mis = fields.Binary(string=_("eSKD-file"),readonly=True)
 
     # The declaration now points at an account.report instead of a MIS
     # instance. Kept side by side during the migration: new declarations get
     # generated_report_id, old ones keep their MIS instance readable.
     generated_report_id = fields.Many2one(
-        comodel_name='account.report', string='Generated Report',
+        comodel_name='account.report', string=_('Generated Report'),
         ondelete='restrict', readonly=True,
-        help='The account.report this declaration was computed from.')
+        help=_('The account.report this declaration was computed from.'))
     generated_mis_report_id = fields.Many2one(
-        comodel_name='mis.report.instance', string='mis_report_instance',
+        comodel_name='mis.report.instance', string=_('mis_report_instance'),
         ondelete='cascade', readonly=True,
-        help='Legacy: the MIS Builder instance used before the migration. '
-             'Readable for historical declarations; never written any more.')
+        help=_('Legacy: the MIS Builder instance used before the migration. '
+             'Readable for historical declarations; never written any more.'))
 
     # The box amounts, so the declaration is self-describing after the switch.
-    box_05 = fields.Float(string='05 Momspliktig försäljning', readonly=True)
-    box_10 = fields.Float(string='10 Utgående moms 25 %', readonly=True)
-    box_11 = fields.Float(string='11 Utgående moms 12 %', readonly=True)
-    box_12 = fields.Float(string='12 Utgående moms 6 %', readonly=True)
-    box_30 = fields.Float(string='30 Utgående moms omvänd 25 %', readonly=True)
-    box_31 = fields.Float(string='31 Utgående moms omvänd 12 %', readonly=True)
-    box_32 = fields.Float(string='32 Utgående moms omvänd 6 %', readonly=True)
-    box_48 = fields.Float(string='48 Ingående moms', readonly=True)
+    box_05 = fields.Float(string=_('05 VAT-liable sales'), readonly=True)
+    box_10 = fields.Float(string=_('10 Output VAT 25 %'), readonly=True)
+    box_11 = fields.Float(string=_('11 Output VAT 12 %'), readonly=True)
+    box_12 = fields.Float(string=_('12 Output VAT 6 %'), readonly=True)
+    box_30 = fields.Float(string=_('30 Output VAT reverse charge 25 %'), readonly=True)
+    box_31 = fields.Float(string=_('31 Output VAT reverse charge 12 %'), readonly=True)
+    box_32 = fields.Float(string=_('32 Output VAT reverse charge 6 %'), readonly=True)
+    box_48 = fields.Float(string=_('48 Input VAT'), readonly=True)
     
     @api.depends('name')
     def _change_mis_report_name(self):
@@ -122,7 +122,7 @@ class account_vat_declaration(models.Model):
 
     def calculate(self):
         if self.state not in ['draft']:
-            raise UserError(_("Du kan inte beräkna i denna status, ändra till utkast."))
+            raise UserError(_("You cannot calculate in this state, change to draft."))
         self.state = 'confirmed'
 
         if not self.env.company.vat_declaration_frequency:
@@ -221,7 +221,7 @@ class account_vat_declaration(models.Model):
                 [('code', '=', '3740')], limit=1)
             if rounding_account:
                 move_lines.append((0, 0, {
-                    'name': _('Öresavrundning'),
+                    'name': _('Rounding'),
                     'account_id': rounding_account.id,
                     'debit': abs(rounding_diff) if rounding_diff < 0.0 else 0.0,
                     'credit': rounding_diff if rounding_diff > 0.0 else 0.0,
@@ -335,7 +335,7 @@ class account_vat_declaration(models.Model):
                 # Same reason as the settlement entry above: the transfer
                 # belongs to the declared period, not to the day it was run.
                 'date': rec.date_stop or fields.Date.today(),
-                'ref': _('Momsdeklaration - överföring till skattekonto'),
+                'ref': _('VAT declaration - transfer to tax account'),
                 'partner_id': skv_partner.id,
             })
 
