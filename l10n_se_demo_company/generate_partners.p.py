@@ -225,7 +225,7 @@ def main():
         f.write('        <!-- ================================================== -->\n')
         f.write('        <!-- Customers and suppliers                                    -->\n')
         f.write('        <!--                                                             -->\n')
-        f.write('        <!-- Generated from the SFA production database and anonymised:  -->\n')
+        f.write('        <!-- Generated from a production database and anonymised:  -->\n')
         f.write('        <!-- name, org number, VAT, address and bank giro are invented.  -->\n')
         f.write('        <!-- Structure (count, customer/supplier split, company vs       -->\n')
         f.write('        <!-- person) is preserved from the source.                       -->\n')
