@@ -5,12 +5,12 @@
     'version': '2.8.0',
     'category': 'Accounting/Localization',
     'license': 'AGPL-3',
-    'summary': 'Swedish demo accounting data — journal entries, invoices, partners from Scalinq AB.',
+    'summary': 'Swedish demo accounting data — journal entries, invoices and partners for a fictional demo company.',
     'description': '''
 Account Demo Data
 =================
 
-    l10n_se Account Demo Data — 1 273 journal entries from Scalinq AB (2023–2025).
+    l10n_se Account Demo Data — 1 273 journal entries (2023–2025) for a fictional demo company.
 
     Loads on first install via post_init_hook. Resolves accounts and taxes
     to l10n_se equivalents automatically — no duplicate chart of accounts.
