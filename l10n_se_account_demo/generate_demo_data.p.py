@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Generate quarterly accounting demo datasets from the SFA production database.
 
-Reads the moves for each quarter, maps accounts to BAS codes (which both
-SFA and the demo company's se_K2 chart use), maps partners to the
+Reads the moves for each quarter, maps accounts to BAS codes , maps partners to the
 anonymised demo partners, and writes one JSON file per quarter.
 
 The output is what l10n_se_account_demo loads through demo.dataset.
@@ -20,7 +19,7 @@ SSH_DB = 'odoo-sfa-ce-18-se-production'
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, 'data', 'datasets')
 
-# 2023Q4 .. 2027Q4 — SFA accounting data starts 2023-10-31
+# 2023Q4 .. 2027Q4 — Accounting data starts 2023-10-31
 QUARTERS = [(2023, 4)] + [
     (year, quarter)
     for year in (2024, 2025, 2026, 2027)
