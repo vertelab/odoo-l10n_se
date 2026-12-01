@@ -5,7 +5,7 @@
         <!-- ================================================== -->
         <!-- Customers and suppliers                                    -->
         <!--                                                             -->
-        <!-- Generated from the SFA production database and anonymised:  -->
+        <!-- Generated from a production database and anonymised:  -->
         <!-- name, org number, VAT, address and bank giro are invented.  -->
         <!-- Structure (count, customer/supplier split, company vs       -->
         <!-- person) is preserved from the source.                       -->
