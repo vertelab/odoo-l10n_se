@@ -39,9 +39,9 @@ class BokslutConsolidation(models.Model):
     _inherit = 'account.bokslut'
 
     consolidation_currency_id = fields.Many2one(
-        'res.currency', string='Group Currency',
-        help='The currency the parent consolidates in. Defaults to the '
-             'company currency, in which case nothing is translated.',
+        'res.currency', string=_('Group Currency'),
+        help=_('The currency the parent consolidates in. Defaults to the '
+             'company currency, in which case nothing is translated.'),
     )
 
     # ------------------------------------------------------------------

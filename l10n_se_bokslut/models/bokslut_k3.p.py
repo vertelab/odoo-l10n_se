@@ -67,20 +67,20 @@ class AccountBokslutK3Mixin(models.AbstractModel):
     _description = 'K3 Valuation Rules Helper'
 
     def _k3_is_active(self):
-        """Returnerar True om bolaget tillampar K3."""
+        """Return True if the company applies K3."""
         self.ensure_one()
         bokslut = self.bokslut_id if 'bokslut_id' in self._fields else self
         return (bokslut.company_id.bokslut_rule_set or 'K2') == 'K3'
 
     def _k3_require(self):
-        """Kastar fel om bolaget inte tillampar K3."""
+        """Raise an error if the company does not apply K3."""
         if not self._k3_is_active():
             raise UserError(_(
-                'Den har funktionen kraver att bolaget tillampar K3. '
-                'Byt regelverk under Installningar > Bokslut.'))
+                'This function requires the company to apply K3. '
+                'Change the rule set under Settings > Year-End Closing.'))
 
     def _k3_account_balance(self, code_prefixes):
-        """Summan av saldot for konton med givna prefix, i bokslutsperioden."""
+        """Sum of the balances for accounts with the given prefixes, in the closing period."""
         self.ensure_one()
         bokslut = self.bokslut_id if 'bokslut_id' in self._fields else self
         domain = [('company_id', '=', bokslut.company_id.id)]
@@ -112,26 +112,26 @@ class AccountBokslutK3Journal(models.Model):
     deferred_tax_ids = fields.One2many(
         comodel_name='account.bokslut.deferred.tax',
         inverse_name='bokslut_id',
-        string='Deferred Tax (K3)',
+        string=_('Deferred Tax (K3)'),
     )
     component_ids = fields.One2many(
         comodel_name='account.bokslut.component',
         inverse_name='bokslut_id',
-        string='Components (K3)',
+        string=_('Components (K3)'),
     )
     contract_progress_ids = fields.One2many(
         comodel_name='account.bokslut.contract.progress',
         inverse_name='bokslut_id',
-        string='Contract Progress (K3)',
+        string=_('Contract Progress (K3)'),
     )
     total_deferred_tax = fields.Monetary(
-        string='Total Deferred Tax',
+        string=_('Total Deferred Tax'),
         currency_field='company_currency_id',
         compute='_compute_k3_totals',
         store=True,
     )
     total_accrued_revenue = fields.Monetary(
-        string='Total Accrued Revenue',
+        string=_('Total Accrued Revenue'),
         currency_field='company_currency_id',
         compute='_compute_k3_totals',
         store=True,
@@ -147,10 +147,9 @@ class AccountBokslutK3Journal(models.Model):
                 rec.contract_progress_ids.mapped('accrued_revenue'))
 
     def _get_bokslut_journal(self):
-        """Returnerar journalen som bokslutsverifikationer ska ligga i.
+        """Return the journal that closing entries should be booked in.
 
-        Foredrar Ovr (ovriga verifikationer), faller tillbaka pa vilken
-        allman journal som helst.
+        Prefers Ovr (other entries), falls back to any general journal.
         """
         self.ensure_one()
         journal = self.env['account.journal'].search([
@@ -163,7 +162,7 @@ class AccountBokslutK3Journal(models.Model):
                 ('company_id', '=', self.company_id.id),
             ], limit=1)
         if not journal:
-            raise UserError(_('Ingen allman journal hittades for bolaget.'))
+            raise UserError(_('No general journal was found for the company.'))
         return journal
 
 
@@ -182,16 +181,16 @@ class AccountBokslutDeferredTax(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
     sequence = fields.Integer(default=10)
     name = fields.Char(
-        string='Description',
+        string=_('Description'),
         required=True,
-        help='What creates the temporary difference, e.g. '
-             '"Over-depreciation 2026" or "Periodization fund 2024".',
+        help=_('What creates the temporary difference, e.g. '
+             '"Over-depreciation 2026" or "Periodization fund 2024".'),
     )
     difference_type = fields.Selection(
         selection=[
@@ -200,42 +199,42 @@ class AccountBokslutDeferredTax(models.Model):
             ('other_taxable', 'Other Taxable Temporary Difference'),
             ('other_deductible', 'Other Deductible Temporary Difference'),
         ],
-        string='Type',
+        string=_('Type'),
         required=True,
         default='over_depreciation',
     )
     book_value = fields.Monetary(
-        string='Book Value',
+        string=_('Book Value'),
         currency_field='currency_id',
-        help='The carrying amount in the accounts.',
+        help=_('The carrying amount in the accounts.'),
     )
     tax_value = fields.Monetary(
-        string='Tax Value',
+        string=_('Tax Value'),
         currency_field='currency_id',
-        help='The value according to the tax return.',
+        help=_('The value according to the tax return.'),
     )
     temporary_difference = fields.Monetary(
-        string='Temporary Difference',
+        string=_('Temporary Difference'),
         currency_field='currency_id',
         compute='_compute_temporary_difference',
         store=True,
     )
     tax_rate = fields.Float(
-        string='Tax Rate (%)',
+        string=_('Tax Rate (%)'),
         default=DEFAULT_TAX_RATE,
-        help='Swedish corporate tax rate. 20.6 % for 2026.',
+        help=_('Swedish corporate tax rate. 20.6 % for 2026.'),
     )
     deferred_tax = fields.Monetary(
-        string='Deferred Tax',
+        string=_('Deferred Tax'),
         currency_field='currency_id',
         compute='_compute_deferred_tax',
         store=True,
-        help='Positive = deferred tax liability (2240). '
-             'Negative = deferred tax asset (1370).',
+        help=_('Positive = deferred tax liability (2240). '
+             'Negative = deferred tax asset (1370).'),
     )
     move_id = fields.Many2one(
         comodel_name='account.move',
-        string='Verification',
+        string=_('Verification'),
         readonly=True,
     )
     currency_id = fields.Many2one(
@@ -309,7 +308,7 @@ class AccountBokslutDeferredTax(models.Model):
             bokslut = rec.bokslut_id
             if (bokslut.company_id.bokslut_rule_set or 'K2') != 'K3':
                 raise UserError(_(
-                    'Uppskjuten skatt kraver K3. Bolaget tillampar %s.',
+                    'Deferred tax requires K3. The company applies %s.',
                     bokslut.company_id.bokslut_rule_set or 'K2'))
 
             journal = bokslut._get_bokslut_journal()
@@ -349,8 +348,8 @@ class AccountBokslutDeferredTax(models.Model):
         ], limit=1)
         if not account:
             raise UserError(_(
-                'Konto %s saknas i kontoplanen. Uppskjuten skatt kraver '
-                'K3-kontoplanen (se_K3).', code))
+                'Account %s is missing from the chart of accounts. Deferred tax requires '
+                'the K3 chart of accounts (se_K3).', code))
         return account
 
 
@@ -368,36 +367,36 @@ class AccountBokslutComponentDepreciation(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
     sequence = fields.Integer(default=10)
-    name = fields.Char(string='Component', required=True)
+    name = fields.Char(string=_('Component'), required=True)
     asset_account_id = fields.Many2one(
         comodel_name='account.account',
-        string='Asset Account',
+        string=_('Asset Account'),
         required=True,
         domain="[('account_type', 'in', ('asset_non_current', 'asset_fixed'))]",
     )
     acquisition_value = fields.Monetary(
-        string='Acquisition Value',
+        string=_('Acquisition Value'),
         currency_field='currency_id',
         required=True,
     )
-    acquisition_date = fields.Date(string='Acquisition Date')
+    acquisition_date = fields.Date(string=_('Acquisition Date'))
     useful_life_years = fields.Integer(
-        string='Useful Life (years)',
+        string=_('Useful Life (years)'),
         required=True,
         default=5,
     )
     residual_value = fields.Monetary(
-        string='Residual Value',
+        string=_('Residual Value'),
         currency_field='currency_id',
-        help='Expected value at the end of the useful life.',
+        help=_('Expected value at the end of the useful life.'),
     )
     annual_depreciation = fields.Monetary(
-        string='Annual Depreciation',
+        string=_('Annual Depreciation'),
         currency_field='currency_id',
         compute='_compute_annual_depreciation',
         store=True,
@@ -435,68 +434,68 @@ class AccountBokslutContractProgress(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
     sequence = fields.Integer(default=10)
     name = fields.Char(
-        string='Project',
+        string=_('Project'),
         required=True,
-        help='Contract or project name.',
+        help=_('Contract or project name.'),
     )
     project_id = fields.Many2one(
         comodel_name='project.project',
-        string='Linked Project',
+        string=_('Linked Project'),
     )
     contract_value = fields.Monetary(
-        string='Contract Value',
+        string=_('Contract Value'),
         currency_field='currency_id',
         required=True,
-        help='Total agreed contract revenue.',
+        help=_('Total agreed contract revenue.'),
     )
     estimated_cost = fields.Monetary(
-        string='Estimated Total Cost',
+        string=_('Estimated Total Cost'),
         currency_field='currency_id',
-        help='Expected cost to complete the whole contract.',
+        help=_('Expected cost to complete the whole contract.'),
     )
     cost_to_date = fields.Monetary(
-        string='Cost to Date',
+        string=_('Cost to Date'),
         currency_field='currency_id',
-        help='Costs incurred so far on the contract.',
+        help=_('Costs incurred so far on the contract.'),
     )
     completion_percentage = fields.Float(
-        string='Completion (%)',
+        string=_('Completion (%)'),
         compute='_compute_completion',
         store=True,
-        help='Cost to date / estimated total cost.',
+        help=_('Cost to date / estimated total cost.'),
     )
     revenue_to_recognize = fields.Monetary(
-        string='Revenue to Recognize',
+        string=_('Revenue to Recognize'),
         currency_field='currency_id',
         compute='_compute_revenue_to_recognize',
         store=True,
     )
     invoiced_amount = fields.Monetary(
-        string='Invoiced',
+        string=_('Invoiced'),
         currency_field='currency_id',
-        help='Amount already invoiced to the customer.',
+        help=_('Amount already invoiced to the customer.'),
     )
     accrued_revenue = fields.Monetary(
-        string='Accrued Revenue',
+        string=_('Accrued Revenue'),
         currency_field='currency_id',
         compute='_compute_accrued_revenue',
         store=True,
-        help='Positive = work performed but not invoiced (1620). '
-             'Negative = invoiced but not performed (2450).',
+        help=_('Positive = work performed but not invoiced (1620). '
+             'Negative = invoiced but not performed (2450).'),
     )
     expected_loss = fields.Monetary(
-        string='Expected Loss',
+        string=_('Expected Loss'),
         currency_field='currency_id',
         compute='_compute_expected_loss',
         store=True,
-        help='A loss-making contract must be provided for in full '
-             'immediately (BFNAR 2012:1 kap. 23.31).',
+        help=_('A loss-making contract must be provided for in full '
+             'immediately (BFNAR 2012:1 kap. 23.31).'),
     )
     currency_id = fields.Many2one(
         comodel_name='res.currency',

@@ -11,34 +11,34 @@ class AccountPeriodizationFund(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
     year = fields.Integer(
-        string='Allocation Year',
+        string=_('Allocation Year'),
         required=True,
         default=lambda self: fields.Date.today().year - 1,
     )
     amount = fields.Monetary(
-        string='Allocated Amount',
+        string=_('Allocated Amount'),
         currency_field='currency_id',
         required=True,
     )
     remaining = fields.Monetary(
-        string='Remaining',
+        string=_('Remaining'),
         currency_field='currency_id',
         compute='_compute_remaining',
         store=True,
     )
     reversal_amount = fields.Monetary(
-        string='Reversal This Year',
+        string=_('Reversal This Year'),
         currency_field='currency_id',
         default=0.0,
     )
     reversal_year = fields.Integer(
-        string='Last Reversal Year',
-        help='Year by which this fund must be reversed (allocation year + 6).',
+        string=_('Last Reversal Year'),
+        help=_('Year by which this fund must be reversed (allocation year + 6).'),
     )
     state = fields.Selection(
         selection=[
@@ -46,15 +46,15 @@ class AccountPeriodizationFund(models.Model):
             ('partially_reversed', 'Partially Reversed'),
             ('fully_reversed', 'Fully Reversed'),
         ],
-        string='State',
+        string=_('State'),
         compute='_compute_state',
         store=True,
     )
     is_mandatory_reversal = fields.Boolean(
-        string='Mandatory Reversal',
+        string=_('Mandatory Reversal'),
         compute='_compute_is_mandatory_reversal',
         store=True,
-        help='True if this fund must be reversed this year (year + 6 rule).',
+        help=_('True if this fund must be reversed this year (year + 6 rule).'),
     )
     currency_id = fields.Many2one(
         comodel_name='res.currency',

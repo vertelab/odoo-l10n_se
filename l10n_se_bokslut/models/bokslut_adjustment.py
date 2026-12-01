@@ -10,19 +10,19 @@ class AccountBokslutAdjustment(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
-    sequence = fields.Integer(string='Order', default=10)
-    name = fields.Char(string='Description', required=True)
+    sequence = fields.Integer(string=_('Order'), default=10)
+    name = fields.Char(string=_('Description'), required=True)
     account_id = fields.Many2one(
         comodel_name='account.account',
-        string='Account',
+        string=_('Account'),
         domain="[('company_ids', 'in', company_id)]",
     )
     amount = fields.Monetary(
-        string='Amount',
+        string=_('Amount'),
         currency_field='currency_id',
         required=True,
     )
@@ -33,18 +33,18 @@ class AccountBokslutAdjustment(models.Model):
             ('non_deductible', 'Non-Deductible Cost'),
             ('non_taxable', 'Non-Taxable Income'),
         ],
-        string='Type',
+        string=_('Type'),
         required=True,
         default='non_deductible',
     )
     is_permanent = fields.Boolean(
-        string='Permanent Difference',
-        help='A permanent difference only affects tax, not bookkeeping.',
+        string=_('Permanent Difference'),
+        help=_('A permanent difference only affects tax, not bookkeeping.'),
         default=True,
     )
     move_id = fields.Many2one(
         comodel_name='account.move',
-        string='Verification',
+        string=_('Verification'),
         readonly=True,
     )
     currency_id = fields.Many2one(

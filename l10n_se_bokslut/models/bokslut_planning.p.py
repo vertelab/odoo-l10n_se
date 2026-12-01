@@ -33,78 +33,78 @@ class AccountBokslut(models.Model):
 
     fiscalyear_id = fields.Many2one(
         comodel_name='account.fiscal.year',
-        string='Fiscal Year',
+        string=_('Fiscal Year'),
         required=True,
     )
     period_start = fields.Many2one(
         comodel_name='account.period',
-        string='Start Period',
+        string=_('Start Period'),
     )
     period_stop = fields.Many2one(
         comodel_name='account.period',
-        string='End Period',
+        string=_('End Period'),
     )
     project_id = fields.Many2one(
         comodel_name='project.project',
-        string='Closing Project',
-        help='Linked project containing the checklist (Kanban tasks) and milestones.',
+        string=_('Closing Project'),
+        help=_('Linked project containing the checklist (Kanban tasks) and milestones.'),
     )
     report_id = fields.Many2one(
         comodel_name='account.financial.report',
-        string='Financial Report Structure',
-        help='The account.financial.report structure used for BR/RR.',
+        string=_('Financial Report Structure'),
+        help=_('The account.financial.report structure used for BR/RR.'),
     )
     adjustment_ids = fields.One2many(
         comodel_name='account.bokslut.adjustment',
         inverse_name='bokslut_id',
-        string='Adjustments',
+        string=_('Adjustments'),
     )
     tax_calculation_ids = fields.One2many(
         comodel_name='account.bokslut.tax.calc',
         inverse_name='bokslut_id',
-        string='Tax Calculation',
+        string=_('Tax Calculation'),
     )
     periodization_fund_ids = fields.One2many(
         comodel_name='account.periodization.fund',
         inverse_name='bokslut_id',
-        string='Periodization Funds',
+        string=_('Periodization Funds'),
     )
     excess_depreciation_ids = fields.One2many(
         comodel_name='account.excess.depreciation',
         inverse_name='bokslut_id',
-        string='Excess Depreciation',
+        string=_('Excess Depreciation'),
     )
     schablonintakt = fields.Monetary(
-        string='Schablonintäkt',
+        string=_('Schablonintäkt'),
         currency_field='company_currency_id',
         compute='_compute_schablonintakt',
         store=True,
-        help='Schablonintäkt på periodiseringsfonder (statslåneränta × summa fonder).',
+        help=_('Schablonintäkt på periodiseringsfonder (statslåneränta × summa fonder).'),
     )
     # Computed results
     resultat_fore_bokslut = fields.Monetary(
-        string='Result Before Dispositions',
+        string=_('Result Before Dispositions'),
         currency_field='company_currency_id',
         readonly=True,
     )
     resultat_fore_skatt = fields.Monetary(
-        string='Result Before Tax',
+        string=_('Result Before Tax'),
         currency_field='company_currency_id',
         readonly=True,
     )
     arets_skattekostnad = fields.Monetary(
-        string='Tax Cost',
+        string=_('Tax Cost'),
         currency_field='company_currency_id',
         readonly=True,
     )
     arets_resultat = fields.Monetary(
-        string='Net Result',
+        string=_('Net Result'),
         currency_field='company_currency_id',
         readonly=True,
     )
     annual_report_id = fields.Many2one(
         comodel_name='account.annual.report',
-        string='Annual Report',
+        string=_('Annual Report'),
         readonly=True,
     )
     company_currency_id = fields.Many2one(
@@ -113,11 +113,11 @@ class AccountBokslut(models.Model):
     )
     currency_revaluation_id = fields.Many2one(
         comodel_name='l10n_se.currency.revaluation',
-        string='Currency Revaluation',
+        string=_('Currency Revaluation'),
         readonly=True,
         copy=False,
-        help='The revaluation of open monetary items in foreign currency '
-             'for the closing date.',
+        help=_('The revaluation of open monetary items in foreign currency '
+             'for the closing date.'),
     )
 
     @api.onchange('fiscalyear_id')
@@ -624,13 +624,13 @@ class AccountBokslutTaxCalc(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
-    sequence = fields.Integer(string='Order', default=10)
-    name = fields.Char(string='Description', required=True)
-    amount = fields.Monetary(string='Amount', currency_field='currency_id')
+    sequence = fields.Integer(string=_('Order'), default=10)
+    name = fields.Char(string=_('Description'), required=True)
+    amount = fields.Monetary(string=_('Amount'), currency_field='currency_id')
     currency_id = fields.Many2one(
         comodel_name='res.currency',
         related='bokslut_id.company_currency_id',

@@ -14,39 +14,39 @@ class AccountAnnualReport(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='restrict',
     )
     name = fields.Char(
-        string='Name',
+        string=_('Name'),
         required=True,
         default=lambda self: _('Annual Report'),
     )
     fiscalyear_id = fields.Many2one(
         comodel_name='account.fiscal.year',
-        string='Fiscal Year',
+        string=_('Fiscal Year'),
         related='bokslut_id.fiscalyear_id',
         store=True,
     )
     company_id = fields.Many2one(
         comodel_name='res.company',
-        string='Company',
+        string=_('Company'),
         related='bokslut_id.company_id',
         store=True,
     )
     rule_set = fields.Selection(
         selection=[('K2', 'K2'), ('K3', 'K3')],
-        string='Rule Set',
+        string=_('Rule Set'),
         required=True,
         default='K2',
     )
     pdf_report = fields.Binary(
-        string='PDF Report',
+        string=_('PDF Report'),
         readonly=True,
     )
     pdf_report_filename = fields.Char(
-        string='PDF Filename',
+        string=_('PDF Filename'),
         default='arsredovisning.pdf',
     )
     state = fields.Selection(
@@ -56,7 +56,7 @@ class AccountAnnualReport(models.Model):
             ('signed', 'Signed'),
             ('submitted', 'Submitted'),
         ],
-        string='State',
+        string=_('State'),
         default='draft',
     )
 

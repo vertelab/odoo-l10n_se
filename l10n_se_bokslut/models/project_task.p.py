@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, fields
+from odoo import models, fields, _
 
 
 class ProjectTask(models.Model):
@@ -8,9 +8,9 @@ class ProjectTask(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Bokslut',
+        string=_('Bokslut'),
         ondelete='cascade',
-        help='Linked year-end closing.',
+        help=_('Linked year-end closing.'),
     )
     bokslut_section = fields.Selection(
         selection=[
@@ -21,7 +21,7 @@ class ProjectTask(models.Model):
             ('annual_report', 'Annual Report'),
             ('other', 'Other'),
         ],
-        string='Section',
+        string=_('Section'),
         default='other',
     )
     account_ids = fields.Many2many(
@@ -29,14 +29,14 @@ class ProjectTask(models.Model):
         relation='bokslut_task_account_rel',
         column1='task_id',
         column2='account_id',
-        string='Related Accounts',
+        string=_('Related Accounts'),
     )
     is_required = fields.Boolean(
-        string='Required',
+        string=_('Required'),
         default=False,
     )
     is_template = fields.Boolean(
-        string='Is Template',
+        string=_('Is Template'),
         default=False,
-        help='Template tasks are copied to new closings.',
+        help=_('Template tasks are copied to new closings.'),
     )

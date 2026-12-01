@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, fields
+from odoo import models, fields, _
 
 
 class ResCompany(models.Model):
@@ -8,19 +8,19 @@ class ResCompany(models.Model):
 
     bokslut_rule_set = fields.Selection(
         selection=[('K2', 'K2'), ('K3', 'K3')],
-        string='Default Rule Set',
+        string=_('Default Rule Set'),
         default='K2',
-        help='Default rule set for annual reports (K2 or K3).',
+        help=_('Default rule set for annual reports (K2 or K3).'),
     )
     bokslut_auto_checklist = fields.Boolean(
-        string='Auto-Create Checklist',
+        string=_('Auto-Create Checklist'),
         default=True,
-        help='Automatically create the checklist project when a new closing is created.',
+        help=_('Automatically create the checklist project when a new closing is created.'),
     )
     bokslut_schablon_ranta = fields.Float(
-        string='Schablonränta (%)',
+        string=_('Schablonränta (%)'),
         default=2.5,
-        help='Statslåneränta for periodization fund schablonintäkt calculation.',
+        help=_('Statslåneränta for periodization fund schablonintäkt calculation.'),
     )
 
 

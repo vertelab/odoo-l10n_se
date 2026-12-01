@@ -11,16 +11,16 @@ class AccountExcessDepreciation(models.Model):
 
     bokslut_id = fields.Many2one(
         comodel_name='account.bokslut',
-        string='Closing',
+        string=_('Closing'),
         required=True,
         ondelete='cascade',
     )
-    sequence = fields.Integer(string='Order', default=10)
-    name = fields.Char(string='Description', required=True)
+    sequence = fields.Integer(string=_('Order'), default=10)
+    name = fields.Char(string=_('Description'), required=True)
     asset_id = fields.Many2one(
         comodel_name='account.asset',
-        string='Asset',
-        help='Link to the asset register for automatic value retrieval.',
+        string=_('Asset'),
+        help=_('Link to the asset register for automatic value retrieval.'),
     )
     asset_category = fields.Selection(
         selection=[
@@ -29,82 +29,82 @@ class AccountExcessDepreciation(models.Model):
             ('machinery', 'Machinery and Equipment'),
             ('inventory', 'Inventory, Tools, Installations'),
         ],
-        string='Asset Category',
+        string=_('Asset Category'),
         required=True,
     )
     book_value_ib = fields.Monetary(
-        string='Book Value (Opening)',
+        string=_('Book Value (Opening)'),
         currency_field='currency_id',
         default=0.0,
     )
     acquisitions = fields.Monetary(
-        string='Acquisitions',
+        string=_('Acquisitions'),
         currency_field='currency_id',
         default=0.0,
     )
     disposals = fields.Monetary(
-        string='Disposals',
+        string=_('Disposals'),
         currency_field='currency_id',
         default=0.0,
     )
     book_depreciation = fields.Monetary(
-        string='Book Depreciation',
+        string=_('Book Depreciation'),
         currency_field='currency_id',
         default=0.0,
-        help='Depreciation according to plan (planenlig avskrivning).',
+        help=_('Depreciation according to plan (planenlig avskrivning).'),
     )
     book_value_ub = fields.Monetary(
-        string='Book Value (Closing)',
+        string=_('Book Value (Closing)'),
         currency_field='currency_id',
         compute='_compute_book_value',
         store=True,
     )
     tax_rest_value_ib = fields.Monetary(
-        string='Tax Rest Value (Opening)',
+        string=_('Tax Rest Value (Opening)'),
         currency_field='currency_id',
         default=0.0,
-        help='Skattemässigt restvärde vid årets början.',
+        help=_('Skattemässigt restvärde vid årets början.'),
     )
     tax_rest_value_base = fields.Monetary(
-        string='Tax Base for Depreciation',
+        string=_('Tax Base for Depreciation'),
         currency_field='currency_id',
         compute='_compute_tax_base',
         store=True,
-        help='IB + acquisitions - disposals.',
+        help=_('IB + acquisitions - disposals.'),
     )
     tax_min_value = fields.Monetary(
-        string='Min Tax Value',
+        string=_('Min Tax Value'),
         currency_field='currency_id',
         compute='_compute_tax_min_value',
         store=True,
-        help='Lowest allowed tax value (70% of base for huvudregeln, 80% for kompletteringsregeln).',
+        help=_('Lowest allowed tax value (70% of base for huvudregeln, 80% for kompletteringsregeln).'),
     )
     tax_depreciation = fields.Monetary(
-        string='Tax Depreciation',
+        string=_('Tax Depreciation'),
         currency_field='currency_id',
         compute='_compute_tax_depreciation',
         store=True,
-        help='Maximum tax depreciation allowed.',
+        help=_('Maximum tax depreciation allowed.'),
     )
     planned_depreciation = fields.Monetary(
-        string='Planned Excess Depreciation',
+        string=_('Planned Excess Depreciation'),
         currency_field='currency_id',
         default=0.0,
-        help='How much excess depreciation to apply this year.',
+        help=_('How much excess depreciation to apply this year.'),
     )
     excess_depreciation = fields.Monetary(
-        string='Excess Depreciation',
+        string=_('Excess Depreciation'),
         currency_field='currency_id',
         compute='_compute_excess',
         store=True,
-        help='Difference between book and tax depreciation for this year.',
+        help=_('Difference between book and tax depreciation for this year.'),
     )
     rule = fields.Selection(
         selection=[
             ('main', 'Huvudregel (30%)'),
             ('complement', 'Kompletteringsregel (20%)'),
         ],
-        string='Rule',
+        string=_('Rule'),
         required=True,
         default='main',
     )

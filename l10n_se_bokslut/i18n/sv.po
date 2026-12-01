@@ -1,0 +1,2345 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_bokslut
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 10:20+0000\n"
+"PO-Revision-Date: 2026-12-01 10:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_se_bokslut
+#: model:ir.actions.report,print_report_name:l10n_se_bokslut.action_annual_report_report
+msgid "'Arsredovisning - %s' % object.company_id.name"
+msgstr "'Årsredovisning - %s' % object.company_id.name"
+
+#. module: l10n_se_bokslut
+#: model:ir.actions.report,print_report_name:l10n_se_bokslut.action_bokslut_dokumentation_report
+msgid "'Bokslutsdokumentation - %s' % object.name"
+msgstr "'Bokslutsdokumentation - %s' % object.name"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "+ Non-Deductible Costs"
+msgstr "+ Ej avdragsgilla kostnader"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "+ Periodization Fund Reversal"
+msgstr "+ Återföring av periodiseringsfond"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "+ Schablonintäkt (Periodization Funds)"
+msgstr "+ Schablonintäkt (periodiseringsfonder)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "+/- Other Adjustments"
+msgstr "+/- Övriga justeringar"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "- Excess Depreciation"
+msgstr "- Överavskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "- Non-Taxable Income"
+msgstr "- Skattefria intäkter"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "- Periodization Fund Allocation"
+msgstr "- Avsättning till periodiseringsfond"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid ""
+"<br/>\n"
+"                        Org.nr:"
+msgstr ""
+"<br/>\n"
+"                        Org.nr:"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid ""
+"<br/>\n"
+"                        Räkenskapsår:"
+msgstr ""
+"<br/>\n"
+"                        Räkenskapsår:"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid ""
+"<br/>\n"
+"                        Årets skattekostnad:"
+msgstr ""
+"<br/>\n"
+"                        Årets skattekostnad:"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "<em>Detaljerad balansräkning finns i SRU-rapporten.</em>"
+msgstr "<em>Detaljerad balansräkning finns i SRU-rapporten.</em>"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "<em>Detaljerad resultaträkning finns i SRU-rapporten.</em>"
+msgstr "<em>Detaljerad resultaträkning finns i SRU-rapporten.</em>"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "= Net Result"
+msgstr "= Årets resultat"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "= Taxable Result"
+msgstr "= Skattemässigt resultat"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__expected_loss
+msgid ""
+"A loss-making contract must be provided for in full immediately (BFNAR "
+"2012:1 kap. 23.31)."
+msgstr ""
+"Befarad förlust på ett kontrakt ska avsättas i sin helhet omgående (BFNAR "
+"2012:1 kap. 23.31)."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_adjustment__is_permanent
+msgid "A permanent difference only affects tax, not bookkeeping."
+msgstr "En permanent skillnad påverkar bara skatten, inte bokföringen."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+msgid ""
+"ANNUAL REPORT\n"
+"==============\n"
+"\n"
+"Company: %(company)s\n"
+"Fiscal Year: %(fiscalyear)s\n"
+"Rule Set: %(ruleset)s\n"
+"\n"
+"This report is generated from Odoo's year-end closing module.\n"
+"\n"
+"--- MANAGEMENT REPORT ---\n"
+"The board of directors hereby submits the annual report for fiscal year %(fiscalyear)s.\n"
+"\n"
+"--- INCOME STATEMENT ---\n"
+"Refer to SRU report for detailed figures.\n"
+"\n"
+"--- BALANCE SHEET ---\n"
+"Refer to SRU report for detailed figures.\n"
+"\n"
+"--- NOTES ---\n"
+"Accounting principles follow BFNAR %(ruleset)s.\n"
+"\n"
+"--- SIGNATURES ---\n"
+"\n"
+"______________________\n"
+msgstr ""
+"ÅRSREDOVISNING\n"
+"==============\n"
+"\n"
+"Bolag: %(company)s\n"
+"Räkenskapsår: %(fiscalyear)s\n"
+"Regelverk: %(ruleset)s\n"
+"\n"
+"Denna rapport genereras från bokslutsmodulen i Odoo.\n"
+"\n"
+"--- FÖRVALTNINGSBERÄTTELSE ---\n"
+"Styrelsen avger härmed årsredovisning för räkenskapsåret %(fiscalyear)s.\n"
+"\n"
+"--- RESULTATRÄKNING ---\n"
+"Se SRU-rapporten för detaljerade siffror.\n"
+"\n"
+"--- BALANSRÄKNING ---\n"
+"Se SRU-rapporten för detaljerade siffror.\n"
+"\n"
+"--- NOTER ---\n"
+"Redovisningsprinciperna följer BFNAR %(ruleset)s.\n"
+"\n"
+"--- UNDERSKRIFTER ---\n"
+"\n"
+"______________________\n"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__account_id
+msgid "Account"
+msgstr "Konto"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Account 8999 must exist."
+msgstr "Konto 8999 måste finnas."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Accounts 8999 and 2099 must exist."
+msgstr "Kontona 8999 och 2099 måste finnas."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__accrued_revenue
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_contract_progress_list
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Accrued Revenue"
+msgstr "Upplupen intäkt"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__acquisition_date
+msgid "Acquisition Date"
+msgstr "Anskaffningsdatum"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__acquisition_value
+msgid "Acquisition Value"
+msgstr "Anskaffningsvärde"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__acquisitions
+msgid "Acquisitions"
+msgstr "Anskaffningar"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_periodization_fund__state__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_ids
+msgid "Activities"
+msgstr "Aktiviteter"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekoration för aktivitetsundantag"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_state
+msgid "Activity State"
+msgstr "Aktivitetsstatus"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon för aktivitetstyp"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__adjustment_ids
+msgid "Adjustments"
+msgstr "Justeringar"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__amount
+msgid "Allocated Amount"
+msgstr "Avsatt belopp"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__year
+msgid "Allocation Year"
+msgstr "Avsättningsår"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__amount
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__amount
+msgid "Amount"
+msgstr "Belopp"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__invoiced_amount
+msgid "Amount already invoiced to the customer."
+msgstr "Belopp som redan fakturerats kunden."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__accounting_method
+msgid ""
+"Ange redovisningsmetod, OBS även företag som tillämpar kontantmetoden skall "
+"välja fakturametoden i sista perioden/bokslutsperioden"
+msgstr ""
+"Ange redovisningsmetod. Observera att även företag som tillämpar "
+"kontantmetoden ska välja fakturametoden i sista perioden/bokslutsperioden."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__annual_depreciation
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_component_list
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Annual Depreciation"
+msgstr "Årlig avskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model,name:l10n_se_bokslut.model_account_annual_report
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__annual_report_id
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__project_task__bokslut_section__annual_report
+msgid "Annual Report"
+msgstr "Årsredovisning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Annual Report Signed"
+msgstr "Årsredovisning signerad"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Användare"
+msgstr "Användare"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__asset_id
+msgid "Asset"
+msgstr "Tillgång"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__asset_account_id
+msgid "Asset Account"
+msgstr "Tillgångskonto"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__asset_category
+msgid "Asset Category"
+msgstr "Tillgångsslag"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__project_task__bokslut_section__assets
+msgid "Assets"
+msgstr "Tillgångar"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_consolidation
+msgid ""
+"Assets and liabilities at the closing rate, income\n"
+"                        and expenses at the average rate. The translation\n"
+"                        difference belongs in the group's equity and is\n"
+"                        not booked here."
+msgstr ""
+"Tillgångar och skulder till balansdagens kurs, intäkter\n"
+"                        och kostnader till genomsnittskurs. Omräknings-\n"
+"                        differensen hör till koncernens eget kapital och\n"
+"                        bokförs inte här."
+
+#. module: l10n_se_bokslut
+#: model:project.task.type,name:l10n_se_bokslut.bokslut_stage_todo
+msgid "Att göra"
+msgstr "Att göra"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/res_config.p.py:0
+#: code:addons/l10n_se_bokslut/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_res_company__bokslut_auto_checklist
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_res_config_settings__bokslut_auto_checklist
+msgid "Auto-Create Checklist"
+msgstr "Skapa checklista automatiskt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_res_company__bokslut_auto_checklist
+#: model:ir.model.fields,help:l10n_se_bokslut.field_res_config_settings__bokslut_auto_checklist
+msgid ""
+"Automatically create the checklist project when a new closing is created."
+msgstr "Skapa checklistprojektet automatiskt när ett nytt bokslut skapas."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Balansräkning"
+msgstr "Balansräkning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Bank Reconciliation Done"
+msgstr "Bankavstämning klar"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Beräkna skatt"
+msgstr "Beräkna skatt"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Bilagor"
+msgstr "Bilagor"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Bokför"
+msgstr "Bokför"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/project_task.p.py:0
+#: code:addons/l10n_se_bokslut/models/project_task.py:0
+#: model:ir.actions.act_window,name:l10n_se_bokslut.action_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_project_task__bokslut_id
+#: model:ir.ui.menu,name:l10n_se_bokslut.menu_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Bokslut"
+msgstr "Bokslut"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Bokslut %s"
+msgstr "Bokslut %s"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Bokslut %s — %s"
+msgstr "Bokslut %s — %s"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Bokslut (Preliminary) %s"
+msgstr "Bokslut (preliminärt) %s"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Bokslut Checklista"
+msgstr "Bokslutschecklista"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Bokslut adjustment: %s"
+msgstr "Bokslutsjustering: %s"
+
+#. module: l10n_se_bokslut
+#: model:ir.actions.server,name:l10n_se_bokslut.cron_bokslut_reminder_ir_actions_server
+msgid "Bokslut: Påminnelse om deadline"
+msgstr "Bokslut: Påminnelse om deadline"
+
+#. module: l10n_se_bokslut
+#: model:ir.actions.report,name:l10n_se_bokslut.action_bokslut_dokumentation_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Bokslutsdokumentation"
+msgstr "Bokslutsdokumentation"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__accounting_yearend
+msgid "Bokslutsperiod"
+msgstr "Bokslutsperiod"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__book_depreciation
+msgid "Book Depreciation"
+msgstr "Bokförd avskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__book_value
+msgid "Book Value"
+msgstr "Bokfört värde"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__book_value_ub
+msgid "Book Value (Closing)"
+msgstr "Bokfört värde (utgående)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__book_value_ib
+msgid "Book Value (Opening)"
+msgstr "Bokfört värde (ingående)"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_excess_depreciation_form
+msgid "Book Values"
+msgstr "Bokförda värden"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_excess_depreciation__asset_category__buildings
+msgid "Buildings and Land"
+msgstr "Byggnader och mark"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+msgid "Cannot reverse more than the remaining amount."
+msgstr "Kan inte återföra mer än återstående belopp."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Checklista"
+msgstr "Checklista"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__bokslut_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__bokslut_id
+msgid "Closing"
+msgstr "Bokslut"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut_adjustment
+msgid "Closing Adjustment"
+msgstr "Bokslutsjustering"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__project_id
+msgid "Closing Project"
+msgstr "Bokslutsprojekt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__company_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__completion_percentage
+msgid "Completion (%)"
+msgstr "Färdigställandegrad (%)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__name
+msgid "Component"
+msgstr "Komponent"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut_component
+msgid "Component Depreciation (K3)"
+msgstr "Komponentavskrivning (K3)"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_component_list
+msgid "Components"
+msgstr "Komponenter"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Components (BFNAR 2012:1 kap. 17.4)"
+msgstr "Komponenter (BFNAR 2012:1 kap. 17.4)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__component_ids
+msgid "Components (K3)"
+msgstr "Komponenter (K3)"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_res_config_settings
+msgid "Config Settings"
+msgstr "Inställningar"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_contract_progress_list
+msgid "Contract Progress"
+msgstr "Pågående arbete"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Contract Progress (BFNAR 2012:1 kap. 23)"
+msgstr "Pågående arbete (BFNAR 2012:1 kap. 23)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__contract_progress_ids
+msgid "Contract Progress (K3)"
+msgstr "Pågående arbete (K3)"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut_contract_progress
+msgid "Contract Progress Recognition (K3)"
+msgstr "Intäktsredovisning pågående arbete (K3)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__contract_value
+msgid "Contract Value"
+msgstr "Kontraktsvärde"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__name
+msgid "Contract or project name."
+msgstr "Kontraktets eller projektets namn."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__cost_to_date
+msgid "Cost to Date"
+msgstr "Upparbetad kostnad"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__completion_percentage
+msgid "Cost to date / estimated total cost."
+msgstr "Upparbetad kostnad / beräknad totalkostnad."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__cost_to_date
+msgid "Costs incurred so far on the contract."
+msgstr "Kostnader som upparbetats hittills på kontraktet."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__create_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__create_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__company_currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__currency_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__currency_revaluation_id
+msgid "Currency Revaluation"
+msgstr "Valutaomvärdering"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__date_start
+msgid "Date Start"
+msgstr "Startdatum"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__date_stop
+msgid "Date Stop"
+msgstr "Slutdatum"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Datum"
+msgstr "Datum"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__date
+msgid "Declaration Date"
+msgstr "Deklarationsdatum"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_adjustment__type__cost
+msgid "Deductible Cost"
+msgstr "Avdragsgill kostnad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/res_config.p.py:0
+#: code:addons/l10n_se_bokslut/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_res_company__bokslut_rule_set
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_res_config_settings__bokslut_rule_set
+msgid "Default Rule Set"
+msgstr "Standardregelverk"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_res_company__bokslut_rule_set
+#: model:ir.model.fields,help:l10n_se_bokslut.field_res_config_settings__bokslut_rule_set
+msgid "Default rule set for annual reports (K2 or K3)."
+msgstr "Standardregelverk för årsredovisningar (K2 eller K3)."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__deferred_tax
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_deferred_tax_list
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Deferred Tax"
+msgstr "Uppskjuten skatt"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Deferred Tax (BFNAR 2012:1 kap. 29)"
+msgstr "Uppskjuten skatt (BFNAR 2012:1 kap. 29)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut_deferred_tax
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__deferred_tax_ids
+msgid "Deferred Tax (K3)"
+msgstr "Uppskjuten skatt (K3)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid "Deferred tax: %s"
+msgstr "Uppskjuten skatt: %s"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid ""
+"Den har funktionen kraver att bolaget tillampar K3. Byt regelverk under "
+"Installningar > Bokslut."
+msgstr ""
+"Den här funktionen kräver att bolaget tillämpar K3. Byt regelverk under "
+"Inställningar > Bokslut."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__book_depreciation
+msgid "Depreciation according to plan (planenlig avskrivning)."
+msgstr "Avskrivning enligt plan (planenlig avskrivning)."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__name
+msgid "Description"
+msgstr "Beskrivning"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__excess_depreciation
+msgid "Difference between book and tax depreciation for this year."
+msgstr "Skillnad mellan bokförd och skattemässig avskrivning för året."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__display_name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__disposals
+msgid "Disposals"
+msgstr "Avyttringar"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__project_task__bokslut_section__dispositions
+msgid "Dispositions"
+msgstr "Dispositioner"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_annual_report__state__draft
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: l10n_se_bokslut
+#: model:project.task.type,name:l10n_se_bokslut.bokslut_stage_na
+msgid "Ej tillämplig"
+msgstr "Ej tillämplig"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__period_stop
+msgid "End Period"
+msgstr "Slutperiod"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "End period must be set."
+msgstr "Slutperiod måste anges."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__estimated_cost
+msgid "Estimated Total Cost"
+msgstr "Beräknad totalkostnad"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__event_id
+msgid "Event"
+msgstr "Händelse"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model,name:l10n_se_bokslut.model_account_excess_depreciation
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__excess_depreciation_ids
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__excess_depreciation
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_excess_depreciation_form
+msgid "Excess Depreciation"
+msgstr "Överavskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__expected_loss
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_contract_progress_list
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Expected Loss"
+msgstr "Befarad förlust"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__estimated_cost
+msgid "Expected cost to complete the whole contract."
+msgstr "Beräknad kostnad för att slutföra hela kontraktet."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_component__residual_value
+msgid "Expected value at the end of the useful life."
+msgstr "Förväntat värde vid nyttjandeperiodens slut."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_consolidation
+msgid "Export CSV"
+msgstr "Exportera CSV"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_consolidation
+msgid "Export JSON"
+msgstr "Exportera JSON"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__report_id
+msgid "Financial Report Structure"
+msgstr "Finansiell rapportstruktur"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__fiscalyear_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__fiscalyear_id
+msgid "Fiscal Year"
+msgstr "Räkenskapsår"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-ikon, t.ex. fa-tasks"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_periodization_fund__state__fully_reversed
+msgid "Fully Reversed"
+msgstr "Helt återförd"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Förvaltningsberättelse"
+msgstr "Förvaltningsberättelse"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_annual_report__state__generated
+msgid "Generated"
+msgstr "Genererad"
+
+#. module: l10n_se_bokslut
+#: model:project.task.type,name:l10n_se_bokslut.bokslut_stage_review
+msgid "Granskning"
+msgstr "Granskning"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_consolidation
+msgid "Group Consolidation (IAS 21)"
+msgstr "Koncernkonsolidering (IAS 21)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_consolidation.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_consolidation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__consolidation_currency_id
+msgid "Group Currency"
+msgstr "Koncernvaluta"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__has_message
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__planned_depreciation
+msgid "How much excess depreciation to apply this year."
+msgstr "Hur stor överavskrivning som ska göras i år."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_excess_depreciation__rule__main
+msgid "Huvudregel (30%)"
+msgstr "Huvudregel (30 %)"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__accounting_yearend
+msgid ""
+"I bokslutsperioden skall även utestående fordringar ingå i momsredovisningen"
+" vid kontantmetoden"
+msgstr ""
+"I bokslutsperioden ska även utestående fordringar ingå i momsredovisningen "
+"vid kontantmetoden."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__tax_rest_value_base
+msgid "IB + acquisitions - disposals."
+msgstr "IB + anskaffningar - avyttringar."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon som visar en undantagsaktivitet."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_annual_report__message_needaction
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om markerad kräver nya meddelanden din uppmärksamhet."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_annual_report__message_has_error
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_annual_report__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__message_has_error
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om markerad har vissa meddelanden leveransfel."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid "Ingen allman journal hittades for bolaget."
+msgstr "Ingen allmän journal hittades för bolaget."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_excess_depreciation__asset_category__intangible
+msgid "Intangible Assets"
+msgstr "Immateriella tillgångar"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_excess_depreciation__asset_category__inventory
+msgid "Inventory, Tools, Installations"
+msgstr "Lager, verktyg, installationer"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__invoiced_amount
+msgid "Invoiced"
+msgstr "Fakturerat"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/project_task.p.py:0
+#: code:addons/l10n_se_bokslut/models/project_task.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_project_task__is_template
+msgid "Is Template"
+msgstr "Är mall"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_adjustment_form
+msgid "Justering"
+msgstr "Justering"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Justeringar"
+msgstr "Justeringar"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_annual_report__rule_set__k2
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__res_company__bokslut_rule_set__k2
+msgid "K2"
+msgstr "K2"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_annual_report__rule_set__k3
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__res_company__bokslut_rule_set__k3
+msgid "K3"
+msgstr "K3"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "K3 Valuation"
+msgstr "K3-värdering"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut_k3_mixin
+msgid "K3 Valuation Rules Helper"
+msgstr "Hjälp för K3-värderingsregler"
+
+#. module: l10n_se_bokslut
+#: model:project.task.type,name:l10n_se_bokslut.bokslut_stage_done
+msgid "Klar"
+msgstr "Klar"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Kommentar"
+msgstr "Kommentar"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_excess_depreciation__rule__complement
+msgid "Kompletteringsregel (20%)"
+msgstr "Kompletteringsregel (20 %)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid ""
+"Konto %s saknas i kontoplanen. Uppskjuten skatt kraver K3-kontoplanen "
+"(se_K3)."
+msgstr ""
+"Konto %s saknas i kontoplanen. Uppskjuten skatt kräver K3-kontoplanen "
+"(se_K3)."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Kontrollpunkt"
+msgstr "Kontrollpunkt"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__reversal_year
+msgid "Last Reversal Year"
+msgstr "Senaste återföringsår"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__write_uid
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__write_date
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__project_task__bokslut_section__liabilities
+msgid "Liabilities & Equity"
+msgstr "Skulder och eget kapital"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__asset_id
+msgid "Link to the asset register for automatic value retrieval."
+msgstr "Koppling till anläggningsregistret för automatisk värdehämtning."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__project_id
+msgid "Linked Project"
+msgstr "Länkat projekt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__project_id
+msgid "Linked project containing the checklist (Kanban tasks) and milestones."
+msgstr "Länkat projekt med checklistan (Kanban-uppgifter) och milstolpar."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_project_task__bokslut_id
+msgid "Linked year-end closing."
+msgstr "Länkat bokslut."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__tax_min_value
+msgid ""
+"Lowest allowed tax value (70% of base for huvudregeln, 80% for "
+"kompletteringsregeln)."
+msgstr ""
+"Lägsta tillåtna skattemässiga värde (70 % av underlaget enligt huvudregeln, "
+"80 % enligt kompletteringsregeln)."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_excess_depreciation__asset_category__machinery
+msgid "Machinery and Equipment"
+msgstr "Maskiner och inventarier"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__is_mandatory_reversal
+msgid "Mandatory Reversal"
+msgstr "Obligatorisk återföring"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__tax_depreciation
+msgid "Maximum tax depreciation allowed."
+msgstr "Högsta tillåtna skattemässiga avskrivning."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveransfel för meddelande"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_ids
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__tax_min_value
+msgid "Min Tax Value"
+msgstr "Lägsta skattemässiga värde"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Min revisionsberättelse har lämnats:"
+msgstr "Min revisionsberättelse har lämnats:"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__move_ids_count
+msgid "Move Ids Count"
+msgstr "Antal verifikations-ID"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Min aktivitetsdeadline"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__name
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Namnförtydligande"
+msgstr "Namnförtydligande"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__arets_resultat
+msgid "Net Result"
+msgstr "Årets resultat"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Nästa aktivitets kalenderhändelse"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Nästa aktivitetsdeadline"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sammanfattning av nästa aktivitet"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_type_id
+msgid "Next Activity Type"
+msgstr "Nästa aktivitetstyp"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "No general journal found."
+msgstr "Ingen allmän journal hittades."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "No open monetary items in foreign currency on %s, nothing to revalue."
+msgstr ""
+"Inga öppna monetära poster i utländsk valuta per %s, inget att omvärdera."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_adjustment__type__non_deductible
+msgid "Non-Deductible Cost"
+msgstr "Ej avdragsgill kostnad"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_adjustment__type__non_taxable
+msgid "Non-Taxable Income"
+msgstr "Skattefri intäkt"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Noter"
+msgstr "Noter"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_annual_report__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_annual_report__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__sequence
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_tax_calc__sequence
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__sequence
+msgid "Order"
+msgstr "Ordning"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Org.nr:"
+msgstr "Org.nr:"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Ort och datum: ________________________________"
+msgstr "Ort och datum: ________________________________"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__project_task__bokslut_section__other
+msgid "Other"
+msgstr "Övrigt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_deferred_tax__difference_type__other_deductible
+msgid "Other Deductible Temporary Difference"
+msgstr "Övrig avdragsgill temporär skillnad"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_deferred_tax__difference_type__other_taxable
+msgid "Other Taxable Temporary Difference"
+msgstr "Övrig skattepliktig temporär skillnad"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_deferred_tax__difference_type__over_depreciation
+msgid "Over-Depreciation (2150)"
+msgstr "Överavskrivning (2150)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid "Over-depreciation"
+msgstr "Överavskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__pdf_report_filename
+msgid "PDF Filename"
+msgstr "PDF-filnamn"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__pdf_report
+msgid "PDF Report"
+msgstr "PDF-rapport"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_periodization_fund__state__partially_reversed
+msgid "Partially Reversed"
+msgstr "Delvis återförd"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Periodiseringsfonder"
+msgstr "Periodiseringsfonder"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_periodization_fund
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_periodization_fund_form
+msgid "Periodization Fund"
+msgstr "Periodiseringsfond"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_deferred_tax__difference_type__periodization_fund
+msgid "Periodization Fund (2120)"
+msgstr "Periodiseringsfond (2120)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__periodization_fund_ids
+msgid "Periodization Funds"
+msgstr "Periodiseringsfonder"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid "Periodization fund"
+msgstr "Periodiseringsfond"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__is_permanent
+msgid "Permanent Difference"
+msgstr "Permanent skillnad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__planned_depreciation
+msgid "Planned Excess Depreciation"
+msgstr "Planerad överavskrivning"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__date
+msgid ""
+"Planned date, date when to report to the Skatteverket or do the declaration."
+" Usually Monday second week after period, but check calendar at "
+"Skatteverket. (January and August differ.)"
+msgstr ""
+"Planerat datum, datum då deklarationen ska lämnas till Skatteverket. Oftast "
+"måndagen andra veckan efter perioden, men kontrollera kalendern hos "
+"Skatteverket. (Januari och augusti avviker.)"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_deferred_tax__deferred_tax
+msgid ""
+"Positive = deferred tax liability (2240). Negative = deferred tax asset "
+"(1370)."
+msgstr ""
+"Positivt = uppskjuten skatteskuld (2240). Negativt = uppskjuten "
+"skattefordran (1370)."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__accrued_revenue
+msgid ""
+"Positive = work performed but not invoiced (1620). Negative = invoiced but "
+"not performed (2450)."
+msgstr ""
+"Positivt = utfört men ej fakturerat arbete (1620). Negativt = fakturerat men"
+" ej utfört arbete (2450)."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Preliminärbokför"
+msgstr "Preliminärbokför"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__name
+msgid "Project"
+msgstr "Projekt"
+
+#. module: l10n_se_bokslut
+#: model:project.task.type,name:l10n_se_bokslut.bokslut_stage_ongoing
+msgid "Pågående"
+msgstr "Pågående"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__accounting_method
+msgid "Redovisningsmetod"
+msgstr "Redovisningsmetod"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Redovisningsprinciper"
+msgstr "Redovisningsprinciper"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Regelverk:"
+msgstr "Regelverk:"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/project_task.p.py:0
+#: code:addons/l10n_se_bokslut/models/project_task.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_project_task__account_ids
+msgid "Related Accounts"
+msgstr "Relaterade konton"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__remaining
+msgid "Remaining"
+msgstr "Återstår"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__report_file
+msgid "Report-file"
+msgstr "Rapportfil"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/project_task.p.py:0
+#: code:addons/l10n_se_bokslut/models/project_task.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_project_task__is_required
+msgid "Required"
+msgstr "Krävs"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__residual_value
+msgid "Residual Value"
+msgstr "Restvärde"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__skv_response
+msgid "Response text from Skatteverket API (shown on error)."
+msgstr "Svarstext från Skatteverkets API (visas vid fel)."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__activity_user_id
+msgid "Responsible User"
+msgstr "Ansvarig användare"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__project_task__bokslut_section__result
+msgid "Result"
+msgstr "Resultat"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__resultat_fore_bokslut
+msgid "Result Before Dispositions"
+msgstr "Resultat före dispositioner"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__resultat_fore_skatt
+msgid "Result Before Tax"
+msgstr "Resultat före skatt"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Resultat"
+msgstr "Resultat"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Resultaträkning"
+msgstr "Resultaträkning"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_currency
+msgid "Revalue Currency"
+msgstr "Omvärdera valuta"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__revenue_to_recognize
+msgid "Revenue to Recognize"
+msgstr "Intäkt att redovisa"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__reversal_amount
+msgid "Reversal This Year"
+msgstr "Återföring i år"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Revisor"
+msgstr "Revisor"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Revisorspåskrift"
+msgstr "Revisorspåskrift"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__rule
+msgid "Rule"
+msgstr "Regel"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__rule_set
+msgid "Rule Set"
+msgstr "Regelverk"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Räkenskapsår:"
+msgstr "Räkenskapsår:"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__skv_api_status
+msgid "SKV API Status"
+msgstr "SKV API-status"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__skv_response
+msgid "SKV Response"
+msgstr "SKV-svar"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__skv_submitted_date
+msgid "SKV Submitted Date"
+msgstr "SKV inlämningsdatum"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-leveransfel"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "SRU Generated"
+msgstr "SRU genererad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__schablonintakt
+msgid "Schablonintäkt"
+msgstr "Schablonintäkt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__schablonintakt
+msgid ""
+"Schablonintäkt på periodiseringsfonder (statslåneränta × summa fonder)."
+msgstr ""
+"Schablonintäkt på periodiseringsfonder (statslåneränta × summa fonder)."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/res_config.p.py:0
+#: code:addons/l10n_se_bokslut/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_res_company__bokslut_schablon_ranta
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_res_config_settings__bokslut_schablon_ranta
+msgid "Schablonränta (%)"
+msgstr "Schablonränta (%)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/project_task.p.py:0
+#: code:addons/l10n_se_bokslut/models/project_task.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_project_task__bokslut_section
+msgid "Section"
+msgstr "Sektion"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Sektion"
+msgstr "Sektion"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__sequence
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_contract_progress__sequence
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__sequence
+msgid "Sequence"
+msgstr "Sekvens"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Set the end period before revaluing currency."
+msgstr "Ange slutperiod innan valutan omvärderas."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_consolidation.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_consolidation.py:0
+msgid "Set the end period first."
+msgstr "Ange slutperiod först."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_annual_report__state__signed
+msgid "Signed"
+msgstr "Signerad"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Skapa checklista"
+msgstr "Skapa checklista"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Skatteberäkning"
+msgstr "Skatteberäkning"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_excess_depreciation__tax_rest_value_ib
+msgid "Skattemässigt restvärde vid årets början."
+msgstr "Skattemässigt restvärde vid årets början."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__period_start
+msgid "Start Period"
+msgstr "Startperiod"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Start and end periods must be set."
+msgstr "Start- och slutperiod måste anges."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/annual_report.p.py:0
+#: code:addons/l10n_se_bokslut/models/annual_report.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.p.py:0
+#: code:addons/l10n_se_bokslut/models/periodization_fund.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__state
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__state
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_periodization_fund__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_res_company__bokslut_schablon_ranta
+#: model:ir.model.fields,help:l10n_se_bokslut.field_res_config_settings__bokslut_schablon_ranta
+msgid "Statslåneränta for periodization fund schablonintäkt calculation."
+msgstr ""
+"Statslåneränta för beräkning av schablonintäkt på periodiseringsfonder."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_bokslut_dokumentation
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status baserad på aktiviteter\n"
+"Försenad: förfallodatum har passerat\n"
+"Idag: aktivitetsdatum är idag\n"
+"Planerad: framtida aktiviteter."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__skv_api_status
+msgid "Status of the submission to Skatteverket's API."
+msgstr "Status för inlämningen till Skatteverkets API."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Styrelsen för"
+msgstr "Styrelsen för"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_annual_report__state__submitted
+msgid "Submitted"
+msgstr "Inlämnad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Submitted to Bolagsverket"
+msgstr "Inlämnad till Bolagsverket"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Summa"
+msgstr "Summa"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_deferred_tax__tax_rate
+msgid "Swedish corporate tax rate. 20.6 % for 2026."
+msgstr "Svensk bolagsskattesats. 20,6 % för 2026."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__target_move
+msgid "Target Moves"
+msgstr "Målverifikationer"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_project_task
+msgid "Task"
+msgstr "Uppgift"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Tax (20.6%)"
+msgstr "Skatt (20,6 %)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__tax_rest_value_base
+msgid "Tax Base for Depreciation"
+msgstr "Skattemässigt underlag för avskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__tax_calculation_ids
+msgid "Tax Calculation"
+msgstr "Skatteberäkning"
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut_tax_calc
+msgid "Tax Calculation Line"
+msgstr "Skatteberäkningsrad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__arets_skattekostnad
+msgid "Tax Cost"
+msgstr "Skattekostnad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__tax_depreciation
+msgid "Tax Depreciation"
+msgstr "Skattemässig avskrivning"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__tax_rate
+msgid "Tax Rate (%)"
+msgstr "Skattesats (%)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.p.py:0
+#: code:addons/l10n_se_bokslut/models/excess_depreciation.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_excess_depreciation__tax_rest_value_ib
+msgid "Tax Rest Value (Opening)"
+msgstr "Skattemässigt restvärde (ingående)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__tax_value
+msgid "Tax Value"
+msgstr "Skattemässigt värde"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_excess_depreciation_form
+msgid "Tax Values"
+msgstr "Skattemässiga värden"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields.selection,name:l10n_se_bokslut.selection__account_bokslut_adjustment__type__income
+msgid "Taxable Income"
+msgstr "Skattepliktig intäkt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_project_task__is_template
+msgid "Template tasks are copied to new closings."
+msgstr "Malluppgifter kopieras till nya bokslut."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__temporary_difference
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_deferred_tax_list
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form_k3
+msgid "Temporary Difference"
+msgstr "Temporär skillnad"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__report_id
+msgid "The account.financial.report structure used for BR/RR."
+msgstr "Den account.financial.report-struktur som används för BR/RR."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_deferred_tax__book_value
+msgid "The carrying amount in the accounts."
+msgstr "Det bokförda värdet i räkenskaperna."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "The currency revaluation for %s is already booked."
+msgstr "Valutaomvärderingen för %s är redan bokförd."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__consolidation_currency_id
+msgid ""
+"The currency the parent consolidates in. Defaults to the company currency, "
+"in which case nothing is translated."
+msgstr ""
+"Valutan som moderbolaget konsoliderar i. Standard är bolagets valuta, och då"
+" räknas inget om."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__currency_revaluation_id
+msgid ""
+"The revaluation of open monetary items in foreign currency for the closing "
+"date."
+msgstr ""
+"Omvärderingen av öppna monetära poster i utländsk valuta per bokslutsdagen."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_deferred_tax__tax_value
+msgid "The value according to the tax return."
+msgstr "Värdet enligt deklarationen."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_excess_depreciation_tree
+msgid "Total"
+msgstr "Summa"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__total_accrued_revenue
+msgid "Total Accrued Revenue"
+msgstr "Summa upplupna intäkter"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__total_deferred_tax
+msgid "Total Deferred Tax"
+msgstr "Summa uppskjuten skatt"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_contract_progress__contract_value
+msgid "Total agreed contract revenue."
+msgstr "Total avtalad kontraktsintäkt."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_periodization_fund__is_mandatory_reversal
+msgid "True if this fund must be reversed this year (year + 6 rule)."
+msgstr "Sant om fonden måste återföras i år (år + 6-regeln)."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__type
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__difference_type
+msgid "Type"
+msgstr "Typ"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Typ av undantagsaktivitet i posten."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Underskrifter"
+msgstr "Underskrifter"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid ""
+"Unrealised currency differences are not booked. There are %(count)s open "
+"monetary items in %(currencies)s on %(date)s, and no revaluation has been "
+"made for that date. K2 (BFNAR 2016:10) and K3 (BFNAR 2012:1 ch. 30) require "
+"monetary items in foreign currency to be translated at the closing rate. Use"
+" \"Revalue Currency\" before the closing is signed."
+msgstr ""
+"Orealiserade valutadifferenser är inte bokförda. Det finns %(count)s öppna "
+"monetära poster i %(currencies)s per %(date)s och ingen omvärdering är gjord"
+" för det datumet. K2 (BFNAR 2016:10) och K3 (BFNAR 2012:1 kap. 30) kräver "
+"att monetära poster i utländsk valuta räknas om till balansdagens kurs. "
+"Använd \"Omvärdera valuta\" innan bokslutet signeras."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__free_text
+msgid "Upplysningstext"
+msgstr "Upplysningstext"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Upprättad:"
+msgstr "Upprättad:"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+msgid "Uppskjuten skatt kraver K3. Bolaget tillampar %s."
+msgstr "Uppskjuten skatt kräver K3. Bolaget tillämpar %s."
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_component__useful_life_years
+msgid "Useful Life (years)"
+msgstr "Nyttjandeperiod (år)"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "VAT Q4 Submitted"
+msgstr "Moms Q4 inlämnad"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_adjustment.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_k3.py:0
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_adjustment__move_id
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut_deferred_tax__move_id
+msgid "Verification"
+msgstr "Verifikation"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__move_id
+msgid "Verifikat"
+msgstr "Verifikat"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__skattekonto_move_id
+msgid "Verifikat skattekonto"
+msgstr "Verifikat skattekonto"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__skattekonto_move_id
+msgid ""
+"Verifikat som flyttar momsskulden från 2650 (Redovisningskonto för moms) "
+"till 1630 (Skattekonto). Skapas automatiskt när deklarationen "
+"beräknas/bekräftas."
+msgstr ""
+"Verifikat som flyttar momsskulden från 2650 (Redovisningskonto för moms) "
+"till 1630 (Skattekonto). Skapas automatiskt när deklarationen "
+"beräknas/bekräftas."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Verifikationer"
+msgstr "Verifikationer"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_annual_report__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_bokslut.field_account_bokslut__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_annual_report__website_message_ids
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__website_message_ids
+msgid "Website communication history"
+msgstr "Kommunikationshistorik från webbplatsen"
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut_deferred_tax__name
+msgid ""
+"What creates the temporary difference, e.g. \"Over-depreciation 2026\" or "
+"\"Periodization fund 2024\"."
+msgstr ""
+"Vad som skapar den temporära skillnaden, t.ex. \"Överavskrivning 2026\" "
+"eller \"Periodiseringsfond 2024\"."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_bokslut__skv_submitted_date
+msgid "When the declaration was submitted to Skatteverket."
+msgstr "När deklarationen lämnades till Skatteverket."
+
+#. module: l10n_se_bokslut
+#: model:ir.model.fields,help:l10n_se_bokslut.field_account_periodization_fund__reversal_year
+msgid "Year by which this fund must be reversed (allocation year + 6)."
+msgstr "År då fonden senast måste återföras (avsättningsår + 6)."
+
+#. module: l10n_se_bokslut
+#: model:ir.model,name:l10n_se_bokslut.model_account_bokslut
+msgid "Year-End Closing"
+msgstr "Bokslut"
+
+#. module: l10n_se_bokslut
+#. odoo-python
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.p.py:0
+#: code:addons/l10n_se_bokslut/models/bokslut_planning.py:0
+msgid "Year-end closing deadline: %s"
+msgstr "Deadline för bokslut: %s"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "avger härmed årsredovisning för räkenskapsåret"
+msgstr "avger härmed årsredovisning för räkenskapsåret"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "från Bokföringsnämnden."
+msgstr "från Bokföringsnämnden."
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Årets resultat:"
+msgstr "Årets resultat:"
+
+#. module: l10n_se_bokslut
+#: model:ir.actions.report,name:l10n_se_bokslut.action_annual_report_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Årsredovisning"
+msgstr "Årsredovisning"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.report_annual_report
+msgid "Årsredovisningen är upprättad enligt"
+msgstr "Årsredovisningen är upprättad enligt"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Öppna checklista"
+msgstr "Öppna checklista"
+
+#. module: l10n_se_bokslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_bokslut.view_bokslut_form
+msgid "Överavskrivningar"
+msgstr "Överavskrivningar"
+
+#. module: l10n_se_bokslut
+msgid ""
+"This function requires the company to apply K3. Change the rule set under "
+"Settings > Year-End Closing."
+msgstr ""
+"Den här funktionen kräver att bolaget tillämpar K3. Byt regelverk under "
+"Inställningar > Bokslut."
+
+#. module: l10n_se_bokslut
+msgid "No general journal was found for the company."
+msgstr "Ingen allmän journal hittades för bolaget."
+
+#. module: l10n_se_bokslut
+msgid "Deferred tax requires K3. The company applies %s."
+msgstr "Uppskjuten skatt kräver K3. Bolaget tillämpar %s."
+
+#. module: l10n_se_bokslut
+msgid ""
+"Account %s is missing from the chart of accounts. Deferred tax requires the "
+"K3 chart of accounts (se_K3)."
+msgstr ""
+"Konto %s saknas i kontoplanen. Uppskjuten skatt kräver K3-kontoplanen "
+"(se_K3)."
