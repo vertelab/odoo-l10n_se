@@ -16,6 +16,7 @@ _logger = logging.getLogger(__name__)
 DEFAULT_MODES = (
     ("se_credit_transfer", "20022 Utbetalning"),
     ("se_credit_transfer_20", "Swedbank MIG 2.0 Utbetalning"),
+    ("autogiro", "Autogiro"),
 )
 
 
@@ -85,6 +86,26 @@ def _ensure_payment_modes(env):
             )
 
 
+def _ensure_agreement_flags(env):
+    """Keep ``se_uses_agreement_ids`` in step with ``se_org_id_required``.
+
+    The data records are ``noupdate="1"``, so a method installed before the
+    agreement flag existed keeps the field default (True) even when it never
+    asked for an organisation ID. Autogiro is the case that matters: it has
+    no agreement IDs to fill in, and showing the fields on its mode is a trap.
+    """
+    method_model = env["account.payment.method"].sudo()
+    for method in method_model.search([("code", "in", list(SE_PAYMENT_METHOD_CODES))]):
+        if method.se_uses_agreement_ids and not method.se_org_id_required:
+            method.se_uses_agreement_ids = False
+            _logger.info(
+                "l10n_se_credit_transfer: hid the agreement fields for "
+                "payment method '%s' (it does not use an org ID).",
+                method.name,
+            )
+
+
 def post_init_hook(env):
     """Link the Swedish payment methods to a payment mode on install."""
     _ensure_payment_modes(env)
+    _ensure_agreement_flags(env)

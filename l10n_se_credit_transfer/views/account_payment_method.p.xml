@@ -9,10 +9,8 @@
         />
         <field name="arch" type="xml">
             <field name="pain_version" position="after">
-                <field
-                    name="se_org_id_required"
-                    invisible="code not in ('se_credit_transfer', 'se_credit_transfer_bankgiro', 'se_credit_transfer_20')"
-                />
+                <field name="se_org_id_required" />
+                <field name="se_uses_agreement_ids" />
             </field>
         </field>
     </record>

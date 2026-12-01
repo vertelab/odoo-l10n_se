@@ -26,5 +26,10 @@
         <field name="payment_type">outbound</field>
         <field name="bank_account_required" eval="False" />
         <field name="pending_until_reconciliation" eval="True" />
+        <!-- Autogiro has no ISO 20022 file of its own; the bank handles the
+             collection. It therefore neither needs a PAIN version nor the
+             agreement IDs on the mode. -->
+        <field name="se_org_id_required" eval="False" />
+        <field name="se_uses_agreement_ids" eval="False" />
     </record>
 </odoo>

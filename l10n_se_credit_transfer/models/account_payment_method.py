@@ -6,9 +6,16 @@ from odoo.exceptions import ValidationError
 
 # Payment methods whose file generation lives in this module — the ones that
 # must be reachable from an account.payment.mode.
+#
+# A new Swedish payment method is added here (plus its data record and its
+# entry in hooks.DEFAULT_MODES) and the guard, the default mode and the
+# account.payment.mode form follow automatically. Autogiro is listed too: it
+# has no ISO 20022 file of its own, but it is created from a mode like the
+# others and must therefore not be left without one.
 SE_PAYMENT_METHOD_CODES = (
     "se_credit_transfer",
     "se_credit_transfer_20",
+    "autogiro",
 )
 
 
@@ -33,6 +40,15 @@ class AccountPaymentMethod(models.Model):
         "on the Payment Mode or Company before a payment file can be "
         "generated. Disable only if your bank does not require an "
         "organisation ID.",
+    )
+
+    se_uses_agreement_ids = fields.Boolean(
+        string="Uses SE Agreement IDs",
+        default=True,
+        help="When enabled, the payment mode form shows the Swedish bank "
+        "agreement fields (SE Initiating Party Identifier and SE Corporate "
+        "Pay Agreement ID). Disable for a Swedish method that does not read "
+        "them — e.g. Autogiro, whose file is produced by the bank.",
     )
 
     def get_xsd_file_path(self):

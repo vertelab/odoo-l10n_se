@@ -271,6 +271,15 @@ class TestSeCreditTransfer(TransactionCase):
         root = etree.fromstring(xml_bytes)
         ns = {"p": "urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"}
 
+        # -- Debtor agent (bank BIC) --
+        # The Bankgiro account carries the bank here, so the BIC must come
+        # from the account itself. A Bankgiro account without a bank (the
+        # normal case) falls back to the journal's BIC — see _se_own_bank_bic.
+        dbtr_bic = root.xpath(
+            "//p:PmtInf/p:DbtrAgt/p:FinInstnId/p:BIC", namespaces=ns)
+        self.assertTrue(dbtr_bic)
+        self.assertEqual(dbtr_bic[0].text, self.bank.bic)
+
         # -- Creditor account (Bankgiro) --
         cdtr_othr_ids = root.xpath(
             "//p:CdtTrfTxInf/p:CdtrAcct/p:Id/p:Othr/p:Id", namespaces=ns)

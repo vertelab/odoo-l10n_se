@@ -4,7 +4,7 @@
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged, TransactionCase
 
-from ..hooks import _ensure_payment_modes
+from ..hooks import DEFAULT_MODES, _ensure_payment_modes
 from ..models.account_payment_method import SE_PAYMENT_METHOD_CODES
 
 
@@ -45,6 +45,19 @@ class TestSePaymentModeLink(TransactionCase):
     def test_01_methods_exist(self):
         codes = set(self.methods.mapped("code"))
         self.assertEqual(codes, set(SE_PAYMENT_METHOD_CODES))
+
+    def test_01b_every_method_has_a_default_mode(self):
+        """A new Swedish method must not be able to slip in without a mode.
+
+        ``DEFAULT_MODES`` is what the hook creates; if a method is added to
+        ``SE_PAYMENT_METHOD_CODES`` but forgotten there, the method is dead
+        configuration again — the guard would refuse every attempt to remove
+        its only mode, but no mode would ever be created.
+        """
+        self.assertEqual(
+            {code for code, _name in DEFAULT_MODES},
+            set(SE_PAYMENT_METHOD_CODES),
+        )
 
     def test_02_hook_creates_one_mode_per_method(self):
         """The post-init hook gives every SE method a usable payment mode."""

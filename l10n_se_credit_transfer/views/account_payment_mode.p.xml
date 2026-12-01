@@ -10,16 +10,19 @@
         <field name="arch" type="xml">
             <field name="initiating_party_scheme" position="after">
                 <separator string="Swedish Credit Transfer" />
+                <!-- The guard is method.se_uses_agreement_ids (a field on
+                     the method), not a hard-coded list of codes: a new
+                     Swedish payment method then gets the right behaviour
+                     from its own data record instead of from this view. -->
                 <field
                     name="se_initiating_party_identifier"
-                    invisible="payment_method_id.code not in ('se_credit_transfer', 'se_credit_transfer_bankgiro')"
-                    required="payment_method_id.code in ('se_credit_transfer', 'se_credit_transfer_bankgiro')"
+                    invisible="not payment_method_id.se_uses_agreement_ids"
+                    required="payment_method_id.se_uses_agreement_ids"
                 />
                 <field
                     name="se_corporate_pay_agreement_id"
-                    invisible="payment_method_id.code not in ('se_credit_transfer', 'se_credit_transfer_bankgiro')"
+                    invisible="not payment_method_id.se_uses_agreement_ids"
                 />
-
             </field>
         </field>
     </record>

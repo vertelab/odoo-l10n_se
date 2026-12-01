@@ -88,8 +88,7 @@ class AccountPaymentOrder(models.Model):
         return self._x(parent, tag, val)
 
     def _build_initiating_party(self, parent, gen_args):
-        bic = self.company_partner_bank_id.bank_id.bic or ""
-        scheme = self._se_scheme("init", bic)
+        scheme = self._se_scheme("init", self._se_own_bank_bic())
         party = self._x(parent, "InitgPty")
         if self._mig_version() == "2.0":
             name_max = gen_args.get("name_maxsize", 70)
@@ -170,8 +169,14 @@ class AccountPaymentOrder(models.Model):
         if addr is not None:
             cdtr.append(addr)
 
-    def _build_agent(self, parent, prefix, partner_bank, gen_args):
-        if not partner_bank.bank_bic:
+    def _build_agent(self, parent, prefix, partner_bank, gen_args, bic=None):
+        """Write the Agt block. ``bic`` overrides the account's own BIC.
+
+        Own (debtor) accounts can be Bankgiro accounts that carry no bank in
+        Odoo, so the caller passes the company's bank BIC explicitly.
+        """
+        bic = bic or partner_bank.bank_bic
+        if not bic:
             raise UserError(_(
                 "BIC/Swift code is missing on the bank account '%s'. "
                 "Please open Accounting > Configuration > Banks, "
@@ -179,11 +184,44 @@ class AccountPaymentOrder(models.Model):
             ) % partner_bank.display_name)
         ag = self._x(parent, "%sAgt" % prefix)
         fi = self._x(ag, "FinInstnId")
-        self._x(fi, gen_args["bic_xml_tag"], partner_bank.bank_bic)
+        self._x(fi, gen_args["bic_xml_tag"], bic)
         if self._mig_version() == "2.0" and prefix == "Dbtr":
             pa = self._x(fi, "PstlAdr")
             self._x(pa, "Ctry",
                     partner_bank.partner_id.country_id.code or "SE")
+
+    def _se_own_bank_account(self):
+        """The company account this order pays from.
+
+        ``company_partner_bank_id`` is ``journal_id.bank_account_id``. A
+        Bankgiro journal keeps its BGNR in ``bankgiro_account_id`` instead, so
+        the own account must be resolved here — otherwise the debtor account
+        and the debtor agent both read an empty record and the file fails on
+        a missing BIC.
+        """
+        self.ensure_one()
+        own = self.company_partner_bank_id or self.journal_id.bank_account_id
+        if own:
+            return own
+        return self.journal_id.bankgiro_account_id
+
+    def _se_own_bank_bic(self):
+        """BIC of the company's own bank, for the debtor agent.
+
+        A Bankgiro account has no bank of its own in Odoo; fall back to the
+        bank of any other account on the same journal, then to the first
+        company account that has a bank. Without a BIC the file is invalid.
+        """
+        self.ensure_one()
+        candidates = (
+            self._se_own_bank_account()
+            | self.journal_id.bank_account_id
+            | self.company_id.partner_id.bank_ids
+        )
+        for account in candidates:
+            if account.bank_id.bic:
+                return account.bank_id.bic
+        return ""
 
     def _get_debtor_account(self, creditor_bank):
         """Välj rätt debtor-konto baserat på creditor-typ.
@@ -198,9 +236,7 @@ class AccountPaymentOrder(models.Model):
            - Annars → error
         """
         self.ensure_one()
-        journal_bank = self.company_partner_bank_id
-        if not journal_bank and self.journal_id.bank_account_id:
-            journal_bank = self.journal_id.bank_account_id
+        journal_bank = self._se_own_bank_account()
 
         if creditor_bank.acc_type == "iban":
             if journal_bank and journal_bank.acc_type == "iban":
@@ -305,7 +341,7 @@ class AccountPaymentOrder(models.Model):
             self._xf(pi, "PmtInfId", '"%s-%s"' % (self.name, grp_suffix),
                      {}, 35, gen_args)
             self._x(pi, "PmtMtd", "TRF")
-            bic = self.company_partner_bank_id.bank_id.bic or ""
+            bic = self._se_own_bank_bic()
             if "SWEDSESS" not in bic:
                 self._x(pi, "BtchBookg", str(self.batch_booking).lower())
             nb_grp = self._x(pi, "NbOfTxs")
@@ -328,8 +364,11 @@ class AccountPaymentOrder(models.Model):
             self._build_account(pi, "Dbtr", debtor_account,
                                 currency=lines[0].currency_id.name)
             # BIC ska alltid vara från journalens bankkonto (t.ex. SWEDSESS)
-            # inte från bankgiro-kontot, eftersom banken är densamma
-            self._build_agent(pi, "Dbtr", self.company_partner_bank_id, gen_args)
+            # inte från bankgiro-kontot, eftersom banken är densamma.
+            self._build_agent(
+                pi, "Dbtr", debtor_account, gen_args,
+                bic=self._se_own_bank_bic(),
+            )
             if "SWEDSESS" not in bic:
                 self._x(pi, "ChrgBr", self.charge_bearer or "SHAR")
 

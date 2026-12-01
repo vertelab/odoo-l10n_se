@@ -10,17 +10,23 @@ Usage
 
 1. Activate the payment methods under Invoicing > Configuration > Payment Methods.
    Three methods are available:
-   - **Swedish Credit Transfer** (pain.001.001.03) — for IBAN/BBAN bank accounts.
-   - **Swedish Bankgiro Transfer** (pain.001.001.03) — for Bankgiro bank accounts (7–8 digits).
-   - **Swedish Credit Transfer 2.0** (Swedbank MIG 2.0).
+   - **20022 (IBAN, Bankgiro)** (pain.001.001.03) — handles both IBAN/BBAN and
+     Bankgiro (7–8 digits) creditor accounts; the scheme is chosen per line.
+   - **Swedbank MIG 2.0 (SEK)** — Swedbank's MIG 2.0 flavour.
+   - **Autogiro (direktbetalning)** — collection; the bank produces the file.
 
-2. Create a separate bank journal and payment mode for each account type.
-   - **Bankgiro journal**: create a bank account with your Bankgiro number (7–8 digits)
-     and connect it to a payment mode using **Swedish Bankgiro Transfer**.
-   - **Standard journal**: create a bank account with IBAN and connect it to
-     a payment mode using **Swedish Credit Transfer**.
+2. Every method gets a payment mode (betalningssätt) automatically — one per
+   company, on the company's first bank journal. Adjust the journal and fill in
+   the bank agreement IDs. A method without a mode cannot produce a payment
+   order, so the last mode of a method cannot be deleted.
+   - **Bankgiro**: put your Bankgiro number (7–8 digits) in the journal's
+     **Bankgiro-konto** field; the debtor account then follows the creditor
+     (IBAN or Bankgiro) per payment group.
+   - **Standard**: a bank account with IBAN on the journal.
 
 3. Set **SE Initiating Party Identifier** on each payment mode — your bank agreement ID.
+   The fields are shown on the mode only when the method has
+   **Uses SE Agreement IDs** enabled (Autogiro does not).
    Format: 9–35 alphanumeric characters (A–Z, 0–9).
    For Swedbank MIG 2.0: ``nnnnnnnnnORInnnn``.
 
@@ -38,7 +44,7 @@ Supported transaction types
 - **Bankgiro** (7–8 digit account number) → ``<Othr><Id>`` + ``<SchmeNm><Prtry>BGNR``.
 - **PlusGiro / BBAN** → ``<Othr><Id>`` + ``<SchmeNm><Cd>BBAN``.
     """,
-    "version": "1.1.0",
+    "version": "18.0.1.2.0",
     "license": "AGPL-3",
     "author": "Vertel Sverige AB, Odoo Community Association (OCA)",
     "website": "https://vertel.se/apps/odoo-l10n_se/l10n_se_credit_transfer",
