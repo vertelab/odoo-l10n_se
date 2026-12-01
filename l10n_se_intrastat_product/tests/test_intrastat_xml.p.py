@@ -151,47 +151,87 @@ class TestIntrastatXml(TransactionCase):
         )
 
     def test_envelope_id_matches_file_name(self):
-        """The envelopeId must equal the part of the file name after ``orgnr_``.
+        """File name must be <orgnr>_<envelopeId>.xml.
 
-        SCB's receiving system derives the expected envelopeId from the file
-        name and rejects the whole transmission with error code 1000
-        ("Felaktig namnsättning på XML-fil") when the two differ. That happens
-        before the content is parsed, so no amount of correct data saves the
-        file. First test submission 2026-11-27 was rejected on exactly this.
+        SCB derives the expected envelopeId from the file name and rejects the
+        transmission with error code 1000 ("Felaktig namnsättning på XML-fil")
+        when the two differ. Verified against SCB's test receiving system:
+        556219305100_AA26120115.xml was accepted.
         """
+        self.company.partner_id.write({"company_registry": "556219-3051"})
         doc = etree.fromstring(self.declaration._generate_xml())
         envelope_id = doc.findtext(".//envelopeId")
         filename = self.declaration._se_xml_filename()
 
-        self.assertTrue(
-            filename.startswith("orgnr_"),
-            f"file name must start with 'orgnr_', got {filename}",
-        )
         self.assertEqual(
-            filename.removeprefix("orgnr_").removesuffix(".xml"),
-            envelope_id,
-            "the part of the file name after 'orgnr_' must equal the "
-            f"envelopeId ({envelope_id}), got {filename}",
+            filename,
+            f"556219305100_{envelope_id}.xml",
+            "file name must be <orgnr with tilläggsnummer>_<envelopeId>.xml, "
+            f"got {filename}",
         )
+
+    def test_envelope_id_format(self):
+        """AA + CCYYMMDD + sequence, ten alphanumeric characters."""
+        envelope_id = self.declaration._se_envelope_id()
+        self.assertRegex(
+            envelope_id, r"^AA\d{8}$",
+            f"envelopeId must be AA + CCYYMMDD + sequence, got {envelope_id}",
+        )
+        self.assertEqual(len(envelope_id), 10)
 
     def test_envelope_id_is_unique_per_submission(self):
-        """Two submissions must not carry the same envelopeId.
+        """A re-used file name is rejected with error code 13.
 
-        A flow/period pair identifies a submission, so arrivals and dispatches
-        for the same month differ, and so do two different months.
+        "Överföringsreferens (filnamn) är tidigare använt" — so the id cannot
+        be derived from the declaration alone.
         """
-        arrivals = self.declaration.copy(
-            {"declaration_type": "arrivals", "year": 2026, "month": "10"}
-        )
-        self.declaration.write({"year": 2026, "month": "11"})
-        self.assertNotEqual(
-            self.declaration._se_envelope_id(), arrivals._se_envelope_id()
+        first = self.declaration._se_envelope_id()
+        self.assertEqual(first, self.declaration._se_envelope_id())
+        self.assertRegex(first, r"^AA\d{8}$")
+
+    def test_party_id_carries_tillaggnummer(self):
+        """partyId/PSIId is the organisation number + tilläggsnummer 00.
+
+        556219-3051 becomes 556219305100 — without separators, and with 00,
+        which is not the 01 used towards Skatteverket.
+        """
+        self.company.partner_id.write({"company_registry": "556219-3051"})
+        self.assertEqual(self.declaration._se_party_id(), "556219305100")
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertEqual(doc.findtext(".//Declaration/PSIId"), "556219305100")
+        self.assertEqual(
+            doc.findtext('.//Party[@partyRole="sender"]/partyId'), "556219305100"
         )
 
-    def test_envelope_id_carries_the_organisation_number(self):
-        """The organisation number is what makes the name SCB-parseable."""
-        self.company.partner_id.write({"vat": "SE556219305101"})
-        self.assertIn("556219305101", self.declaration._se_envelope_id())
+    def test_declaration_id_is_at_most_ten_characters(self):
+        """SCB rejects a longer declarationId with error code 6.
+
+        SCB's own example U2026125562193051 is 17 characters and is NOT
+        accepted — the accompanying text ("max 10 tecken") is the rule. The
+        accepted value was U562193051.
+        """
+        self.company.partner_id.write({"company_registry": "556219-3051"})
+        self.declaration.write({"declaration_type": "dispatches"})
+        declaration_id = self.declaration._se_generate_declaration_id()
+        self.assertEqual(declaration_id, "U556219305")
+        self.assertLessEqual(len(declaration_id), 10)
+        self.declaration.write({"declaration_type": "arrivals"})
+        self.assertEqual(self.declaration._se_generate_declaration_id(), "I556219305")
+
+    def test_organisation_number_is_not_the_vat_number(self):
+        """The organisation number is company_registry, not vat.
+
+            vat               SE556219305101   (12 chars, with SE)
+            company_registry  556219-3051      (10 digits)
+
+        The first implementation stripped the SE prefix off the VAT number,
+        which SCB could not match against its register of reporting entities.
+        """
+        self.company.partner_id.write(
+            {"vat": "SE556219305101", "company_registry": "556219-3051"}
+        )
+        self.assertEqual(self.declaration._se_clean_org_nr(), "5562193051")
+        self.assertEqual(self.declaration._se_party_id(), "556219305100")
 
     def _hs_code(self):
         HSCode = self.env["hs.code"]

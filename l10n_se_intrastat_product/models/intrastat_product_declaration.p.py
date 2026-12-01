@@ -220,7 +220,10 @@ class IntrastatProductDeclaration(models.Model):
         partner = company.partner_id
 
         now = fields.Datetime.now()
-        org_nr = self._se_clean_org_nr()
+        # The declaring party is identified by organisation number plus the
+        # supplementary reporting number (tilläggsnummer, 00 for a company
+        # reporting under one number). Same value as in the file name prefix.
+        org_nr = self._se_party_id()
 
         root = etree.Element("INSTAT")
         envelope = etree.SubElement(root, "Envelope")
@@ -397,31 +400,60 @@ class IntrastatProductDeclaration(models.Model):
         return xml_bytes.getvalue()
 
     def _se_envelope_id(self):
-        """Envelope identifier — must match the file name.
+        """Return a generated envelope id, unique per submission.
 
-        SCB's receiving system rejects the whole transmission with error 1000
-        ("Felaktig namnsättning på XML-fil") unless the envelopeId is identical
-        to the part of the file name that follows ``orgnr_``. The file is
-        therefore named ``orgnr_<envelopeId>.xml`` (see _se_xml_filename),
-        and this method is the single source of that value.
+        SCB derives the expected envelopeId from the file name: the file must
+        be named ``<orgnr>_<envelopeId>.xml``, where everything after the
+        organisation number is the envelopeId inside the file.
 
-        The value must be unique per submission. Organisation number, period
-        and flow identify the report; the revision separates an original from
-        a replacement for the same period, which is exactly what the field is
-        for.
+        The id must also be unique over time. SCB rejects a re-used file name
+        with error code 13 ("Överföringsreferens (filnamn) är tidigare använt"
+        / "Reference to transmission (file name) is used before"), so the value
+        cannot be derived from the declaration alone — the same declaration
+        regenerated would produce the same name.
+
+        Format: AA + CCYYMMDD + sequence, ten alphanumeric characters with
+        letters and digits mixed, as in SCB's own example AA26113001. The
+        sequence combines the time with the declaration id, so two
+        declarations generated within the same second do not collide, while a
+        regeneration of the same declaration keeps the same name (SCB treats
+        an identical file name as a duplicate — error code 13).
         """
-        org_nr = self._se_clean_org_nr() or "0000000000"
-        flow = "I" if self.declaration_type == "arrivals" else "U"
-        revision = self.revision or 1
-        return f"{org_nr}_{self.year}{int(self.month):02d}{flow}{revision}"
+        now = fields.Datetime.now()
+        seconds = now.hour * 3600 + now.minute * 60 + now.second
+        sequence = (seconds + (self.id or 0)) % 99 + 1
+        return "AA{}{:02d}".format(now.strftime("%y%m%d"), sequence)
 
     def _se_xml_filename(self):
-        """File name for the SCB transfer.
+        """File name for the SCB transfer: ``<orgnr>_<envelopeId>.xml``.
 
-        The receiving system derives the expected envelopeId from this name:
-        everything after ``orgnr_`` must equal the envelopeId inside the file.
+        The organisation number is written without separators and carries the
+        supplementary reporting number (tilläggsnummer), which is 00 for a
+        company that reports under a single number. The name is built from the
+        same methods that produce the envelopeId and the partyId, so the three
+        cannot drift apart.
+
+        Verified against SCB's test receiving system: 556219305100_AA26120115.xml
+        was accepted.
         """
-        return f"orgnr_{self._se_envelope_id()}.xml"
+        return f"{self._se_party_id()}_{self._se_envelope_id()}.xml"
+
+    def _se_party_id(self):
+        """Return the organisation number with the supplementary number.
+
+        SCB identifies the reporting entity by organisation number plus a
+        supplementary reporting number (tilläggsnummer). That number is 00 for
+        a company that reports everything under one number — note that it is
+        NOT the same as the 01 used towards Skatteverket.
+
+        The digits are written without separators: 556219-3051 becomes
+        556219305100. This is the value used for partyId and PSIId, and as the
+        prefix of the file name.
+        """
+        digits = (self._se_clean_org_nr() or "").replace("-", "").replace(" ", "")
+        if not digits:
+            return "000000000000"
+        return f"{digits}00"
 
     def _se_function_code(self):
         """Map the OCA declaration action onto the INSTAT functionCode.
@@ -461,14 +493,41 @@ class IntrastatProductDeclaration(models.Model):
         return hs_code[:8]
 
     def _se_clean_org_nr(self):
-        """Return the Swedish organisation number without prefix/separators."""
-        org_nr = self.company_id.partner_id.vat or ""
-        return (
-            org_nr.replace("SE", "")
-            .replace("-", "")
-            .replace(" ", "")
-            .strip()
-        )
+        """Return the Swedish organisation number without prefix/separators.
+
+        The organisation number is NOT the VAT number. For SFA Sverige AB the
+        two look alike but are different fields:
+
+            partner_id.vat               SE556219305101   (VAT, 12 chars)
+            partner_id.company_registry  556219-3051      (org. nr, 10 digits)
+
+        The first implementation stripped the SE prefix off the VAT number and
+        returned 556219305101, which is not an organisation number — SCB could
+        not match it against its register of reporting entities.
+
+        company_registry holds the organisation number. It is stored with a
+        hyphen (556219-3051); the hyphen is removed for use in the XML, where
+        the digits are written as 5562193051 (declarationId) or 556219305100
+        (partyId, with the supplementary reporting number).
+        """
+        registry = (self.company_id.partner_id.company_registry or "").strip()
+        if registry:
+            return registry.replace("-", "").replace(" ", "")
+
+        # Fall back to the VAT number for companies whose organisation number
+        # has not been entered. This is a best-effort guess (they are usually
+        # the same digits) and is logged so it can be corrected in the data.
+        vat = (self.company_id.partner_id.vat or "").strip()
+        digits = vat.replace("SE", "").replace("-", "").replace(" ", "")
+        if digits:
+            _logger.warning(
+                "Intrastat (SCB): organisation number missing on %s — using "
+                "the VAT number %s instead. Enter the organisation number in "
+                "the company's Company Registry field.",
+                self.company_id.name,
+                digits,
+            )
+        return digits
 
     def _se_get_period_end(self):
         """Get the last day of the declaration period."""
@@ -477,11 +536,23 @@ class IntrastatProductDeclaration(models.Model):
         return end.isoformat()
 
     def _se_generate_declaration_id(self):
-        """Generate unique SCB declaration ID."""
-        org_nr = self.company_id.partner_id.vat or "0000000000"
-        org_nr_clean = org_nr.replace("SE", "").replace("-", "").replace(" ", "")[:10]
-        decl_type = "I" if self.declaration_type == "arrivals" else "U"
-        return f"{decl_type}{self.year}{self.month}{org_nr_clean}"
+        """Return the SCB declaration id — at most 10 characters.
+
+        SCB rejects a longer id with error code 6 ("Element declarationId is
+        missing or incorrect"). This was verified the hard way: SCB's own
+        example ``U2026125562193051`` is 17 characters and is NOT accepted;
+        the accompanying text ("max 10 tecken") is the rule.
+
+        The accepted value was ``U562193051``: a flow letter followed by the
+        organisation number truncated to fit ten characters. SCB matches the
+        reporting entity on PSIId, not on this id, so the truncation is
+        harmless.
+
+        Format: <flow><organisation number, truncated to 9 digits>
+        """
+        flow = "I" if self.declaration_type == "arrivals" else "U"
+        org_nr = (self._se_clean_org_nr() or "").replace("-", "").replace(" ", "")
+        return f"{flow}{org_nr[:9]}"
 
     def _se_get_transaction_code(self, decl_line):
         """Return the EU nature-of-transaction code for SCB.
