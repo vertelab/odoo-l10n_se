@@ -46,8 +46,29 @@ class DemoDataWizard(models.TransientModel):
         compute='_compute_status', readonly=True,
         help='Set when the sources are loaded to different points.',
     )
+    demo_company = fields.Char(
+        string='Demo company',
+        compute='_compute_status',
+        help='The company the demo data is written to. The loader always '
+             'writes there, never to the company you are currently in.',
+    )
+    current_company = fields.Char(
+        string='Your current company',
+        compute='_compute_status',
+    )
+    company_mismatch = fields.Boolean(
+        string='Wrong company',
+        compute='_compute_status',
+        help='Set when the active company differs from the demo company.',
+    )
+    company_warning = fields.Char(
+        compute='_compute_status',
+    )
     line_ids = fields.One2many(
         'demo.data.wizard.line', 'wizard_id',
+        compute='_compute_lines', readonly=False,
+        help='Every quarter for the selected source, in load order. '
+             'Computed: the rows are transient and rebuilt on each open.',
     )
     action = fields.Selection(
         [('load', 'Load next quarter'),
@@ -74,6 +95,29 @@ class DemoDataWizard(models.TransientModel):
     def _compute_status(self):
         Dataset = self.env['demo.dataset']
         for wizard in self:
+            # Demo data is ALWAYS written to the demo company, resolved by
+            # xmlid inside the loader -- never to self.env.company. Say which
+            # company that is, and warn when the active one differs: the load
+            # still succeeds, but the result stays invisible until the user
+            # switches company.
+            demo_co = self.env.ref('l10n_se_demo_company.company',
+                                   raise_if_not_found=False)
+            active_co = self.env.company
+            wizard.demo_company = demo_co.display_name if demo_co else False
+            wizard.current_company = active_co.display_name
+            wizard.company_mismatch = bool(demo_co and active_co != demo_co)
+            if not demo_co:
+                wizard.company_warning = _(
+                    'The demo company is missing. Install l10n_se_demo_company.')
+            elif wizard.company_mismatch:
+                wizard.company_warning = _(
+                    'Demo data belongs to %(demo)s, but you are in %(active)s. '
+                    'Loading still writes to %(demo)s -- switch company to '
+                    'see the result.',
+                    demo=demo_co.display_name,
+                    active=active_co.display_name)
+            else:
+                wizard.company_warning = False
             loaded = Dataset.search([
                 ('source', '=', wizard.source),
                 ('state', '!=', 'empty'),
@@ -107,7 +151,15 @@ class DemoDataWizard(models.TransientModel):
             else:
                 wizard.removal_preview = False
 
+    @api.depends('source')
     def _compute_lines(self):
+        """Fill the quarter list for the selected source.
+
+        The rows are transient and mirror `demo.dataset`; they are rebuilt
+        every time the wizard opens or `source` changes. Without the
+        `compute=` on the field this method never ran, so the list was
+        always empty even when every quarter was loaded.
+        """
         Dataset = self.env['demo.dataset']
         for wizard in self:
             rows = Dataset.search(

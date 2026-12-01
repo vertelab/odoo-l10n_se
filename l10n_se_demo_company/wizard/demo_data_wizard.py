@@ -66,6 +66,9 @@ class DemoDataWizard(models.TransientModel):
     )
     line_ids = fields.One2many(
         'demo.data.wizard.line', 'wizard_id',
+        compute='_compute_lines', readonly=False,
+        help='Every quarter for the selected source, in load order. '
+             'Computed: the rows are transient and rebuilt on each open.',
     )
     action = fields.Selection(
         [('load', 'Load next quarter'),
@@ -148,7 +151,15 @@ class DemoDataWizard(models.TransientModel):
             else:
                 wizard.removal_preview = False
 
+    @api.depends('source')
     def _compute_lines(self):
+        """Fill the quarter list for the selected source.
+
+        The rows are transient and mirror `demo.dataset`; they are rebuilt
+        every time the wizard opens or `source` changes. Without the
+        `compute=` on the field this method never ran, so the list was
+        always empty even when every quarter was loaded.
+        """
         Dataset = self.env['demo.dataset']
         for wizard in self:
             rows = Dataset.search(
