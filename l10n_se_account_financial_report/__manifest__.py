@@ -21,7 +21,7 @@
 
 {
     'name': 'l10n_se: Account Financial Report',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.2.1',
     'summary': 'Sweden - Account Financial Report',
     'category': 'Accounting',
     #'sequence': '1',
