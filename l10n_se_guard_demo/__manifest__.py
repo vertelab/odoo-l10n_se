@@ -25,7 +25,7 @@
     'summary': 'Guards Odoo demo data against non-Swedish chart of accounts',
     'category': 'Accounting/Localizations/Account Charts',
     'author': 'Vertel AB',
-    'website': 'https://vertel.se/apps/odoo-l10n_se/l10n_se_demo_validation',
+    'website': 'https://vertel.se/apps/odoo-l10n_se/l10n_se_guard_demo',
     'license': 'AGPL-3',
     'maintainer': 'Vertel AB',
     'repository': 'https://github.com/vertelab/odoo-l10n_se',

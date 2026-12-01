@@ -45,7 +45,7 @@ sheets, general ledger, aged lists, bank reconciliation.
 Module | Description
 --- | ---
 l10n_se_demo_company | The company, 619 anonymised customers and suppliers, 9 employees, the journals, the `demo.dataset` model and the wizard. No transactions.
-l10n_se_account_demo | Customer and supplier invoices, bank transactions and stock moves, 2023Q4–2027Q4, loaded through the wizard. Also generates the ISO 20022 files (pain.001, camt.053) for 2026Q2–Q4.
+l10n_se_demo_account | Customer and supplier invoices, bank transactions and stock moves, 2023Q4–2027Q4, loaded through the wizard. Also generates the ISO 20022 files (pain.001, camt.053) for 2026Q2–Q4.
 l10n_se_payroll_demo (in odoo-l10n_se_payroll) | Payroll runs for the same quarters, posted and paid.
 
 ### Loading
@@ -162,7 +162,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `bank_statment_import_id` | Prevent duplicate bank statement imports by adding unique_import_id to CAMT … | ok |
 | `l10n_se_account_bank_statement_import` | Base Module for Import of Swedish Account Bank Statements. | ok |
 | `l10n_se_account_closing` | Swedish K2 closing template for OCA account_fiscal_year_closing | ok |
-| `l10n_se_account_demo` | Swedish demo accounting data — journal entries, invoices and partners for a fictional demo company | ok |
+| `l10n_se_demo_account` | Swedish demo accounting data — journal entries, invoices and partners for a fictional demo company | ok |
 | `l10n_se_account_financial_report` | Sweden - Account Financial Report | ok |
 | `l10n_se_account_lms` | Swedish accounting education — system-independent theory with Odoo practice … | ok |
 | `l10n_se_account_payment_order` | Swedish Payment Order Configuration. | ok |
@@ -178,7 +178,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `l10n_se_default_k2` | Satt Vertels K2-kontoplan som standard for svenska foretag. | ok |
 | `l10n_se_default_k3` | Satt BAS K3-kontoplan som standard for svenska foretag. | ok |
 | `l10n_se_demo_company` | Shared demo company for accounting and payroll demo data. | ok |
-| `l10n_se_demo_validation` | Guards Odoo demo data against non-Swedish chart of accounts | ok |
+| `l10n_se_guard_demo` | Guards Odoo demo data against non-Swedish chart of accounts | ok |
 | `l10n_se_extended` | Sweden - Chart of accounts. | ok |
 | `l10n_se_fiscal_position` | Adds support for Big Business around the globe!. | ok |
 | `l10n_se_intrastat_product` | Swedish Intrastat Product Declaration (SCB EDAS XML) | ok |

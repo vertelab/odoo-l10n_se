@@ -300,10 +300,17 @@ class DemoDataset(models.Model):
         Returns a dict {source: watermark} when the installed sources
         diverge, otherwise an empty dict.
         """
+        # env.registry holds MODEL names, not module names. The original
+        # check ('in self.env.registry') was therefore always False and
+        # divergence was never detected. Ask ir.module.module instead.
         installed = set()
-        if 'l10n_se_account_demo' in self.env.registry:
+        modules = set(self.env['ir.module.module'].search([
+            ('name', 'in', ('l10n_se_demo_account', 'l10n_se_payroll_demo')),
+            ('state', '=', 'installed'),
+        ]).mapped('name'))
+        if 'l10n_se_demo_account' in modules:
             installed.add('account')
-        if 'l10n_se_payroll_demo' in self.env.registry:
+        if 'l10n_se_payroll_demo' in modules:
             installed.add('payroll')
         if len(installed) < 2:
             return {}

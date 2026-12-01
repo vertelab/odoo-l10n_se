@@ -1,7 +1,7 @@
 {
     'name': 'l10n_se: Account Demo Data',
 'author': 'Vertel Sverige AB',
-'website': 'https://vertel.se/apps/odoo-l10n_se/l10n_se_account_demo',
+'website': 'https://vertel.se/apps/odoo-l10n_se/l10n_se_demo_account',
     'version': '2.8.0',
     'category': 'Accounting/Localization',
     'license': 'AGPL-3',

@@ -149,7 +149,7 @@ class AccountChartTemplate(models.AbstractModel):
             [*domain_company, ('account_type', '=', account_type)], limit=1)
         if not account:
             _logger.warning(
-                'l10n_se_demo_validation: no account found for demo key %r '
+                'l10n_se_guard_demo: no account found for demo key %r '
                 '(codes=%s, type=%s) on company %s — demo line skipped',
                 key, codes, account_type, company.display_name)
         return account
@@ -180,7 +180,7 @@ class AccountChartTemplate(models.AbstractModel):
             return data
 
         _logger.info(
-            'l10n_se_demo_validation: replacing generic accounting demo data '
+            'l10n_se_guard_demo: replacing generic accounting demo data '
             'with Swedish data for company %s (chart %s)',
             company.display_name, company.chart_template)
 
@@ -218,7 +218,7 @@ class AccountChartTemplate(models.AbstractModel):
         # the chart is too minimal to hold a receivable/payable pair.
         if not (receivable and payable and income):
             _logger.warning(
-                'l10n_se_demo_validation: chart of company %s lacks the '
+                'l10n_se_guard_demo: chart of company %s lacks the '
                 'receivable/payable/income accounts needed for Swedish demo '
                 'data — no demo journal entries created',
                 company.display_name)
@@ -401,7 +401,7 @@ class AccountChartTemplate(models.AbstractModel):
                             raise_if_not_found=False)
             if not move:
                 _logger.warning(
-                    'l10n_se_demo_validation: demo move %s not found for '
+                    'l10n_se_guard_demo: demo move %s not found for '
                     'company %s', xml_id, company.display_name)
                 continue
             if move.state == 'posted':
@@ -412,7 +412,7 @@ class AccountChartTemplate(models.AbstractModel):
                     move.action_post()
             except Exception:  # noqa: BLE001 - demo data must never abort install
                 _logger.warning(
-                    'l10n_se_demo_validation: could not post demo move %s',
+                    'l10n_se_guard_demo: could not post demo move %s',
                     xml_id, exc_info=True)
         return None
 
@@ -442,7 +442,7 @@ class AccountChartTemplate(models.AbstractModel):
             ))
 
         _logger.info(
-            'l10n_se_demo_validation: installing Swedish demo data on %s',
+            'l10n_se_guard_demo: installing Swedish demo data on %s',
             company.display_name)
         self._install_demo(company)
         return {

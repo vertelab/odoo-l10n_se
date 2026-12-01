@@ -4,7 +4,7 @@
 Reads the moves for each quarter, maps accounts to BAS codes , maps partners to the
 anonymised demo partners, and writes one JSON file per quarter.
 
-The output is what l10n_se_account_demo loads through demo.dataset.
+The output is what l10n_se_demo_account loads through demo.dataset.
 """
 import gzip
 import json

@@ -6,9 +6,9 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//block[@id='accounting_reports']" position="after">
-                <block title="Swedish demo data" id="l10n_se_demo_validation_block"
+                <block title="Swedish demo data" id="l10n_se_guard_demo_block"
                        groups="base.group_system">
-                    <setting id="l10n_se_demo_validation_info"
+                    <setting id="l10n_se_guard_demo_info"
                              help="Creates demo journal entries using this company's own accounts.">
                         <div class="content-group">
                             <div class="row">

@@ -22,6 +22,21 @@
                                invisible="not divergence"/>
                     </group>
                 </group>
+                <!-- Demo data always belongs to the demo company, never to
+                     whichever company the user happens to be in. Say which,
+                     and warn on mismatch: the load itself still succeeds, but
+                     the result stays invisible until the user switches. -->
+                <group>
+                    <group>
+                        <field name="demo_company"/>
+                        <field name="current_company"
+                               invisible="not company_mismatch"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert"
+                     invisible="not company_mismatch">
+                    <field name="company_warning" nolabel="1"/>
+                </div>
                 <field name="removal_preview"
                        invisible="not removal_preview"/>
                 <field name="line_ids" nolabel="1">
