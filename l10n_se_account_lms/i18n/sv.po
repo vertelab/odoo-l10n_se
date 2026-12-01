@@ -1,0 +1,2810 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_account_lms
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 10:44+0000\n"
+"PO-Revision-Date: 2026-12-01 10:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_vat_1
+msgid "0% (momsfritt)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_yearend_2
+msgid "125 000 kr (25% av 500 000)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "1510 Kundfordringar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_yearend_2
+msgid "175 000 kr (25% av 700 000 efter återföring)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "1930 Bankkonto"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_basics_2
+msgid "1930 Bankkonto (1 250 kr)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "1930 Bankkonto, 1510 Kundfordringar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_tax_account
+msgid "2-kolumnsavstämning — bokförda skatter mot SKV:s besked"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_yearend_2
+msgid "200 000 kr"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+msgid "2099 Årets resultat (EK)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "2099 Årets resultat, 2440 Leverantörsskuld"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "2440 Leverantörsskuld"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_basics_2
+msgid "2610 Utgående moms (250 kr)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "2610 Utgående moms 25%"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "2640 Ingående moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_basics_2
+msgid "2640 Ingående moms (250 kr)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ap
+msgid "3-way match (faktura vs inköpsorder vs mottagen vara)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "3001 Försäljning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "3001 Försäljning, 3041 Tjänsteintäkter"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid "4-pass matching: exakt belopp, OCR, datumtolerans, fuzzy"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "4-pass matchningslogik (generisk)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "4010 Varuinköp"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "4010 Varuinköp, 5410 Förbrukningsinventarier"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_yearend_2
+msgid "500 000 kr"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "5410 Förbrukningsinventarier"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_basics_2
+msgid "5410 Förbrukningsinventarier (1 000 kr)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "7000 Löner, 8000 Räntekostnader"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "75% — avrundningsdifferenser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "85% — bankfördröjning är vanligt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+msgid "8999 Årets resultat"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "90% — OCR är unik identifierare"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "95% — i stort sett alltid korrekt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"<em>Modul: l10n_se_ocr_reconcile — använder OCR-extrahering från "
+"banktransaktioner för att automatiskt matcha mot fakturor.</em>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "<em>Tips: Använd Ctrl+Enter för att snabbt bokföra.</em>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "<span> — Diagnostic Quiz</span>"
+msgstr "<span> — Diagnostiskt quiz</span>"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid ""
+"<strong>A. Momspliktig försäljning (ruta 05-08):</strong> "
+"Beskattningsunderlag"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"<strong>Avskrivningar:</strong> Planenliga avskrivningar på "
+"anläggningstillgångar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"<strong>Avstämning:</strong> Bank, kundreskontra, leverantörsreskontra, "
+"moms, löner"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "<strong>B. Utgående moms (ruta 10-12):</strong> Moms på försäljning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"<strong>Beräkna moms:</strong> Är det moms på transaktionen? Vilken sats?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"<strong>Bestäm debet och kredit:</strong> Vilket konto debiteras? Vilket "
+"krediteras?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"<strong>Bestäm vilka konton som påverkas:</strong> Vilka konton "
+"ökar/minskar?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid "<strong>Bokför:</strong> Registrera i bokföringen."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"<strong>Bokslutsdispositioner:</strong> Periodiseringsfonder, "
+"överavskrivningar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"<strong>Bokslutsverifikationer:</strong> Årets resultat omförs till eget "
+"kapital"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "<strong>C. Inköp från utlandet (ruta 20-24):</strong> Underlag + moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "<strong>D. Försäljning till utlandet (ruta 35-42):</strong> Underlag"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "<strong>Datum:</strong> När affärshändelsen inträffade"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"<strong>Dubbelbokföring:</strong> Samma transaktion bokförd två gånger."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "<strong>E. Ingående moms (ruta 48):</strong> Moms att dra av"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid ""
+"<strong>F. Moms att betala/få tillbaka (ruta 49):</strong> Beräknas "
+"automatiskt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vat_method
+msgid ""
+"<strong>Fakturametoden:</strong> Moms redovisas när fakturan skickas/tas "
+"emot — oavsett om betalning skett."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid "<strong>Fastställ belopp:</strong> Verifiera att debet = kredit."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"<strong>Felaktiga belopp:</strong> Du bokförde 5 000, banken drog 5 001."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"<strong>Glömda transaktioner:</strong> Bankavgifter, räntor, autogiro som du"
+" inte bokfört."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"<strong>Greedy matching:</strong> Kör passen i ordning. När en transaktion "
+"matchas, ta bort den från poolen så den inte matchas igen."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"<strong>Identifiera affärshändelsen:</strong> Vad har hänt? Köp, "
+"försäljning, betalning?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid "<strong>Inventering:</strong> Varulager, anläggningstillgångar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vat_method
+msgid ""
+"<strong>Kontantmetoden:</strong> Moms redovisas först när betalning sker."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "<strong>Konteringsrader:</strong> Konto + debet/kredit per rad"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid ""
+"<strong>Källa:</strong> FAR Grundläggande bokföring, Xpectum "
+"Ekonomiassistent"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "<strong>Källa:</strong> FAR, BFNAR 2016:10 (K2), BFNAR 2012:1 (K3)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid ""
+"<strong>Källa:</strong> Skatteverket Rättslig vägledning Moms, SKV 4700"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_tax_account
+msgid "<strong>Källa:</strong> Skatteverket Skattekonto"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid ""
+"<strong>Källa:</strong> Xpectum Löpande bokföring II, Bokföringstips.se"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"<strong>Periodisering:</strong> Upplupna intäkter/kostnader, förutbetalda "
+"intäkter/kostnader"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_basics_1
+msgid ""
+"<strong>Rätt svar: A.</strong> Dubbel bokföring betyder att varje "
+"affärshändelse bokförs på minst två konton. Summan av debet måste alltid "
+"vara lika med summan av kredit. Detta är grunden för all modern redovisning "
+"och regleras i Bokföringslagen (1999:1078) 4 kap. 4 §."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_basics_2
+msgid ""
+"<strong>Rätt svar: A.</strong> Vid kontant inköp krediteras 1930 Bankkonto "
+"(utbetalning). Hela konteringen: 5410 debet 1 000 + 2640 debet 250 = 1930 "
+"kredit 1 250."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_yearend_1
+msgid ""
+"<strong>Rätt svar: B (20,6%).</strong> Bolagsskatten sänktes från 22% till "
+"20,6% 2021. Den beräknas på det skattepliktiga resultatet efter "
+"bokslutsdispositioner."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_recon_1
+msgid ""
+"<strong>Rätt svar: B.</strong> Bankavstämning innebär att jämföra bankens "
+"kontoutdrag med företagets bokförda transaktioner på konto 1930. Syftet är "
+"att hitta differenser — transaktioner som banken har men inte du, eller "
+"tvärtom."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_yearend_2
+msgid ""
+"<strong>Rätt svar: B.</strong> Efter återföring av periodiseringsfonden blir"
+" resultatet 500 000 + 200 000 = 700 000 kr. Max avsättning är 25% av detta ="
+" 175 000 kr. Periodiseringsfond måste återföras senast år 6 och "
+"schablonintäkt beräknas på kvarvarande belopp."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_vat_2
+msgid ""
+"<strong>Rätt svar: B.</strong> Fakturametoden (huvudregel) redovisar moms "
+"vid fakturatillfället oavsett betalning. Kontantmetoden (undantag, måste "
+"ansökas) redovisar moms först när betalning sker. OBS: I bokslutsperioden "
+"ska även kontantmetod-företag redovisa moms på obetalda fakturor enligt "
+"fakturametoden."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_vat_3
+msgid ""
+"<strong>Rätt svar: B.</strong> Ruta 49 är summan av all utgående moms "
+"(10+11+12 från svensk försäljning, 30+31+32 från EU-inköp, 60+61+62 från "
+"import) minus ingående moms (48). Den beräknas automatiskt — den fylls inte "
+"i manuellt."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_vat_1
+msgid ""
+"<strong>Rätt svar: C (6%).</strong> Böcker, tidningar, persontransport och "
+"viss kultur omfattas av den lägsta momssatsen 6%. Livsmedel har 12% och de "
+"flesta övriga varor/tjänster har 25%."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_basics_3
+msgid ""
+"<strong>Rätt svar: C.</strong> En bokförd verifikation får aldrig raderas "
+"eller ändras (BFL 5 kap). Korrigering görs via storno — en ny verifikation "
+"som reverserar den felaktiga, följt av en ny korrekt verifikation. Detta "
+"bevarar full revisionsspårbarhet."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,explanation:l10n_se_account_lms.q_recon_2
+msgid ""
+"<strong>Rätt svar: C.</strong> Pass 1 (exakt belopp + exakt datum) har 95% "
+"konfidens. Detta är den säkraste matchningen — samma belopp samma dag. Pass "
+"2 (OCR inom ±90 dagar) har 90%, Pass 3 (datum ±3 dagar) har 85%, och Pass 4 "
+"(fuzzy ±0,01) har 75%."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"<strong>Skapa verifikation:</strong> Dokumentera med datum, text, konton, "
+"belopp."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"<strong>Skatteberäkning:</strong> 20,6% bolagsskatt på skattepliktigt "
+"resultat"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"<strong>Tidsskillnad:</strong> Du bokför en betalning den 30:e, banken "
+"registrerar den den 1:a."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "<strong>Tillgångar = Eget kapital + Skulder</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"<strong>Tillgångskonton (klass 1):</strong> Ökar i debet, minskar i kredit.<br>\n"
+"            <strong>Skuldkonton (klass 2):</strong> Ökar i kredit, minskar i debet.<br>\n"
+"            <strong>Intäktskonton (klass 3):</strong> Ökar i kredit.<br>\n"
+"            <strong>Kostnadskonton (klass 4-8):</strong> Ökar i debet."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "<strong>Underlag:</strong> Faktura, kvitto, kontoutdrag"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_bas_chart
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_reconciliation_theory
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_vat_declaration
+msgid "<strong>Vanliga fel:</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "<strong>Verifikationsnummer:</strong> Sekventiellt, unikt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "<strong>Verifikationstext:</strong> Vad hände?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid "<strong>Årsredovisning:</strong> Förvaltningsberättelse, BR, RR, noter"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__correct_answer__a
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_quiz_attempt_line__answer_given__a
+msgid "A"
+msgstr "A"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__active
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__active
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_lesson__difficulty__advanced
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_search
+msgid "Advanced"
+msgstr "Avancerad"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+msgid "All four answers must be distinct."
+msgstr "Alla fyra svaren måste vara olika."
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_basics_1
+msgid "Alla transaktioner bokförs två gånger för säkerhets skull"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid ""
+"Allt om svensk moms — från grundläggande begrepp till praktisk redovisning:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__answer_a
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__answer_a
+msgid "Answer A"
+msgstr "Svar A"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__answer_b
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__answer_b
+msgid "Answer B"
+msgstr "Svar B"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__answer_c
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__answer_c
+msgid "Answer C"
+msgstr "Svar C"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__answer_d
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__answer_d
+msgid "Answer D"
+msgstr "Svar D"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__answered_at
+msgid "Answered At"
+msgstr "Besvarad"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_question_form
+msgid "Answers"
+msgstr "Svar"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_bas_chart
+msgid "Använda klass 3 för kostnader (klass 3 är alltid intäkter)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid "Arbeta igenom checklistan punkt för punkt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid ""
+"Are you sure you want to finish? Unanswered questions will count as wrong."
+msgstr "Är du säker på att du vill avsluta? Obesvarade frågor räknas som fel."
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_recon_1
+msgid "Att beräkna räntan på bankkontot"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_recon_1
+msgid ""
+"Att jämföra bankens kontoutdrag med bokförda transaktioner och identifiera "
+"differenser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_recon_1
+msgid "Att kontrollera att banken inte gör fel"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_recon_1
+msgid "Att skicka in kontoutdrag till Skatteverket"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__attempt_id
+msgid "Attempt"
+msgstr "Försök"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ap
+msgid "Attesthantering och kontering"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid "Automatisk avstämning med OCR-referenser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Avstämningsprocessen"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__correct_answer__b
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_quiz_attempt_line__answer_given__b
+msgid "B"
+msgstr "B"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__bas_accounts
+msgid "BAS Accounts"
+msgstr "BAS-konton"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_bas_chart
+msgid ""
+"BAS-kontoplanen är den svenska standarden för hur konton numreras och "
+"struktureras. Den är uppdelad i 8 klasser där varje klass representerar en "
+"typ av konto."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_bas_chart
+msgid "BAS-kontoplanen — Klass 1-8"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "BAS-kontoplanens 8 klasser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid "BAS-kontoplanens uppbyggnad (klass 1-8)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,legal_basis:l10n_se_account_lms.lesson_vouchers
+msgid "BFL 5 kap. 1-6 §§"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-balance-scale
+msgid "Balance"
+msgstr "Våg"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "Balansräkningen måste alltid balansera"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_reconciliation
+msgid "Bankavstämning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Bankavstämning (att \"pricka banken\") innebär att du jämför bankens "
+"kontoutdrag med företagets bokförda transaktioner på konto 1930 (Bankkonto)."
+" Syftet är att hitta differenser — transaktioner som banken har men inte du,"
+" eller tvärtom."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Bankavstämning — teori och metod"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ap
+msgid "Bankgiro och Plusgiro"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_lesson__difficulty__beginner
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_search
+msgid "Beginner"
+msgstr "Nybörjare"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ap
+msgid "Betalningsförslag och betalningsorder"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ar
+msgid "Betalningspåminnelser och inkasso"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_bas_chart
+msgid "Blanda ihop 1510 (kundfordringar) och 2440 (leverantörsskulder)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_vat_declaration
+msgid "Blanda ihop ruta 10 (25%) med ruta 11 (12%) och ruta 12 (6%)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,legal_basis:l10n_se_account_lms.lesson_double_entry
+msgid "Bokföringslagen (1999:1078) 4 kap. 4 §"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_year_end
+msgid "Bokslut & Årsredovisning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"Bokslutet är den process där företaget stänger räkenskapsårets bokföring och"
+" sammanställer resultat- och balansräkning. Detta görs efter räkenskapsårets"
+" slut och innefattar flera viktiga moment."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_method
+msgid "Bokslutsperioden — viktig skillnad"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_year_end_process
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "Bokslutsprocessen steg för steg"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_year_end_process
+msgid "Bokslutsprocessens faser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+msgid "Bokslutsverifikation"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-book
+msgid "Book"
+msgstr "Bok"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_basics_1
+msgid "Både företaget och Skatteverket bokför samma transaktion"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Böcker, tidningar, persontransport"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__correct_answer__c
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_quiz_attempt_line__answer_given__c
+msgid "C"
+msgstr "C"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-calculator
+msgid "Calculator"
+msgstr "Kalkylator"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__category_id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__category_id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__category_id
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_search
+msgid "Category"
+msgstr "Kategori"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_category_form
+msgid "Category Name"
+msgstr "Kategorinamn"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-chart-line
+msgid "Chart"
+msgstr "Diagram"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-check-double
+msgid "Check"
+msgstr "Kontroll"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Check Questions"
+msgstr "Kontrollera frågor"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__color
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__color
+msgid "Color Index"
+msgstr "Färgindex"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__common_mistakes
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Common Mistakes"
+msgstr "Vanliga fel"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__completed
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__date_completed
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_quiz_attempt__state__completed
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_search
+msgid "Completed"
+msgstr "Slutförd"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__completed_date
+msgid "Completed On"
+msgstr "Slutförd den"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__is_completed
+msgid "Completed by Current User"
+msgstr "Slutförd av aktuell användare"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__is_correct
+msgid "Correct"
+msgstr "Rätt"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__correct_answer
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__correct_answer
+msgid "Correct Answer"
+msgstr "Rätt svar"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__create_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__create_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__create_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__create_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__create_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__create_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__create_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__create_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__create_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__create_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__create_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__create_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__correct_answer__d
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_quiz_attempt_line__answer_given__d
+msgid "D"
+msgstr "D"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "De flesta varor och tjänster"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Debet"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Debet  |  Kredit\n"
+"            -------+--------\n"
+"              +    |    -"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid ""
+"Debet och kredit — hur affärshändelser påverkar balans- och resultaträkning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "Debet: 1 250 = Kredit: 1 250 ✓"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "Deklarationen är uppdelad i sektioner:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__description
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_category_form
+msgid "Description"
+msgstr "Beskrivning"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_vat_2
+msgid "Det är samma sak — bara olika namn"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Detta är <strong>systemoberoende</strong> — du kan göra det med papper och "
+"penna, i Excel, eller i Odoo."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Detta är <strong>systemoberoende</strong> — samma princip gäller oavsett om "
+"du använder Odoo, Fortnox, Visma eller papper och penna."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Detta är en beprövad metod för att systematiskt matcha banktransaktioner mot"
+" bokföringen, baserad på Accounted (erp-mafia/accounted):"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.actions.act_window,name:l10n_se_account_lms.action_quiz_attempt
+msgid "Diagnostic Quizzes"
+msgstr "Diagnostiska quiz"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid "Differenser och felsökning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__difficulty
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__difficulty
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_search
+msgid "Difficulty"
+msgstr "Svårighetsgrad"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__display_name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__display_name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__display_name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__display_name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__display_name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__display_name
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Dokumentera avstämningen"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_basics_3
+msgid ""
+"Du har bokfört en felaktig verifikation. Vad är det korrekta sättet att "
+"rätta felet?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_double_entry
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid "Dubbel bokföring och T-konton"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Dubbel bokföring är grunden för all modern redovisning. Varje affärshändelse"
+" bokförs på minst två konton — ett som debiteras och ett som krediteras. "
+"Summan av debet måste alltid vara lika med summan av kredit."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_vat_declaration
+msgid "Dubbelredovisa EU-försäljning (ska bara vara i ruta 35, inte i 05)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "EU-handel: VIES, periodisk sammanställning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.constraint,message:l10n_se_account_lms.constraint_l10n_se_training_progress_unique_user_lesson
+msgid "Each user can only have one progress record per lesson."
+msgstr "Varje användare kan bara ha en progresspost per lektion."
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__difficulty__easy
+msgid "Easy"
+msgstr "Lätt"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Eget kapital &amp; Skulder"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid ""
+"En bokförd verifikation får aldrig raderas. Korrigeringar görs via en ny "
+"verifikation som reverserar den felaktiga:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "En standardiserad kontoplan gör att:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vouchers
+msgid ""
+"En verifikation är beviset på en affärshändelse. Enligt svensk lag måste "
+"varje bokföringspost ha en verifikation. Verifikationer numreras "
+"sekventiellt och får inte ändras efter att de bokförts — korrigeringar görs "
+"via storno (omvänd verifikation)."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__estimated_minutes
+msgid "Estimated Time (min)"
+msgstr "Beräknad tid (min)"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "Ett T-konto ser ut som ett T:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_yearend_2
+msgid ""
+"Ett företag har resultat före bokslutsdispositioner på 500 000 kr. De har en"
+" periodiseringsfond på 200 000 kr från förra året som måste återföras. Hur "
+"stor avsättning till periodiseringsfond kan de göra i år?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_basics_2
+msgid ""
+"Ett företag köper kontorsmaterial för 1 250 kr inklusive moms (25%). Vilket "
+"konto krediteras?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_recon_2
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Exakt belopp + OCR-referens inom ±90 dagar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_recon_2
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Exakt belopp + datum inom ±3 dagar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_recon_2
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Exakt belopp + exakt datum"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Exempel"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Exempel: Företaget köper kontorsmaterial för 1 250 kr (inkl. moms 250 kr)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Exempel: Försäljning 10 000 kr + 25% moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Exempel: Inköp 1 000 kr + 25% moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__explanation
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__explanation
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "Explanation"
+msgstr "Förklaring"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_question_form
+msgid "Explanation (shown after answering)"
+msgstr "Förklaring (visas efter svar)"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_sie
+msgid "Exportera från Fortnox/Visma/Bokio → importera till Odoo"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_search
+msgid "Failed (<50%)"
+msgstr "Underkänd (<50 %)"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_vat_2
+msgid ""
+"Fakturametoden redovisar moms när fakturan skickas, kontantmetoden när "
+"betalning sker"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_method
+msgid ""
+"Fakturametoden är huvudregel. Kontantmetoden är ett undantag som måste "
+"ansökas om hos Skatteverket. Den används främst av mindre företag med "
+"omsättning under 3 miljoner kr."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "Finish Quiz"
+msgstr "Avsluta quiz"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__common_mistakes
+msgid "Frequent errors and how to avoid them."
+msgstr "Vanliga fel och hur man undviker dem."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "Från löpande bokföring till färdig årsredovisning:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_recon_2
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Fuzzy belopp (±0,01) + exakt datum"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Fyll i <strong>datum</strong> och <strong>referens</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Fyll i <strong>debet</strong> eller <strong>kredit</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid "Generera bokslutsverifikationer"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid "Generera årsredovisning (BR, RR, noter, förvaltningsberättelse)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__procedure
+msgid ""
+"Generic step-by-step workflow. System-independent: what to do and in what "
+"order, regardless of which software is used."
+msgstr ""
+"Generiskt steg-för-steg-flöde. Systemoberoende: vad som ska göras och i "
+"vilken ordning, oavsett vilket program som används."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_double_entry
+msgid "Generisk arbetsgång för en bokföringstransaktion"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_bas_chart
+msgid "Glömma att 2640 (ingående moms) alltid debiteras vid inköp"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_vat_declaration
+msgid "Glömma att redovisa omvänd skattskyldighet i ruta 20-24"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-landmark
+msgid "Government"
+msgstr "Myndighet"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-graduation-cap
+msgid "Graduation"
+msgstr "Examen"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Granska matchningar med hög konfidens (≥90%) — dessa är nästan alltid "
+"korrekta"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Granska matchningar med lägre konfidens manuellt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_search
+msgid "Group By"
+msgstr "Gruppera efter"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_basics
+msgid "Grundläggande bokföring"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Gå till <strong>Bokföring → Bank → Bankavstämning</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid "Gå till <strong>Bokföring → Myndighetsrapportering → Bokslut</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Gå till <strong>Bokföring → Redovisning → Journalposter</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ar
+msgid "Hantering av kundfordringar — från faktura till betalning:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ap
+msgid ""
+"Hantering av leverantörsskulder — från inkommen faktura till betalning:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__difficulty__hard
+msgid "Hard"
+msgstr "Svår"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__has_message
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__has_message
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__odoo_guide
+msgid ""
+"How to perform this procedure specifically in Odoo. Include menu paths, "
+"screens, field names, and tips."
+msgstr ""
+"Hur proceduren görs specifikt i Odoo. Inkludera menysökvägar, skärmar, "
+"fältnamn och tips."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Hämta bankens kontoutdrag för perioden"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_tax_account
+msgid "Hämta transaktioner via SKV API"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Hög"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_recon_2
+msgid "I 4-pass bankavstämning — vilket pass har högst konfidens (95%)?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_method
+msgid ""
+"I <strong>bokslutsperioden</strong> (sista perioden på räkenskapsåret) ska "
+"även företag med kontantmetoden redovisa moms på obetalda fakturor — enligt "
+"fakturametoden. Detta innebär att:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid "I Odoo (modul: l10n_se_bokslut):"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "I Odoo gör du så här:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "I Odoo:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Identifiera omatchade poster (differenser)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__message_needaction
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__message_needaction
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om markerad kräver nya meddelanden din uppmärksamhet."
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__message_has_error
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__message_has_error
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_has_error
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om markerad har vissa meddelanden leveransfel."
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-file-import
+msgid "Import"
+msgstr "Import"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "Import och export"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_quiz_attempt__state__in_progress
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_search
+msgid "In Progress"
+msgstr "Pågår"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Inte kontrollera riktning — en insättning (debet 1930) matchar inte en "
+"utbetalning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_lesson__difficulty__intermediate
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_search
+msgid "Intermediate"
+msgstr "Medel"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Intervall"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Intäkter"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_category__icon__fa-file-invoice
+msgid "Invoice"
+msgstr "Faktura"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Jämför varje banktransaktion mot bokförda verifikationer på 1930"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Jämförelser mellan företag blir möjliga"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "K2 vs K3 regelverk"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Klass"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Klicka <strong>4-Pass Auto-Reconcile</strong> för automatisk matchning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"Klicka <strong>Beräkna skatt</strong> — systemet räknar ut skattekostnaden"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Klicka <strong>Bokför</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"Klicka <strong>Skapa checklista</strong> — en Kanban-tavla med "
+"bokslutspunkter skapas"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Klicka <strong>Skapa</strong>"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid ""
+"Konsten att pricka banken — från manuell avprickning till automatisk "
+"matchning:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_basics_3
+msgid "Kontakta Skatteverket för tillstånd att ändra"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_vat_2
+msgid "Kontantmetoden gäller endast för kontantbetalningar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_vat_2
+msgid ""
+"Kontantmetoden redovisar moms när fakturan skickas, fakturametoden när "
+"betalning sker"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_vat_method
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "Kontantmetoden vs fakturametoden"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Konto"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid "Konto 1930 — bankkontots roll i bokföringen"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Kontrollera att <strong>debet = kredit</strong> (längst ner till vänster)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Kredit"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ar
+msgid "Kundfakturans livscykel"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_ar
+msgid "Kundreskontra"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__write_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__write_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__write_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__write_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__write_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__write_uid
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__write_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__write_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__write_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__write_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__write_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__write_date
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__legal_basis
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Legal Basis"
+msgstr "Rättslig grund"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__lesson_id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__lesson_id
+msgid "Lesson"
+msgstr "Lektion"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Lesson Title"
+msgstr "Lektionstitel"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__lesson_count
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__lesson_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_category_form
+msgid "Lessons"
+msgstr "Lektioner"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ap
+msgid "Leverantörsfakturans livscykel"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_ap
+msgid "Leverantörsreskontra"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__skv_url
+msgid "Link to Skatteverket guidance for this topic."
+msgstr "Länk till Skatteverkets vägledning för ämnet."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Livsmedel, restaurang, hotell"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Lägg till <strong>etikett</strong> (beskrivning)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"Lägg till bokslutsjusteringar (periodiseringsfonder, överavskrivningar)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Lägg till rader:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Låg"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_basics_1
+msgid "Man använder två olika bokföringsprogram parallellt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Mark Complete"
+msgstr "Markera som klar"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Mark Incomplete"
+msgstr "Markera som ej klar"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Markera matchade transaktioner (avprickning)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Matcha på beskrivning istället för OCR — ger falska träffar på återkommande "
+"betalningar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,common_mistakes:l10n_se_account_lms.lesson_reconciliation_theory
+msgid ""
+"Matcha transaktioner över årsskiften utan att kontrollera datum-intervall"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__max_score
+msgid "Max Score"
+msgstr "Maxpoäng"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Medel"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields.selection,name:l10n_se_account_lms.selection__l10n_se_training_question__difficulty__medium
+msgid "Medium"
+msgstr "Medel"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveransfel för meddelande"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vat_basics
+msgid ""
+"Moms (mervärdesskatt) är en konsumtionsskatt som företag redovisar till "
+"Skatteverket. Som företagare agerar du <strong>skatteindrivare åt "
+"staten</strong> — du lägger på moms vid försäljning (utgående moms) och drar"
+" av moms vid inköp (ingående moms)."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "Momsdeklaration (SKV 4700) — ruta för ruta"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vat_declaration
+msgid ""
+"Momsdeklarationen (SKV 4700) är den blankett som lämnas till Skatteverket "
+"varje månad, kvartal eller år beroende på företagets omsättning. Här går vi "
+"igenom <strong>samtliga rutor</strong> — vad de betyder och hur de fylls i."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_vat_declaration
+msgid "Momsdeklarationen ruta för ruta (SKV 4700)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "Momsdeklarationens struktur"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_vat_basics
+msgid "Momsens grunder — utgående och ingående moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_vat
+msgid "Momsredovisning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Momssatser i Sverige"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "Momssatser: 25%, 12%, 6%"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_search
+msgid "My Attempts"
+msgstr "Mina försök"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__notes
+msgid "Notes"
+msgstr "Anteckningar"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_tax_account
+msgid "OCR-referenser för skattekontobetalningar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_method
+msgid "Obetalda kundfakturor → redovisa som utgående moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_method
+msgid "Obetalda leverantörsfakturor → redovisa som ingående moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Odoo Guide"
+msgstr "Odoo-guide"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__odoo_guide
+msgid "Odoo Practice Guide"
+msgstr "Odoo-praktikguide"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,check_questions:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Om företaget säljer varor för 10 000 kr (exkl. moms) mot kontant betalning —"
+" vilka konton debiteras/krediteras?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "Omvänd skattskyldighet (reverse charge)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_question__lesson_id
+msgid "Optional — link to a specific lesson."
+msgstr "Valfritt — länk till en specifik lektion."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid ""
+"Original (fel):   1930 Debet 1000  →  3001 Kredit 1000\n"
+"            Storno (rättelse): 3001 Debet 1000  →  1930 Kredit 1000\n"
+"            Ny (korrekt):     1930 Debet 1000  →  3041 Kredit 1000"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ar
+msgid "Osäkra fordringar och nedskrivning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__overview
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Overview"
+msgstr "Översikt"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__description
+msgid "Overview of what this category covers."
+msgstr "Översikt över vad kategorin omfattar."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Pass"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_search
+msgid "Passed (>=80%)"
+msgstr "Godkänd (≥80 %)"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__percentage
+msgid "Percentage"
+msgstr "Procent"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "Periodiseringar och bokslutsjusteringar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "Periodiseringsfonder och överavskrivningar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__procedure
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Procedure"
+msgstr "Procedur"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"Processen är <strong>systemoberoende</strong> — samma steg gäller oavsett "
+"bokföringsprogram."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__question_text
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__question_id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__question_text
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_question_form
+msgid "Question"
+msgstr "Fråga"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__name
+msgid "Question ID"
+msgstr "Fråge-ID"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__question_count
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "Questions"
+msgstr "Frågor"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__check_questions
+msgid ""
+"Questions the learner should be able to answer after completing this lesson."
+msgstr "Frågor som eleven ska kunna svara på efter lektionen."
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_quiz_attempt_line
+msgid "Quiz Answer"
+msgstr "Quizsvar"
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_quiz_attempt
+msgid "Quiz Attempt"
+msgstr "Quizförsök"
+
+#. module: l10n_se_account_lms
+#: model:ir.actions.act_window,name:l10n_se_account_lms.action_question
+msgid "Quiz Questions"
+msgstr "Quizfrågor"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_basics_3
+msgid "Radera verifikationen och skapa en ny korrekt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__legal_basis
+msgid "References to Swedish law: BFL, BFNAR, ÅRL, IL, etc."
+msgstr "Hänvisningar till svensk lag: BFL, BFNAR, ÅRL, IL m.fl."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Regel"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__related_module
+msgid "Related Odoo Module"
+msgstr "Relaterad Odoo-modul"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__bas_accounts
+msgid "Relevant BAS accounts for this lesson, e.g. \"1510, 1930, 2440, 2610\"."
+msgstr "Relevanta BAS-konton för lektionen, t.ex. \"1510, 1930, 2440, 2610\"."
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__skv_boxes
+msgid "Relevant SKV form boxes, e.g. \"10, 11, 12, 48, 49\" for VAT."
+msgstr "Relevanta SKV-rutor, t.ex. \"10, 11, 12, 48, 49\" för moms."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ar
+msgid "Reskontra vs huvudbok"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+msgid "Resultat"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+msgid ""
+"Resultat före bokslutsdispositioner   (3000-8999)\n"
+"+ Ej avdragsgilla kostnader\n"
+"- Ej skattepliktiga intäkter\n"
+"+ Schablonintäkt periodiseringsfond   (statslåneränta × p-fonder)\n"
+"- Återföring av periodiseringsfond\n"
+"+ Avsättning till periodiseringsfond  (max 25% av vinst)\n"
+"- Överavskrivningar                   (huvudregel: 30%)\n"
+"= Skattepliktigt resultat\n"
+"× 20,6%\n"
+"= Årets skattekostnad"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "Resultaträkning och balansräkning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "Retake Quiz"
+msgstr "Gör om quizet"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Revisorer snabbt kan granska bokföringen"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "Ruta 05 ska matcha periodisk sammanställning (EU-försäljning)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid ""
+"Ruta 48 får inte vara högre än summan av ingående moms på faktiska inköp"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_vat_3
+msgid "Ruta 49 = Ruta 05 × 25% − Ruta 48"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_vat_3
+msgid "Ruta 49 = Ruta 10 + 11 + 12 − Ruta 48"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_vat_3
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "Ruta 49 = Ruta 10+11+12+30+31+32+60+61+62 − Ruta 48"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_d:l10n_se_account_lms.q_vat_3
+msgid "Ruta 49 fylls i manuellt av företaget"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_vat_3
+msgid ""
+"Ruta 49 i momsdeklarationen visar \"Moms att betala eller få tillbaka\". Hur"
+" beräknas den?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_sie
+msgid "SIE import/export"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "SIE-filer kan utbytas mellan system"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_sie
+msgid "SIE-formatets struktur (SIE1-4)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__skv_boxes
+msgid "SKV Boxes"
+msgstr "SKV-rutor"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__skv_reference
+msgid "SKV Reference"
+msgstr "SKV-referens"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__skv_url
+msgid "SKV Reference URL"
+msgstr "SKV-referens-URL"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "SKV Ruta"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__skv_url
+msgid "SKV URL"
+msgstr "SKV-URL"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-leveransfel"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "SRU-export och INK2"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "SRU-rapportering blir korrekt"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_basics
+msgid "Sats"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__score
+msgid "Score"
+msgstr "Poäng"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Self-Check"
+msgstr "Självkontroll"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__check_questions
+msgid "Self-Check Questions"
+msgstr "Självkontrollsfrågor"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_category.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_category.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__sequence
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__sequence
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_question__sequence
+msgid "Sequence"
+msgstr "Sekvens"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_question__explanation
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__explanation
+msgid ""
+"Shown after answering — explains why the correct answer is right and why the"
+" distractors are wrong."
+msgstr ""
+"Visas efter svar — förklarar varför rätt svar är rätt och varför "
+"distraktorerna är fel."
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_c:l10n_se_account_lms.q_basics_3
+msgid ""
+"Skapa en storno-verifikation som reverserar felet, och en ny korrekt "
+"verifikation"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_year_end_process
+msgid "Skapa ett nytt bokslut för räkenskapsåret"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Skapa manuella matchningar för kvarvarande differenser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_year_end
+msgid "Skatteberäkning (20,6% bolagsskatt)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_year_end_process
+msgid "Skatteberäkningskedjan"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.category,name:l10n_se_account_lms.cat_tax_account
+msgid "Skattekontoavstämning"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__skv_reference
+msgid ""
+"Skatteverket guidance reference, e.g. \"SKV 4700 – Momsdeklaration\" or "
+"\"Rättslig vägledning: Arbetsgivardeklaration\"."
+msgstr ""
+"Referens till Skatteverkets vägledning, t.ex. \"SKV 4700 – Momsdeklaration\""
+" eller \"Rättslig vägledning: Arbetsgivardeklaration\"."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vat_basics
+msgid ""
+"Skillnaden mellan utgående och ingående moms betalas in till, eller erhålls "
+"från, Skatteverket."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_sie
+msgid "Standardiserat svenskt format för utbyte av bokföringsdata:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "Start Quiz"
+msgstr "Starta quiz"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__date_started
+msgid "Started"
+msgstr "Påbörjad"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__state
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "Storno — korrigera, aldrig radera"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_tax_account
+msgid "Stäm av företagets skattekonto mot bokföringen:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid "Svensk bokföringslag (BFL) och god redovisningssed"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,overview:l10n_se_account_lms.lesson_vat_method
+msgid ""
+"Sverige tillåter två metoder för momsredovisning: fakturametoden "
+"(huvudregel) och kontantmetoden (bokslutsmetoden). Valet påverkar "
+"<strong>när</strong> momsen ska redovisas."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__theory
+msgid ""
+"System-independent theoretical foundation. Explain the concept using "
+"T-accounts, flow diagrams, and references to Swedish accounting law (BFL, "
+"BFNAR)."
+msgstr ""
+"Systemoberoende teoretisk grund. Förklara begreppet med T-konton, "
+"flödesscheman och hänvisningar till svensk bokföringslag (BFL, BFNAR)."
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid "Systemoberoende grundkurs i bokföringens principer. Lär dig:"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid "T-kontots anatomi"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_tag__name
+msgid "Tag"
+msgstr "Tagg"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__tag_ids
+msgid "Tags"
+msgstr "Taggar"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__related_module
+msgid "Technical module name, e.g. \"l10n_se_tax_report\"."
+msgstr "Tekniskt modulnamn, t.ex. \"l10n_se_tax_report\"."
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__theory
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_lesson_form
+msgid "Theory"
+msgstr "Teori"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Tillgångar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__name
+msgid "Title"
+msgstr "Rubrik"
+
+#. module: l10n_se_account_lms
+#: model:ir.actions.act_window,name:l10n_se_account_lms.action_training_category
+msgid "Training Categories"
+msgstr "Utbildningskategorier"
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_category
+msgid "Training Category"
+msgstr "Utbildningskategori"
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_lesson
+msgid "Training Lesson"
+msgstr "Utbildningslektion"
+
+#. module: l10n_se_account_lms
+#: model:ir.actions.act_window,name:l10n_se_account_lms.action_training_lesson
+msgid "Training Lessons"
+msgstr "Utbildningslektioner"
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_progress
+msgid "Training Progress"
+msgstr "Utbildningsprogress"
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_question
+msgid "Training Question"
+msgstr "Utbildningsfråga"
+
+#. module: l10n_se_account_lms
+#: model:ir.model,name:l10n_se_account_lms.model_l10n_se_training_tag
+msgid "Training Tag"
+msgstr "Utbildningstagg"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,procedure:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Träffsäkerhet"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Typ"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_progress__user_id
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__user_id
+msgid "User"
+msgstr "Användare"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__user_progress_ids
+msgid "User Progress"
+msgstr "Användarprogress"
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_vat
+msgid "Utgående och ingående moms"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Utred och åtgärda differenser"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,check_questions:l10n_se_account_lms.lesson_double_entry
+msgid "Vad betyder \"dubbel bokföring\"?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,check_questions:l10n_se_account_lms.lesson_double_entry
+msgid "Vad händer om debet ≠ kredit i en verifikation?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_basics_1
+msgid "Vad innebär dubbel bokföring?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_sie
+msgid "Vad är SIE och när används det?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_reconciliation
+msgid "Vad är bankavstämning och varför görs den?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_yearend_1
+msgid "Vad är den aktuella bolagsskattesatsen i Sverige (2024)?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_tax_account
+msgid "Vad är skattekontot?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_vat_2
+msgid "Vad är skillnaden mellan kontantmetoden och fakturametoden för moms?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_recon_1
+msgid "Vad är syftet med bankavstämning?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Varför standardisering?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_reconciliation_theory
+msgid "Varför uppstår differenser?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_a:l10n_se_account_lms.q_basics_1
+msgid ""
+"Varje transaktion bokförs på minst två konton — ett debiteras och ett "
+"krediteras"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_double_entry
+msgid ""
+"Varje transaktion påverkar balansräkningen på ett sätt som bevarar denna "
+"ekvation."
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Varukostnader"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vouchers
+msgid "Verifikationens delar"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,name:l10n_se_account_lms.lesson_vouchers
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_basics
+msgid "Verifikationer och bokföringsorder"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_declaration
+msgid "Viktigaste sambanden"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_vat_method
+msgid "Vilken metod ska du välja?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.question,question_text:l10n_se_account_lms.q_vat_1
+msgid "Vilken momssats gäller för böcker och tidningar i Sverige?"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Välj <strong>journal</strong> (t.ex. \"Miscellaneous\" eller \"Bank\")"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,odoo_guide:l10n_se_account_lms.lesson_double_entry
+msgid "Välj <strong>konto</strong> (t.ex. 5410)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_category__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_lesson__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: l10n_se_account_lms
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_category__website_message_ids
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__website_message_ids
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_quiz_attempt__website_message_ids
+msgid "Website communication history"
+msgstr "Kommunikationshistorik från webbplatsen"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__overview
+msgid "What is this lesson about? Why is it important?"
+msgstr "Vad handlar lektionen om? Varför är den viktig?"
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_lesson.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_lesson.py:0
+#: model:ir.model.fields,help:l10n_se_account_lms.field_l10n_se_training_lesson__is_completed
+msgid "Whether the current user has marked this lesson as completed."
+msgstr "Om aktuell användare markerat lektionen som slutförd."
+
+#. module: l10n_se_account_lms
+#. odoo-python
+#: code:addons/l10n_se_account_lms/models/training_quiz.p.py:0
+#: code:addons/l10n_se_account_lms/models/training_quiz.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_lms.field_l10n_se_training_quiz_attempt_line__answer_given
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "Your Answer"
+msgstr "Ditt svar"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_training_category_kanban
+msgid "lessons"
+msgstr "lektioner"
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.question,answer_b:l10n_se_account_lms.q_basics_3
+msgid "Ändra beloppen direkt i den befintliga verifikationen"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model:l10n_se.training.lesson,legal_basis:l10n_se_account_lms.lesson_year_end_process
+msgid "ÅRL (1995:1554), BFNAR 2016:10 (K2)"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_ar
+msgid "Öppna poster och åldersanalys"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.category,description:l10n_se_account_lms.cat_sie
+msgid "Öppna poster, kontoplan, verifikationer"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:l10n_se.training.lesson,theory:l10n_se_account_lms.lesson_bas_chart
+msgid "Övriga kostnader"
+msgstr ""
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "✅ Correct!"
+msgstr "✅ Rätt!"
+
+#. module: l10n_se_account_lms
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_lms.view_quiz_attempt_form
+msgid "❌ Incorrect — correct answer was:"
+msgstr "❌ Fel — rätt svar var:"

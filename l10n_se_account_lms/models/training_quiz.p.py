@@ -22,22 +22,22 @@ class TrainingQuestion(models.Model):
     _description = 'Training Question'
     _order = 'category_id, lesson_id, sequence'
 
-    name = fields.Char(string='Question ID', compute='_compute_name', store=True)
-    sequence = fields.Integer(string='Sequence', default=10)
+    name = fields.Char(string=_('Question ID'), compute='_compute_name', store=True)
+    sequence = fields.Integer(string=_('Sequence'), default=10)
 
     category_id = fields.Many2one(
-        'l10n_se.training.category', string='Category',
+        'l10n_se.training.category', string=_('Category'),
         ondelete='cascade', index=True,
     )
     lesson_id = fields.Many2one(
-        'l10n_se.training.lesson', string='Lesson',
+        'l10n_se.training.lesson', string=_('Lesson'),
         ondelete='set null', index=True,
-        help='Optional — link to a specific lesson.',
+        help=_('Optional — link to a specific lesson.'),
     )
 
     # Question
     question_text = fields.Html(
-        string='Question', required=True, translate=True,
+        string=_('Question'), required=True, translate=True,
     )
     difficulty = fields.Selection(
         selection=[
@@ -45,24 +45,24 @@ class TrainingQuestion(models.Model):
             ('medium', 'Medium'),
             ('hard', 'Hard'),
         ],
-        string='Difficulty', default='medium',
+        string=_('Difficulty'), default='medium',
     )
 
     # Answers
-    answer_a = fields.Char(string='Answer A', required=True, translate=True)
-    answer_b = fields.Char(string='Answer B', required=True, translate=True)
-    answer_c = fields.Char(string='Answer C', required=True, translate=True)
-    answer_d = fields.Char(string='Answer D', required=True, translate=True)
+    answer_a = fields.Char(string=_('Answer A'), required=True, translate=True)
+    answer_b = fields.Char(string=_('Answer B'), required=True, translate=True)
+    answer_c = fields.Char(string=_('Answer C'), required=True, translate=True)
+    answer_d = fields.Char(string=_('Answer D'), required=True, translate=True)
 
     correct_answer = fields.Selection(
         selection=[('a', 'A'), ('b', 'B'), ('c', 'C'), ('d', 'D')],
-        string='Correct Answer', required=True,
+        string=_('Correct Answer'), required=True,
     )
 
     explanation = fields.Html(
-        string='Explanation',
-        help='Shown after answering — explains why the correct answer is right '
-             'and why the distractors are wrong.',
+        string=_('Explanation'),
+        help=_('Shown after answering — explains why the correct answer is right '
+             'and why the distractors are wrong.'),
         translate=True,
     )
 
@@ -117,35 +117,35 @@ class TrainingQuizAttempt(models.Model):
     _inherit = ['mail.thread']
 
     user_id = fields.Many2one(
-        'res.users', string='User', required=True,
+        'res.users', string=_('User'), required=True,
         default=lambda self: self.env.user,
         ondelete='cascade',
     )
     category_id = fields.Many2one(
-        'l10n_se.training.category', string='Category',
+        'l10n_se.training.category', string=_('Category'),
         required=True, ondelete='cascade',
     )
     date_started = fields.Datetime(
-        string='Started', default=fields.Datetime.now,
+        string=_('Started'), default=fields.Datetime.now,
     )
-    date_completed = fields.Datetime(string='Completed')
+    date_completed = fields.Datetime(string=_('Completed'))
     state = fields.Selection(
         selection=[('in_progress', 'In Progress'), ('completed', 'Completed')],
-        string='Status', default='in_progress',
+        string=_('Status'), default='in_progress',
     )
 
     # Questions used in this attempt
-    question_count = fields.Integer(string='Questions', default=10)
+    question_count = fields.Integer(string=_('Questions'), default=10)
     line_ids = fields.One2many(
         'l10n_se.training.quiz_attempt.line', 'attempt_id',
-        string='Answers',
+        string=_('Answers'),
     )
 
     # Results
-    score = fields.Integer(string='Score', compute='_compute_score', store=True)
-    max_score = fields.Integer(string='Max Score', compute='_compute_score', store=True)
+    score = fields.Integer(string=_('Score'), compute='_compute_score', store=True)
+    max_score = fields.Integer(string=_('Max Score'), compute='_compute_score', store=True)
     percentage = fields.Float(
-        string='Percentage', compute='_compute_score', store=True,
+        string=_('Percentage'), compute='_compute_score', store=True,
     )
 
     @api.depends('line_ids', 'line_ids.is_correct')
@@ -209,46 +209,46 @@ class TrainingQuizAttemptLine(models.Model):
     _order = 'question_id'
 
     attempt_id = fields.Many2one(
-        'l10n_se.training.quiz_attempt', string='Attempt',
+        'l10n_se.training.quiz_attempt', string=_('Attempt'),
         required=True, ondelete='cascade',
     )
     question_id = fields.Many2one(
-        'l10n_se.training.question', string='Question',
+        'l10n_se.training.question', string=_('Question'),
         required=True, ondelete='cascade',
     )
     answer_given = fields.Selection(
         selection=[('a', 'A'), ('b', 'B'), ('c', 'C'), ('d', 'D')],
-        string='Your Answer',
+        string=_('Your Answer'),
     )
     is_correct = fields.Boolean(
-        string='Correct', compute='_compute_is_correct', store=True,
+        string=_('Correct'), compute='_compute_is_correct', store=True,
     )
-    answered_at = fields.Datetime(string='Answered At')
+    answered_at = fields.Datetime(string=_('Answered At'))
 
     # Related fields: Odoo 18 forbids composed field names in <field name="...">
     # ("Field question_id.question_text does not exist") and t-field is not
     # allowed in backend views. Exposing the question data as related fields
     # lets the form/list reference them directly.
     question_text = fields.Html(
-        string='Question', related='question_id.question_text',
+        string=_('Question'), related='question_id.question_text',
     )
     explanation = fields.Html(
-        string='Explanation', related='question_id.explanation',
+        string=_('Explanation'), related='question_id.explanation',
     )
     correct_answer = fields.Selection(
-        string='Correct Answer', related='question_id.correct_answer',
+        string=_('Correct Answer'), related='question_id.correct_answer',
     )
     answer_a = fields.Char(
-        string='Answer A', related='question_id.answer_a',
+        string=_('Answer A'), related='question_id.answer_a',
     )
     answer_b = fields.Char(
-        string='Answer B', related='question_id.answer_b',
+        string=_('Answer B'), related='question_id.answer_b',
     )
     answer_c = fields.Char(
-        string='Answer C', related='question_id.answer_c',
+        string=_('Answer C'), related='question_id.answer_c',
     )
     answer_d = fields.Char(
-        string='Answer D', related='question_id.answer_d',
+        string=_('Answer D'), related='question_id.answer_d',
     )
 
     @api.depends('answer_given', 'question_id.correct_answer')

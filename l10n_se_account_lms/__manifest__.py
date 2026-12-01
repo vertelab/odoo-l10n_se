@@ -8,7 +8,7 @@
 
 {
     'name': 'l10n_se: Swedish Accounting Training (LMS)',
-    'version': '1.0.7',
+    'version': '18.0.1.2.0',
     'summary': 'Swedish accounting education — system-independent theory with Odoo practice guides.',
     'category': 'Accounting/Training',
     'author': 'Vertel Sverige AB',

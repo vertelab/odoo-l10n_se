@@ -6,7 +6,7 @@
 #
 ##############################################################################
 
-from odoo import models, fields, api
+from odoo import models, fields, api, _
 
 
 class TrainingCategory(models.Model):
@@ -20,13 +20,13 @@ class TrainingCategory(models.Model):
     _order = 'sequence, name'
     _inherit = ['mail.thread']
 
-    name = fields.Char(string='Category', required=True, translate=True)
-    sequence = fields.Integer(string='Sequence', default=10)
+    name = fields.Char(string=_('Category'), required=True, translate=True)
+    sequence = fields.Integer(string=_('Sequence'), default=10)
     active = fields.Boolean(default=True)
 
     description = fields.Html(
-        string='Description',
-        help='Overview of what this category covers.',
+        string=_('Description'),
+        help=_('Overview of what this category covers.'),
         translate=True,
     )
     icon = fields.Selection(
@@ -41,22 +41,22 @@ class TrainingCategory(models.Model):
             ('fa-check-double', 'Check'),
             ('fa-graduation-cap', 'Graduation'),
         ],
-        string='Icon', default='fa-book',
+        string=_('Icon'), default='fa-book',
     )
-    color = fields.Integer(string='Color Index', default=0)
+    color = fields.Integer(string=_('Color Index'), default=0)
 
     lesson_ids = fields.One2many(
         'l10n_se.training.lesson', 'category_id',
-        string='Lessons',
+        string=_('Lessons'),
     )
     lesson_count = fields.Integer(
-        string='Lessons', compute='_compute_lesson_count',
+        string=_('Lessons'), compute='_compute_lesson_count',
     )
 
     # SKV reference
     skv_url = fields.Char(
-        string='SKV Reference URL',
-        help='Link to Skatteverket guidance for this topic.',
+        string=_('SKV Reference URL'),
+        help=_('Link to Skatteverket guidance for this topic.'),
     )
 
     @api.depends('lesson_ids')
