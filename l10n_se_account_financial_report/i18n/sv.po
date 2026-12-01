@@ -4,25 +4,35 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20250925\n"
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-26 09:49+0000\n"
-"PO-Revision-Date: 2025-09-26 14:33+0200\n"
+"POT-Creation-Date: 2026-12-01 10:59+0000\n"
+"PO-Revision-Date: 2026-12-01 10:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__account_char_list
 msgid "Accounts"
 msgstr "Konton"
 
 #. module: l10n_se_account_financial_report
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports__parent_state__all
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__target_moves__all
+msgid "All"
+msgstr "Alla"
+
+#. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__amount_type
 msgid "Amount Type"
 msgstr "Belopp Typ"
@@ -33,9 +43,23 @@ msgid "Balance"
 msgstr "Balans"
 
 #. module: l10n_se_account_financial_report
-#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__state__cancel
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports__parent_state__cancelled
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__target_moves__cancel
 msgid "Cancelled"
 msgstr "Avbruten"
+
+#. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_account_financial_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_instance_view_form
+msgid "Create Report"
+msgstr "Skapa rapport"
 
 #. module: l10n_se_account_financial_report
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports__create_uid
@@ -59,9 +83,23 @@ msgid "Credit"
 msgstr "Kredit"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports__date_picker
+msgid "Date Picker"
+msgstr "Datumväljare"
+
+#. module: l10n_se_account_financial_report
 #: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_line__amount_type__debit
 msgid "Debit"
 msgstr "Debet"
+
+#. module: l10n_se_account_financial_report
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__description
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__name
+msgid "Description"
+msgstr "Namn"
 
 #. module: l10n_se_account_financial_report
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports__display_name
@@ -72,13 +110,18 @@ msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__domain_expression
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__domain
 msgid "Domain"
 msgstr "Domän"
 
 #. module: l10n_se_account_financial_report
 #. odoo-python
-#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.py:0
 msgid "Domain expression must be a list."
 msgstr "Domänuttrycket måste vara en lista."
 
@@ -88,11 +131,21 @@ msgid "Domains"
 msgstr "Domäner"
 
 #. module: l10n_se_account_financial_report
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__state__done
+msgid "Done"
+msgstr "Klar"
+
+#. module: l10n_se_account_financial_report
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports__parent_state__draft
 #: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__state__draft
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__target_moves__draft
 msgid "Draft"
 msgstr "Utkast"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__end_date
 msgid "End Date"
 msgstr "Slutdatum"
@@ -140,7 +193,8 @@ msgstr "ID"
 
 #. module: l10n_se_account_financial_report
 #. odoo-python
-#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.py:0
 msgid "Invalid domain expression: %s"
 msgstr "Ogiltigt domänuttryck: %s"
 
@@ -174,13 +228,13 @@ msgstr "Rader"
 
 #. module: l10n_se_account_financial_report
 #. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line_results.p.py:0
 #: code:addons/l10n_se_account_financial_report/models/financial_reports_line_results.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__move_line_ids
 msgid "Move Lines"
 msgstr "Flytta rader"
 
 #. module: l10n_se_account_financial_report
-#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__name
 #: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_form_view
 #: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_instance_view_form
 #: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_line_form_view
@@ -190,6 +244,9 @@ msgid "Name"
 msgstr "Namn"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__originator_tax_char_list
 msgid "Originator Taxes"
 msgstr "Upphovsman Skatter"
@@ -200,11 +257,20 @@ msgid "Parent"
 msgstr "Överordnad"
 
 #. module: l10n_se_account_financial_report
-#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__state__posted
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports__parent_state
+msgid "Parent State"
+msgstr "Överordnad status"
+
+#. module: l10n_se_account_financial_report
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports__parent_state__posted
+#: model:ir.model.fields.selection,name:l10n_se_account_financial_report.selection__financial_reports_instance__target_moves__posted
 msgid "Posted"
 msgstr "Postat"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__report_id
 msgid "Report"
 msgstr "Rapport"
@@ -216,14 +282,25 @@ msgid "Report Generator"
 msgstr "Rapportgenerator"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line_results.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line_results.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__report_instance_id
 msgid "Report Instance"
 msgstr "Rapportinstans"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line_results.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line_results.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__report_line_id
 msgid "Report Line"
 msgstr "Rapportrad"
+
+#. module: l10n_se_account_financial_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_instance_view_form
+msgid "Reset Report"
+msgstr "Återställ rapport"
 
 #. module: l10n_se_account_financial_report
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__result_ids
@@ -232,50 +309,78 @@ msgid "Result"
 msgstr "Resultat"
 
 #. module: l10n_se_account_financial_report
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__sequence
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line_results__sequence
+msgid "Sequence"
+msgstr "Sekvens"
+
+#. module: l10n_se_account_financial_report
 #: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_line_results_list_view
 msgid "Show Lines"
 msgstr "Visa rader"
 
 #. module: l10n_se_account_financial_report
-#: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_instance_view_form
-msgid "Show Report"
-msgstr "Visa rapport"
-
-#. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__start_date
 msgid "Start Date"
 msgstr "Startdatum"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__state
 msgid "Status"
 msgstr "Status"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
+#: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__target_moves
+msgid "Target Moves"
+msgstr "Målverifikationer"
+
+#. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__taxes_char_list
 msgid "Taxes"
 msgstr "Skatter"
 
 #. module: l10n_se_account_financial_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_form_view
 #: model_terms:ir.ui.view,arch_db:l10n_se_account_financial_report.financial_reports_instance_view_form
-msgid "View Financial Result"
-msgstr "Visa finansiellt resultat"
+msgid "View Report"
+msgstr "Visa rapport"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,help:l10n_se_account_financial_report.field_financial_reports_line__account_char_list
-msgid "a comma seperated list of accounts to find invoice lines for"
+msgid "a comma separated list of accounts to find invoice lines for"
 msgstr "en kommaseparerad lista med konton som du vill hitta fakturarader för"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,help:l10n_se_account_financial_report.field_financial_reports_line__originator_tax_char_list
-msgid "a comma seperated list of originator taxes to find invoice lines for"
+msgid "a comma separated list of originator taxes to find invoice lines for"
 msgstr ""
 "en kommaseparerad lista över upphovsmannens skatter för att hitta "
 "fakturarader för"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,help:l10n_se_account_financial_report.field_financial_reports_line__taxes_char_list
-msgid "a comma seperated list of taxes to find invoice lines for"
+msgid "a comma separated list of taxes to find invoice lines for"
 msgstr ""
 "en kommaseparerad lista över skatter som du vill hitta fakturarader för"
 
@@ -295,6 +400,13 @@ msgid "financial reports line"
 msgstr "raden för finansiella rapporter"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_instance.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports__name
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_instance__name
 #: model:ir.model.fields,field_description:l10n_se_account_financial_report.field_financial_reports_line__name
@@ -302,6 +414,9 @@ msgid "name"
 msgstr "namn"
 
 #. module: l10n_se_account_financial_report
+#. odoo-python
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.p.py:0
+#: code:addons/l10n_se_account_financial_report/models/financial_reports_line.py:0
 #: model:ir.model.fields,help:l10n_se_account_financial_report.field_financial_reports_line__domain_expression
 msgid "set a regular odoo domain if you can't use the other lines"
 msgstr "ange en vanlig odoo-domän om du inte kan använda de andra raderna"

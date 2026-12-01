@@ -1,0 +1,383 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_skatteverket_api
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 11:00+0000\n"
+"PO-Revision-Date: 2026-12-01 11:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "API-endpoints"
+msgstr "API-slutpunkter"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Auth Method"
+msgstr "Autentiseringsmetod"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Auth URL"
+msgstr "Autentiserings-URL"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.py:0
+msgid ""
+"Authentication failed. Token may have expired. Please retry the submission."
+msgstr ""
+"Autentiseringen misslyckades. Token kan ha gått ut. Försök skicka in igen."
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_auth_method
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_auth_method
+msgid "Authentication method for Skatteverket API."
+msgstr "Autentiseringsmetod för Skatteverkets API."
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Bas-URL"
+msgstr "Bas-URL"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_api_base_url
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_api_base_url
+msgid ""
+"Base URL for Skatteverket API. Service-specific paths are appended "
+"automatically."
+msgstr ""
+"Bas-URL för Skatteverkets API. Tjänstespecifika sökvägar läggs till "
+"automatiskt."
+
+#. module: l10n_se_skatteverket_api
+#: model:ir.model.fields.selection,name:l10n_se_skatteverket_api.selection__res_company__skv_auth_method__cert
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Certificate"
+msgstr "Certifikat"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_certificate
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_certificate
+msgid "Certificate (PEM)"
+msgstr "Certifikat (PEM)"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_certificate_pin
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_certificate_pin
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Certificate PIN"
+msgstr "Certifikatets PIN-kod"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Client ID"
+msgstr "Klient-ID"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Client Secret"
+msgstr "Klienthemlighet"
+
+#. module: l10n_se_skatteverket_api
+#: model:ir.model,name:l10n_se_skatteverket_api.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_skatteverket_api
+#: model:ir.model,name:l10n_se_skatteverket_api.model_res_config_settings
+msgid "Config Settings"
+msgstr "Inställningar"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.py:0
+msgid ""
+"Could not connect to Skatteverket API (%s):\n"
+"%s"
+msgstr ""
+"Kunde inte ansluta till Skatteverkets API (%s):\n"
+"%s"
+
+#. module: l10n_se_skatteverket_api
+#: model:ir.model.fields.selection,name:l10n_se_skatteverket_api.selection__res_company__skv_auth_method__e_id
+msgid "E-identification"
+msgstr "E-legitimation"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.py:0
+msgid ""
+"E-identification flow requires interactive browser. Please use certificate "
+"authentication or complete OAuth2 authorization first."
+msgstr ""
+"Flödet med e-legitimation kräver en interaktiv webbläsare. Använd "
+"certifikatautentisering eller slutför OAuth2-auktoriseringen först."
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.py:0
+msgid "Failed to get access token from Skatteverket: %s"
+msgstr "Kunde inte hämta åtkomsttoken från Skatteverket: %s"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Miljö &amp; autentisering"
+msgstr "Miljö &amp; autentisering"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Moms:"
+msgstr "Moms:"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.py:0
+msgid ""
+"No certificate configured. Upload a certificate in Skatteverket API "
+"settings."
+msgstr ""
+"Inget certifikat konfigurerat. Ladda upp ett certifikat i inställningarna "
+"för Skatteverket API."
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "OAuth2"
+msgstr "OAuth2"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_certificate_pin
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_certificate_pin
+msgid "PIN code for the certificate, if required."
+msgstr "PIN-kod för certifikatet, om det krävs."
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_api_base_url
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_api_base_url
+msgid "SKV API Base URL"
+msgstr "SKV API bas-URL"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_access_token
+msgid "SKV Access Token"
+msgstr "SKV åtkomsttoken"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_auth_method
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_auth_method
+msgid "SKV Auth Method"
+msgstr "SKV autentiseringsmetod"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_auth_url
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_auth_url
+msgid "SKV Auth URL"
+msgstr "SKV autentiserings-URL"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_authorization_code
+msgid "SKV Authorization Code"
+msgstr "SKV auktoriseringskod"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_oauth_client_id
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_oauth_client_id
+msgid "SKV OAuth Client ID"
+msgstr "SKV OAuth klient-ID"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_oauth_secret
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_oauth_secret
+msgid "SKV OAuth Client Secret"
+msgstr "SKV OAuth klienthemlighet"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_expires_in
+msgid "SKV Token Expires In (seconds)"
+msgstr "SKV token giltig i (sekunder)"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_recived_token_on
+msgid "SKV Token Received On"
+msgstr "SKV token mottagen"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_token_url
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_token_url
+msgid "SKV Token URL"
+msgstr "SKV token-URL"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Skatteverket API"
+msgstr "Skatteverket API"
+
+#. module: l10n_se_skatteverket_api
+#: model:ir.model,name:l10n_se_skatteverket_api.model_skatteverket_api
+msgid "Skatteverket API Shared Methods"
+msgstr "Delade metoder för Skatteverket API"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/skatteverket_api.py:0
+msgid ""
+"Skatteverket API returned error %s:\n"
+"%s"
+msgstr ""
+"Skatteverkets API returnerade fel %s:\n"
+"%s"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_auth_url
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_auth_url
+msgid "Skatteverket OAuth2 authorization endpoint."
+msgstr "Skatteverkets OAuth2-auktoriseringsslutpunkt."
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_token_url
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_token_url
+msgid "Skatteverket OAuth2 token endpoint."
+msgstr "Skatteverkets OAuth2-tokslutpunkt."
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_company__skv_test_mode
+#: model:ir.model.fields,field_description:l10n_se_skatteverket_api.field_res_config_settings__skv_test_mode
+msgid "Skatteverket Test Mode"
+msgstr "Skatteverkets testläge"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Test Mode"
+msgstr "Testläge"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "Token URL"
+msgstr "Token-URL"
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_certificate
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_certificate
+msgid ""
+"Upload the certificate file (.pem) for Skatteverket API authentication."
+msgstr ""
+"Ladda upp certifikatfilen (.pem) för autentisering mot Skatteverkets API."
+
+#. module: l10n_se_skatteverket_api
+#. odoo-python
+#: code:addons/l10n_se_skatteverket_api/models/res_company.p.py:0
+#: code:addons/l10n_se_skatteverket_api/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_company__skv_test_mode
+#: model:ir.model.fields,help:l10n_se_skatteverket_api.field_res_config_settings__skv_test_mode
+msgid "Use Skatteverket's test environment instead of production."
+msgstr "Använd Skatteverkets testmiljö i stället för produktion."
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "https://test.api.skatteverket.se"
+msgstr "https://test.api.skatteverket.se"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "https://test.peroauth2.skatteverket.se/oauth2/v1/org/authorize"
+msgstr "https://test.peroauth2.skatteverket.se/oauth2/v1/org/authorize"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "https://test.peroauth2.skatteverket.se/oauth2/v1/org/token"
+msgstr "https://test.peroauth2.skatteverket.se/oauth2/v1/org/token"
+
+#. module: l10n_se_skatteverket_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_skatteverket_api.view_account_config_settings
+msgid "skv_api_base_url + /moms/v2/deklaration"
+msgstr "skv_api_base_url + /moms/v2/deklaration"

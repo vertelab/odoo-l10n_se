@@ -31,16 +31,16 @@ class FinancialReportsInstance(models.Model):
     _name = "financial.reports.instance"
     _description = "financial reports instance"
 
-    name = fields.Char(string="name")
+    name = fields.Char(string=_("name"))
     
-    company_id = fields.Many2one('res.company', string='Company', default=lambda self: self.env.user.company_id.id)
+    company_id = fields.Many2one('res.company', string=_('Company'), default=lambda self: self.env.user.company_id.id)
     
     state = fields.Selection(
         selection=[
             ('draft', 'Draft'),
             ('done', 'Done'),
         ],
-        string='Status',
+        string=_('Status'),
         required=True,
         readonly=True,
         copy=False,
@@ -48,8 +48,8 @@ class FinancialReportsInstance(models.Model):
         default='draft',
     )
 
-    start_date = fields.Date(string="Start Date", required=True)
-    end_date = fields.Date(string="End Date", required=True)
+    start_date = fields.Date(string=_("Start Date"), required=True)
+    end_date = fields.Date(string=_("End Date"), required=True)
     target_moves = fields.Selection(
         selection=[
             ('draft', 'Draft'),
@@ -57,7 +57,7 @@ class FinancialReportsInstance(models.Model):
             ('cancel', 'Cancelled'),
             ('all', 'All'),
         ],
-        string='Target Moves',
+        string=_('Target Moves'),
         required=True,
         readonly=True,
         copy=False,
@@ -65,7 +65,7 @@ class FinancialReportsInstance(models.Model):
         default='posted',
     )
     
-    report_id = fields.Many2one("financial.reports", string="Report")
+    report_id = fields.Many2one("financial.reports", string=_("Report"))
     result_ids = fields.One2many('financial.reports.line.results', 'report_instance_id')
     
     def button_draft(self):

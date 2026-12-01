@@ -32,7 +32,7 @@ class FinancialReportsLine(models.Model):
     _name = "financial.reports.line"
     _description = "financial reports line"
     _order = "sequence, id"
-    name = fields.Char(string="name", required=True)
+    name = fields.Char(string=_("name"), required=True)
     description = fields.Char()
     parent_id = fields.Many2one(comodel_name='financial.reports')
     invert_value = fields.Boolean()
@@ -43,14 +43,14 @@ class FinancialReportsLine(models.Model):
             ('credit', 'Credit'),
             ('debit', 'Debit'),
         ],
-        string='Amount Type',
+        string=_('Amount Type'),
         default='balance', 
         required=True  
     )
     account_char_list = fields.Char(
-        string="Accounts", help="a comma separated list of accounts to find invoice lines for")
-    taxes_char_list = fields.Char(string='Taxes',help="a comma separated list of taxes to find invoice lines for")
+        string=_("Accounts"), help=_("a comma separated list of accounts to find invoice lines for"))
+    taxes_char_list = fields.Char(string=_('Taxes'),help=_("a comma separated list of taxes to find invoice lines for"))
     originator_tax_char_list = fields.Char(
-        string="Originator Taxes", help="a comma separated list of originator taxes to find invoice lines for")
-    domain_expression = fields.Char(string="Domain", help="set a regular odoo domain if you can't use the other lines")
+        string=_("Originator Taxes"), help=_("a comma separated list of originator taxes to find invoice lines for"))
+    domain_expression = fields.Char(string=_("Domain"), help=_("set a regular odoo domain if you can't use the other lines"))
         

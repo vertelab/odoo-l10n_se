@@ -4,18 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 17.0-20241127\n"
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-11-28 09:20+0000\n"
-"PO-Revision-Date: 2026-02-25 09:58+0100\n"
-"Last-Translator: Jakob Krabbe <jakob.krabbe@vertel.se>\n"
+"POT-Creation-Date: 2026-12-01 10:59+0000\n"
+"PO-Revision-Date: 2026-12-01 10:59+0000\n"
+"Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_se_sie
 #: model_terms:ir.ui.view,arch_db:l10n_se_sie.wizard_account_sie
@@ -23,15 +21,35 @@ msgid "&gt;"
 msgstr "&gt;"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model,name:l10n_se_sie.model_account_account
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__account_ids
 msgid "Account"
 msgstr "Konto"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
+#: model:ir.model.fields,help:l10n_se_sie.field_account_sie__balance_journal_id
 #: model:ir.model.fields,help:l10n_se_sie.field_account_sie__move_journal_id
 msgid "All imported account.moves will get this journal"
 msgstr "Alla importerade account.moves kommer att få denna journal"
+
+#. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
+#: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__balance_journal_id
+msgid "Balance Post Journal"
+msgstr "Verifikationsserie för ingående balans"
+
+#. module: l10n_se_sie
+#: model_terms:ir.ui.view,arch_db:l10n_se_sie.wizard_account_sie
+msgid "Balance Posts"
+msgstr "Ingående balans"
 
 #. module: l10n_se_sie
 #: model:ir.model.fields.selection,name:l10n_se_sie.selection__account_sie__accounts_type__asset_cash
@@ -50,6 +68,9 @@ msgid "Choose a journal"
 msgstr "Välj en journal"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__code
 msgid "Code"
 msgstr "Kod"
@@ -65,11 +86,7 @@ msgid "Company"
 msgstr "Bolag"
 
 #. module: l10n_se_sie
-#: model:ir.model.fields,help:l10n_se_sie.field_account_sie__company_id
-msgid "Company related to this journal"
-msgstr "Företag relaterat till denna journal"
-
-#. module: l10n_se_sie
+#: model_terms:ir.ui.view,arch_db:l10n_se_sie.account_journal_form
 #: model_terms:ir.ui.view,arch_db:l10n_se_sie.wizard_account_sie
 msgid "Configure Serie To Journal"
 msgstr "Konfigurera Serie Till Journal"
@@ -86,14 +103,15 @@ msgid "Create Accounts"
 msgstr "Skapa Konton"
 
 #. module: l10n_se_sie
-#: model:ir.actions.server,name:l10n_se_sie.set_account_type
-msgid "Create SKF specific accounts"
-msgstr "Skapa SKF-specifika konton"
+#: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__create_balance_posts
+msgid "Create Balance Posts"
+msgstr "Skapa ingående balans"
 
 #. module: l10n_se_sie
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__create_uid
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__create_uid
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__create_uid
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__create_uid
 msgid "Created by"
 msgstr "Skapad av"
 
@@ -101,6 +119,7 @@ msgstr "Skapad av"
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__create_date
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__create_date
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__create_date
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__create_date
 msgid "Created on"
 msgstr "Skapad den"
 
@@ -117,6 +136,9 @@ msgid "Current Assets"
 msgstr "Omsättningstillgångar"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__current_transaction_year
 msgid "Current Fiscal Year"
 msgstr "Innevarande räkenskapsår"
@@ -134,6 +156,9 @@ msgid "Current Year Earnings"
 msgstr "Resultat innevarande år"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__date_start
 msgid "Date interval"
 msgstr "Datumintervall"
@@ -148,6 +173,7 @@ msgstr "Avskrivning"
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__display_name
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__display_name
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__display_name
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__display_name
 msgid "Display Name"
 msgstr "Visningsnamn"
 
@@ -204,22 +230,34 @@ msgid "File to upload"
 msgstr "Fil att ladda upp"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__filename
 msgid "Filename"
 msgstr "Filnamn"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__date_field_to_use
 msgid "Filter On Period or Date"
 msgstr "Filtrera på period eller datum"
 
 #. module: l10n_se_sie
-#: model:ir.model,name:l10n_se_sie.model_account_fiscalyear
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
+#: model:ir.model,name:l10n_se_sie.model_account_fiscal_year
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__fiscalyear_ids
 msgid "Fiscal Year"
 msgstr "Räkenskapsår"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__fiscalyear_4e_ids
 msgid "Fiscal years for #IB/#UB/#RES"
 msgstr "Räkenskapsår för #IB/#UB/#RES"
@@ -254,6 +292,7 @@ msgstr "Här är den exporterade sie-filen:"
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__id
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__id
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__id
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__id
 msgid "ID"
 msgstr "ID"
 
@@ -281,15 +320,20 @@ msgstr "Inkomst"
 #. module: l10n_se_sie
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_bank_statement_line__is_incoming_balance_move
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_move__is_incoming_balance_move
-#: model:ir.model.fields,field_description:l10n_se_sie.field_account_payment__is_incoming_balance_move
 msgid "Is Incoming Balance Move"
 msgstr "Flyttar inkommande saldo"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/account.p.py:0
+#: code:addons/l10n_se_sie/models/account.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model,name:l10n_se_sie.model_account_journal
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__journal_ids
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__move_journal_id
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__journal_id
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__journal_id
 msgid "Journal"
 msgstr "Journal"
 
@@ -299,6 +343,9 @@ msgid "Journal Entry"
 msgstr "Verifikat"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/account.p.py:0
+#: code:addons/l10n_se_sie/models/account.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_res_company__kptyp
 msgid "Kptyp"
 msgstr "Kptyp"
@@ -307,6 +354,7 @@ msgstr "Kptyp"
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__write_uid
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__write_uid
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__write_uid
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__write_uid
 msgid "Last Updated by"
 msgstr "Senast uppdaterad av"
 
@@ -314,30 +362,46 @@ msgstr "Senast uppdaterad av"
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__write_date
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__write_date
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__write_date
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__write_date
 msgid "Last Updated on"
 msgstr "Senast Uppdaterad den"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,help:l10n_se_sie.field_account_sie__fiscalyear_ids
 msgid "Moves in this fiscal years"
 msgstr "Förflyttningar under detta räkenskapsår"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,help:l10n_se_sie.field_account_sie__partner_ids
 msgid "Moves tied to these partners"
 msgstr "Flytt kopplade till dessa partners"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,help:l10n_se_sie.field_account_sie__journal_ids
 msgid "Moves with this type of journals"
 msgstr "Flyttar med den här typen av journaler"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__name
 msgid "Name"
 msgstr "Namn"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__account_line_ids
 msgid "New Accounts"
 msgstr "Nya konton"
@@ -367,12 +431,18 @@ msgid "Other Income"
 msgstr "Övrig inkomst"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__accounts_parent_id
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__parent_id
 msgid "Parent"
 msgstr "Överordnad"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__partner_ids
 msgid "Partner"
 msgstr "Partner"
@@ -389,11 +459,17 @@ msgid "Period"
 msgstr "Period"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__period_ids
 msgid "Periods"
 msgstr "Perioder"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,help:l10n_se_sie.field_account_sie__current_transaction_year
 msgid "Posts are relative to this year"
 msgstr "Inläggen är relativa till i år"
@@ -431,9 +507,14 @@ msgid "SIE Import Wizard"
 msgstr "SIE Importguide"
 
 #. module: l10n_se_sie
+#: model:ir.model,name:l10n_se_sie.model_account_sie_serie_to_journal
+msgid "SIE Serie to Journal"
+msgstr "account.sie.serie.to.journal"
+
+#. module: l10n_se_sie
 #. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
 #: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
-#, python-format
 msgid "SIE-export"
 msgstr "SIE-export"
 
@@ -443,11 +524,28 @@ msgid "Send"
 msgstr "Skicka"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/account.p.py:0
+#: code:addons/l10n_se_sie/models/account.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__name
+#: model:ir.model.fields,field_description:l10n_se_sie.field_serie_to_journal__name
 msgid "Serie"
 msgstr "Serie"
 
 #. module: l10n_se_sie
+#: model:ir.model,name:l10n_se_sie.model_serie_to_journal
+msgid "Serie to Journal"
+msgstr "Serie till journal"
+
+#. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/account.p.py:0
+#: code:addons/l10n_se_sie/models/account.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
+#: model:ir.model.fields,field_description:l10n_se_sie.field_account_journal__serie_to_journal_ids
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__serie_to_journal_ids
 msgid "Series to Journal"
 msgstr "Serie till Journal"
@@ -458,9 +556,17 @@ msgid "Settings for IB/UB/RES posts"
 msgstr "Inställningar för IB/UB/RES-postar"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__show_account_lines
 msgid "Show Account Lines"
 msgstr "Visa kontorader"
+
+#. module: l10n_se_sie
+#: model_terms:ir.ui.view,arch_db:l10n_se_sie.account_journal_form
+msgid "Sie"
+msgstr "SIE"
 
 #. module: l10n_se_sie
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_serie_to_journal__sie_export
@@ -473,6 +579,9 @@ msgid "Sie File"
 msgstr "Sie Fil"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__sie_type
 msgid "Sie Type"
 msgstr "Sie Typ"
@@ -483,6 +592,9 @@ msgid "State"
 msgstr "Läge"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__date_stop
 msgid "Stop Date"
 msgstr "Stoppdatum"
@@ -503,25 +615,32 @@ msgid "Typ 4i Endast Verifikationsposter"
 msgstr "Typ 4i Endast Verifikationsposter"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie__accounts_type
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__account_type
 msgid "Type"
 msgstr "Typ"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/account.p.py:0
+#: code:addons/l10n_se_sie/models/account.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,help:l10n_se_sie.field_account_sie_serie_to_journal__journal_id
+#: model:ir.model.fields,help:l10n_se_sie.field_serie_to_journal__journal_id
 msgid "Used to set journal based on Serie of #VER"
 msgstr "Används för att ställa in journal baserat på serie #VER"
 
 #. module: l10n_se_sie
+#. odoo-python
+#: code:addons/l10n_se_sie/models/l10n_se_sie.p.py:0
+#: code:addons/l10n_se_sie/models/l10n_se_sie.py:0
 #: model:ir.model.fields,field_description:l10n_se_sie.field_account_sie_account__wizard_id
 msgid "Wizard"
 msgstr "Guide"
-
-#. module: l10n_se_sie
-#: model:ir.model,name:l10n_se_sie.model_account_sie_serie_to_journal
-msgid "account.sie.serie.to.journal"
-msgstr "account.sie.serie.to.journal"
 
 #. module: l10n_se_sie
 #: model:ir.model.fields.selection,name:l10n_se_sie.selection__account_sie__state__choose

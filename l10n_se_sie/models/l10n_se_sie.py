@@ -15,9 +15,9 @@ class account_sie_serie_to_journal(models.TransientModel):
     _name = 'account.sie.serie.to.journal'
     _description = 'SIE Serie to Journal'
 
-    name = fields.Char(string="Serie")
-    journal_id = fields.Many2one(comodel_name="account.journal", string="Journal",
-                                 help="Used to set journal based on Serie of #VER", )
+    name = fields.Char(string=_("Serie"))
+    journal_id = fields.Many2one(comodel_name="account.journal", string=_("Journal"),
+                                 help=_("Used to set journal based on Serie of #VER"), )
     sie_export = fields.Many2one(comodel_name="account.sie")
 
 
@@ -32,11 +32,11 @@ class account_sie_account(models.TransientModel):
         # data_account_type_fixed_assets
         return "asset_fixed"
 
-    wizard_id = fields.Many2one(comodel_name='account.sie', string='Wizard')
-    checked = fields.Boolean(string='')
-    reconcile = fields.Boolean(string='')
-    name = fields.Char(string='Name', required=True)
-    code = fields.Char(string='Code', size=64, required=True)
+    wizard_id = fields.Many2one(comodel_name='account.sie', string=_('Wizard'))
+    checked = fields.Boolean(string=_(''))
+    reconcile = fields.Boolean(string=_(''))
+    name = fields.Char(string=_('Name'), required=True)
+    code = fields.Char(string=_('Code'), size=64, required=True)
 
     account_type = fields.Selection(
         selection=[
@@ -59,12 +59,12 @@ class account_sie_account(models.TransientModel):
             ("expense_direct_cost", "Cost of Revenue"),
             ("off_balance", "Off-Balance Sheet"),
         ],
-        string="Type",
+        string=_("Type"),
         required=True,
         default="asset_fixed",
     )
 
-    parent_id = fields.Many2one(comodel_name='account.account', string='Parent', domain=[('type', '=', 'view')])
+    parent_id = fields.Many2one(comodel_name='account.account', string=_('Parent'), domain=[('type', '=', 'view')])
 
 class account_sie(models.TransientModel):
     _name = 'account.sie'
@@ -74,7 +74,7 @@ class account_sie(models.TransientModel):
     include_transactions = fields.Boolean('Include Transactions')
     include_ib = fields.Boolean("Include Incoming Balans")
     
-    sie_type = fields.Selection([('4i','Typ 4i Endast Verifikationsposter'),('4e','Typ 4 Transaktioner')],string='Sie Type', default='4i')
+    sie_type = fields.Selection([('4i','Typ 4i Endast Verifikationsposter'),('4e','Typ 4 Transaktioner')],string=_('Sie Type'), default='4i')
 
     # ~ include_ub = fields.Boolean("Include Outgoing Balans")
     # ~ include_res = fields.Boolean("Include Res Balans")
@@ -92,50 +92,50 @@ class account_sie(models.TransientModel):
     def _set_account_domain(self):
         return [('company_ids', 'in', [self.env.company.id])]
 
-    current_transaction_year = fields.Many2one(comodel_name="account.fiscal.year", string="Current Fiscal Year",
-                                               help="Posts are relative to this year",
+    current_transaction_year = fields.Many2one(comodel_name="account.fiscal.year", string=_("Current Fiscal Year"),
+                                               help=_("Posts are relative to this year"),
                                                domain=_set_period_fiscal_domain,
                                                default=_get_default_current_fiscalyear)
 
     fiscalyear_4e_ids = fields.Many2many(comodel_name="account.fiscal.year",
-                                         string="Fiscal years for #IB/#UB/#RES",
+                                         string=_("Fiscal years for #IB/#UB/#RES"),
                                          domain=_set_period_fiscal_domain)
     #### 
 
-    date_start = fields.Date(string="Date interval")
-    date_stop = fields.Date(string="Stop Date")
+    date_start = fields.Date(string=_("Date interval"))
+    date_stop = fields.Date(string=_("Stop Date"))
     period_ids = fields.Many2many(comodel_name="account.period",
-                                  string="Periods", domain=_set_period_fiscal_domain)
+                                  string=_("Periods"), domain=_set_period_fiscal_domain)
 
-    fiscalyear_ids = fields.Many2one(comodel_name="account.fiscal.year", string="Fiscal Year",
-                                     help="Moves in this fiscal years", domain=_set_period_fiscal_domain)
-    journal_ids = fields.Many2many(comodel_name="account.journal", string="Journal",
-                                   help="Moves with this type of journals")
-    partner_ids = fields.Many2many(comodel_name="res.partner", string="Partner", help="Moves tied to these partners",
+    fiscalyear_ids = fields.Many2one(comodel_name="account.fiscal.year", string=_("Fiscal Year"),
+                                     help=_("Moves in this fiscal years"), domain=_set_period_fiscal_domain)
+    journal_ids = fields.Many2many(comodel_name="account.journal", string=_("Journal"),
+                                   help=_("Moves with this type of journals"))
+    partner_ids = fields.Many2many(comodel_name="res.partner", string=_("Partner"), help=_("Moves tied to these partners"),
                                    domain=_set_period_fiscal_domain)
-    account_ids = fields.Many2many(comodel_name="account.account", string="Account", domain=_set_account_domain)
+    account_ids = fields.Many2many(comodel_name="account.account", string=_("Account"), domain=_set_account_domain)
 
 
 
     account_line_ids = fields.One2many(comodel_name='account.sie.account', inverse_name='wizard_id',
-                                       string='New Accounts')
+                                       string=_('New Accounts'))
     state = fields.Selection([('choose', 'choose'), ('get', 'get'), ], default="choose")
     date_field_to_use = fields.Selection(selection=[('go_by_period', 'Go by Period'), ('go_by_date', 'Go by Date'), ],
-                                         string="Filter On Period or Date", default="go_by_period")
+                                         string=_("Filter On Period or Date"), default="go_by_period")
     data = fields.Binary('File')
-    filename = fields.Char(string='Filename')
-    show_account_lines = fields.Boolean(string='Show Account Lines')
-    move_journal_id = fields.Many2one(comodel_name="account.journal", string="Journal",
-                                      help="All imported account.moves will get this journal",
+    filename = fields.Char(string=_('Filename'))
+    show_account_lines = fields.Boolean(string=_('Show Account Lines'))
+    move_journal_id = fields.Many2one(comodel_name="account.journal", string=_("Journal"),
+                                      help=_("All imported account.moves will get this journal"),
                                       domain=_set_period_fiscal_domain)
                                       
     create_balance_posts = fields.Boolean()
-    balance_journal_id = fields.Many2one(comodel_name="account.journal", string="Balance Post Journal",
-                                      help="All imported account.moves will get this journal",
+    balance_journal_id = fields.Many2one(comodel_name="account.journal", string=_("Balance Post Journal"),
+                                      help=_("All imported account.moves will get this journal"),
                                       domain=_set_period_fiscal_domain)
                                       
     company_id = fields.Many2one('res.company', default=lambda self: self.env.user.company_id.id)
-    serie_to_journal_ids = fields.One2many('account.sie.serie.to.journal', 'sie_export', string='Series to Journal',compute='_compute_serie_to_journal_ids', store=True, readonly=False)
+    serie_to_journal_ids = fields.One2many('account.sie.serie.to.journal', 'sie_export', string=_('Series to Journal'),compute='_compute_serie_to_journal_ids', store=True, readonly=False)
     
     @api.model_create_multi
     def create(self, vals_list):
@@ -182,12 +182,12 @@ class account_sie(models.TransientModel):
             ("expense_direct_cost", "Cost of Revenue"),
             ("off_balance", "Off-Balance Sheet"),
         ],
-        string="Type",
+        string=_("Type"),
         required=True,
         default="asset_fixed",
     )
 
-    accounts_parent_id = fields.Many2one(comodel_name='account.account', string='Parent',
+    accounts_parent_id = fields.Many2one(comodel_name='account.account', string=_('Parent'),
                                          domain=[('type', '=', 'view')])
 
     def _get_rar_code(self, fiscalyear):

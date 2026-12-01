@@ -37,11 +37,11 @@ class account_period(models.Model):
         
 #class account_chart_template(models.Model):
 #    _inherit = 'account.chart.template'
-#    kptyp = fields.Char(string="Kptyp")
+#    kptyp = fields.Char(string=_("Kptyp"))
     
 class res_company(models.Model):
     _inherit = 'res.company'
-    kptyp = fields.Char(string="Kptyp")
+    kptyp = fields.Char(string=_("Kptyp"))
        
 class account_account(models.Model):
     _inherit = 'account.account'
@@ -103,7 +103,7 @@ class account_fiscal_year(models.Model):
 
 class account_journal(models.Model):
     _inherit = 'account.journal'
-    serie_to_journal_ids = fields.One2many('serie.to.journal', 'journal_id', string='Series to Journal')
+    serie_to_journal_ids = fields.One2many('serie.to.journal', 'journal_id', string=_('Series to Journal'))
 
     # FIX FORM ON CLICK
     def send_form(self):
@@ -121,9 +121,9 @@ class serie_to_journal(models.Model):
     _name = 'serie.to.journal'
     _description = 'Serie to Journal'
 
-    name = fields.Char(string="Serie")
-    journal_id = fields.Many2one(comodel_name="account.journal", string="Journal",
-                                 help="Used to set journal based on Serie of #VER", )
+    name = fields.Char(string=_("Serie"))
+    journal_id = fields.Many2one(comodel_name="account.journal", string=_("Journal"),
+                                 help=_("Used to set journal based on Serie of #VER"), )
 
 
 

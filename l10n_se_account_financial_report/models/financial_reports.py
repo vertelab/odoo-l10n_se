@@ -32,7 +32,7 @@ class FinancialReports(models.Model):
     _name = "financial.reports"
     _description = "financial reports"
 
-    name = fields.Char(string="name")
+    name = fields.Char(string=_("name"))
 
     lines = fields.One2many("financial.reports.line", "parent_id")
 
@@ -40,7 +40,7 @@ class FinancialReports(models.Model):
         ('all', 'All'), ('draft', 'Draft'), ('posted', 'Posted'), ('cancelled', 'Cancelled')
     ])
     date_picker = fields.Many2one(
-        'ir.model.fields', string="Date Picker",
+        'ir.model.fields', string=_("Date Picker"),
         domain=[('ttype', '=', 'date'), ('model_id', '=', 'account.move.line')]
     )
 

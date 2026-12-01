@@ -35,20 +35,20 @@ class MergeChartWizard(models.Model):
             # record.missing_account_line_ids = False
             record.current_chart = record.company_id.chart_template_id
 
-    company_id = fields.Many2one('res.company', string='Current Company', default=lambda self: self.env.company)
+    company_id = fields.Many2one('res.company', string=_('Current Company'), default=lambda self: self.env.company)
     name = fields.Char(compute=_merge_name)
-    current_chart = fields.Many2one('account.chart.template', string='Current Chart of Account', readonly=True,
+    current_chart = fields.Many2one('account.chart.template', string=_('Current Chart of Account'), readonly=True,
                                     compute=get_current_chart_of_account)
-    supplement_chart = fields.Many2one('account.chart.template', string='Supplement Chart of Account')
-    missing_account_line_ids = fields.One2many('merge.account.account', 'wizard_id', string='New Accounts',
+    supplement_chart = fields.Many2one('account.chart.template', string=_('Supplement Chart of Account'))
+    missing_account_line_ids = fields.One2many('merge.account.account', 'wizard_id', string=_('New Accounts'),
                                                domain=[('sort_type', '=', 'new_account')])
 
     diff_account_line_ids_name = fields.One2many(comodel_name='merge.account.account', inverse_name='wizard_id',
-                                                 string='Accounts with different names',
+                                                 string=_('Accounts with different names'),
                                                  domain=[('sort_type', '=', 'account_name_diff')])
     diff_account_line_ids_account_types = fields.One2many(comodel_name='merge.account.account',
                                                           inverse_name='wizard_id',
-                                                          string='Accounts with different accounts',
+                                                          string=_('Accounts with different accounts'),
                                                           domain=[('sort_type', '=', 'account_type_diff')])
 
     def _supplement_accounts(self):
@@ -163,14 +163,14 @@ class MissingAccountLines(models.Model):
             ("account_type_diff", "Account Different Types"),
         ],
         default="new_account",
-        string="Sort Type",
+        string=_("Sort Type"),
         required=True
     )
-    wizard_id = fields.Many2one('merge.chart.wizard', string='Wizard')
-    created = fields.Boolean(string='')
-    reconcile = fields.Boolean(string='')
-    name = fields.Char(string='Name', required=False)
-    code = fields.Char(string='Code', size=64, required=True)
+    wizard_id = fields.Many2one('merge.chart.wizard', string=_('Wizard'))
+    created = fields.Boolean(string=_(''))
+    reconcile = fields.Boolean(string=_(''))
+    name = fields.Char(string=_('Name'), required=False)
+    code = fields.Char(string=_('Code'), size=64, required=True)
     account_type = fields.Selection(
         selection=[
             ("asset_receivable", "Receivable"),
@@ -192,14 +192,14 @@ class MissingAccountLines(models.Model):
             ("expense_direct_cost", "Cost of Revenue"),
             ("off_balance", "Off-Balance Sheet"),
         ],
-        string="Type",
+        string=_("Type"),
         required=False, readonly=False,
-        help="Account Type is used for information purpose, to generate country-specific legal reports, and set the "
-             "rules to close a fiscal year and generate opening entries."
+        help=_("Account Type is used for information purpose, to generate country-specific legal reports, and set the "
+             "rules to close a fiscal year and generate opening entries.")
     )
 
-    current_reconcile = fields.Boolean(string="Current Reconcile")
-    current_name = fields.Char(string='Current Name', required=False)
+    current_reconcile = fields.Boolean(string=_("Current Reconcile"))
+    current_name = fields.Char(string=_('Current Name'), required=False)
     current_account_type = fields.Selection(
         selection=[
             ("asset_receivable", "Receivable"),
@@ -221,10 +221,10 @@ class MissingAccountLines(models.Model):
             ("expense_direct_cost", "Cost of Revenue"),
             ("off_balance", "Off-Balance Sheet"),
         ],
-        string="Current Type",
+        string=_("Current Type"),
         required=False, readonly=False,
-        help="Account Type is used for information purpose, to generate country-specific legal reports, and set the "
-             "rules to close a fiscal year and generate opening entries."
+        help=_("Account Type is used for information purpose, to generate country-specific legal reports, and set the "
+             "rules to close a fiscal year and generate opening entries.")
     )
 
 

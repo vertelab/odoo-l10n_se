@@ -4,18 +4,52 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20250925\n"
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-26 09:53+0000\n"
-"PO-Revision-Date: 2025-09-26 14:30+0200\n"
+"POT-Creation-Date: 2026-12-01 11:00+0000\n"
+"PO-Revision-Date: 2026-12-01 11:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_agi
+msgid "AGI (Individual Reporting)"
+msgstr "AGI (arbetsgivardeklaration)"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_invoice_ai_3way_match
+msgid "AI 3-Way Match"
+msgstr "AI-trevägmatchning"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_invoice_ai
+msgid "AI Invoice Processing"
+msgstr "AI-fakturahantering"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_invoice_ai_3way_match
+msgid ""
+"AI-powered PO/receipt/invoice matching. Requires AI Invoice Processing. "
+"Installs account_invoice_ai_3way_match."
+msgstr ""
+"AI-driven matchning av inköpsorder, mottagen vara och faktura. Kräver AI-"
+"fakturahantering. Installerar account_invoice_ai_3way_match."
 
 #. module: l10n_se_extended
 #: model:ir.model,name:l10n_se_extended.model_account_chart_template
@@ -33,26 +67,154 @@ msgid "Account Different Types"
 msgstr "Konto Olika typer"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,help:l10n_se_extended.field_merge_account_account__account_type
 #: model:ir.model.fields,help:l10n_se_extended.field_merge_account_account__current_account_type
 msgid ""
 "Account Type is used for information purpose, to generate country-specific "
-"legal reports, and set the rules to close a fiscal year and generate "
-"opening entries."
+"legal reports, and set the rules to close a fiscal year and generate opening"
+" entries."
 msgstr ""
 "Kontotyp används för informationsändamål, för att generera landsspecifika "
 "juridiska rapporter och för att fastställa regler för att avsluta ett "
 "räkenskapsår och generera ingående poster."
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__diff_account_line_ids_account_types
 msgid "Accounts with different accounts"
 msgstr "Konton med olika konton"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__diff_account_line_ids_name
 msgid "Accounts with different names"
 msgstr "Konton med olika namn"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_asset_management_grant
+msgid "Asset Grants"
+msgstr "Tillgångsbidrag"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_asset_lot_stock
+msgid "Asset Lot/Serial Tracking"
+msgstr "Spårning av tillgångar per parti/serienummer"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_asset_change
+msgid "Asset Management"
+msgstr "Anläggningshantering"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_enablebanking
+msgid "Auto Bank Sync (PSD2)"
+msgstr "Automatisk banksynk (PSD2)"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_auto_reverse_vrtl
+msgid "Auto-Reverse Entries"
+msgstr "Automatisk återföring av verifikat"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_payment_order_autogiro
+msgid "Autogiro (Direct Debit)"
+msgstr "Autogiro"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_due_reminder
+msgid ""
+"Automated payment reminders for overdue invoices. Installs "
+"account_due_reminder."
+msgstr ""
+"Automatiska betalningspåminnelser för förfallna fakturor. Installerar "
+"account_due_reminder."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_ocr_reconcile
+msgid ""
+"Automatic OCR-based reconciliation for Swedish payment references. Installs "
+"l10n_se_ocr_reconcile."
+msgstr ""
+"Automatisk OCR-baserad avstämning av svenska betalningsreferenser. "
+"Installerar l10n_se_ocr_reconcile."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_enablebanking
+msgid ""
+"Automatic bank sync via Enable Banking API. Installs account_enablebanking."
+msgstr ""
+"Automatisk banksynk via Enable Banking API. Installerar "
+"account_enablebanking."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_inter_company_rules_ce
+msgid ""
+"Automatic inter-company transactions. Installs "
+"account_inter_company_rules_ce."
+msgstr ""
+"Automatiska transaktioner mellan bolag. Installerar "
+"account_inter_company_rules_ce."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_deferred_revenue_expenses
+msgid ""
+"Automatic revenue/expense accruals. Installs "
+"account_deferred_revenue_expenses."
+msgstr ""
+"Automatisk periodisering av intäkter och kostnader. Installerar "
+"account_deferred_revenue_expenses."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_auto_reverse_vrtl
+msgid ""
+"Automatically reverse journal entries next period. Installs "
+"account_auto_reverse_vrtl."
+msgstr ""
+"Återför verifikat automatiskt nästa period. Installerar "
+"account_auto_reverse_vrtl."
 
 #. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__asset_cash
@@ -61,6 +223,76 @@ msgid "Bank and Cash"
 msgstr "Bank och kassa"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_budget_analytic_account
+msgid "Budget per Analytic Account"
+msgstr "Budget per analytiskt konto"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_budget_analytic_account
+msgid ""
+"Budgets per project/department. Installs account_budget_analytic_account."
+msgstr ""
+"Budgetar per projekt/avdelning. Installerar account_budget_analytic_account."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_bulk_invoices
+msgid "Bulk Invoice Operations"
+msgstr "Masshantering av fakturor"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_bulk_invoices
+msgid ""
+"Bulk operations (print, send, validate). Installs account_bulk_invoices."
+msgstr ""
+"Massåtgärder (skriv ut, skicka, validera). Installerar "
+"account_bulk_invoices."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_mis_builder_cash_flow
+msgid "Cash Flow Statement"
+msgstr "Kassaflödesanalys"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_mis_builder_cash_flow
+msgid ""
+"Cash flow statement for MIS Builder. Installs OCA mis_builder_cash_flow."
+msgstr ""
+"Kassaflödesanalys för MIS Builder. Installerar OCA mis_builder_cash_flow."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_bokslut
+msgid ""
+"Closing checklist, tax calculation, adjustments, annual report. Installs "
+"l10n_se_bokslut."
+msgstr ""
+"Bokslutschecklista, skatteberäkning, justeringar, årsredovisning. "
+"Installerar l10n_se_bokslut."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__code
 msgid "Code"
 msgstr "Kod"
@@ -75,6 +307,20 @@ msgstr "Inställningar"
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__current_account_type__expense_direct_cost
 msgid "Cost of Revenue"
 msgstr "Kostnad för intäkter"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_payment_order
+msgid ""
+"Create payment orders for SEPA, Bankgiro and Plusgiro. Installs OCA "
+"account_payment_order + l10n_se_account_payment_order + "
+"l10n_se_credit_transfer."
+msgstr ""
+"Skapa betalorder för SEPA, Bankgiro och Plusgiro. Installerar OCA "
+"account_payment_order + l10n_se_account_payment_order + "
+"l10n_se_credit_transfer."
 
 #. module: l10n_se_extended
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__created
@@ -106,11 +352,17 @@ msgid "Current Assets"
 msgstr "Omsättningstillgångar"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__current_chart
 msgid "Current Chart of Account"
 msgstr "Aktuell kontoplan"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__company_id
 msgid "Current Company"
 msgstr "Nuvarande bolag"
@@ -122,16 +374,25 @@ msgid "Current Liabilities"
 msgstr "Kortfristiga skulder"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__current_name
 msgid "Current Name"
 msgstr "Nuvarande namn"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__current_reconcile
 msgid "Current Reconcile"
 msgstr "Aktuell avstämning"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__current_account_type
 msgid "Current Type"
 msgstr "Nuvarande typ"
@@ -143,10 +404,38 @@ msgid "Current Year Earnings"
 msgstr "Intäkter för innevarande år"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_fortnox
+msgid "Data migration and sync with Fortnox. Installs account_fortnox."
+msgstr "Datamigrering och synk mot Fortnox. Installerar account_fortnox."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_deferred_revenue_expenses
+msgid "Deferred Revenue & Expenses"
+msgstr "Förutbetalda intäkter och kostnader"
+
+#. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__expense_depreciation
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__current_account_type__expense_depreciation
 msgid "Depreciation"
 msgstr "Avskrivningar"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_invoice_ai
+msgid ""
+"Digitize your PDF or scanned documents using AI. Installs the "
+"account_invoice_ai module."
+msgstr ""
+"Digitalisera PDF- eller skannade dokument med AI. Installerar modulen "
+"account_invoice_ai."
 
 #. module: l10n_se_extended
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__display_name
@@ -155,10 +444,46 @@ msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_attachment_directory
+msgid "Document Directory"
+msgstr "Dokumentkatalog"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_mis_budget_forecast
+msgid "Dynamic Forecast"
+msgstr "Dynamisk prognos"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_mis_budget_forecast
+msgid ""
+"Dynamic forecast replacing budget with actuals. Installs "
+"account_mis_budget_forecast."
+msgstr ""
+"Dynamisk prognos som ersätter budget med utfall. Installerar "
+"account_mis_budget_forecast."
+
+#. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__equity
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__current_account_type__equity
 msgid "Equity"
 msgstr "Eget kapital"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_import_excel
+msgid "Excel Invoice Import"
+msgstr "Excel-import av fakturor"
 
 #. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__expense
@@ -167,16 +492,97 @@ msgid "Expenses"
 msgstr "Kostnader"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_asset_change
+msgid ""
+"Extended asset management with change tracking. Installs "
+"account_asset_change."
+msgstr ""
+"Utökad anläggningshantering med ändringsspårning. Installerar "
+"account_asset_change."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_financial_report
+msgid "Financial Reports"
+msgstr "Finansiella rapporter"
+
+#. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__asset_fixed
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__current_account_type__asset_fixed
 msgid "Fixed Assets"
 msgstr "Anläggningstillgångar"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_fortnox
+msgid "Fortnox Integration"
+msgstr "Fortnox-integration"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_sie
+msgid "Full SIE4 import/export with dimensions. Installs l10n_se_sie."
+msgstr ""
+"Fullständig SIE4-import/export med dimensioner. Installerar l10n_se_sie."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_financial_report
+msgid ""
+"General Ledger, Trial Balance, Aged Partner Balance, Journal Ledger, Open "
+"Items. Installs OCA account_financial_report."
+msgstr ""
+"Huvudbok, råbalans, åldersanalys av kundfordringar, journalbok, öppna "
+"poster. Installerar OCA account_financial_report."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_mass_invoice_generation
+msgid "Generate invoices in bulk. Installs account_mass_invoice_generation."
+msgstr ""
+"Generera fakturor i bulk. Installerar account_mass_invoice_generation."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_asset_management_grant
+msgid ""
+"Grants and subsidies for assets. Installs account_asset_management_grant."
+msgstr ""
+"Bidrag och subventioner för tillgångar. Installerar "
+"account_asset_management_grant."
+
+#. module: l10n_se_extended
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__id
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__id
 msgid "ID"
 msgstr "ID"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_account_bank_statement_import
+msgid ""
+"Import bank statements in Swedish formats (Bankgiro, BGMax). Installs "
+"l10n_se_account_bank_statement_import."
+msgstr ""
+"Importera kontoutdrag i svenska format (Bankgiro, BGMax). Installerar "
+"l10n_se_account_bank_statement_import."
 
 #. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__income
@@ -186,6 +592,40 @@ msgstr "Inkomster"
 
 #. module: l10n_se_extended
 #. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_mynt
+msgid "Integration with Mynt corporate cards. Installs l10n_se_mynt."
+msgstr "Integration med Mynt företagskort. Installerar l10n_se_mynt."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_inter_company_rules_ce
+msgid "Inter-Company Rules"
+msgstr "Regler mellan bolag"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_intrastat_product
+msgid "Intrastat (SCB)"
+msgstr "Intrastat (SCB)"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_intrastat_product
+msgid "Intrastat reporting to SCB. Installs l10n_se_intrastat_product."
+msgstr ""
+"Intrastatrapportering till SCB. Installerar l10n_se_intrastat_product."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/account_tax.p.py:0
 #: code:addons/l10n_se_extended/models/account_tax.py:0
 msgid ""
 "Invoice and credit note distribution should have the same number of lines."
@@ -193,6 +633,7 @@ msgstr "Faktura- och kreditfakturadistributionen ska ha samma antal rader."
 
 #. module: l10n_se_extended
 #. odoo-python
+#: code:addons/l10n_se_extended/models/account_tax.p.py:0
 #: code:addons/l10n_se_extended/models/account_tax.py:0
 msgid ""
 "Invoice and credit note distribution should match (same percentages, in the "
@@ -203,13 +644,57 @@ msgstr ""
 
 #. module: l10n_se_extended
 #. odoo-python
+#: code:addons/l10n_se_extended/models/account_tax.p.py:0
 #: code:addons/l10n_se_extended/models/account_tax.py:0
 msgid ""
-"Invoice and credit note repartition should have at least one tax "
-"repartition line."
+"Invoice and credit note repartition should have at least one tax repartition"
+" line."
 msgstr ""
-"Fördelning av fakturor och kreditnotor bör ha minst en rad för fördelning "
-"av skatt."
+"Fördelning av fakturor och kreditnotor bör ha minst en rad för fördelning av"
+" skatt."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_move_directory
+msgid "Journal Entry Directory"
+msgstr "Katalog för verifikationsbilagor"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__k2
+msgid "K2 (Aktiebolag)"
+msgstr "K2 (aktiebolag)"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__k2_forening
+msgid "K2 (Ekonomisk förening)"
+msgstr "K2 (ekonomisk förening)"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__k2_filial
+msgid "K2 (Filial)"
+msgstr "K2 (filial)"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__k2_handelsbolag
+msgid "K2 (Handelsbolag)"
+msgstr "K2 (handelsbolag)"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__k3
+msgid "K3 (Aktiebolag)"
+msgstr "K3 (aktiebolag)"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__k3_koncern
+msgid "K3 (Koncern)"
+msgstr "K3 (koncern)"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__kommun
+msgid "Kommun"
+msgstr "Kommun"
 
 #. module: l10n_se_extended
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__write_uid
@@ -224,6 +709,106 @@ msgid "Last Updated on"
 msgstr "Senast uppdaterad den"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_sie_minimal
+msgid ""
+"Lightweight SIE import for accounts and balances. Installs "
+"l10n_se_sie_minimal."
+msgstr ""
+"Lättviktig SIE-import för konton och saldon. Installerar "
+"l10n_se_sie_minimal."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_loan_template
+msgid "Loan Management"
+msgstr "Lånhantering"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_loan_template
+msgid "Loan templates and accounting. Installs account_loan_template."
+msgstr "Lånemallar och redovisning. Installerar account_loan_template."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_closed
+msgid ""
+"Lock periods to prevent changes after closing. Installs account_closed."
+msgstr ""
+"Lås perioder för att förhindra ändringar efter bokslut. Installerar "
+"account_closed."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_mis_budget
+msgid "MIS Budget Management"
+msgstr "MIS-budgethantering"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis
+msgid "MIS Builder"
+msgstr "MIS Builder"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_mis_budget
+msgid "MIS-based budgets with budget vs actual. Installs account_mis_budget."
+msgstr ""
+"MIS-baserade budgetar med budget mot utfall. Installerar account_mis_budget."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_3way_match_ce
+msgid "Manual 3-Way Match"
+msgstr "Manuell trevägsmatchning"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_3way_match_ce
+msgid ""
+"Manual purchase order / receipt / invoice matching. Installs "
+"account_3way_match_ce."
+msgstr ""
+"Manuell matchning av inköpsorder, mottagen vara och faktura. Installerar "
+"account_3way_match_ce."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_mass_invoice_generation
+msgid "Mass Invoice Generation"
+msgstr "Massgenerering av fakturor"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_import_excel
+msgid "Mass import invoices from Excel. Installs account_import_excel."
+msgstr "Massimport av fakturor från Excel. Installerar account_import_excel."
+
+#. module: l10n_se_extended
 #: model:ir.model,name:l10n_se_extended.model_merge_account_account
 msgid "Merge Account Line"
 msgstr "Sammanfoga kontorad"
@@ -234,6 +819,60 @@ msgid "Merge Chart Wizard"
 msgstr "Guiden Sammanfoga diagram"
 
 #. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_k2
+msgid "Module L10N Se Mis K2"
+msgstr "Modul L10N Se Mis K2"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_k2_filial
+msgid "Module L10N Se Mis K2 Filial"
+msgstr "Modul L10N Se Mis K2 Filial"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_k2_forening
+msgid "Module L10N Se Mis K2 Forening"
+msgstr "Modul L10N Se Mis K2 Förening"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_k2_handelsbolag
+msgid "Module L10N Se Mis K2 Handelsbolag"
+msgstr "Modul L10N Se Mis K2 Handelsbolag"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_k3
+msgid "Module L10N Se Mis K3"
+msgstr "Modul L10N Se Mis K3"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_k3_koncern
+msgid "Module L10N Se Mis K3 Koncern"
+msgstr "Modul L10N Se Mis K3 Koncern"
+
+#. module: l10n_se_extended
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mis_kommun
+msgid "Module L10N Se Mis Kommun"
+msgstr "Modul L10N Se Mis Kommun"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_agi
+msgid "Monthly AGI to Skatteverket via API. Installs l10n_se_agi."
+msgstr "Månatlig AGI till Skatteverket via API. Installerar l10n_se_agi."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_mynt
+msgid "Mynt Corporate Cards"
+msgstr "Mynt företagskort"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__name
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__name
 msgid "Name"
@@ -245,6 +884,9 @@ msgid "New Account"
 msgstr "Nytt konto"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__missing_account_line_ids
 msgid "New Accounts"
 msgstr "Nya konton"
@@ -262,10 +904,44 @@ msgid "Non-current Liabilities"
 msgstr "Långfristiga skulder"
 
 #. module: l10n_se_extended
+#: model:ir.model.fields.selection,name:l10n_se_extended.selection__res_config_settings__mis_report_package__none
+msgid "None"
+msgstr "Ingen"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_ocr_reconcile
+msgid "OCR Reconciliation"
+msgstr "OCR-avstämning"
+
+#. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__off_balance
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__current_account_type__off_balance
 msgid "Off-Balance Sheet"
 msgstr "Utanför balansräkningen"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_attachment_directory
+msgid ""
+"Organize documents in structured directories. Installs "
+"account_attachment_directory."
+msgstr ""
+"Organisera dokument i strukturerade kataloger. Installerar "
+"account_attachment_directory."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_move_directory
+msgid "Organize journal entry attachments. Installs account_move_directory."
+msgstr ""
+"Organisera bilagor till verifikat. Installerar account_move_directory."
 
 #. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__income_other
@@ -278,6 +954,51 @@ msgstr "Övriga intäkter"
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__current_account_type__liability_payable
 msgid "Payable"
 msgstr "Betalbara"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_payment_order
+msgid "Payment Orders (Bankgiro/Plusgiro/SEPA)"
+msgstr "Betalorder (Bankgiro/Plusgiro/SEPA)"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_due_reminder
+msgid "Payment Reminders"
+msgstr "Betalningspåminnelser"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_report_payment_order
+msgid ""
+"Payment orders for tax payments. Installs l10n_se_tax_report_payment_order."
+msgstr ""
+"Betalorder för skatteinbetalningar. Installerar "
+"l10n_se_tax_report_payment_order."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_closed
+msgid "Period Lock"
+msgstr "Periodlås"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_mis
+msgid ""
+"Pre-built MIS report templates for Swedish accounting. Installs l10n_se_mis."
+msgstr ""
+"Färdiga MIS-rapportmallar för svensk redovisning. Installerar l10n_se_mis."
 
 #. module: l10n_se_extended
 #: model:ir.model.fields.selection,name:l10n_se_extended.selection__merge_account_account__account_type__asset_prepayments
@@ -297,14 +1018,131 @@ msgid "Reconcile"
 msgstr "Avstämning"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__mis_report_package
+msgid "Report Package"
+msgstr "Rapportpaket"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_payment_order_sepa_seb
+msgid "SEB SEPA Fix"
+msgstr "SEB SEPA-fix"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_payment_order_sepa_seb
+msgid ""
+"SEB-specific SEPA payment format. Installs account_payment_order_sepa_seb."
+msgstr ""
+"SEB-specifikt SEPA-betalformat. Installerar account_payment_order_sepa_seb."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_sie_minimal
+msgid "SIE Import (Minimal)"
+msgstr "SIE-import (minimal)"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_sie
+msgid "SIE Import/Export (Full)"
+msgstr "SIE-import/export (full)"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__mis_report_package
+msgid ""
+"Select which MIS report package to install — balansräkning, resultaträkning,"
+" kassaflödesanalys. Requires MIS Builder."
+msgstr ""
+"Välj vilket MIS-rapportpaket som ska installeras — balansräkning, "
+"resultaträkning, kassaflödesanalys. Kräver MIS Builder."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__sort_type
 msgid "Sort Type"
 msgstr "Sortera typ"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_chart_wizard__supplement_chart
 msgid "Supplement Chart of Account"
 msgstr "Tilläggskontoplan"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_payment_order_autogiro
+msgid ""
+"Swedish Autogiro direct debit. Installs account_payment_order_autogiro."
+msgstr "Svenskt autogiro. Installerar account_payment_order_autogiro."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_account_bank_statement_import
+msgid "Swedish Bank Statement Import"
+msgstr "Import av svenska kontoutdrag"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_account_fiscal_year_vrtl
+msgid "Swedish Periods"
+msgstr "Svenska perioder"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_account_financial_report
+msgid "Swedish Report Templates"
+msgstr "Svenska rapportmallar"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_fiscal_year_vrtl
+msgid ""
+"Swedish fiscal periods with closing controls. Installs "
+"account_fiscal_year_vrtl."
+msgstr ""
+"Svenska räkenskapsperioder med bokslutskontroller. Installerar "
+"account_fiscal_year_vrtl."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_account_financial_report
+msgid ""
+"Swedish-styled Balance Sheet and Income Statement. Installs "
+"l10n_se_account_financial_report."
+msgstr ""
+"Balans- och resultaträkning i svensk utformning. Installerar "
+"l10n_se_account_financial_report."
 
 #. module: l10n_se_extended
 #: model:ir.model,name:l10n_se_extended.model_account_tax
@@ -312,11 +1150,82 @@ msgid "Tax"
 msgstr "Skatt"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_account
+msgid "Tax Account Reconciliation"
+msgstr "Avstämning av skattekonto"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_report_payment_order
+msgid "Tax Payment Orders"
+msgstr "Betalorder för skatt"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_report
+msgid "Tax Reports & SKV API"
+msgstr "Skatte rapporter & SKV API"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_account_asset_lot_stock
+msgid "Track assets by lot/serial number. Installs account_asset_lot_stock."
+msgstr ""
+"Spåra tillgångar per parti/serienummer. Installerar account_asset_lot_stock."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_account
+msgid ""
+"Two-column tax account reconciliation vs Skatteverket API. Installs "
+"l10n_se_tax_account."
+msgstr ""
+"Tvåkolumnsavstämning av skattekonto mot Skatteverkets API. Installerar "
+"l10n_se_tax_account."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__account_type
 msgid "Type"
 msgstr "Typ"
 
 #. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_report
+msgid ""
+"VAT, AGD, periodic summary via Skatteverket API. Installs "
+"l10n_se_tax_report."
+msgstr ""
+"Moms, AGD och periodisk sammanställning via Skatteverkets API. Installerar "
+"l10n_se_tax_report."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.p.py:0
+#: code:addons/l10n_se_extended/wizard/merge_chart_wizard.py:0
 #: model:ir.model.fields,field_description:l10n_se_extended.field_merge_account_account__wizard_id
 msgid "Wizard"
 msgstr "Guide"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_extended/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_bokslut
+msgid "Year-End Closing"
+msgstr "Bokslut"
