@@ -14,21 +14,21 @@ class MISReportExportImport(models.TransientModel):
     _name = 'mis.report.export.import'
     _description = 'MIS Report Export/Import Wizard'
 
-    instance_ids = fields.Many2many('mis.report.instance', string='MIS Report Instances')
-    data_file = fields.Binary(string='Import File')
-    filename = fields.Char(string='Filename')
+    instance_ids = fields.Many2many('mis.report.instance', string=_('MIS Report Instances'))
+    data_file = fields.Binary(string=_('Import File'))
+    filename = fields.Char(string=_('Filename'))
     export_mode = fields.Selection([
         ('wizard', 'Wizard Import (XML)'),
         ('data', 'Module Data File (XML)')
-    ], string='Export Mode', default='wizard', required=True,
-       help="Wizard Import: For use with this module's import feature.\n"
-            "Module Data File: Standard Odoo XML to include in a module's data folder.")
+    ], string=_('Export Mode'), default='wizard', required=True,
+       help=_("Wizard Import: For use with this module's import feature.\n"
+            "Module Data File: Standard Odoo XML to include in a module's data folder."))
     module_prefix = fields.Char(
-        string='Module Prefix',
+        string=_('Module Prefix'),
         default='l10n_se_mis',
-        help="XML ID prefix for exported records without external IDs. "
+        help=_("XML ID prefix for exported records without external IDs. "
              "E.g., 'my_module' generates IDs like 'my_module.mis_report_resultatrakning'. "
-             "Leave empty for IDs without module prefix."
+             "Leave empty for IDs without module prefix.")
     )
 
     @api.model

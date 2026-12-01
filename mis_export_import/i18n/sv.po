@@ -1,0 +1,216 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mis_export_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261201\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 11:02+0000\n"
+"PO-Revision-Date: 2026-12-01 11:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Cancel"
+msgstr "Avbryt"
+
+#. module: mis_export_import
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: mis_export_import
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: mis_export_import
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Export MIS Reports"
+msgstr "Exportera MIS-rapporter"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__export_mode
+msgid "Export Mode"
+msgstr "Exportläge"
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Export Selected Instances"
+msgstr "Exportera valda instanser"
+
+#. module: mis_export_import
+#: model:ir.actions.act_window,name:mis_export_import.action_mis_report_export_import
+#: model:ir.ui.menu,name:mis_export_import.menu_mis_report_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Export/Import MIS Reports"
+msgstr "Export/import av MIS-rapporter"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__filename
+msgid "Filename"
+msgstr "Filnamn"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+msgid "Generated XML is invalid: %s"
+msgstr "Genererad XML är ogiltig: %s"
+
+#. module: mis_export_import
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__id
+msgid "ID"
+msgstr "ID"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__data_file
+msgid "Import File"
+msgstr "Importfil"
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Import Instances"
+msgstr "Importera instanser"
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Import MIS Reports"
+msgstr "Importera MIS-rapporter"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+msgid "Import Successful"
+msgstr "Importen lyckades"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+msgid "Import failed: %s"
+msgstr "Importen misslyckades: %s"
+
+#. module: mis_export_import
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: mis_export_import
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: mis_export_import
+#: model:ir.model,name:mis_export_import.model_mis_report_export_import
+msgid "MIS Report Export/Import Wizard"
+msgstr "Guide för export/import av MIS-rapporter"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__instance_ids
+msgid "MIS Report Instances"
+msgstr "MIS-rapportinstanser"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+msgid "MIS Reports imported successfully!"
+msgstr "MIS-rapporterna importerades."
+
+#. module: mis_export_import
+#: model:ir.model.fields.selection,name:mis_export_import.selection__mis_report_export_import__export_mode__data
+msgid "Module Data File (XML)"
+msgstr "Moduldatafil (XML)"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,field_description:mis_export_import.field_mis_report_export_import__module_prefix
+msgid "Module Prefix"
+msgstr "Modulprefix"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+msgid "Please select a file to import."
+msgstr "Välj en fil att importera."
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+msgid "Please select at least one MIS Report Instance to export."
+msgstr "Välj minst en MIS-rapportinstans att exportera."
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Select MIS Report Instances to export"
+msgstr "Välj MIS-rapportinstanser att exportera"
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "Upload XML file"
+msgstr "Ladda upp XML-fil"
+
+#. module: mis_export_import
+#: model:ir.model.fields.selection,name:mis_export_import.selection__mis_report_export_import__export_mode__wizard
+msgid "Wizard Import (XML)"
+msgstr "Guideimport (XML)"
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,help:mis_export_import.field_mis_report_export_import__export_mode
+msgid ""
+"Wizard Import: For use with this module's import feature.\n"
+"Module Data File: Standard Odoo XML to include in a module's data folder."
+msgstr ""
+"Guideimport: för användning med modulens importfunktion.\n"
+"Moduldatafil: standard-Odoo-XML att lägga i modulens datamapp."
+
+#. module: mis_export_import
+#. odoo-python
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.p.py:0
+#: code:addons/mis_export_import/wizards/mis_export_import_wizard.py:0
+#: model:ir.model.fields,help:mis_export_import.field_mis_report_export_import__module_prefix
+msgid ""
+"XML ID prefix for exported records without external IDs. E.g., 'my_module' "
+"generates IDs like 'my_module.mis_report_resultatrakning'. Leave empty for "
+"IDs without module prefix."
+msgstr ""
+"XML-ID-prefix för exporterade poster som saknar externa ID:n. T.ex. "
+"genererar 'min_modul' ID:n som 'min_modul.mis_report_resultatrakning'. Lämna"
+" tomt för ID:n utan modulprefix."
+
+#. module: mis_export_import
+#: model_terms:ir.ui.view,arch_db:mis_export_import.view_mis_report_export_import_form
+msgid "e.g., my_module"
+msgstr "t.ex. min_modul"
