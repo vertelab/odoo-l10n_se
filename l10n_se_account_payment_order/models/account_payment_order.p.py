@@ -38,9 +38,8 @@ class AccountPaymentLineCreate(models.TransientModel):
         """Extend domain to include additional reconcilable account types.
 
         Swedish accounts like 1630 (Skattekonto) can have account_type
-        'liability_current' or 'asset_current', neither of which is included
-        in the standard domain (only 'liability_payable' and
-        'asset_receivable').
+        'liability_current', which is not included in the standard domain
+        (only 'liability_payable' and 'asset_receivable').
 
         Also filter out lines with amount_residual = 0, which occur when
         non-reconcilable accounts (e.g. VAT accounts) match the domain via
@@ -61,9 +60,7 @@ class AccountPaymentLineCreate(models.TransientModel):
                     new_domain.append(
                         ('account_id.account_type', 'in', [
                             'liability_payable',
-                            'asset_receivable',
                             'liability_current',
-                            'asset_current',
                         ])
                     )
                 else:
