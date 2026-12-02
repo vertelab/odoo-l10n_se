@@ -31,14 +31,19 @@ def _first_journal(env, company):
 def _mode_vals(method, company, journal):
     """Values for the default mode of ``method``.
 
+    The name carries no company name. A payment mode is already scoped to a
+    company (``company_id``, and the multi-company record rule), so the name
+    is the only thing the user reads in the list — "20022 Utbetalning (SFA
+    Sverige AB)" is noise in a single-company database and wrong the moment
+    the mode is copied to another company.
+
     ``payment_order_ok`` is not a nicety: the payment order form's payment
     mode field only offers modes with it set, so a mode without it exists in
     the list but can never be picked when building an order — the method is
     dead configuration again, with a mode that looks right.
     """
     return {
-        "name": "%s (%s)"
-        % (dict(DEFAULT_MODES).get(method.code, method.name), company.name),
+        "name": dict(DEFAULT_MODES).get(method.code, method.name),
         "payment_method_id": method.id,
         "company_id": company.id,
         "bank_account_link": "fixed",
@@ -97,6 +102,31 @@ def _ensure_payment_modes(env):
             )
 
 
+def _strip_company_from_mode_names(env):
+    """Drop the "(Company AB)" suffix older versions put on the mode names.
+
+    The hook used to name the mode "20022 Utbetalning (SFA Sverige AB)". The
+    name is company-scoped already, so the suffix is noise — and it leaks one
+    customer's name into every database that installed the module. Only the
+    exact suffix the hook itself wrote is removed; a name the user has edited
+    is left alone.
+    """
+    mode_model = env["account.payment.mode"].sudo()
+    modes = mode_model.search(
+        [("payment_method_id.code", "in", list(SE_PAYMENT_METHOD_CODES))]
+    )
+    for mode in modes:
+        suffix = " (%s)" % mode.company_id.name
+        if mode.name and mode.name.endswith(suffix):
+            clean = mode.name[: -len(suffix)]
+            mode.name = clean
+            _logger.info(
+                "l10n_se_credit_transfer: renamed payment mode '%s' to '%s'.",
+                mode.name,
+                clean,
+            )
+
+
 def _ensure_payment_order_ok(env):
     """Make the SE modes selectable in a payment order.
 
@@ -145,4 +175,5 @@ def post_init_hook(env):
     """Link the Swedish payment methods to a payment mode on install."""
     _ensure_payment_modes(env)
     _ensure_payment_order_ok(env)
+    _strip_company_from_mode_names(env)
     _ensure_agreement_flags(env)

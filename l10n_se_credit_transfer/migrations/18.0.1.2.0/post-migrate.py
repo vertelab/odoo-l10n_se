@@ -29,6 +29,7 @@ from odoo.addons.l10n_se_credit_transfer.hooks import (
     _ensure_agreement_flags,
     _ensure_payment_modes,
     _ensure_payment_order_ok,
+    _strip_company_from_mode_names,
 )
 
 _logger = logging.getLogger(__name__)
@@ -40,6 +41,7 @@ def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     _ensure_payment_modes(env)
     _ensure_payment_order_ok(env)
+    _strip_company_from_mode_names(env)
     _ensure_agreement_flags(env)
     _logger.info(
         "l10n_se_credit_transfer: payment modes verified for all Swedish "

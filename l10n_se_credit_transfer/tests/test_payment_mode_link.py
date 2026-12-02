@@ -63,6 +63,22 @@ class TestSePaymentModeLink(TransactionCase):
                 % method.code,
             )
 
+    def test_01a2_mode_name_carries_no_company(self):
+        """The mode is company-scoped already; its name must not repeat that.
+
+        The name is what the user reads in the list, and the module ships to
+        every customer — a company name baked into it is both noise and a
+        leak of one customer's name into another's database.
+        """
+        _ensure_payment_modes(self.env)
+        for method in self.methods:
+            for mode in self._modes(method).filtered("active"):
+                self.assertNotIn(
+                    self.company.name,
+                    mode.name,
+                    "payment mode '%s' repeats the company name" % mode.name,
+                )
+
     def test_01b_every_method_has_a_default_mode(self):
         """A new Swedish method must not be able to slip in without a mode.
 
