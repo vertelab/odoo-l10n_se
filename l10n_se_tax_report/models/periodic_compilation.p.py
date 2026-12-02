@@ -55,6 +55,32 @@ class account_periodic_compilation(models.Model):
             ])
     move_line_ids_count = fields.Integer(compute='_move_line_ids_count')
 
+    def _get_linked_moves(self):
+        """The moves that belong to this compilation -- one single source.
+
+        Both smart buttons ('Fakturor' and 'Fakturarader') and the per-row
+        drill-down derive their records from this method, so the three can
+        never disagree about which data the compilation covers.
+
+        A move belongs here only if ``calculate()`` linked it, i.e. it is an
+        invoice inside the compilation's own period that carried EU-relevant
+        tax (VTEU/FTEU/3FEU or an se_35 drill-down line). Nothing is inferred
+        from the period afterwards: an invoice posted into the period after
+        the calculation ran is NOT part of the declaration, and must not
+        appear in either button.
+        """
+        self.ensure_one()
+        return self.env['account.move'].search([
+            ('periodic_compilation_id', '=', self.id),
+        ])
+
+    def _get_linked_move_lines(self):
+        """All move lines of the compilation's linked moves."""
+        self.ensure_one()
+        return self.env['account.move.line'].search([
+            ('move_id', 'in', self._get_linked_moves().ids),
+        ])
+
     @api.model
     def _calculate_pc_deadline(self, date_stop):
         """Calculate the deadline for Periodisk sammanställning (EU sales list).
@@ -221,7 +247,12 @@ class account_periodic_compilation(models.Model):
             # Process goods move lines from MIS drilldown
             goods_moves = self.env['account.move']
             for line in goods_move_lines:
-                pid = line.partner_id.id
+                # ``account.move.line`` has no ``commercial_partner_id`` of
+                # its own (only ``commercial_partner_country``); the entity
+                # lives on the move and on the line's partner.
+                buyer = line.move_id.commercial_partner_id \
+                    or line.partner_id.commercial_partner_id
+                pid = buyer.id
                 if not pid:
                     continue
                 if pid not in partner_amounts:
@@ -229,7 +260,7 @@ class account_periodic_compilation(models.Model):
                         'goods': 0.0,
                         'services': 0.0,
                         'triangulation': 0.0,
-                        'partner': line.partner_id,
+                        'partner': buyer,
                     }
                 # credit - debit gives net revenue (credit positive for revenue accounts)
                 partner_amounts[pid]['goods'] += line.credit - line.debit
@@ -266,7 +297,13 @@ class account_periodic_compilation(models.Model):
                 if total_inv == 0.0:
                     continue
 
-                pid = invoice.partner_id.id
+                # The buyer is the commercial entity, never the invoice
+                # address. Keying on ``invoice.partner_id`` split one buyer
+                # across several declaration lines (one per address), which
+                # is invalid in the EU sales list: a VAT number may appear
+                # only once per period. It also left the lines whose partner
+                # was an address with an empty name.
+                pid = invoice.commercial_partner_id.id
                 if not pid:
                     continue
                 if pid not in partner_amounts:
@@ -274,7 +311,7 @@ class account_periodic_compilation(models.Model):
                         'goods': 0.0,
                         'services': 0.0,
                         'triangulation': 0.0,
-                        'partner': invoice.partner_id,
+                        'partner': invoice.commercial_partner_id,
                     }
                 partner_amounts[pid]['goods'] += pc_goods
                 partner_amounts[pid]['services'] += pc_services
@@ -283,18 +320,20 @@ class account_periodic_compilation(models.Model):
                 # Only link this invoice if it had EU-relevant lines
                 contributing_moves |= invoice
 
-            # Link only contributing moves to this PC
-            # (not all invoices in the period — they may be domestic)
-            for move in contributing_moves:
-                move.periodic_compilation_id = rec.id
-
             # Create declaration lines per partner
+            declared_partner_ids = set()
             for pid, vals in partner_amounts.items():
                 goods = vals['goods']
                 services = vals['services']
                 triangulation = vals['triangulation']
                 total = goods + services + triangulation
                 if total == 0.0:
+                    # A buyer whose EU lines net to zero (invoice + credit)
+                    # gets no declaration line -- correct, the EU sales list
+                    # has nothing to report for them. Their moves must then
+                    # not be linked either: a linked move that no line points
+                    # at would show up in the smart buttons while being
+                    # unreachable from any row.
                     continue
                 rec.env['account.declaration.line'].create({
                     'periodic_compilation_id': rec.id,
@@ -303,6 +342,18 @@ class account_periodic_compilation(models.Model):
                     'pc_services_supplied': services,
                     'partner_id': pid,
                 })
+                declared_partner_ids.add(pid)
+
+            # Link only contributing moves to this PC
+            # (not all invoices in the period — they may be domestic)
+            #
+            # A move is linked only if a declaration line was actually
+            # created for its buyer. The smart buttons read the linked moves,
+            # so this keeps them in exact agreement with the rows.
+            for move in contributing_moves:
+                if move.commercial_partner_id.id not in declared_partner_ids:
+                    continue
+                move.periodic_compilation_id = rec.id
 
             rec.state = 'confirmed'
             rec.generate_pc_file()
@@ -443,7 +494,7 @@ class account_periodic_compilation(models.Model):
             'account.action_move_journal_line')
         action.update({
             'display_name': _('Fakturor'),
-            'domain': [('periodic_compilation_id', '=', self.id)],
+            'domain': [('id', 'in', self._get_linked_moves().ids)],
         })
         return action
 
@@ -452,7 +503,7 @@ class account_periodic_compilation(models.Model):
             'l10n_se_tax_report.action_invoice_line')
         action.update({
             'display_name': _('Fakturarader'),
-            'domain': [('move_id.periodic_compilation_id', '=', self.id)],
+            'domain': [('id', 'in', self._get_linked_move_lines().ids)],
             'context': {
                 'group_by': ['partner_id'],
             },
@@ -504,24 +555,50 @@ class AccountDeclarationLine(models.Model):
         string=_('Name'), related='partner_id.commercial_partner_id.name')
 
     def show_invoice_lines(self):
-        """Show invoice lines for this partner within the PC period.
+        """Show invoice lines for this buyer within the PC period.
 
-        Finds contributing moves for this partner, then shows all
-        account.move.line records from those moves. This is more
-        reliable than filtering by partner_id on move lines directly,
-        since move lines may not always carry the partner_id field."""
+        The declaration line is keyed on the *commercial entity*, while an
+        invoice may be addressed to one of its addresses (``type`` in
+        invoice/delivery/other). Matching ``partner_id`` against the line's
+        partner therefore found no moves at all for such an invoice and the
+        button opened an empty list. Match on ``commercial_partner_id``
+        instead, which is what the declaration line actually represents.
+
+        The rows are taken from the compilation's own linked data -- the
+        same set the smart button 'Fakturarader' shows -- and then narrowed to
+        this buyer. The button never runs a search of its own: a second
+        search is exactly how the two drifted apart.
+        """
         action = self.env['ir.actions.act_window']._for_xml_id(
             'l10n_se_tax_report.action_invoice_line')
-        # Find all moves for this partner linked to the PC
-        moves = self.env['account.move'].search([
-            ('periodic_compilation_id', '=', self.periodic_compilation_id.id),
-            ('partner_id', '=', self.partner_id.id),
-        ])
+        if not self.periodic_compilation_id:
+            raise UserError(_(
+                "Raden tillhör ingen periodisk sammanställning, det finns "
+                "inga verifikat att visa."))
+        # ``partner_id`` is the commercial entity for new lines, an address
+        # for lines calculated before that was fixed -- resolve through
+        # ``commercial_partner_id`` so both find the buyer's invoices.
+        buyer = self.partner_id.commercial_partner_id
+        # Exactly the rows the smart button 'Fakturarader' shows for this
+        # buyer -- same linked moves, same move lines, narrowed by partner.
+        # No extra search of its own: that is how the button and the smart
+        # button drifted apart (T/12519: the button opened an empty list).
+        lines = self.periodic_compilation_id._get_linked_move_lines().filtered(
+            lambda l, b=buyer: l.partner_id.commercial_partner_id == b)
+        if not lines:
+            # Nothing to show. Returning the action anyway opened an empty
+            # list, which reads as "this buyer has no invoice lines" when the
+            # truth is that the compilation has no moves linked at all (for
+            # example after a recalculation that failed half-way). Say so.
+            raise UserError(_(
+                "Inga fakturarader är kopplade till %(buyer)s i den "
+                "periodiska sammanställningen. Kör 'Beräkna' igen om "
+                "perioden har ändrats.") % {
+                    'buyer': buyer.name or buyer.display_name})
         action.update({
-            'display_name': _('Verifikat - %s')
-            % (self.partner_id.commercial_partner_id.name
-               or self.partner_id.display_name),
-            'domain': [('move_id', 'in', moves.ids)],
+            'display_name': _('Fakturarader - %s')
+            % (buyer.name or buyer.display_name),
+            'domain': [('id', 'in', lines.ids)],
             'context': {
                 'group_by': ['partner_id'],
             },

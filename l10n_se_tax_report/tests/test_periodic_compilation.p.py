@@ -557,3 +557,264 @@ class TestPeriodicCompilation(common.TransactionCase):
         self.assertEqual(
             line.pc_purchasers_vat, 'DK73184517',
             "the VAT number must still be shown")
+
+    def test_one_line_per_buyer_when_invoices_use_different_addresses(self):
+        """One buyer must produce exactly ONE declaration line.
+
+        The EU sales list allows a VAT number once per period. Keying the
+        declaration on the invoice's ``partner_id`` split the buyer into one
+        line per address (T/12519 follow-up: PC 43 in production had three
+        lines for the same buyers, two of them with an empty name).
+        """
+        company = self.Partner.create({
+            'name': 'LVI-PORSSI OY',
+            'is_company': True,
+            'country_id': self.env.ref('base.fi').id,
+            'vat': 'FI12345671',
+        })
+        invoice_address = self.Partner.create({
+            'parent_id': company.id,
+            'type': 'invoice',
+            'country_id': self.env.ref('base.fi').id,
+        })
+        delivery_address = self.Partner.create({
+            'parent_id': company.id,
+            'type': 'delivery',
+            'country_id': self.env.ref('base.fi').id,
+        })
+
+        prod = self._create_product('EU Goods', self.taxes['vteu'])
+        self._create_invoice(
+            company, 'out_invoice', prod, 10, 1000,
+            account=self.income_account,
+        )
+        self._create_invoice(
+            invoice_address, 'out_invoice', prod, 5, 1000,
+            account=self.income_account,
+        )
+        self._create_invoice(
+            delivery_address, 'out_invoice', prod, 2, 1000,
+            account=self.income_account,
+        )
+
+        pc = self.PeriodicCompilation.create({
+            'name': 'One Line Per Buyer',
+            'date_start': date(TEST_YEAR, 6, 1),
+            'date_stop': date(TEST_YEAR, 6, 30),
+        })
+        pc.calculate()
+
+        self.assertEqual(
+            len(pc.line_ids), 1,
+            "One buyer must give one declaration line, not one per address")
+        line = pc.line_ids
+        self.assertEqual(
+            line.partner_id, company,
+            "The declaration line must point at the commercial entity")
+        self.assertEqual(line.pc_name, 'LVI-PORSSI OY')
+        self.assertEqual(
+            line.pc_supplied_goods, 17000.0,
+            "10*1000 + 5*1000 + 2*1000 = 17000 across all three addresses")
+
+    def test_show_invoice_lines_finds_moves_for_invoice_address(self):
+        """The drill-down button must not open an empty list.
+
+        The declaration line is keyed on the commercial entity while the
+        invoice carries the address as ``partner_id``. Searching the moves on
+        ``partner_id`` found nothing for an address-addressed invoice, so the
+        button opened an empty list.
+        """
+        company = self.Partner.create({
+            'name': 'GEBO Finland OY',
+            'is_company': True,
+            'country_id': self.env.ref('base.fi').id,
+            'vat': 'FI12345671',
+        })
+        invoice_address = self.Partner.create({
+            'parent_id': company.id,
+            'type': 'invoice',
+            'country_id': self.env.ref('base.fi').id,
+        })
+
+        prod = self._create_product('EU Goods', self.taxes['vteu'])
+        invoice = self._create_invoice(
+            invoice_address, 'out_invoice', prod, 4, 1000,
+            account=self.income_account,
+        )
+
+        pc = self.PeriodicCompilation.create({
+            'name': 'Drilldown Address',
+            'date_start': date(TEST_YEAR, 6, 1),
+            'date_stop': date(TEST_YEAR, 6, 30),
+        })
+        pc.calculate()
+        self.assertEqual(len(pc.line_ids), 1)
+
+        action = pc.line_ids.show_invoice_lines()
+        self.assertEqual(
+            action['domain'], [('id', 'in', invoice.line_ids.ids)],
+            "The drill-down must find the invoice addressed to the address")
+        self.assertIn('GEBO Finland OY', action['display_name'])
+
+    def test_show_invoice_lines_without_moves_explains_itself(self):
+        """No linked moves must raise, not open an empty list."""
+        company = self.Partner.create({
+            'name': 'DANSK VVS Import A/S',
+            'is_company': True,
+            'country_id': self.env.ref('base.dk').id,
+            'vat': 'DK73184517',
+        })
+        line = self.env['account.declaration.line'].create({
+            'partner_id': company.id,
+            'pc_supplied_goods': 1000.0,
+        })
+        with self.assertRaises(UserError):
+            line.show_invoice_lines()
+
+    def test_row_button_shows_exactly_the_smart_button_rows_for_that_buyer(self):
+        """The row button must be the smart button, narrowed to one buyer.
+
+        Smart button 'Fakturarader' shows every linked move line of the
+        compilation. The row button must show exactly the subset of those
+        that belong to the row's buyer -- no more (a partner's rows from
+        another period or a domestic invoice) and no less (the address
+        invoices of the same buyer).
+        """
+        buyer_a = self.Partner.create({
+            'name': 'Buyer A Oy',
+            'is_company': True,
+            'country_id': self.env.ref('base.fi').id,
+            'vat': 'FI12345671',
+        })
+        buyer_a_address = self.Partner.create({
+            'parent_id': buyer_a.id,
+            'type': 'invoice',
+            'country_id': self.env.ref('base.fi').id,
+        })
+        buyer_b = self.Partner.create({
+            'name': 'Buyer B A/S',
+            'is_company': True,
+            'country_id': self.env.ref('base.dk').id,
+            'vat': 'DK73184517',
+        })
+
+        prod = self._create_product('EU Goods', self.taxes['vteu'])
+        inv_a = self._create_invoice(
+            buyer_a, 'out_invoice', prod, 10, 1000,
+            account=self.income_account,
+        )
+        inv_a_addr = self._create_invoice(
+            buyer_a_address, 'out_invoice', prod, 5, 1000,
+            account=self.income_account,
+        )
+        inv_b = self._create_invoice(
+            buyer_b, 'out_invoice', prod, 2, 1000,
+            account=self.income_account,
+        )
+
+        pc = self.PeriodicCompilation.create({
+            'name': 'Row Equals Smart Button',
+            'date_start': date(TEST_YEAR, 6, 1),
+            'date_stop': date(TEST_YEAR, 6, 30),
+        })
+        pc.calculate()
+
+        # The smart button: every linked move line of the compilation.
+        smart = pc.show_invoice_lines()
+        smart_ids = set(smart['domain'][0][2])
+        self.assertEqual(
+            smart_ids,
+            set((inv_a + inv_a_addr + inv_b).line_ids.ids),
+            "The smart button must show every linked move line")
+
+        # The row button for buyer A: only buyer A's lines, both addresses.
+        line_a = pc.line_ids.filtered(lambda l: l.partner_id == buyer_a)
+        self.assertEqual(len(line_a), 1, "one line per buyer")
+        row_a = line_a.show_invoice_lines()
+        row_a_ids = set(row_a['domain'][0][2])
+        self.assertEqual(
+            row_a_ids,
+            set((inv_a + inv_a_addr).line_ids.ids),
+            "The row button must show buyer A's lines from both addresses, "
+            "and nothing from buyer B")
+        self.assertTrue(
+            row_a_ids < smart_ids,
+            "The row button must be a strict subset of the smart button")
+
+        # And the two buyers' row buttons must partition the smart button.
+        line_b = pc.line_ids.filtered(lambda l: l.partner_id == buyer_b)
+        row_b_ids = set(line_b.show_invoice_lines()['domain'][0][2])
+        self.assertEqual(
+            row_a_ids | row_b_ids, smart_ids,
+            "The row buttons must together cover exactly the smart button")
+
+    def test_data_posted_after_calculation_is_not_part_of_the_declaration(self):
+        """The compilation covers what was calculated, not the whole period.
+
+        An invoice posted into the period after ``calculate()`` ran is not in
+        the declaration, so it must not appear in either button. Inferring
+        the data from the period instead of from the linked moves is how the
+        smart button and the declaration could disagree.
+        """
+        prod = self._create_product('EU Goods', self.taxes['vteu'])
+        first = self._create_invoice(
+            self.eu_partner, 'out_invoice', prod, 10, 1000,
+            account=self.income_account,
+        )
+
+        pc = self.PeriodicCompilation.create({
+            'name': 'Late Invoice',
+            'date_start': date(TEST_YEAR, 6, 1),
+            'date_stop': date(TEST_YEAR, 6, 30),
+        })
+        pc.calculate()
+
+        # Posted into the same period, but after the calculation.
+        late = self._create_invoice(
+            self.eu_partner, 'out_invoice', prod, 7, 1000,
+            account=self.income_account,
+        )
+
+        self.assertEqual(
+            set(pc._get_linked_moves().ids), set(first.ids),
+            "Only the calculated invoice is linked")
+        smart_ids = set(pc.show_invoice_lines()['domain'][0][2])
+        self.assertEqual(smart_ids, set(first.line_ids.ids))
+        self.assertFalse(
+            smart_ids & set(late.line_ids.ids),
+            "An invoice posted after the calculation must not appear")
+
+    def test_buyer_netting_to_zero_leaves_nothing_in_the_buttons(self):
+        """A buyer whose EU lines net to zero must leave no trace at all.
+
+        No declaration line is correct (nothing to report), and their moves
+        must not be linked either -- otherwise the smart buttons would show
+        data that no row leads to.
+        """
+        prod = self._create_product('EU Goods', self.taxes['vteu'])
+        self._create_invoice(
+            self.eu_partner, 'out_invoice', prod, 10, 1000,
+            account=self.income_account,
+        )
+        refund = self._create_invoice(
+            self.eu_partner, 'out_refund', prod, 10, 1000,
+            account=self.income_account,
+        )
+
+        pc = self.PeriodicCompilation.create({
+            'name': 'Nets To Zero',
+            'date_start': date(TEST_YEAR, 6, 1),
+            'date_stop': date(TEST_YEAR, 6, 30),
+        })
+        pc.calculate()
+
+        self.assertFalse(
+            pc.line_ids.filtered(lambda l: l.partner_id == self.eu_partner),
+            "A buyer netting to zero has nothing to declare")
+        self.assertNotIn(
+            refund, pc._get_linked_moves(),
+            "A move whose buyer has no declaration line must not be linked")
+        self.assertFalse(
+            pc._get_linked_move_lines().filtered(
+                lambda l: l.move_id.partner_id == self.eu_partner),
+            "The smart buttons must not show data no row leads to")
