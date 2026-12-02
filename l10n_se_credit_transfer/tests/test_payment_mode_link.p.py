@@ -46,6 +46,23 @@ class TestSePaymentModeLink(TransactionCase):
         codes = set(self.methods.mapped("code"))
         self.assertEqual(codes, set(SE_PAYMENT_METHOD_CODES))
 
+    def test_01a_mode_is_selectable_in_a_payment_order(self):
+        """A mode the order form cannot offer is a mode that does not exist.
+
+        The payment order's payment mode field is filtered on
+        ``payment_order_ok``; the default mode must therefore carry it.
+        """
+        _ensure_payment_modes(self.env)
+        for method in self.methods:
+            mode = self._modes(method).filtered("active")
+            if not mode:
+                continue
+            self.assertTrue(
+                mode.payment_order_ok,
+                "payment mode for %s is not selectable in a payment order"
+                % method.code,
+            )
+
     def test_01b_every_method_has_a_default_mode(self):
         """A new Swedish method must not be able to slip in without a mode.
 

@@ -28,6 +28,25 @@ def _first_journal(env, company):
     )
 
 
+def _mode_vals(method, company, journal):
+    """Values for the default mode of ``method``.
+
+    ``payment_order_ok`` is not a nicety: the payment order form's payment
+    mode field only offers modes with it set, so a mode without it exists in
+    the list but can never be picked when building an order — the method is
+    dead configuration again, with a mode that looks right.
+    """
+    return {
+        "name": "%s (%s)"
+        % (dict(DEFAULT_MODES).get(method.code, method.name), company.name),
+        "payment_method_id": method.id,
+        "company_id": company.id,
+        "bank_account_link": "fixed",
+        "fixed_journal_id": journal.id,
+        "payment_order_ok": True,
+    }
+
+
 def _ensure_payment_modes(env):
     """Make sure every SE payment method has at least one payment mode."""
     method_model = env["account.payment.method"].sudo()
@@ -68,15 +87,7 @@ def _ensure_payment_modes(env):
                 ]
             ):
                 continue
-            mode_model.create(
-                {
-                    "name": "%s (%s)" % (mode_name, company.name),
-                    "payment_method_id": method.id,
-                    "company_id": company.id,
-                    "bank_account_link": "fixed",
-                    "fixed_journal_id": journal.id,
-                }
-            )
+            mode_model.create(_mode_vals(method, company, journal))
             _logger.info(
                 "l10n_se_credit_transfer: created payment mode '%s' for "
                 "payment method '%s' (company %s).",
@@ -84,6 +95,31 @@ def _ensure_payment_modes(env):
                 method.name,
                 company.name,
             )
+
+
+def _ensure_payment_order_ok(env):
+    """Make the SE modes selectable in a payment order.
+
+    The payment order form filters the payment mode field on
+    ``payment_order_ok``. A mode without it is invisible where the order is
+    built, which is the same dead end the mode itself was meant to fix -- and
+    it is inherited from the data file, so it is repaired, not reported.
+    """
+    mode_model = env["account.payment.mode"].sudo()
+    modes = mode_model.search(
+        [
+            ("payment_method_id.code", "in", list(SE_PAYMENT_METHOD_CODES)),
+            ("payment_order_ok", "=", False),
+        ]
+    )
+    if modes:
+        modes.write({"payment_order_ok": True})
+        _logger.info(
+            "l10n_se_credit_transfer: made %s payment mode(s) selectable in "
+            "payment orders: %s",
+            len(modes),
+            ", ".join(modes.mapped("name")),
+        )
 
 
 def _ensure_agreement_flags(env):
@@ -108,4 +144,5 @@ def _ensure_agreement_flags(env):
 def post_init_hook(env):
     """Link the Swedish payment methods to a payment mode on install."""
     _ensure_payment_modes(env)
+    _ensure_payment_order_ok(env)
     _ensure_agreement_flags(env)
