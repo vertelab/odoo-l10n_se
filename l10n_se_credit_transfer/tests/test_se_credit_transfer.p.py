@@ -181,6 +181,48 @@ class TestSeCreditTransfer(TransactionCase):
         with self.assertRaises(Exception):
             order.generate_payment_file()
 
+    def test_02b_bankgiro_identifier_is_accepted(self):
+        """A Swedish bankgiro number (7 digits) is a valid identifier.
+
+        The generic (non-MIG-2.0) branch used to require 9 characters, so
+        every bankgiro number was rejected with "Expected 9-35 alphanumeric
+        characters" even though the field help names a bankgiro as a valid
+        value. Max35Text in pain.001.001.03/09 is minLength=1, maxLength=35.
+        """
+        _setup_payment(
+            self, "l10n_se_credit_transfer.se_credit_transfer",
+            "9938812",
+        )
+        order = self._create_payment_order()
+        xml_bytes, _filename = order.generate_payment_file()
+        self.assertTrue(xml_bytes)
+
+    def test_02c_bankgiro_with_hyphen_is_sanitised(self):
+        """993-8812 is written with a hyphen; the XML element is alphanumeric."""
+        _setup_payment(
+            self, "l10n_se_credit_transfer.se_credit_transfer",
+            "993-8812",
+        )
+        order = self._create_payment_order()
+        self.assertEqual(order._se_identifier(), "9938812")
+
+        xml_bytes, _filename = order.generate_payment_file()
+        root = etree.fromstring(xml_bytes)
+        ns = {"p": root.nsmap[None]}
+        initg_id = root.xpath(
+            "//p:GrpHdr/p:InitgPty/p:Id/p:OrgId/p:Othr/p:Id", namespaces=ns)
+        self.assertEqual(initg_id[0].text, "9938812")
+
+    def test_02d_too_short_identifier_still_raises(self):
+        """Seven is the floor: a six-character value is still rejected."""
+        _setup_payment(
+            self, "l10n_se_credit_transfer.se_credit_transfer",
+            "123456",
+        )
+        order = self._create_payment_order()
+        with self.assertRaises(Exception):
+            order.generate_payment_file()
+
     def test_03_filename_format(self):
         _setup_payment(
             self, "l10n_se_credit_transfer.se_credit_transfer",

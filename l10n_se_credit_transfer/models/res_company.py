@@ -13,8 +13,12 @@ class ResCompany(models.Model):
         help="Identifier sent in the InitgPty/Id/OrgId/Othr/Id element.\n"
         "For Swedbank MIG 2.0: signer ID with format nnnnnnnnnORInnnn "
         "(e.g. 012345678ORI0001) — get this from your Swedbank agreement.\n"
-        "For other banks: your Bankgironummer or customer number.\n"
-        "Also configurable per Payment Mode (which takes priority).",
+        "For other banks: your bankgiro number (7 digits, e.g. 993-8812), "
+        "your organisation number (e.g. 556219-3051) or the customer number "
+        "from your bank agreement. Separators such as '-' are removed when "
+        "the file is generated, and the value must be 7-35 characters.\n"
+        "This is the company default. A payment mode can override it, and "
+        "the mode's value then takes priority.",
     )
     se_corporate_pay_agreement_id = fields.Char(
         string="SE Corporate Pay Agreement ID",
@@ -22,6 +26,7 @@ class ResCompany(models.Model):
         help="Corporate Pay Agreement ID for Dbtr/Id/OrgId/Othr/Id.\n"
         "For Swedbank MIG 2.0: format nnnnnnnnnCPOnnnn "
         "(e.g. 123456789CPO0001) — get this from your Swedbank agreement.\n"
-        "Leave empty to use the company-level value.",
+        "This is the company default. A payment mode can override it, and "
+        "the mode's value then takes priority.",
     )
 

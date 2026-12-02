@@ -54,10 +54,20 @@ class AccountPaymentOrder(models.Model):
         return "NURG"
 
     def _se_identifier(self):
-        return (
+        """The initiating party identifier, stripped to what ISO 20022 accepts.
+
+        A Swedish bankgiro number is written with a hyphen (993-8812) but the
+        InitgPty/Id/OrgId/Othr/Id element is alphanumeric only, so the
+        separators are removed here rather than rejected downstream. The same
+        applies to an organisation number written 556219-3051.
+        """
+        raw = (
             self.payment_mode_id.se_initiating_party_identifier
             or self.company_id.se_initiating_party_identifier
         )
+        if not raw:
+            return raw
+        return re.sub(r'[^A-Za-z0-9]', '', raw).upper()
 
     def _se_end_to_end(self, line):
         return line.se_end_to_end_id or str(line.id)
@@ -454,10 +464,17 @@ class AccountPaymentOrder(models.Model):
                         "Current value: %s"
                     ) % cpa_id)
             elif not version:
-                if not re.match(r"^[A-Z0-9]{9,35}$", identifier):
+                # Max35Text in pain.001.001.03/09 is minLength=1, maxLength=35,
+                # alphanumeric. The lower bound used to be 9, which rejected
+                # every Swedish bankgiro number (7 digits) even though the
+                # field help says a bankgiro is a valid value.
+                if not re.match(r"^[A-Z0-9]{7,35}$", identifier):
                     raise UserError(_(
                         "Invalid Initiating Party Identifier format. "
-                        "Expected 9-35 alphanumeric characters (A-Z, 0-9). "
+                        "Expected 7-35 alphanumeric characters (A-Z, 0-9): "
+                        "a bankgiro number (7 digits), an organisation number "
+                        "or the signer ID from your bank agreement. "
+                        "Separators such as '-' are removed automatically. "
                         "Current value: %s"
                     ) % identifier)
             return self.generate_se_payment_file()

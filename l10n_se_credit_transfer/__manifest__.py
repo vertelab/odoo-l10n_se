@@ -27,7 +27,10 @@ Usage
 3. Set **SE Initiating Party Identifier** on each payment mode — your bank agreement ID.
    The fields are shown on the mode only when the method has
    **Uses SE Agreement IDs** enabled (Autogiro does not).
-   Format: 9–35 alphanumeric characters (A–Z, 0–9).
+   Format: 7–35 alphanumeric characters (A–Z, 0–9). A bankgiro number
+   (7 digits, e.g. 993-8812) and an organisation number (e.g. 556219-3051)
+   are both valid; separators such as '-' are removed when the file is
+   generated.
    For Swedbank MIG 2.0: ``nnnnnnnnnORInnnn``.
 
 4. Optionally set **SE Corporate Pay Agreement ID** for MIG 2.0.
@@ -44,7 +47,7 @@ Supported transaction types
 - **Bankgiro** (7–8 digit account number) → ``<Othr><Id>`` + ``<SchmeNm><Prtry>BGNR``.
 - **PlusGiro / BBAN** → ``<Othr><Id>`` + ``<SchmeNm><Cd>BBAN``.
     """,
-    "version": "18.0.1.2.1",
+    "version": "18.0.1.2.2",
     "license": "AGPL-3",
     "author": "Vertel Sverige AB, Odoo Community Association (OCA)",
     "website": "https://vertel.se/apps/odoo-l10n_se/l10n_se_credit_transfer",
