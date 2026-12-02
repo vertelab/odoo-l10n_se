@@ -207,16 +207,37 @@ class TestIntrastatXml(TransactionCase):
         """SCB rejects a longer declarationId with error code 6.
 
         SCB's own example U2026125562193051 is 17 characters and is NOT
-        accepted — the accompanying text ("max 10 tecken") is the rule. The
-        accepted value was U562193051.
+        accepted — the accompanying text ("max 10 tecken") is the rule.
         """
-        self.company.partner_id.write({"company_registry": "556219-3051"})
         self.declaration.write({"declaration_type": "dispatches"})
         declaration_id = self.declaration._se_generate_declaration_id()
-        self.assertEqual(declaration_id, "U556219305")
-        self.assertLessEqual(len(declaration_id), 10)
+        self.assertLessEqual(len(declaration_id), 10, declaration_id)
+        self.assertTrue(declaration_id.startswith("U"))
+
+    def test_declaration_id_is_unique_per_period_and_flow(self):
+        """Two reports for the same org, period and flow must differ.
+
+        Error code 070: "Angivet id är förbrukat, meddelandets id har
+        tidigare använts i en överföring för orgnr 556219305100 i period
+        202612 för godsflöde U". The first version derived the id from the
+        organisation number alone, so every dispatch for a period collided.
+        """
+        second = self.declaration.copy(
+            {"declaration_type": "dispatches", "year": 2026, "month": "10"}
+        )
+        self.declaration.write({"year": 2026, "month": "10"})
+        self.assertNotEqual(
+            self.declaration._se_generate_declaration_id(),
+            second._se_generate_declaration_id(),
+            "two declarations for the same period and flow must not share an id",
+        )
+
+    def test_declaration_id_flow_prefix(self):
+        """U = utförsel, I = införsel."""
+        self.declaration.write({"declaration_type": "dispatches"})
+        self.assertTrue(self.declaration._se_generate_declaration_id().startswith("U"))
         self.declaration.write({"declaration_type": "arrivals"})
-        self.assertEqual(self.declaration._se_generate_declaration_id(), "I556219305")
+        self.assertTrue(self.declaration._se_generate_declaration_id().startswith("I"))
 
     def test_organisation_number_is_not_the_vat_number(self):
         """The organisation number is company_registry, not vat.

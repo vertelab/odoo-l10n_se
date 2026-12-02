@@ -536,23 +536,30 @@ class IntrastatProductDeclaration(models.Model):
         return end.isoformat()
 
     def _se_generate_declaration_id(self):
-        """Return the SCB declaration id — at most 10 characters.
+        """Return the SCB declaration id — at most 10 characters, unique.
 
-        SCB rejects a longer id with error code 6 ("Element declarationId is
-        missing or incorrect"). This was verified the hard way: SCB's own
-        example ``U2026125562193051`` is 17 characters and is NOT accepted;
-        the accompanying text ("max 10 tecken") is the rule.
+        Two rules apply, both established by testing against SCB's receiving
+        system because neither is documented in Bilaga 1:
 
-        The accepted value was ``U562193051``: a flow letter followed by the
-        organisation number truncated to fit ten characters. SCB matches the
-        reporting entity on PSIId, not on this id, so the truncation is
-        harmless.
+        * Error code 6: the id must be at most 10 characters. SCB's own
+          example ``U2026125562193051`` is 17 and is NOT accepted — the
+          accompanying text ("max 10 tecken") is the rule.
 
-        Format: <flow><organisation number, truncated to 9 digits>
+        * Error code 070: the id must be unique per organisation, period and
+          flow. "Angivet id är förbrukat, meddelandets id har tidigare
+          använts i en överföring för orgnr 556219305100 i period 202612 för
+          godsflöde U". The first version derived the id from the
+          organisation number alone, so every dispatch for a period collided.
+
+        Format: <flow><MM><revision><sequence>, ten characters. The month and
+        the revision separate reports within the same period; the sequence is
+        derived from the record so two declarations do not collide.
         """
         flow = "I" if self.declaration_type == "arrivals" else "U"
-        org_nr = (self._se_clean_org_nr() or "").replace("-", "").replace(" ", "")
-        return f"{flow}{org_nr[:9]}"
+        month = f"{int(self.month):02d}" if self.month else "00"
+        revision = self.revision or 1
+        sequence = (self.id or 0) % 1000
+        return f"{flow}{month}{revision % 10}{sequence:03d}"
 
     def _se_get_transaction_code(self, decl_line):
         """Return the EU nature-of-transaction code for SCB.
