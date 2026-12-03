@@ -14,8 +14,8 @@ _logger = logging.getLogger(__name__)
 #
 #   payment method code, mode name
 DEFAULT_MODES = (
-    ("se_credit_transfer", "20022 Utbetalning"),
-    ("se_credit_transfer_20", "Swedbank MIG 2.0 Utbetalning"),
+    ("se_credit_transfer", "20022 Credit Transfer"),
+    ("se_credit_transfer_20", "Swedbank MIG 2.0 Credit Transfer"),
     ("autogiro", "Autogiro"),
 )
 
@@ -33,9 +33,9 @@ def _mode_vals(method, company, journal):
 
     The name carries no company name. A payment mode is already scoped to a
     company (``company_id``, and the multi-company record rule), so the name
-    is the only thing the user reads in the list — "20022 Utbetalning (SFA
-    Sverige AB)" is noise in a single-company database and wrong the moment
-    the mode is copied to another company.
+    is the only thing the user reads in the list — "20022 Credit Transfer
+    (SFA Sverige AB)" is noise in a single-company database and wrong the
+    moment the mode is copied to another company.
 
     ``payment_order_ok`` is not a nicety: the payment order form's payment
     mode field only offers modes with it set, so a mode without it exists in
@@ -105,7 +105,7 @@ def _ensure_payment_modes(env):
 def _strip_company_from_mode_names(env):
     """Drop the "(Company AB)" suffix older versions put on the mode names.
 
-    The hook used to name the mode "20022 Utbetalning (SFA Sverige AB)". The
+    The hook used to name the mode "20022 Credit Transfer (SFA Sverige AB)". The
     name is company-scoped already, so the suffix is noise — and it leaks one
     customer's name into every database that installed the module. Only the
     exact suffix the hook itself wrote is removed; a name the user has edited
