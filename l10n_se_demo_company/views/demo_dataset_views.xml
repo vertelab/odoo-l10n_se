@@ -13,7 +13,13 @@
         <field name="name">demo.dataset.list</field>
         <field name="model">demo.dataset</field>
         <field name="arch" type="xml">
-            <list string="Demo data" create="false" delete="false">
+            <!-- One row per quarter, not one per (quarter, source).
+                 The datasets are stored as 17 account rows + 17 payroll
+                 rows; showing both would duplicate every quarter. The
+                 account row carries both statuses and does the loading,
+                 so the list is restricted to it. -->
+            <list string="Demo data" create="false" delete="false"
+                  default_order="sequence">
                 <field name="name" string="Quarter"/>
                 <field name="sequence" optional="hide"/>
                 <field name="kind"/>
@@ -96,6 +102,8 @@
         <field name="name">Demo data</field>
         <field name="res_model">demo.dataset</field>
         <field name="view_mode">list</field>
+        <field name="domain">[('source', '=', 'account')]</field>
+        <field name="context">{'default_source': 'account'}</field>
         <field name="search_view_id" ref="view_demo_dataset_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
