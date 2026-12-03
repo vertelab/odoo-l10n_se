@@ -18,8 +18,7 @@ class AccountPaymentMode(models.Model):
         "from your bank agreement. Separators such as '-' are removed when "
         "the file is generated, and the value must be 7-35 characters.\n"
         "Leave empty to use the company default "
-        "(Settings > Companies > Swedish Credit Transfer).",
-    )
+        "(Settings > Companies > Swedish Credit Transfer).",))
     se_corporate_pay_agreement_id = fields.Char(
         string=_("SE Corporate Pay Agreement ID"),
         size=35,
@@ -27,6 +26,5 @@ class AccountPaymentMode(models.Model):
         "For Swedbank MIG 2.0: format nnnnnnnnnCPOnnnn "
         "(e.g. 123456789CPO0001) — get this from your Swedbank agreement.\n"
         "Leave empty to use the company default "
-        "(Settings > Companies > Swedish Credit Transfer).",
-    )
+        "(Settings > Companies > Swedish Credit Transfer).",))
 

@@ -47,19 +47,19 @@ class DemoDataWizard(models.TransientModel):
         help=_('Set when the sources are loaded to different points.'),
     )
     demo_company = fields.Char(
-        string='Demo company',
+        string=_('Demo company'),
         compute='_compute_status',
-        help='The company the demo data is written to. The loader always '
-             'writes there, never to the company you are currently in.',
+        help=_('The company the demo data is written to. The loader always '
+             'writes there, never to the company you are currently in.'),
     )
     current_company = fields.Char(
-        string='Your current company',
+        string=_('Your current company'),
         compute='_compute_status',
     )
     company_mismatch = fields.Boolean(
-        string='Wrong company',
+        string=_('Wrong company'),
         compute='_compute_status',
-        help='Set when the active company differs from the demo company.',
+        help=_('Set when the active company differs from the demo company.'),
     )
     company_warning = fields.Char(
         compute='_compute_status',
@@ -67,8 +67,8 @@ class DemoDataWizard(models.TransientModel):
     line_ids = fields.One2many(
         'demo.data.wizard.line', 'wizard_id',
         compute='_compute_lines', readonly=False,
-        help='Every quarter for the selected source, in load order. '
-             'Computed: the rows are transient and rebuilt on each open.',
+        help=_('Every quarter for the selected source, in load order. '
+             'Computed: the rows are transient and rebuilt on each open.'),
     )
     action = fields.Selection(
         [('load', 'Load next quarter'),
@@ -255,13 +255,13 @@ class DemoDataWizardLine(models.TransientModel):
     loaded_at = fields.Datetime(readonly=True)
     camt_url = fields.Char(
         compute='_compute_download_urls',
-        help='Download the bank statements (camt053, one file per month) '
-             'for this quarter.',
+        help=_('Download the bank statements (camt053, one file per month) '
+             'for this quarter.'),
     )
     invoice_url = fields.Char(
         compute='_compute_download_urls',
-        help='Download every invoice in this quarter as PDFs, zipped. '
-             'The names sort chronologically: YYYYMM_<partner>_<number>.pdf',
+        help=_('Download every invoice in this quarter as PDFs, zipped. '
+             'The names sort chronologically: YYYYMM_<partner>_<number>.pdf'),
     )
 
     def action_download_camt(self):

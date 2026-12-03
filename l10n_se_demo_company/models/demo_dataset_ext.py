@@ -23,7 +23,7 @@ The bank and invoice downloads live in ``controllers/download.py``.
 
 import logging
 
-from odoo import api, fields, models
+from odoo import api, fields, models, _
 
 _logger = logging.getLogger(__name__)
 
@@ -39,33 +39,33 @@ class DemoDataset(models.Model):
         [('empty', 'Not loaded'), ('loaded', 'Loaded'),
          ('unreconciled', 'Unreconciled')],
         compute='_compute_source_states',
-        string='Accounting',
-        help='Status of the accounting data for this quarter.',
+        string=_('Accounting'),
+        help=_('Status of the accounting data for this quarter.'),
     )
     payroll_state = fields.Selection(
         [('empty', 'Not loaded'), ('loaded', 'Loaded'),
          ('unreconciled', 'Unreconciled')],
         compute='_compute_source_states',
-        string='Payroll',
-        help='Status of the payroll data for this quarter. Only shown when '
-             'the payroll demo module is installed.',
+        string=_('Payroll'),
+        help=_('Status of the payroll data for this quarter. Only shown when '
+             'the payroll demo module is installed.'),
     )
     has_payroll = fields.Boolean(
         compute='_compute_source_states',
-        help='True when l10n_se_payroll_demo is installed.',
+        help=_('True when l10n_se_payroll_demo is installed.'),
     )
 
     camt_url = fields.Char(
         compute='_compute_download_urls',
-        help='Bank statements (camt053) for this quarter, one file per month.',
+        help=_('Bank statements (camt053) for this quarter, one file per month.'),
     )
     pain_url = fields.Char(
         compute='_compute_download_urls',
-        help='Payment instructions (pain.001) for this quarter.',
+        help=_('Payment instructions (pain.001) for this quarter.'),
     )
     invoice_url = fields.Char(
         compute='_compute_download_urls',
-        help='Every invoice in this quarter as PDFs, zipped.',
+        help=_('Every invoice in this quarter as PDFs, zipped.'),
     )
 
     @api.depends('source', 'state')
