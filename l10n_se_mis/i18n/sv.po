@@ -4,1148 +4,952 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0-20231023\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-10-25 12:59+0000\n"
-"PO-Revision-Date: 2026-02-24 11:37+0100\n"
-"Last-Translator: Jakob Krabbe <jakob.krabbe@vertel.se>\n"
+"POT-Creation-Date: 2026-12-03 13:39+0000\n"
+"PO-Revision-Date: 2026-12-03 13:39+0000\n"
+"Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsMomsEjAnnan
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forsmomsejannan
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forsmomsejannan
 msgid "#05: Momspliktig försäljning som inte ingår i annan ruta nedan"
 msgstr "#05: Momspliktig försäljning som inte ingår i annan ruta nedan"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_Momspliktiga
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_uttagmoms
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_uttagmoms
 msgid "#06: Momspliktiga uttag"
 msgstr "#06: Momspliktiga uttag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_UlagMargbesk
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_ulagmargbesk
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_ulagmargbesk
 msgid "#07: Beskattningsunderlag vid vinstmarginalbeskattning"
 msgstr "#07: Beskattningsunderlag vid vinstmarginalbeskattning"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_HyrinkomstFriv
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_hyrinkomstfriv
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_hyrinkomstfriv
 msgid "#08: Hyresinkomster vid frivillig skattskyldighet"
 msgstr "#08: Hyresinkomster vid frivillig skattskyldighet"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsUtgHog
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsutghog
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsutghog
 msgid "#10: Utgående moms 25 %"
 msgstr "#10: Utgående moms 25 %"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsUtgMedel
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsutgmedel
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsutgmedel
 msgid "#11: Utgående moms 12 %"
 msgstr "#11: Utgående moms 12 %"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsUtgLag
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsutglag
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsutglag
 msgid "#12: Utgående moms 6 %"
 msgstr "#12: Utgående moms 6 %"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_InkopVaruAnnatEg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_inkopvaruannateg
 msgid "#20: Inköp av varor från annat EU-land"
 msgstr "#20: Inköp av varor från annat EU-land"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_InkopTjanstAnnatEg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_inkopvaruannateg
+msgid "#20: Inköp av varor från annat EU-land+"
+msgstr "#20: Inköp av varor från annat EU-land+"
+
+#. module: l10n_se_mis
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_inkoptjanstannateg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_inkoptjanstannateg
 msgid "#21: Inköp av tjänster från annat EU-land"
 msgstr "#21: Inköp av tjänster från annat EU-land"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_InkopTjanstUtomEg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_inkoptjanstutomeg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_inkoptjanstutomeg
 msgid "#22: Inköp av tjänster från land utanför EU"
 msgstr "#22: Inköp av tjänster från land utanför EU"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_InkopVaruSverige
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_inkopvarusverige
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_inkopvarusverige
 msgid "#23: Inköp av varor i Sverige"
 msgstr "#23: Inköp av varor i Sverige"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_InkopTjanstSverige
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_inkoptjanstsverige
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_inkoptjanstsverige
 msgid "#24: Inköp av tjänster i Sverige"
 msgstr "#24: Inköp av tjänster i Sverige"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsInkopUtgHog
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsinkoputghog
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsinkoputghog
 msgid "#30: Utgående moms 25%"
 msgstr "#30: Utgående moms 25%"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsInkopUtgMedel
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsinkoputgmedel
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsinkoputgmedel
 msgid "#31: Utgående moms 12%"
 msgstr "#31: Utgående moms 12%"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsInkopUtgLag
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsinkoputglag
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsinkoputglag
 msgid "#32: Utgående moms 6%"
 msgstr "#32: Utgående moms 6%"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsVaruAnnatEg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forsvaruannateg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forsvaruannateg
 msgid "#35: Försäljning av varor till annat EU-land"
 msgstr "#35: Försäljning av varor till annat EU-land"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsVaruUtomEg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forsvaruutomeg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forsvaruutomeg
 msgid "#36: Försäljning av varor utanför EU"
 msgstr "#36: Försäljning av varor utanför EU"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_InkopVaruMellan3p
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_inkopvarumellan3p
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_inkopvarumellan3p
 msgid "#37: Mellanmans inköp av varor vid trepartshandel"
 msgstr "#37: Mellanmans inköp av varor vid trepartshandel"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsVaruMellan3p
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forsvarumellan3p
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forsvarumellan3p
 msgid "#38: Mellanmans försäljning av varor vid trepartshandel"
 msgstr "#38: Mellanmans försäljning av varor vid trepartshandel"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsTjSkskAnnatEg
-msgid "#39: Försäljning av tjänster när köparen är skattskyldig i annat EU-land"
-msgstr "#39: Försäljning av tjänster när köparen är skattskyldig i annat EU-land"
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forstjskskannateg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forstjskskannateg
+msgid ""
+"#39: Försäljning av tjänster när köparen är skattskyldig i annat EU-land"
+msgstr ""
+"#39: Försäljning av tjänster när köparen är skattskyldig i annat EU-land"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsTjOvrUtomEg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forstjovrutomeg
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forstjovrutomeg
 msgid "#40: Övrig försäljning av tjänster omsatta utom landet"
 msgstr "#40: Övrig försäljning av tjänster omsatta utom landet"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsKopareSkskSverige
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forskoparesksksverige
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forskoparesksksverige
 msgid "#41: Försäljning när köparen är skattskyldig i Sverige"
 msgstr "#41: Försäljning när köparen är skattskyldig i Sverige"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_ForsOvrigt
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_forsovrigt
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_forsovrigt
 msgid "#42: Övrig försäljning m.m. ???"
 msgstr "#42: Övrig försäljning m.m. ???"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsIngAvdr
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsingavdr
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsingavdr
 msgid "#48: Ingående moms att dra av"
 msgstr "#48: Ingående moms att dra av"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_LonBrutto
-msgid "#50. Avgiftspliktig bruttolön utom förmåner"
-msgstr "#50. Avgiftspliktig bruttolön utom förmåner"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsUlagImport
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsulagimport
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsulagimport
 msgid "#50: Beskattningsunderlag vid import"
 msgstr "#50: Beskattningsunderlag vid import"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_Forman
-msgid "#51: Avgiftspliktiga förmåner"
-msgstr "#51: Avgiftspliktiga förmåner"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_AvdrKostn
-msgid "#52: Avdrag för utgifter"
-msgstr "#52: Avdrag för utgifter"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_SumUlagAvg
-msgid "#53: Sammanlagt underlag för arbetsgivaravgifter och särskild löneskatt"
-msgstr "#53: Sammanlagt underlag för arbetsgivaravgifter och särskild löneskatt"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagAvgHel
-msgid ""
-"#55:  san  Full arbetsgivaravgift för födda 1953 eller senare (55 = 53 - 57 - 59 - "
-"61 - 65 - 69)"
-msgstr ""
-"#55:  san  Full arbetsgivaravgift för födda 1953 eller senare (55 = 53 - 57 - 59 - "
-"61 - 65 - 69)"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_AvgHel
-msgid "#56: (san) 31,42% av #55"
-msgstr "#56: (san) 31,42% av #55"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagAvgAldersp
-msgid "#59:  sap  Arbetsgivaravgift för 66-80 år"
-msgstr "#59:  sap  Arbetsgivaravgift för 66-80 år"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsImportUtgHog
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsimportutghog
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsimportutghog
 msgid "#60: Utgående moms 25%"
 msgstr "#60: Utgående moms 25%"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsImportUtgMedel
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsimportutgmedel
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsimportutgmedel
 msgid "#61: Utgående moms 12%"
 msgstr "#61: Utgående moms 12%"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_md_MomsImportUtgLag
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_line_momsimportutglag
+#: model:account.report.line,name:l10n_se_mis.ar_report_md_sfa_line_momsimportutglag
 msgid "#62: Utgående moms 6%"
 msgstr "#62: Utgående moms 6%"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_AvgAldersp
-msgid "60. 16.36% av rad 59"
-msgstr "60. 16.36% av rad 59"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagAlderspSkLon
-msgid "61. Särskild löneskatt för 80 år eller äldre"
-msgstr "61. Särskild löneskatt för 80 år eller äldre"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_AvgAlderspSkLon
-msgid "62. 6,15% av rad 61"
-msgstr "62. 6,15% av rad 61"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagStodForetag
-msgid "73. Forskning och utveckling"
-msgstr "73. Forskning och utveckling"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_AvdrStodForetag
-msgid "74. Avdrag forskning och utveckling"
-msgstr "74. Avdrag forskning och utveckling"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagStodUtvidgat
-msgid "75. Regionalt stöd, underlag"
-msgstr "75. Regionalt stöd, underlag"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_AvdrStodUtvidgat
-msgid "76. Avdrag regionalt stöd"
-msgstr "76. Avdrag regionalt stöd"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_SumAvgBetala
-msgid "78. Summa arbetsgivaravgift"
-msgstr "78. Summa arbetsgivaravgift"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagSkAvdrLon
-msgid "81. Lön och förmåner"
-msgstr "81. Lön och förmåner"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_SkAvdrLon
-msgid "82. Från lön och förmåner"
-msgstr "82. Från lön och förmåner"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_UlagSumSkAvdr
-msgid "87. Summa underlag för skatteavdrag"
-msgstr "87. Summa underlag för skatteavdrag"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.kpi_report_ad_SumSkAvdr
-msgid "88. Summa avdragen skatt"
-msgstr "88. Summa avdragen skatt"
-
-#. module: l10n_se_mis
-#: model:ir.model.fields,help:l10n_se_mis.field_mis_report_instance__find_moves_by_period
-msgid ""
-"A little confusing but vouchers/invoices has dates and which period they belong "
-"to. By default the mis report finds moves based on date. If this is checked then "
-"we find them based on period"
-msgstr ""
-"A little confusing but vouchers/invoices has dates and which period they belong "
-"to. By default the mis report finds moves based on date. If this is checked then "
-"we find them based on period"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AckumuleradeOveravskrivningar
+#: model:account.report.line,name:l10n_se_mis.line_ackumuleradeoveravskrivningar
 msgid "Ackumulerade överavskrivningar"
 msgstr "Ackumulerade överavskrivningar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Aktiekapital
+#: model:account.report.line,name:l10n_se_mis.line_aktiekapital
 msgid "Aktiekapital"
 msgstr "Aktiekapital"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_AktiveratArbeteEgenRakning
+#: model:account.report.line,name:l10n_se_mis.line_aktiveratarbeteegenrakning
 msgid "Aktiverat arbete för egen räkning"
 msgstr "Aktiverat arbete för egen räkning"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields.selection,name:l10n_se_mis.selection__mis_report_instance__target_move__draft
-msgid "All Unposted Entries"
-msgstr "All Unposted Entries"
-
-#. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid "Analytic Account Group: %s"
-msgstr "Analytic Account Group: %s"
-
-#. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid "Analytic Account: %s"
-msgstr "Analytic Account: %s"
-
-#. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid "Analytic Tags: %s"
-msgstr "Analytic Tags: %s"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AndelarIntresseforetagGemensamtS
+#: model:account.report.line,name:l10n_se_mis.line_andelarintresseforetaggemensamts
 msgid "Andelar i intresseföretag och gemensamt styrda företag"
 msgstr "Andelar i intresseföretag och gemensamt styrda företag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AndelarKoncernforetag
+#: model:account.report.line,name:l10n_se_mis.line_andelarkoncernforetag
 msgid "Andelar i koncernföretag"
 msgstr "Andelar i koncernföretag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AndraLangfristigaFordringar
+#: model:account.report.line,name:l10n_se_mis.line_andralangfristigafordringar
 msgid "Andra långfristiga fordringar"
 msgstr "Andra långfristiga fordringar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AndraLangfristigaVardepappersinn
+#: model:account.report.line,name:l10n_se_mis.line_andralangfristigavardepappersinn
 msgid "Andra långfristiga värdepappersinnehav"
 msgstr "Andra långfristiga värdepappersinnehav"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields,help:l10n_se_mis.field_mis_report_instance__accounting_method
-msgid ""
-"Ange redovisningsmetod, OBS även företag som tillämpar kontantmetoden skall välja "
-"fakturametoden i sista perioden/bokslutsperioden"
-msgstr ""
-"Ange redovisningsmetod, OBS även företag som tillämpar kontantmetoden skall välja "
-"fakturametoden i sista perioden/bokslutsperioden"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Anlaggningstillgangar_title
+#: model:account.report.line,name:l10n_se_mis.line_anlaggningstillgangar
 msgid "Anläggningstillgångar"
 msgstr "Anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AnlaggningstillgangarAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_anlaggningstillgangarabstract
 msgid "Anläggningstillgångar "
 msgstr "Anläggningstillgångar "
 
 #. module: l10n_se_mis
-#: model:mis.report,name:l10n_se_mis.report_ad
-msgid "Arbetsgivardeklarationen"
-msgstr "Arbetsgivardeklarationen"
+#: model:account.report.line,name:l10n_se_mis.line_avskrivningarnedskrivningarmater
+msgid ""
+"Av- och nedskrivningar av materiella och immateriella anläggningstillgångar"
+msgstr ""
+"Av- och nedskrivningar av materiella och immateriella anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_AvskrivningarNedskrivningarMater
-msgid "Av- och nedskrivningar av materiella och immateriella anläggningstillgångar"
-msgstr "Av- och nedskrivningar av materiella och immateriella anläggningstillgångar"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Avsattningar_title
+#: model:account.report.line,name:l10n_se_mis.line_avsattningar
 msgid "Avsättningar"
 msgstr "Avsättningar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AvsattningarAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_avsattningarabstract
 msgid "Avsättningar "
 msgstr "Avsättningar "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AvsattningarPensionerLiknandeFor
+#: model:account.report.line,name:l10n_se_mis.line_avsattningarpensionerliknandefor
 msgid ""
-"Avsättningar för pensioner och liknande förpliktelser enligt lagen (1967:531) om "
-"tryggande av pensionsutfästelse m.m."
+"Avsättningar för pensioner och liknande förpliktelser enligt lagen "
+"(1967:531) om tryggande av pensionsutfästelse m.m."
 msgstr ""
-"Avsättningar för pensioner och liknande förpliktelser enligt lagen (1967:531) om "
-"tryggande av pensionsutfästelse m.m."
+"Avsättningar för pensioner och liknande förpliktelser enligt lagen "
+"(1967:531) om tryggande av pensionsutfästelse m.m."
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_BalanseratResultat
+#: model:account.report.column,name:l10n_se_mis.44_col_balance
+#: model:account.report.column,name:l10n_se_mis.45_col_balance
+#: model:account.report.column,name:l10n_se_mis.ar_report_md_col_balance
+#: model:account.report.column,name:l10n_se_mis.ar_report_md_sfa_col_balance
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: l10n_se_mis
+#: model:account.report.line,name:l10n_se_mis.line_balanseratresultat
 msgid "Balanserat resultat"
 msgstr "Balanserat resultat"
 
 #. module: l10n_se_mis
-#: model:mis.report,name:l10n_se_mis.report_br
+#: model:account.report,name:l10n_se_mis.ar_report_br
+#: model:ir.actions.act_window,name:l10n_se_mis.action_ar_balance_sheet
+#: model:ir.ui.menu,name:l10n_se_mis.menu_ar_balance_sheet
 msgid "Balansräkning"
 msgstr "Balansräkning"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_BokslutsdispositionerAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_bokslutsdispositionerabstract
 msgid "Bokslutsdispositioner "
 msgstr "Bokslutsdispositioner "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_BundetEgetKapital_title
+#: model:account.report.line,name:l10n_se_mis.line_bundetegetkapital
 msgid "Bundet eget kapital"
 msgstr "Bundet eget kapital"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_BundetEgetKapitalAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_bundetegetkapitalabstract
 msgid "Bundet eget kapital "
 msgstr "Bundet eget kapital "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ByggnaderMark
+#: model:account.report.line,name:l10n_se_mis.line_byggnadermark
 msgid "Byggnader och mark"
 msgstr "Byggnader och mark"
 
 #. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid "Column %s with move lines source must have from/to dates."
-msgstr "Column %s with move lines source must have from/to dates."
-
-#. module: l10n_se_mis
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report__use_currency_suffix
-msgid "Currency Suffix"
-msgstr "Currency Suffix"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_EgetKapital_title
+#: model:account.report.line,name:l10n_se_mis.line_egetkapital
 msgid "Eget kapital"
 msgstr "Eget kapital"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_EgetKapitalAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_egetkapitalabstract
 msgid "Eget kapital "
 msgstr "Eget kapital "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_EgetKapitalSkulder_title
+#: model:account.report.line,name:l10n_se_mis.line_egetkapitalskulder
 msgid "Eget kapital och skulder"
 msgstr "Eget kapital och skulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_EgetKapitalSkulderAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_egetkapitalskulderabstract
 msgid "Eget kapital och skulder "
 msgstr "Eget kapital och skulder "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_EjRegistreratAktiekapital
+#: model:account.report.line,name:l10n_se_mis.line_ejregistrerataktiekapital
 msgid "Ej registrerat aktiekapital"
 msgstr "Ej registrerat aktiekapital"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ErhallnaKoncernbidrag
+#: model:account.report.line,name:l10n_se_mis.line_erhallnakoncernbidrag
 msgid "Erhållna koncernbidrag"
 msgstr "Erhållna koncernbidrag"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields.selection,name:l10n_se_mis.selection__mis_report_instance__accounting_method__invoice
-msgid "Fakturametoden"
-msgstr "Fakturametoden"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FaktureradEjUpparbetadIntakt
+#: model:account.report.line,name:l10n_se_mis.line_faktureradejupparbetadintakt
 msgid "Fakturerad men ej upparbetad intäkt"
 msgstr "Fakturerad men ej upparbetad intäkt"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FinansiellaAnlaggningstillgangar_title
+#: model:account.report.line,name:l10n_se_mis.line_finansiellaanlaggningstillgangar
 msgid "Finansiella anläggningstillgångar "
 msgstr "Finansiella anläggningstillgångar "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_FinansiellaPosterAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_finansiellaposterabstract
 msgid "Finansiella poster "
 msgstr "Finansiella poster "
 
 #. module: l10n_se_mis
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report_instance__find_moves_by_period
-msgid "Find Move Based On Period"
-msgstr "Hitta Move Based på perioden"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FrittEgetKapital_title
+#: model:account.report.line,name:l10n_se_mis.line_frittegetkapital
 msgid "Fritt eget kapital"
 msgstr "Fritt eget kapital"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FrittEgetKapitalAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_frittegetkapitalabstract
 msgid "Fritt eget kapital "
 msgstr "Fritt eget kapital "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ForbattringsutgifterAnnansFastig
+#: model:account.report.line,name:l10n_se_mis.line_forbattringsutgifterannansfastig
 msgid "Förbättringsutgifter på annans fastighet"
 msgstr "Förbättringsutgifter på annans fastighet"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ForskottImmateriellaAnlaggningst
+#: model:account.report.line,name:l10n_se_mis.line_forskottimmateriellaanlaggningst
 msgid "Förskott avseende immateriella anläggningstillgångar"
 msgstr "Förskott avseende immateriella anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ForskottFranKunder
+#: model:account.report.line,name:l10n_se_mis.line_forskottfrankunder
 msgid "Förskott från kunder"
 msgstr "Förskott från kunder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ForskottTillLeverantorer
+#: model:account.report.line,name:l10n_se_mis.line_forskotttillleverantorer
 msgid "Förskott till leverantörer"
 msgstr "Förskott till leverantörer"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ForutbetaldaKostnaderUpplupnaInt
+#: model:account.report.line,name:l10n_se_mis.line_forutbetaldakostnaderupplupnaint
 msgid "Förutbetalda kostnader och upplupna intäkter"
 msgstr "Förutbetalda kostnader och upplupna intäkter"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ForandringPeriodiseringsfond
+#: model:account.report.line,name:l10n_se_mis.line_forandringperiodiseringsfond
 msgid "Förändring av periodiseringsfonder"
 msgstr "Förändring av periodiseringsfonder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ForandringOveravskrivningar
+#: model:account.report.line,name:l10n_se_mis.line_forandringoveravskrivningar
 msgid "Förändring av överavskrivningar"
 msgstr "Förändring av överavskrivningar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ForandringLagerProdukterIArbeteF
+#: model:account.report.line,name:l10n_se_mis.line_forandringlagerprodukteriarbetef
 msgid ""
-"Förändringar av lager av produkter i arbete, färdiga varor och pågående arbeten "
-"för annans räkning"
+"Förändringar av lager av produkter i arbete, färdiga varor och pågående "
+"arbeten för annans räkning"
 msgstr ""
-"Förändringar av lager av produkter i arbete, färdiga varor och pågående arbeten "
-"för annans räkning"
+"Förändringar av lager av produkter i arbete, färdiga varor och pågående "
+"arbeten för annans räkning"
 
 #. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_report_instance_xlsx.py:0
-#, python-format
-msgid "Generated on {} at {}"
-msgstr "Skapat den {} vid {}"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Goodwill
+#: model:account.report.line,name:l10n_se_mis.line_goodwill
 msgid "Goodwill"
 msgstr "Goodwill"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report_instance__hide_opening_closing_period
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report_instance_period__hide_opening_closing_period
-msgid "Hide Opening/Closing Period"
-msgstr "Dölj öppnings-/stängningsperiod"
-
-#. module: l10n_se_mis
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report_instance__hide_lines_that_are_empty
-msgid "Hide empty lines"
-msgstr "Dölj tomma rader"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_HyresratterLiknandeRattigheter
+#: model:account.report.line,name:l10n_se_mis.line_hyresratterliknanderattigheter
 msgid "Hyresrätter och liknande rättigheter"
 msgstr "Hyresrätter och liknande rättigheter"
 
 #. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/aep.py:0
-#, python-format
-msgid "If currency_id is not provided, all companies must have the same currency."
-msgstr "Om valuta_id inte anges måste alla företag ha samma valuta."
+#: model:account.report.line,name:l10n_se_mis.line_ickebokfordvinstforlust
+msgid "Icke bokförd vinst/förlust"
+msgstr "Icke bokförd vinst/förlust"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ImmateriellaAnlaggningstillganga
+#: model:account.report.line,name:l10n_se_mis.line_immateriellaanlaggningstillganga
 msgid "Immateriella anläggningstillgångar"
 msgstr "Immateriella anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ImmateriellaAnlaggningstillganga_title
-msgid "Immateriella anläggningstillgångar "
-msgstr "Immateriella anläggningstillgångar "
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_InventarierVerktygInstallationer
+#: model:account.report.line,name:l10n_se_mis.line_inventarierverktyginstallationer
 msgid "Inventarier, verktyg och installationer"
 msgstr "Inventarier, verktyg och installationer"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FordringarIntresseforetagGemensaInvis
+#: model:account.report.line,name:l10n_se_mis.line_fordriintresforetaggemeninvis
 msgid ""
-"Invis Kortfristiga fordringar hos intresseföretag och gemensamt styrda företag"
+"Invis Kortfristiga fordringar hos intresseföretag och gemensamt styrda "
+"företag"
 msgstr ""
-"Invis Kortfristiga fordringar hos intresseföretag och gemensamt styrda företag"
+"Invis Kortfristiga fordringar hos intresseföretag och gemensamt styrda "
+"företag"
 
 #. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid ""
-"KPI \"{}\" has type {} while a tuple was expected.\n"
-"\n"
-"This can be fixed by either:\n"
-"\t- Changing the KPI value to a tuple of length {}\n"
-"or\n"
-"\t- Changing the KPI to `multi` mode and giving an explicit value for each sub-KPI."
-msgstr ""
-"KPI \"{}\" har typen {} medan en tupel förväntades.\n"
-"\n"
-"Detta kan åtgärdas genom att antingen:\n"
-"- Ändra KPI-värdet till en tupel med längden {}\n"
-"eller\n"
-"- Ändra KPI till `multi`-läge och ange ett explicit värde för varje del-KPI."
-
-#. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid ""
-"KPI \"{}\" is valued as a tuple of length {} while a tuple of length {} is "
-"expected."
-msgstr ""
-"KPI \"{}\" värderas som en tupel av längden {} medan en tupel av längden {} "
-"förväntas."
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KassaBank_title
+#: model:account.report.line,name:l10n_se_mis.line_kassabank
 msgid "Kassa och bank"
 msgstr "Kassa och bank"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KassaBankAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_kassabankabstract
 msgid "Kassa och bank "
 msgstr "Kassa och bank "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KassaBankExklRedovisningsmedel
+#: model:account.report.line,name:l10n_se_mis.line_kassabankexklredovisningsmedel
 msgid "Kassa och bank exklusive redovisningsmedel"
 msgstr "Kassa och bank exklusive redovisningsmedel"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KoncessionerPatentLicenserVaruma
+#: model:account.report.line,name:l10n_se_mis.line_koncessionerpatentlicenservaruma
 msgid "Koncessioner, patent, licenser, varumärken samt liknande rättigheter"
 msgstr "Koncessioner, patent, licenser, varumärken samt liknande rättigheter"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields.selection,name:l10n_se_mis.selection__mis_report_instance__accounting_method__cash
-msgid "Kontantmetoden"
-msgstr "Kontantmetoden"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_CheckrakningskreditKortfristig
+#: model:account.report.line,name:l10n_se_mis.line_checkrakningskreditkortfristig
 msgid "Kortfristig checkräkningskredit "
 msgstr "Kortfristig checkräkningskredit "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AndelarKoncernforetagKortfristig
+#: model:account.report.line,name:l10n_se_mis.line_andelarkoncernforetagkortfristig
 msgid "Kortfristiga andelar i koncernföretag"
 msgstr "Kortfristiga andelar i koncernföretag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KortfristigaFordringarAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_kortfristigafordringarabstract
 msgid "Kortfristiga fordringar "
 msgstr "Kortfristiga fordringar "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FordringarIntresseforetagGemensa
-msgid "Kortfristiga fordringar hos intresseföretag och gemensamt styrda företag"
-msgstr "Kortfristiga fordringar hos intresseföretag och gemensamt styrda företag"
+#: model:account.report.line,name:l10n_se_mis.line_fordringarintresseforetaggemensa
+msgid ""
+"Kortfristiga fordringar hos intresseföretag och gemensamt styrda företag"
+msgstr ""
+"Kortfristiga fordringar hos intresseföretag och gemensamt styrda företag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FordringarKoncernforetagKortfris
+#: model:account.report.line,name:l10n_se_mis.line_fordringarkoncernforetagkortfris
 msgid "Kortfristiga fordringar hos koncernföretag"
 msgstr "Kortfristiga fordringar hos koncernföretag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FordringarOvrigaforetagAgarintre
-msgid "Kortfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
-msgstr "Kortfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
+#: model:account.report.line,name:l10n_se_mis.line_fordringarovrigaforetagagarintre_2
+msgid ""
+"Kortfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
+msgstr ""
+"Kortfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KortfristigaPlaceringar
+#: model:account.report.line,name:l10n_se_mis.line_kortfristigaplaceringar
 msgid "Kortfristiga placeringar"
 msgstr "Kortfristiga placeringar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KortfristigaPlaceringarAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_kortfristigaplaceringarabstract
 msgid "Kortfristiga placeringar "
 msgstr "Kortfristiga placeringar "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_KortfristigaSkulderAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_kortfristigaskulderabstract
 msgid "Kortfristiga skulder "
 msgstr "Kortfristiga skulder "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_SkulderIntresseforetagGemensamtS
+#: model:account.report.line,name:l10n_se_mis.line_skulderintresseforetaggemensamts
 msgid "Kortfristiga skulder till intresseföretag och gemensamt styrda företag"
-msgstr "Kortfristiga skulder till intresseföretag och gemensamt styrda företag"
+msgstr ""
+"Kortfristiga skulder till intresseföretag och gemensamt styrda företag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_SkulderKoncernforetagKortfristig
+#: model:account.report.line,name:l10n_se_mis.line_skulderkoncernforetagkortfristig
 msgid "Kortfristiga skulder till koncernföretag"
 msgstr "Kortfristiga skulder till koncernföretag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_SkulderOvrigaForetagAgarintresse
-msgid "Kortfristiga skulder till övriga företag som det finns ett ägarintresse i"
-msgstr "Kortfristiga skulder till övriga företag som det finns ett ägarintresse i"
+#: model:account.report.line,name:l10n_se_mis.line_skulderovrigaforetagagarintresse
+msgid ""
+"Kortfristiga skulder till övriga företag som det finns ett ägarintresse i"
+msgstr ""
+"Kortfristiga skulder till övriga företag som det finns ett ägarintresse i"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_HandelsvarorKostnader
+#: model:account.report.line,name:l10n_se_mis.line_handelsvarorkostnader
 msgid "Kostnad för sålda handelsvaror"
 msgstr "Kostnad för sålda handelsvaror"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Kundfordringar
+#: model:account.report.line,name:l10n_se_mis.line_kundfordringar
 msgid "Kundfordringar"
 msgstr "Kundfordringar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_LagerFardigaVarorHandelsvaror
+#: model:account.report.line,name:l10n_se_mis.line_lagerfardigavarorhandelsvaror
 msgid "Lager av färdiga varor och handelsvaror"
 msgstr "Lager av färdiga varor och handelsvaror"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_LagerRavarorFornodenheter
+#: model:account.report.line,name:l10n_se_mis.line_lagerravarorfornodenheter
 msgid "Lager av råvaror och förnödenheter"
 msgstr "Lager av råvaror och förnödenheter"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_LagerVarorUnderTillverkning
+#: model:account.report.line,name:l10n_se_mis.line_lagervarorundertillverkning
 msgid "Lager av varor under tillverkning"
 msgstr "Lager av varor under tillverkning"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Leverantorsskulder
+#: model:account.report.line,name:l10n_se_mis.line_leverantorsskulder
 msgid "Leverantörsskulder"
 msgstr "Leverantörsskulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_LamnadeKoncernbidrag
+#: model:account.report.line,name:l10n_se_mis.line_lamnadekoncernbidrag
 msgid "Lämnade koncernbidrag"
 msgstr "Lämnade koncernbidrag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_LanDelagareNarstaende
+#: model:account.report.line,name:l10n_se_mis.line_landelagarenarstaende
 msgid "Lån till delägare eller närstående"
 msgstr "Lån till delägare eller närstående"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_CheckrakningskreditLangfristig
+#: model:account.report.line,name:l10n_se_mis.line_checkrakningskreditlangfristig
 msgid "Långfristig checkräkningskredit"
 msgstr "Långfristig checkräkningskredit"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FordringarKoncernforetagLangfris
+#: model:account.report.line,name:l10n_se_mis.line_fordringarkoncernforetaglangfris
 msgid "Långfristiga fordringar hos koncernföretag"
 msgstr "Långfristiga fordringar hos koncernföretag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_FordringarOvrigaForetagAgarintre
-msgid "Långfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
-msgstr "Långfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
+#: model:account.report.line,name:l10n_se_mis.line_fordringarovrigaforetagagarintre
+msgid ""
+"Långfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
+msgstr ""
+"Långfristiga fordringar hos övriga företag som det finns ett ägarintresse i"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_LangfristigaSkulder
+#: model:account.report.line,name:l10n_se_mis.line_langfristigaskulder
 msgid "Långfristiga skulder"
 msgstr "Långfristiga skulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_LangfristigaSkulderAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_langfristigaskulderabstract
 msgid "Långfristiga skulder "
 msgstr "Långfristiga skulder "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_SkulderKoncernforetagLangfristig
+#: model:account.report.line,name:l10n_se_mis.line_skulderkoncernforetaglangfristig
 msgid "Långfristiga skulder till koncernföretag"
 msgstr "Långfristiga skulder till koncernföretag"
 
 #. module: l10n_se_mis
-#: model:ir.model,name:l10n_se_mis.model_report_mis_builder_mis_report_instance_xlsx
-msgid "MIS Builder XLSX report"
-msgstr "MIS Builder XLSX report"
-
-#. module: l10n_se_mis
-#: model:ir.model,name:l10n_se_mis.model_mis_report_instance
-msgid "MIS Report Instance"
-msgstr "MIS Report Instance"
-
-#. module: l10n_se_mis
-#: model:ir.model,name:l10n_se_mis.model_mis_report_instance_period
-msgid "MIS Report Instance Period"
-msgstr "MIS Report Instance Period"
-
-#. module: l10n_se_mis
-#: model:ir.model,name:l10n_se_mis.model_mis_report_style
-msgid "MIS Report Style"
-msgstr "MIS Report Style"
-
-#. module: l10n_se_mis
-#: model:ir.model,name:l10n_se_mis.model_mis_report
-msgid "MIS Report Template"
-msgstr "MIS Report Mall"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_MaskinerAndraTekniskaAnlaggninga
+#: model:account.report.line,name:l10n_se_mis.line_maskinerandratekniskaanlaggninga
 msgid "Maskiner och andra tekniska anläggningar"
 msgstr "Maskiner och andra tekniska anläggningar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_MateriellaAnlaggningstillgangarA_title
+#: model:account.report.line,name:l10n_se_mis.line_materiellaanlaggningstillgangara
 msgid "Materiella anläggningstillgångar "
 msgstr "Materiella anläggningstillgångar "
 
 #. module: l10n_se_mis
-#: model:mis.report,name:l10n_se_mis.report_md
+#: model:account.report,name:l10n_se_mis.ar_report_md
 msgid "Momsdeklaration"
 msgstr "Momsdeklaration"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_NedskrivningarFinansiellaAnlaggn
-msgid ""
-"Nedskrivningar av finansiella anläggningstillgångar och kortfristiga placeringar"
-msgstr ""
-"Nedskrivningar av finansiella anläggningstillgångar och kortfristiga placeringar"
+#: model:account.report,name:l10n_se_mis.ar_report_md_sfa
+msgid "Momsdeklaration SFA"
+msgstr "Momsdeklaration SFA"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_NedskrivningarOmsattningstillgan
+#: model:account.report.line,name:l10n_se_mis.line_nedskrivningarfinansiellaanlaggn
+msgid ""
+"Nedskrivningar av finansiella anläggningstillgångar och kortfristiga "
+"placeringar"
+msgstr ""
+"Nedskrivningar av finansiella anläggningstillgångar och kortfristiga "
+"placeringar"
+
+#. module: l10n_se_mis
+#: model:account.report.line,name:l10n_se_mis.line_nedskrivningaromsattningstillgan
 msgid "Nedskrivningar av omsättningstillgångar utöver normala nedskrivningar"
 msgstr "Nedskrivningar av omsättningstillgångar utöver normala nedskrivningar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_Nettoomsattning
+#: model:account.report.line,name:l10n_se_mis.line_nettoomsattning
 msgid "Nettoomsättning"
 msgstr "Nettoomsättning"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_ObeskattadeReserverAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_obeskattadereserverabstract
 msgid "Obeskattade reserver "
 msgstr "Obeskattade reserver "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Obligationslan
+#: model:account.report.line,name:l10n_se_mis.line_obligationslan
 msgid "Obligationslån"
 msgstr "Obligationslån"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Omsattningstillgangar_title
+#: model:account.report.line,name:l10n_se_mis.line_omsattningstillgangar
 msgid "Omsättningstillgångar"
 msgstr "Omsättningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OmsattningstillgangarAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_omsattningstillgangarabstract
 msgid "Omsättningstillgångar "
 msgstr "Omsättningstillgångar "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Periodiseringsfonder
+#: model:account.report.line,name:l10n_se_mis.line_periodiseringsfonder
 msgid "Periodiseringsfonder"
 msgstr "Periodiseringsfonder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_Personalkostnader
+#: model:account.report.line,name:l10n_se_mis.line_personalkostnader
 msgid "Personalkostnader"
 msgstr "Personalkostnader"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_PagaendeArbetenAnnansRakningKort
+#: model:account.report.line,name:l10n_se_mis.line_pagaendearbetenannansrakningkort
 msgid "Pågående arbeten för annans räkning (Skuld)"
 msgstr "Pågående arbeten för annans räkning (Skuld)"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_PagaendeArbetenAnnansRakningOmsa
+#: model:account.report.line,name:l10n_se_mis.line_pagaendearbetenannansrakningomsa
 msgid "Pågående arbeten för annans räkning (Tillgång)"
 msgstr "Pågående arbeten för annans räkning (Tillgång)"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_PagaendeNyanlaggningarForskottMa
+#: model:account.report.line,name:l10n_se_mis.line_pagaendenyanlaggningarforskottma
 msgid ""
-"Pågående nyanläggningar och förskott avseende materiella anläggningstillgångar"
+"Pågående nyanläggningar och förskott avseende materiella "
+"anläggningstillgångar"
 msgstr ""
-"Pågående nyanläggningar och förskott avseende materiella anläggningstillgångar"
+"Pågående nyanläggningar och förskott avseende materiella "
+"anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Redovisningsmedel
+#: model:account.report.line,name:l10n_se_mis.line_redovisningsmedel
 msgid "Redovisningsmedel"
 msgstr "Redovisningsmedel"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report_instance__accounting_method
-msgid "Redovisningsmetod"
-msgstr "Redovisningsmetod"
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Reservfond
+#: model:account.report.line,name:l10n_se_mis.line_reservfond
 msgid "Reservfond"
 msgstr "Reservfond"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ResultatEfterFinansiellaPoster_title
+#: model:account.report.line,name:l10n_se_mis.line_resultatefterfinansiellaposter
 msgid "Resultat efter finansiella poster"
 msgstr "Resultat efter finansiella poster"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ResultatAndelarIntresseforetagGe
+#: model:account.report.line,name:l10n_se_mis.line_resultatandelarintresseforetagge
 msgid "Resultat från andelar i intresseföretag och gemensamt styrda företag"
 msgstr "Resultat från andelar i intresseföretag och gemensamt styrda företag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ResultatAndelarKoncernforetag
+#: model:account.report.line,name:l10n_se_mis.line_resultatandelarkoncernforetag
 msgid "Resultat från andelar i koncernföretag"
 msgstr "Resultat från andelar i koncernföretag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ResultatOvrigaFinansiellaAnlaggn
+#: model:account.report.line,name:l10n_se_mis.line_resultatovrigafinansiellaanlaggn
 msgid "Resultat från övriga finansiella anläggningstillgångar"
 msgstr "Resultat från övriga finansiella anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ResultatOvrigaforetagAgarintress
+#: model:account.report.line,name:l10n_se_mis.line_resultatovrigaforetagagarintress
 msgid "Resultat från övriga företag som det finns ett ägarintresse i"
 msgstr "Resultat från övriga företag som det finns ett ägarintresse i"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_ResultatForeSkatt_title
+#: model:account.report.line,name:l10n_se_mis.line_resultatforeskatt
 msgid "Resultat före skatt"
 msgstr "Resultat före skatt"
 
 #. module: l10n_se_mis
-#: model:mis.report,name:l10n_se_mis.report_rr
+#: model:account.report,name:l10n_se_mis.ar_report_rr
+#: model:ir.actions.act_window,name:l10n_se_mis.action_ar_profit_and_loss
+#: model:ir.ui.menu,name:l10n_se_mis.menu_ar_profit_and_loss
 msgid "Resultaträkning"
 msgstr "Resultaträkning"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_RantekostnaderLiknandeResultatpo
+#: model:account.report.line,name:l10n_se_mis.line_rantekostnaderliknanderesultatpo
 msgid "Räntekostnader och liknande resultatposter"
 msgstr "Räntekostnader och liknande resultatposter"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_RorelseintakterLagerforandringar_title
+#: model:account.report.line,name:l10n_se_mis.line_rorelseintakterlagerforandringar
 msgid "Rörelseintäkter, lagerförändringar m.m."
 msgstr "Rörelseintäkter, lagerförändringar m.m."
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_RorelsensIntakterLagerforandring_title
+#: model:account.report.line,name:l10n_se_mis.line_rorelsensintakterlagerforandring
 msgid "Rörelseintäkter, lagerförändringar m.m. "
 msgstr "Rörelseintäkter, lagerförändringar m.m. "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_Rorelsekostnader_title
+#: model:account.report.line,name:l10n_se_mis.line_rorelsekostnader
 msgid "Rörelsekostnader"
 msgstr "Rörelsekostnader"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_RorelsekostnaderAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_rorelsekostnaderabstract
 msgid "Rörelsekostnader "
 msgstr "Rörelsekostnader "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_Rorelseresultat_title
+#: model:account.report.line,name:l10n_se_mis.line_rorelseresultat
 msgid "Rörelseresultat"
 msgstr "Rörelseresultat"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_RorelseresultatAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_rorelseresultatabstract
 msgid "Rörelseresultat "
 msgstr "Rörelseresultat "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_SkattAretsResultat
+#: model:account.report.line,name:l10n_se_mis.line_skattaretsresultat
 msgid "Skatt på årets resultat"
 msgstr "Skatt på årets resultat"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_SkatterAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_skatterabstract
 msgid "Skatter "
 msgstr "Skatter "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Skatteskulder
+#: model:account.report.line,name:l10n_se_mis.line_skatteskulder
 msgid "Skatteskulder"
 msgstr "Skatteskulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_Bokslutsdispositioner_title
+#: model:account.report.line,name:l10n_se_mis.line_bokslutsdispositioner
 msgid "Summa bokslutsdispositioner"
 msgstr "Summa bokslutsdispositioner"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_FinansiellaPoster_title
+#: model:account.report.line,name:l10n_se_mis.line_finansiellaposter
 msgid "Summa finansiella poster"
 msgstr "Summa finansiella poster"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields,field_description:l10n_se_mis.field_mis_report_instance__target_move
-msgid "Target Moves"
-msgstr "Faktura Filter"
+#: model:account.report.line,name:l10n_se_mis.line_kortfristigaskulder
+msgid "Summa kortfristiga skulder"
+msgstr "Summa kortfristiga skulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_TecknatEjInbetaltKapital
+#: model:account.report.line,name:l10n_se_mis.line_obeskattadereserver
+msgid "Summa obeskattade reserver"
+msgstr "Summa obeskattade reserver"
+
+#. module: l10n_se_mis
+#: model:account.report.line,name:l10n_se_mis.line_tecknatejinbetaltkapital
 msgid "Tecknat men ej inbetalt kapital"
 msgstr "Tecknat men ej inbetalt kapital"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Tillgangar_title
+#: model:account.report.line,name:l10n_se_mis.line_tillgangar
 msgid "Tillgångar"
 msgstr "Tillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_TillgangarAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_tillgangarabstract
 msgid "Tillgångar "
 msgstr "Tillgångar "
 
 #. module: l10n_se_mis
-#. odoo-python
-#: code:addons/l10n_se_mis/models/mis_instance.py:0
-#, python-format
-msgid "Unexpected value %s for target_move."
-msgstr "Unexpected value %s for target_move."
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_UpparbetadEjFaktureradIntakt
+#: model:account.report.line,name:l10n_se_mis.line_upparbetadejfaktureradintakt
 msgid "Upparbetad men ej fakturerad intäkt"
 msgstr "Upparbetad men ej fakturerad intäkt"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_UpplupnaKostnaderForutbetaldaInt
+#: model:account.report.line,name:l10n_se_mis.line_upplupnakostnaderforutbetaldaint
 msgid "Upplupna kostnader och förutbetalda intäkter"
 msgstr "Upplupna kostnader och förutbetalda intäkter"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Uppskrivningsfond
+#: model:account.report.line,name:l10n_se_mis.line_uppskrivningsfond
 msgid "Uppskrivningsfond"
 msgstr "Uppskrivningsfond"
 
 #. module: l10n_se_mis
-#: model:ir.model.fields,help:l10n_se_mis.field_mis_report__use_currency_suffix
-msgid "Use currency set on mis report or the company currency as a suffix."
-msgstr "Använd valuta inställd på mis rapport eller företagets valuta som suffix."
-
-#. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_VarulagerMm
+#: model:account.report.line,name:l10n_se_mis.line_varulagermm
 msgid "Varulager m.m."
 msgstr "Varulager m.m."
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_VarulagerMmAbstract_title
+#: model:account.report.line,name:l10n_se_mis.line_varulagermmabstract
 msgid "Varulager m.m. "
 msgstr "Varulager m.m. "
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Vaxelskulder
+#: model:account.report.line,name:l10n_se_mis.line_vaxelskulder
 msgid "Växelskulder"
 msgstr "Växelskulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AgarintressenOvrigaForetag
+#. odoo-python
+#: code:addons/l10n_se_mis/bin/bas_account_plan.p.py:0
+#: code:addons/l10n_se_mis/bin/bas_account_plan.py:0
+msgid "Year for the Chart of Account."
+msgstr "År för kontoplanen."
+
+#. module: l10n_se_mis
+#: model:account.report.line,name:l10n_se_mis.line_agarintressenovrigaforetag
 msgid "Ägarintressen i övriga företag"
 msgstr "Ägarintressen i övriga företag"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_AretsResultat
+#: model:account.report.line,name:l10n_se_mis.line_aretsresultat
 msgid "Årets resultat"
 msgstr "Årets resultat"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_AretsResultatEgetKapital
+#: model:account.report.line,name:l10n_se_mis.line_aretsresultategetkapital
 msgid "Årets resultat i balansräkningen"
 msgstr "Årets resultat i balansräkningen"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_Overkursfond
+#: model:account.report.line,name:l10n_se_mis.line_overkursfond
 msgid "Överkursfond"
 msgstr "Överkursfond"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaAvsattningar
+#: model:account.report.line,name:l10n_se_mis.line_ovrigaavsattningar
 msgid "Övriga avsättningar"
 msgstr "Övriga avsättningar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaAvsattningarPensionerLikna
+#: model:account.report.line,name:l10n_se_mis.line_ovrigaavsattningarpensionerlikna
 msgid "Övriga avsättningar för pensioner och liknande förpliktelser"
 msgstr "Övriga avsättningar för pensioner och liknande förpliktelser"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_OvrigaBokslutsdispositioner
+#: model:account.report.line,name:l10n_se_mis.line_ovrigabokslutsdispositioner
 msgid "Övriga bokslutsdispositioner"
 msgstr "Övriga bokslutsdispositioner"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_OvrigaExternaKostnader
+#: model:account.report.line,name:l10n_se_mis.line_ovrigaexternakostnader
 msgid "Övriga externa kostnader"
 msgstr "Övriga externa kostnader"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaFordringarKortfristiga
+#: model:account.report.line,name:l10n_se_mis.line_ovrigafordringarkortfristiga
 msgid "Övriga kortfristga fordringar"
 msgstr "Övriga kortfristga fordringar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaKortfristigaPlaceringar
+#: model:account.report.line,name:l10n_se_mis.line_ovrigakortfristigaplaceringar
 msgid "Övriga kortfristiga placeringar"
 msgstr "Övriga kortfristiga placeringar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaKortfristigaSkulder
+#: model:account.report.line,name:l10n_se_mis.line_ovrigakortfristigaskulder
 msgid "Övriga kortfristiga skulder"
 msgstr "Övriga kortfristiga skulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaKortfristigaSkulderKrediti
+#: model:account.report.line,name:l10n_se_mis.line_ovrigakortfristigaskulderkrediti
 msgid "Övriga kortfristiga skulder till kreditinstitut"
 msgstr "Övriga kortfristiga skulder till kreditinstitut"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaLagertillgangar
+#: model:account.report.line,name:l10n_se_mis.line_ovrigalagertillgangar
 msgid "Övriga lagertillgångar"
 msgstr "Övriga lagertillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaLangfristigaSkulder
+#: model:account.report.line,name:l10n_se_mis.line_ovrigalangfristigaskulder
 msgid "Övriga långfristiga skulder"
 msgstr "Övriga långfristiga skulder"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaLangfristigaSkulderKrediti
+#: model:account.report.line,name:l10n_se_mis.line_ovrigalangfristigaskulderkrediti
 msgid "Övriga långfristiga skulder till kreditinstitut"
 msgstr "Övriga långfristiga skulder till kreditinstitut"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaMateriellaAnlaggningstillg
+#: model:account.report.line,name:l10n_se_mis.line_ovrigamateriellaanlaggningstillg
 msgid "Övriga materiella anläggningstillgångar"
 msgstr "Övriga materiella anläggningstillgångar"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_br_OvrigaObeskattadeReserver
+#: model:account.report.line,name:l10n_se_mis.line_ovrigaobeskattadereserver
 msgid "Övriga obeskattade reserver"
 msgstr "Övriga obeskattade reserver"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_OvrigaRanteintakterLiknandeResul
+#: model:account.report.line,name:l10n_se_mis.line_ovrigaranteintakterliknanderesul
 msgid "Övriga ränteintäkter och liknande resultatposter"
 msgstr "Övriga ränteintäkter och liknande resultatposter"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_OvrigaRorelseintakter
+#: model:account.report.line,name:l10n_se_mis.line_ovrigarorelseintakter
 msgid "Övriga rörelseintäkter"
 msgstr "Övriga rörelseintäkter"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_OvrigaRorelsekostnader
+#: model:account.report.line,name:l10n_se_mis.line_ovrigarorelsekostnader
 msgid "Övriga rörelsekostnader"
 msgstr "Övriga rörelsekostnader"
 
 #. module: l10n_se_mis
-#: model:mis.report.kpi,description:l10n_se_mis.report_rr_OvrigaSkatter
+#: model:account.report.line,name:l10n_se_mis.line_ovrigaskatter
 msgid "Övriga skatter"
 msgstr "Övriga skatter"

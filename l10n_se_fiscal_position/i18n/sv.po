@@ -4,29 +4,29 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20250925\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-26 09:53+0000\n"
-"PO-Revision-Date: 2025-09-26 14:27+0200\n"
+"POT-Creation-Date: 2026-12-03 13:38+0000\n"
+"PO-Revision-Date: 2026-12-03 13:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_se_fiscal_position
 #: model:ir.model.constraint,message:l10n_se_fiscal_position.constraint_account_fiscal_position_tax_balance_tax_src_dest_uniq
 #: model:ir.model.constraint,message:l10n_se_fiscal_position.constraint_account_fiscal_position_tax_balance_template_tax_src_dest_uniq
-msgid "A tax balance fiscal position could be defined only one time on same taxes."
-msgstr "En skattebalansposition kan definieras endast en gång för samma skatter."
+msgid ""
+"A tax balance fiscal position could be defined only one time on same taxes."
+msgstr ""
+"En skattebalansposition kan definieras endast en gång för samma skatter."
 
 #. module: l10n_se_fiscal_position
 #: model:ir.model,name:l10n_se_fiscal_position.model_account_chart_template
 msgid "Account Chart Template"
-msgstr "Mall för kontoplan"
+msgstr "Kontoplan"
 
 #. module: l10n_se_fiscal_position
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance__create_uid
@@ -47,6 +47,9 @@ msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: l10n_se_fiscal_position
+#. odoo-python
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.p.py:0
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.py:0
 #: model:ir.model,name:l10n_se_fiscal_position.model_account_fiscal_position
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance__position_id
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance_template__position_id
@@ -67,7 +70,7 @@ msgstr "Verifikat"
 #. module: l10n_se_fiscal_position
 #: model:ir.model,name:l10n_se_fiscal_position.model_account_move_line
 msgid "Journal Item"
-msgstr "Journalpost"
+msgstr "Verifikatrad"
 
 #. module: l10n_se_fiscal_position
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance__write_uid
@@ -82,17 +85,26 @@ msgid "Last Updated on"
 msgstr "Senast uppdaterad den"
 
 #. module: l10n_se_fiscal_position
+#. odoo-python
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.p.py:0
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.py:0
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position__tax_balance_ids
 msgid "Tax Balance Mapping"
 msgstr "Kartläggning av skattebalans"
 
 #. module: l10n_se_fiscal_position
+#. odoo-python
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.p.py:0
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.py:0
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance__tax_src_id
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance_template__tax_src_id
 msgid "Tax on Product"
 msgstr "Skatt på produkt"
 
 #. module: l10n_se_fiscal_position
+#. odoo-python
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.p.py:0
+#: code:addons/l10n_se_fiscal_position/models/fiscal_position.py:0
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance__tax_dest_id
 #: model:ir.model.fields,field_description:l10n_se_fiscal_position.field_account_fiscal_position_tax_balance_template__tax_dest_id
 msgid "Tax to Balance Against"

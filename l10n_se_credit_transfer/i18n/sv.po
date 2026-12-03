@@ -1,0 +1,448 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_credit_transfer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:37+0000\n"
+"PO-Revision-Date: 2026-12-03 13:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_credit_transfer
+#: model:account.payment.method,name:l10n_se_credit_transfer.se_credit_transfer
+msgid "20022 (IBAN, Bankgiro)"
+msgstr "20022 (IBAN, Bankgiro)"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.py:0
+msgid "A bankgiro number can only consist of 7 or 8 digits and one dash."
+msgstr ""
+"Ett bankgironummer kan bara bestå av 7 eller 8 siffror och ett bindestreck."
+
+#. module: l10n_se_credit_transfer
+#: model:account.payment.method,name:l10n_se_credit_transfer.autogiro
+msgid "Autogiro (direktbetalning)"
+msgstr "Autogiro (direktbetalning)"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.py:0
+msgid "BGNR"
+msgstr "BGNR"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"BIC/Swift code is missing on the bank account '%s'. Please open Accounting >"
+" Configuration > Banks, select the bank linked to this account, and set its "
+"BIC."
+msgstr ""
+"BIC/Swift-kod saknas på bankkontot '%s'. Öppna Bokföring > Konfiguration > "
+"Banker, välj banken som är kopplad till detta konto och ange dess BIC."
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "Bankkonton"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_setup_bank_manual_config__acc_type
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_res_partner_bank__acc_type
+msgid ""
+"Bank account type: IBAN, BGNR or Normal. Inferred from the account number."
+msgstr "Bankkontotyp: IBAN, BGNR eller Normal. Härleds från kontonumret."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_journal.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_journal.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_journal__bankgiro_account_id
+msgid "Bankgiro-konto"
+msgstr "Bankgiro-konto"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_journal.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_journal.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_journal__bankgiro_account_id
+msgid ""
+"Bankgiro-konto kopplat till denna journal. Används bara när man vill kunna "
+"skicka betalningar via både Bankgiro och IBAN från samma konto."
+msgstr ""
+"Bankgiro-konto kopplat till denna journal. Används bara när man vill kunna "
+"skicka betalningar via både Bankgiro och IBAN från samma konto."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"City is required on the company's address for generating the payment file. The Town/City (TwnNm) field will be mandatory from November 2026.\n"
+"Please set a city on: %s"
+msgstr ""
+"Ort krävs i företagets adress för att kunna generera betalfilen. Fältet Ort (TwnNm) blir obligatoriskt från november 2026.\n"
+"Ange en ort på: %s"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"City is required on the partner '%s' for generating the payment file. Town/City (TwnNm) will be mandatory from November 2026.\n"
+"Please open the partner form and set a city."
+msgstr ""
+"Ort krävs på partnern '%s' för att kunna generera betalfilen. Ort (TwnNm) blir obligatoriskt från november 2026.\n"
+"Öppna partnerformuläret och ange en ort."
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_payment_mode__se_corporate_pay_agreement_id
+msgid ""
+"Corporate Pay Agreement ID for Dbtr/Id/OrgId/Othr/Id.\n"
+"For Swedbank MIG 2.0: format nnnnnnnnnCPOnnnn (e.g. 123456789CPO0001) — get this from your Swedbank agreement.\n"
+"Leave empty to use the company default (Settings > Companies > Swedish Credit Transfer)."
+msgstr ""
+"ID för företagets betalavtal för Dbtr/Id/OrgId/Othr/Id.\n"
+"För Swedbank MIG 2.0: format nnnnnnnnnCPOnnnn (t.ex. 123456789CPO0001) — hämtas från ditt Swedbank-avtal.\n"
+"Lämna tomt för att använda bolagets standard (Inställningar > Bolag > Svensk kreditöverföring)."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_company.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_res_company__se_corporate_pay_agreement_id
+msgid ""
+"Corporate Pay Agreement ID for Dbtr/Id/OrgId/Othr/Id.\n"
+"For Swedbank MIG 2.0: format nnnnnnnnnCPOnnnn (e.g. 123456789CPO0001) — get this from your Swedbank agreement.\n"
+"This is the company default. A payment mode can override it, and the mode's value then takes priority."
+msgstr ""
+"ID för företagets betalavtal för Dbtr/Id/OrgId/Othr/Id.\n"
+"För Swedbank MIG 2.0: format nnnnnnnnnCPOnnnn (t.ex. 123456789CPO0001) — hämtas från ditt Swedbank-avtal.\n"
+"Detta är bolagets standard. En betalningsmetod kan åsidosätta den, och metodens värde har då prioritet."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_line.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_line.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_payment_line__se_end_to_end_id
+msgid "End-to-End ID (SE)"
+msgstr "End-to-End-ID (SE)"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_company.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_res_company__se_initiating_party_identifier
+msgid ""
+"Identifier sent in the InitgPty/Id/OrgId/Othr/Id element.\n"
+"For Swedbank MIG 2.0: signer ID with format nnnnnnnnnORInnnn (e.g. 012345678ORI0001) — get this from your Swedbank agreement.\n"
+"For other banks: your bankgiro number (7 digits, e.g. 993-8812), your organisation number (e.g. 556219-3051) or the customer number from your bank agreement. Separators such as '-' are removed when the file is generated, and the value must be 7-35 characters.\n"
+"This is the company default. A payment mode can override it, and the mode's value then takes priority."
+msgstr ""
+"Identifierare som skickas i elementet InitgPty/Id/OrgId/Othr/Id.\n"
+"För Swedbank MIG 2.0: signerar-ID med format nnnnnnnnnORInnnn (t.ex. 012345678ORI0001) — hämtas från ditt Swedbank-avtal.\n"
+"För andra banker: ditt bankgironummer (7 siffror, t.ex. 993-8812), ditt organisationsnummer (t.ex. 556219-3051) eller kundnumret från ditt bankavtal. Avgränsare som '-' tas bort när filen genereras, och värdet måste vara 7-35 tecken.\n"
+"Detta är bolagets standard. En betalningsmetod kan åsidosätta den, och metodens värde har då prioritet."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_payment_mode__se_initiating_party_identifier
+msgid ""
+"Identifier sent in the InitgPty/Id/OrgId/Othr/Id element.\n"
+"For Swedbank MIG 2.0: signer ID with format nnnnnnnnnORInnnn (e.g. 012345678ORI0001).\n"
+"For other banks: your bankgiro number (7 digits, e.g. 993-8812), your organisation number (e.g. 556219-3051) or the customer number from your bank agreement. Separators such as '-' are removed when the file is generated, and the value must be 7-35 characters.\n"
+"Leave empty to use the company default (Settings > Companies > Swedish Credit Transfer)."
+msgstr ""
+"Identifierare som skickas i elementet InitgPty/Id/OrgId/Othr/Id.\n"
+"För Swedbank MIG 2.0: signerar-ID med format nnnnnnnnnORInnnn (t.ex. 012345678ORI0001).\n"
+"För andra banker: ditt bankgironummer (7 siffror, t.ex. 993-8812), ditt organisationsnummer (t.ex. 556219-3051) eller kundnumret från ditt bankavtal. Avgränsare som '-' tas bort när filen genereras, och värdet måste vara 7-35 tecken.\n"
+"Lämna tomt för att använda bolagets standard (Inställningar > Bolag > Svensk kreditöverföring)."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Invalid Corporate Pay Agreement ID format for Swedbank MIG 2.0. The format "
+"must be nnnnnnnnnCPOnnnn (e.g. 123456789CPO0001). Current value: %s"
+msgstr ""
+"Ogiltigt format för företagets betalavtals-ID för Swedbank MIG 2.0. Formatet"
+" måste vara nnnnnnnnnCPOnnnn (t.ex. 123456789CPO0001). Aktuellt värde: %s"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Invalid Initiating Party Identifier format. Expected 7-35 alphanumeric "
+"characters (A-Z, 0-9): a bankgiro number (7 digits), an organisation number "
+"or the signer ID from your bank agreement. Separators such as '-' are "
+"removed automatically. Current value: %s"
+msgstr ""
+"Ogiltigt format för initierande parts identifierare. Förväntar 7-35 "
+"alfanumeriska tecken (A-Z, 0-9): ett bankgironummer (7 siffror), ett "
+"organisationsnummer eller signerar-ID från ditt bankavtal. Avgränsare som "
+"'-' tas bort automatiskt. Aktuellt värde: %s"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Invalid Initiating Party Signer ID format for Swedbank MIG 2.0. The format "
+"must be nnnnnnnnnORInnnn (e.g. 012345678ORI0001). Current value: %s"
+msgstr ""
+"Ogiltigt format för initierande parts signerar-ID för Swedbank MIG 2.0. "
+"Formatet måste vara nnnnnnnnnORInnnn (t.ex. 012345678ORI0001). Aktuellt "
+"värde: %s"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Missing Initiating Party Signer ID for Swedish Credit Transfer.\n"
+"Go to Invoicing > Configuration > Payment Modes, select your SE payment mode, and fill in the 'SE Initiating Party Identifier' field with the ID from your bank agreement."
+msgstr ""
+"Initiating Party Signer ID saknas för Swedish Credit Transfer.\n"
+"Gå till Fakturering > Konfiguration > Betalningssätt, välj ditt SE-betalningssätt och fyll i fältet 'SE Initiating Party Identifier' med ID:t från ditt bankavtal."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Mottagaren har Bankgiro men ingen bankgiro-koppling finns på journalen '%s'."
+" Gå till journalen och välj ett Bankgiro-konto under 'Bankgiro-konto'."
+msgstr ""
+"Mottagaren har Bankgiro men ingen bankgiro-koppling finns på journalen '%s'."
+" Gå till journalen och välj ett Bankgiro-konto under 'Bankgiro-konto'."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"Mottagaren har IBAN men företagets bankkonto (%s) är inte ett IBAN-konto."
+msgstr ""
+"Mottagaren har IBAN men företagets bankkonto (%s) är inte ett IBAN-konto."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"No PAIN version is configured on the payment method. Go to Invoicing > "
+"Configuration > Payment Methods, select '%s', and set the PAIN version "
+"(pain.001.001.03 or pain.001.001.09)."
+msgstr ""
+"Ingen PAIN-version är konfigurerad på betalningssättet. Gå till Fakturering "
+"> Konfiguration > Betalningssätt, välj '%s' och ange PAIN-versionen "
+"(pain.001.001.03 eller pain.001.001.09)."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid ""
+"No bank account set on the payment line for partner '%s' (ref: %s).\n"
+"Please open the partner form and add a bank account with IBAN, then recreate the payment line."
+msgstr ""
+"Inget bankkonto är angivet på betalningsraden för partnern '%s' (ref: %s).\n"
+"Öppna partnerformuläret och lägg till ett bankkonto med IBAN och skapa sedan om betalningsraden."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_payment_method__se_org_id_required
+msgid "Org ID Required"
+msgstr "Org.nr krävs"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_payment_method__pain_version
+msgid "PAIN Version"
+msgstr "Smärta version"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_account_payment_line
+msgid "Payment Lines"
+msgstr "Betalningsrader"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_account_payment_method
+msgid "Payment Methods"
+msgstr "Betalningsmetoder"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_account_payment_mode
+msgid "Payment Modes"
+msgstr "Betalningssätt"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model,name:l10n_se_credit_transfer.model_account_payment_order
+msgid "Payment Order"
+msgstr "Betalningsorder"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_company.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_payment_mode__se_corporate_pay_agreement_id
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_res_company__se_corporate_pay_agreement_id
+msgid "SE Corporate Pay Agreement ID"
+msgstr "SE Corporate Pay Agreement ID"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_mode.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_company.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_payment_mode__se_initiating_party_identifier
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_res_company__se_initiating_party_identifier
+msgid "SE Initiating Party Identifier"
+msgstr "SE Initiating Party Identifier"
+
+#. module: l10n_se_credit_transfer
+#: model:account.payment.method,name:l10n_se_credit_transfer.se_credit_transfer_20
+msgid "Swedbank MIG 2.0 (SEK)"
+msgstr "Swedbank MIG 2.0 (SEK)"
+
+#. module: l10n_se_credit_transfer
+#: model_terms:ir.ui.view,arch_db:l10n_se_credit_transfer.account_payment_mode_form_se
+#: model_terms:ir.ui.view,arch_db:l10n_se_credit_transfer.res_company_se_form_se
+msgid "Swedish Credit Transfer"
+msgstr "Svensk kreditöverföring"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.py:0
+msgid "The bankgiro number is not valid the checksum is not correct."
+msgstr "Bankgironumret är ogiltigt, kontrollsiffran stämmer inte."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.py:0
+msgid ""
+"The payment method '%(method)s' would be left without a payment mode. Keep "
+"at least one mode for it — otherwise no payment order can be created with "
+"this method."
+msgstr ""
+"Betalningsmetoden '%(method)s' skulle lämnas utan betalningssätt. Behåll "
+"minst ett betalningssätt för den — annars kan ingen betalningsorder skapas "
+"med metoden."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.py:0
+msgid "There is no Bankgiro Number."
+msgstr "Det finns inget bankgironummer."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/res_partner_bank.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_setup_bank_manual_config__acc_type
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_res_partner_bank__acc_type
+msgid "Type"
+msgstr "Typ"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_line.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_line.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_payment_line__se_end_to_end_id
+msgid ""
+"Unique identifier for this payment transaction. Shown in bank statements and reconciliation.\n"
+"Leave empty to auto-generate from the payment line ID."
+msgstr ""
+"Unik identifierare för denna betalningstransaktion. Visas i kontoutdrag och avstämning.\n"
+"Lämna tomt för att generera automatiskt från betalningsradens ID."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.py:0
+#: model:ir.model.fields,field_description:l10n_se_credit_transfer.field_account_payment_method__se_uses_agreement_ids
+msgid "Uses SE Agreement IDs"
+msgstr "Använder SE-avtals-ID:n"
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_payment_method__se_org_id_required
+msgid ""
+"When enabled, the Initiating Party Identifier must be set on the Payment "
+"Mode or Company before a payment file can be generated. Disable only if your"
+" bank does not require an organisation ID."
+msgstr ""
+"När aktiverat måste Initiating Party Identifier anges på betalningssättet "
+"eller bolaget innan en betalningsfil kan genereras. Inaktivera endast om din"
+" bank inte kräver ett organisations-ID."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_method.py:0
+#: model:ir.model.fields,help:l10n_se_credit_transfer.field_account_payment_method__se_uses_agreement_ids
+msgid ""
+"When enabled, the payment mode form shows the Swedish bank agreement fields "
+"(SE Initiating Party Identifier and SE Corporate Pay Agreement ID). Disable "
+"for a Swedish method that does not read them — e.g. Autogiro, whose file is "
+"produced by the bank."
+msgstr ""
+"När aktiverat visar betalningssättets formulär de svenska bankavtalsfälten "
+"(SE Initiating Party Identifier och SE Corporate Pay Agreement ID). "
+"Inaktivera för ett svenskt betalningssätt som inte läser dem — t.ex. "
+"Autogiro, vars fil produceras av banken."
+
+#. module: l10n_se_credit_transfer
+#. odoo-python
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.p.py:0
+#: code:addons/l10n_se_credit_transfer/models/account_payment_order.py:0
+msgid "inget"
+msgstr "inget"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model.fields.selection,name:l10n_se_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_03
+msgid "pain.001.001.03"
+msgstr "pain.001.001.03"
+
+#. module: l10n_se_credit_transfer
+#: model:ir.model.fields.selection,name:l10n_se_credit_transfer.selection__account_payment_method__pain_version__pain_001_001_09
+msgid "pain.001.001.09"
+msgstr "pain.001.001.09"

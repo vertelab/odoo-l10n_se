@@ -4,18 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20250925\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-26 09:54+0000\n"
-"PO-Revision-Date: 2025-09-26 14:31+0200\n"
+"POT-Creation-Date: 2026-12-03 13:39+0000\n"
+"PO-Revision-Date: 2026-12-03 13:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_se_mynt
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt.account_journal_dashboard_kanban_view
@@ -39,18 +37,24 @@ msgstr "<span title=\"Senaste uttalandet\">Senaste uttalandet</span>"
 #. module: l10n_se_mynt
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt.account_journal_dashboard_kanban_view
 msgid ""
-"<span title=\"Outstanding Payments/Receipts\">Outstanding Payments/"
-"Receipts</span>"
+"<span title=\"Outstanding Payments/Receipts\">Outstanding "
+"Payments/Receipts</span>"
 msgstr ""
-"<span title=\"Utestående betalningar/kvitton\">Utestående betalningar/"
-"kvitton</span>"
+"<span title=\"Utestående betalningar/kvitton\">Utestående "
+"betalningar/kvitton</span>"
 
 #. module: l10n_se_mynt
+#. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
+#: code:addons/l10n_se_mynt/models/account_move.py:0
 #: model:ir.model.fields,field_description:l10n_se_mynt.field_mynt_account_move_reconcile_wizard__account_card_transaction_id
 msgid "Account Card Transactions"
 msgstr "Kontokortstransaktioner"
 
 #. module: l10n_se_mynt
+#. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
+#: code:addons/l10n_se_mynt/models/account_move.py:0
 #: model:ir.model.fields,field_description:l10n_se_mynt.field_mynt_account_move_reconcile_wizard__move_id
 msgid "Account Move"
 msgstr "Flytta konto"
@@ -62,6 +66,7 @@ msgstr "Avbryt"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid "Card Transaction"
 msgstr "Korttransaktion"
@@ -93,12 +98,14 @@ msgstr "Visningsnamn"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid "For Mynt Zip File, please select a Card journal"
 msgstr "För Mynt Zip File, vänligen välj en korttidning"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid ""
 "For Mynt Zip Files, please select a card credit account on the selected "
@@ -108,6 +115,7 @@ msgstr ""
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid ""
 "For Mynt Zip Files, please select a card debit account on the selected "
@@ -148,6 +156,9 @@ msgid "Last Updated on"
 msgstr "Senast uppdaterad den"
 
 #. module: l10n_se_mynt
+#. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
+#: code:addons/l10n_se_mynt/models/account_move.py:0
 #: model:ir.model.fields,field_description:l10n_se_mynt.field_account_bank_statement_line__line_is_updated
 #: model:ir.model.fields,field_description:l10n_se_mynt.field_account_move__line_is_updated
 msgid "Line is Updated"
@@ -165,18 +176,21 @@ msgstr "Ny transaktion"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
 #: code:addons/l10n_se_mynt/models/account_move.py:0
 msgid "No items to reconcile"
 msgstr "Inga poster att stämma av"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
 #: code:addons/l10n_se_mynt/models/account_move.py:0
 msgid "Outstanding credits"
 msgstr "Utestående krediter"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
 #: code:addons/l10n_se_mynt/models/account_move.py:0
 msgid "Outstanding debits"
 msgstr "Utestående debiteringar"
@@ -184,7 +198,7 @@ msgstr "Utestående debiteringar"
 #. module: l10n_se_mynt
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt.mynt_reconcile_wizard
 msgid "Reconcile"
-msgstr "Avstämning"
+msgstr "Stäm av"
 
 #. module: l10n_se_mynt
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt.view_move_form_extended
@@ -193,6 +207,7 @@ msgstr "Stämma av räkningar"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/models/account_move.p.py:0
 #: code:addons/l10n_se_mynt/models/account_move.py:0
 msgid "Reconcile your bills"
 msgstr "Stäm av dina räkningar"
@@ -204,6 +219,7 @@ msgstr "Uppdatering av finanspolitisk ställning"
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid ""
 "You have already imported this file, or this file only contains already "
@@ -214,6 +230,7 @@ msgstr ""
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid ""
 "given all keys are not present in the dictionary. This is not a mynt csv "
@@ -224,6 +241,7 @@ msgstr ""
 
 #. module: l10n_se_mynt
 #. odoo-python
+#: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.p.py:0
 #: code:addons/l10n_se_mynt/wizard/load_mynt_wizard.py:0
 msgid "mynt card transaction: %s"
 msgstr "transaktion med myntkort: %s"

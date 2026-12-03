@@ -1,0 +1,832 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_demo_company
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:40+0000\n"
+"PO-Revision-Date: 2026-12-03 13:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "%(name)s is already loaded."
+msgstr "%(name)s är redan inläst."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "%(name)s is not loaded."
+msgstr "%(name)s är inte inläst."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "%(name)s is not unreconciled."
+msgstr "%(name)s är inte oavstämd."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "%(name)s is now unreconciled."
+msgstr "%(name)s är nu oavstämd."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "%(name)s is reconciled again."
+msgstr "%(name)s är åter avstämd."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "%s exists for several sources (%s) — pass source."
+msgstr "%s finns för flera källor (%s) — ange source."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__accounting_state
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard__source__account
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__source__account
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+msgid "Accounting"
+msgstr "Bokföring"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__action
+msgid "Action"
+msgstr "Åtgärd"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_assets
+msgid "Anläggningstillgångar"
+msgstr "Anläggningstillgångar"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__camt_url
+msgid "Bank statements (camt053) for this quarter, one file per month."
+msgstr "Bankutdrag (camt053) för detta kvartal, en fil per månad."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__camt_url
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__camt_url
+msgid "Camt Url"
+msgstr "Camt-URL"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_data_wizard_form
+msgid "Cancel"
+msgstr "Avbryt"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__company_warning
+msgid "Company Warning"
+msgstr "Bolagsvarning"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__create_uid
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__create_date
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__dataset_id
+msgid "Dataset"
+msgstr "Datamängd"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__demo_company
+msgid "Demo company"
+msgstr "Demobolag"
+
+#. module: l10n_se_demo_company
+#: model:ir.actions.act_window,name:l10n_se_demo_company.action_demo_data_wizard
+#: model:ir.actions.act_window,name:l10n_se_demo_company.action_demo_dataset_panel
+#: model:ir.model,name:l10n_se_demo_company.model_demo_data_wizard
+#: model:ir.ui.menu,name:l10n_se_demo_company.menu_demo_data
+#: model:ir.ui.menu,name:l10n_se_demo_company.menu_demo_data_panel
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_data_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Demo data"
+msgstr "Demodata"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid ""
+"Demo data belongs to %(demo)s, but you are in %(active)s. Loading still "
+"writes to %(demo)s -- switch company to see the result."
+msgstr ""
+"Demodata tillhör %(demo)s, men du är i %(active)s. Inläsning skriver ändå "
+"till %(demo)s -- byt bolag för att se resultatet."
+
+#. module: l10n_se_demo_company
+#: model:ir.model,name:l10n_se_demo_company.model_demo_data_wizard_line
+msgid "Demo data quarter"
+msgstr "Demodata-kvartal"
+
+#. module: l10n_se_demo_company
+#: model:ir.model,name:l10n_se_demo_company.model_demo_dataset
+msgid "Demo dataset"
+msgstr "Demodatamängd"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__display_name
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__divergence
+msgid "Divergence"
+msgstr "Avvikelse"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_misc
+msgid "Diverse"
+msgstr "Diverse"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_data_wizard_form
+msgid "Download bank statements (camt053)"
+msgstr "Ladda ner bankutdrag (camt053)"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Download bank statements (camt053), one file per month"
+msgstr "Ladda ner bankutdrag (camt053), en fil per månad"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Download every invoice in this quarter as PDFs"
+msgstr "Ladda ner alla fakturor i detta kvartal som PDF:er"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard_line__invoice_url
+msgid ""
+"Download every invoice in this quarter as PDFs, zipped. The names sort "
+"chronologically: YYYYMM_<partner>_<number>.pdf"
+msgstr ""
+"Ladda ner alla fakturor i detta kvartal som PDF:er, zippade. Namnen sorteras"
+" kronologiskt: YYYYMM_<partner>_<number>.pdf"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_data_wizard_form
+msgid "Download invoice PDFs"
+msgstr "Ladda ner faktura-PDF:er"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Download payment instructions (pain.001)"
+msgstr "Ladda ner betalningsinstruktioner (pain.001)"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard_line__camt_url
+msgid ""
+"Download the bank statements (camt053, one file per month) for this quarter."
+msgstr "Ladda ner bankutdragen (camt053, en fil per månad) för detta kvartal."
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Drop payments and reconciliation so the quarter can be matched by hand"
+msgstr ""
+"Ta bort betalningar och avstämning så att kvartalet kan matchas manuellt"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__invoice_url
+msgid "Every invoice in this quarter as PDFs, zipped."
+msgstr "Alla fakturor i detta kvartal som PDF:er, zippade."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__line_ids
+msgid ""
+"Every quarter for the selected source, in load order. Computed: the rows are"
+" transient and rebuilt on each open."
+msgstr ""
+"Varje kvartal för vald källa, i inläsningsordning. Beräknat: raderna är "
+"tillfälliga och byggs upp på nytt varje gång vyn öppnas."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard_line__kind__future
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__kind__future
+msgid "Future"
+msgstr "Framtida"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_warranty
+msgid "Garantidelar"
+msgstr "Garantidelar"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+msgid "Group by"
+msgstr "Gruppera efter"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__has_payroll
+msgid "Has Payroll"
+msgstr "Har lönekörning"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__confirm_remove
+msgid "I understand that higher quarters are removed too"
+msgstr "Jag förstår att högre kvartal också tas bort"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__id
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__id
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_purchase
+msgid "Inköp"
+msgstr "Inköp"
+
+#. module: l10n_se_demo_company
+#: model:hr.job,name:l10n_se_demo_company.job_purchaser
+msgid "Inköpare"
+msgstr "Inköpare"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.actions.act_window,help:l10n_se_demo_company.action_demo_dataset_panel
+msgid ""
+"Install <code>l10n_se_demo_company</code> to create the\n"
+"                quarter list. Each row loads one quarter, and carries its\n"
+"                own status per source."
+msgstr ""
+"Installera <code>l10n_se_demo_company</code> för att skapa\n"
+"                kvartalslistan. Varje rad laddar ett kvartal och har sin\n"
+"                egen status per källa."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__invoice_url
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__invoice_url
+msgid "Invoice Url"
+msgstr "Faktura-URL"
+
+#. module: l10n_se_demo_company
+#: model:ir.model,name:l10n_se_demo_company.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__kind
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__kind
+msgid "Kind"
+msgstr "Sort"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__write_uid
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__write_date
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__line_ids
+msgid "Line"
+msgstr "Rad"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid ""
+"Load %(expected)s first. The datasets are loaded in order — %(name)s cannot "
+"be loaded before it."
+msgstr ""
+"Ladda %(expected)s först. Datamängderna laddas i ordning — %(name)s kan inte"
+" laddas före den."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard__action__load
+msgid "Load next quarter"
+msgstr "Ladda nästa kvartal"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Load this quarter"
+msgstr "Ladda detta kvartal"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard_line__state__loaded
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__accounting_state__loaded
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__payroll_state__loaded
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__state__loaded
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+msgid "Loaded"
+msgstr "Inläst"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "Loaded %(name)s."
+msgstr "%(name)s inläst."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__loaded_at
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__loaded_at
+msgid "Loaded At"
+msgstr "Inläst den"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__loaded_through
+msgid "Loaded Through"
+msgstr "Inläst t.o.m."
+
+#. module: l10n_se_demo_company
+#: model:hr.job,name:l10n_se_demo_company.job_logistics
+msgid "Logistikansvarig"
+msgstr "Logistikansvarig"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_payroll
+msgid "Lönejournal"
+msgstr "Lönejournal"
+
+#. module: l10n_se_demo_company
+#: model:hr.job,name:l10n_se_demo_company.job_payroll
+msgid "Lönekonsult"
+msgstr "Lönekonsult"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_payroll_bank
+msgid "Löneutbetalningar"
+msgstr "Löneutbetalningar"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard__action__unreconcile
+msgid "Make selected quarter unreconciled"
+msgstr "Markera valt kvartal som ej avstämt"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_tax
+msgid "Momsjournal"
+msgstr "Momsjournal"
+
+#. module: l10n_se_demo_company
+#: model:hr.job,name:l10n_se_demo_company.job_assembler
+msgid "Montör"
+msgstr "Montör"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__name
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__next_quarter
+msgid "Next Quarter"
+msgstr "Nästa kvartal"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "No demo dataset named %s."
+msgstr "Inget demodataset med namnet %s."
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.actions.act_window,help:l10n_se_demo_company.action_demo_dataset_panel
+msgid "No demo datasets"
+msgstr "Inga demodataset"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard_line__state__empty
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__accounting_state__empty
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__payroll_state__empty
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__state__empty
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+msgid "Not loaded"
+msgstr "Ej inläst"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__pain_url
+msgid "Pain Url"
+msgstr "Pain Url"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__pain_url
+msgid "Payment instructions (pain.001) for this quarter."
+msgstr "Betalningsinstruktioner (pain.001) för detta kvartal."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__payroll_state
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard__source__payroll
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__source__payroll
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Payroll"
+msgstr "Löner"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_deferred
+msgid "Periodisering"
+msgstr "Periodisering"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__sequence
+msgid "Position in the 2023Q4..2027Q4 line. 2023Q4 is 1, 2027Q4 is 17."
+msgstr "Position i serien 2023Q4..2027Q4. 2023Q4 är 1, 2027Q4 är 17."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__quarter__1
+msgid "Q1"
+msgstr "Q1"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__quarter__2
+msgid "Q2"
+msgstr "Q2"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__quarter__3
+msgid "Q3"
+msgstr "Q3"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__quarter__4
+msgid "Q4"
+msgstr "Q4"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__quarter
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__quarter
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_tree
+msgid "Quarter"
+msgstr "Kvartal"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard__action__reconcile
+msgid "Reconcile selected quarter"
+msgstr "Stäm av valt kvartal"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard_line__kind__reconciled
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__kind__reconciled
+msgid "Reconciled"
+msgstr "Avstämd"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__removal_preview
+msgid "Removal Preview"
+msgstr "Förhandsgranskning av borttagning"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard__action__remove
+msgid "Remove selected quarter"
+msgstr "Ta bort valt kvartal"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "Removed %(list)s."
+msgstr "Tog bort %(list)s."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "Removing %(name)s also removes: %(list)s"
+msgstr "Borttagning av %(name)s tar även bort: %(list)s"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__confirm_remove
+msgid ""
+"Removing a quarter also removes every higher quarter for the same source. "
+"The list below shows what goes."
+msgstr ""
+"Borttagning av ett kvartal tar även bort alla högre kvartal för samma källa."
+" Listan nedan visar vad som tas bort."
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_data_wizard_form
+msgid "Run"
+msgstr "Kör"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "Select the quarter to reconcile."
+msgstr "Välj kvartal att stämma av."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "Select the quarter to remove."
+msgstr "Välj kvartal att ta bort."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "Select the quarter to unreconcile."
+msgstr "Välj kvartal att häva avstämning för."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__sequence
+msgid "Sequence"
+msgstr "Sekvens"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "Sequence %(seq)s does not match %(name)s (expected %(exp)s)."
+msgstr "Sekvens %(seq)s matchar inte %(name)s (förväntade %(exp)s)."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__company_mismatch
+msgid "Set when the active company differs from the demo company."
+msgstr "Sätts när det aktiva bolaget skiljer sig från demobolaget."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__divergence
+msgid "Set when the sources are loaded to different points."
+msgstr "Sätts när källorna är inlästa till olika punkter."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__source
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__source
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+msgid "Source"
+msgstr "Källa"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "Sources are in step."
+msgstr "Källorna är i fas."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__state
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_demo_company
+#: model_terms:ir.ui.view,arch_db:l10n_se_demo_company.view_demo_dataset_search
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__accounting_state
+msgid "Status of the accounting data for this quarter."
+msgstr "Status för redovisningsdata för detta kvartal."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__payroll_state
+msgid ""
+"Status of the payroll data for this quarter. Only shown when the payroll "
+"demo module is installed."
+msgstr ""
+"Status för lönedata för detta kvartal. Visas endast när demomodulen för "
+"löner är installerad."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__demo_company
+msgid ""
+"The company the demo data is written to. The loader always writes there, "
+"never to the company you are currently in."
+msgstr ""
+"Bolaget som demodata skrivs till. Inläsaren skriver alltid dit, aldrig till "
+"bolaget du befinner dig i."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.constraint,message:l10n_se_demo_company.constraint_demo_dataset_name_source_uniq
+msgid "The dataset name must be unique per source."
+msgstr "Datasetnamnet måste vara unikt per källa."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "The demo company is missing. Install l10n_se_demo_company."
+msgstr "Demobolaget saknas. Installera l10n_se_demo_company."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid ""
+"The demo sources are loaded to different points (%(detail)s). Load the "
+"lagging source to catch up."
+msgstr ""
+"Demokällorna är inlästa till olika punkter (%(detail)s). Läs in den "
+"eftersläpande källan för att komma i fas."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__loaded_through
+msgid "The last quarter loaded for this source."
+msgstr "Det senaste kvartalet som lästs in för denna källa."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__next_quarter
+msgid "The quarter that may be loaded next."
+msgstr "Kvartalet som kan läsas in härnäst."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__quarter
+msgid "The quarter to act on. Loading always takes the next one."
+msgstr "Kvartalet att agera på. Inläsning tar alltid nästa."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.constraint,message:l10n_se_demo_company.constraint_demo_dataset_sequence_source_uniq
+msgid "The sequence must be unique per source."
+msgstr "Sekvensen måste vara unik per källa."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset.p.py:0
+#: code:addons/l10n_se_demo_company/models/demo_dataset.py:0
+msgid "There is nothing left to load for %(source)s."
+msgstr "Det finns inget kvar att läsa in för %(source)s."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "There is nothing left to load."
+msgstr "Det finns inget kvar att läsa in."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid ""
+"Tick the confirmation box. Removing %(name)s also removes every higher "
+"quarter."
+msgstr ""
+"Markera bekräftelserutan. Borttagning av %(name)s tar även bort alla högre "
+"kvartal."
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/models/demo_dataset_ext.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_dataset__has_payroll
+msgid "True when l10n_se_payroll_demo is installed."
+msgstr "Sant när l10n_se_payroll_demo är installerad."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard_line__kind__unreconciled
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_data_wizard_line__state__unreconciled
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__accounting_state__unreconciled
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__kind__unreconciled
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__payroll_state__unreconciled
+#: model:ir.model.fields.selection,name:l10n_se_demo_company.selection__demo_dataset__state__unreconciled
+msgid "Unreconciled"
+msgstr "Ej avstämd"
+
+#. module: l10n_se_demo_company
+#: model:hr.job,name:l10n_se_demo_company.job_president
+msgid "VD och försäljningschef"
+msgstr "VD och försäljningschef"
+
+#. module: l10n_se_demo_company
+#: model:account.journal,name:l10n_se_demo_company.journal_exchange
+msgid "Valutadifferens"
+msgstr "Valutadifferens"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_demo_company.field_demo_data_wizard__source
+msgid ""
+"Which demo source to act on. Both are loaded through the same sequence rule."
+msgstr ""
+"Vilken demokälla åtgärden gäller. Båda läses in via samma sekvensregel."
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Guide"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__company_mismatch
+msgid "Wrong company"
+msgstr "Fel bolag"
+
+#. module: l10n_se_demo_company
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_dataset__year
+msgid "Year"
+msgstr "År"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_demo_company.field_demo_data_wizard__current_company
+msgid "Your current company"
+msgstr "Ditt aktuella bolag"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "none left"
+msgstr "inga kvar"
+
+#. module: l10n_se_demo_company
+#. odoo-python
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.p.py:0
+#: code:addons/l10n_se_demo_company/wizard/demo_data_wizard.py:0
+msgid "nothing"
+msgstr "nothing"

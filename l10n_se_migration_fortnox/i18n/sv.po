@@ -1,0 +1,538 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_migration_fortnox
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:38+0000\n"
+"PO-Revision-Date: 2026-12-03 13:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_access_token
+msgid "Access Token"
+msgstr "Åtkomsttoken"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Accounts"
+msgstr "Konton"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__imported_accounts
+msgid "Accounts Imported"
+msgstr "Konton importerade"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.py:0
+msgid "Alla konton och journaler fanns redan — inget skapades."
+msgstr "Alla konton och journaler fanns redan — inget skapades."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_use_sie
+msgid "Använd SIE 4 (rekommenderat)"
+msgstr "Använd SIE 4 (rekommenderat)"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Back"
+msgstr "Tillbaka"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__source_system__bokio
+msgid "Bokio"
+msgstr "Bokio"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Cancel"
+msgstr "Avbryt"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Close"
+msgstr "Stäng"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__state__done
+msgid "Done"
+msgstr "Klar"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_dry_run
+msgid "Endast förhandsgranska"
+msgstr "Endast förhandsgranska"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid ""
+"Export your data from the source system as a SIE file.\n"
+"                            For Visma Spiris: File → Export → SIE4<br/>\n"
+"                            For Bokio: Settings → Data Export → SIE"
+msgstr ""
+"Exportera dina data från källsystemet som en SIE-fil.\n"
+"                            För Visma Spiris: Arkiv → Export → SIE4<br/>\n"
+"                            För Bokio: Inställningar → Dataexport → SIE"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_fiscal_year
+msgid "Fiscal Year to Import"
+msgstr "Räkenskapsår att importera"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__source_system__fortnox
+msgid "Fortnox"
+msgstr "Fortnox"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Fortnox API"
+msgstr "Fortnox API"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_client_id
+msgid "Fortnox Client ID"
+msgstr "Fortnox Client ID"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_client_secret
+msgid "Fortnox Client Secret"
+msgstr "Fortnox Client Secret"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.actions.act_window,name:l10n_se_migration_fortnox.action_migration_wizard
+#: model:ir.ui.menu,name:l10n_se_migration_fortnox.menu_migration
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Fortnox Migration"
+msgstr "Fortnox-migrering"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model,name:l10n_se_migration_fortnox.model_l10n_se_fortnox_migration_pdf
+msgid "Fortnox PDF Exporter"
+msgstr "Fortnox PDF-exportör"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+msgid "Fortnox connection failed: %s"
+msgstr "Fortnox-anslutning misslyckades: %s"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Get this from Fortnox: Settings → Integrations → API Keys"
+msgstr "Hämtas från Fortnox: Inställningar → Integrationer → API-nycklar"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_export_pdf
+msgid "Hämta faktura-PDF:er"
+msgstr "Hämta faktura-PDF:er"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__import_chart_of_accounts
+msgid "Import Chart of Accounts"
+msgstr "Importera kontoplan"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Import Complete"
+msgstr "Import klar"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__import_partners
+msgid "Import Customers/Suppliers"
+msgstr "Importera kunder/leverantörer"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__import_invoices
+msgid "Import Invoices"
+msgstr "Importera fakturor"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__import_journal_entries
+msgid "Import Journal Entries"
+msgstr "Importera verifikat"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__result_log
+msgid "Import Log"
+msgstr "Importlogg"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__import_opening_balance
+msgid "Import Opening Balances"
+msgstr "Importera ingående balanser"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Import Options"
+msgstr "Importalternativ"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Import Progress"
+msgstr "Importförlopp"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__state__import
+msgid "Importing"
+msgstr "Importerar"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Importing... please wait."
+msgstr "Importerar... vänta."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/sie_importer.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/sie_importer.py:0
+msgid "Ingående balans %s"
+msgstr "Ingående balans %s"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+msgid "Invalid SIE file: missing #FLAGGA header."
+msgstr "Ogiltig SIE-fil: rubriken #FLAGGA saknas."
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Invoices"
+msgstr "Fakturor"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__imported_invoices
+msgid "Invoices Imported"
+msgstr "Fakturor importerade"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Journal Entries"
+msgstr "Verifikat"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__imported_entries
+msgid "Journal Entries Imported"
+msgstr "Verifikat importerade"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.py:0
+msgid "Konto %s (migrerat)"
+msgstr "Konto %s (migrerat)"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.py:0
+msgid "Kontonummer saknas."
+msgstr "Kontonummer saknas."
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Leave empty to import all years"
+msgstr "Lämna tomt för att importera alla år"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__state__mapping
+msgid "Map Accounts"
+msgstr "Mappa konton"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model,name:l10n_se_migration_fortnox.model_l10n_se_fortnox_migration_account_resolver
+msgid "Migration Account Resolver"
+msgstr "Kontouppslag vid migrering"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model,name:l10n_se_migration_fortnox.model_l10n_se_fortnox_migration_wizard
+msgid "Migration Wizard"
+msgstr "Migreringsguide"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Migration completed successfully."
+msgstr "Migreringen slutfördes."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/account_resolver.py:0
+msgid "Migrerad serie %s"
+msgstr "Migrerad serie %s"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Next"
+msgstr "Nästa"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Partners"
+msgstr "Partner"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__imported_partners
+msgid "Partners Imported"
+msgstr "Importerade partner"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+msgid "Please provide a Fortnox Access Token."
+msgstr "Ange en Fortnox-åtkomsttoken."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+msgid "Please select a source system."
+msgstr "Välj ett källsystem."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+msgid "Please upload a SIE file."
+msgstr "Ladda upp en SIE-fil."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/sie_importer.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/sie_importer.py:0
+msgid "SIE"
+msgstr "SIE"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model,name:l10n_se_migration_fortnox.model_l10n_se_fortnox_migration_sie_importer
+msgid "SIE 4 Importer (Odoo 18)"
+msgstr "SIE 4-import (Odoo 18)"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_use_sie
+msgid ""
+"SIE 4 ger kontoplan, ingående balans och alla verifikationer i ett anrop. "
+"Komplettera med API:t för kunder, leverantörer och faktura-PDF:er."
+msgstr ""
+"SIE 4 ger kontoplan, ingående balans och alla verifikationer i ett anrop. "
+"Komplettera med API:t för kunder, leverantörer och faktura-PDF:er."
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid ""
+"SIE 4 rekommenderas: ett anrop ger kontoplan,\n"
+"                            ingående balans och alla verifikationer. API:t\n"
+"                            används för kunder, leverantörer och faktura-PDF:er."
+msgstr ""
+"SIE 4 rekommenderas: ett anrop ger kontoplan,\n"
+"                            ingående balans och alla verifikationer. API:t\n"
+"                            används för kunder, leverantörer och faktura-PDF:er."
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__sie_file
+msgid "SIE File"
+msgstr "SIE-fil"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "SIE File Upload"
+msgstr "Uppladdning av SIE-fil"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__sie_filename
+msgid "SIE Filename"
+msgstr "SIE-filnamn"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/providers/sie_importer.p.py:0
+#: code:addons/l10n_se_migration_fortnox/providers/sie_importer.py:0
+msgid "SIE IB %s"
+msgstr "SIE IB %s"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__source_system__sie
+msgid "SIE file (generic)"
+msgstr "SIE-fil (generisk)"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__sie_report
+msgid "SIE-rapport"
+msgstr "SIE-rapport"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__state__select
+msgid "Select Source"
+msgstr "Välj källa"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Select Source System"
+msgstr "Välj källsystem"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__source_system
+msgid "Source System"
+msgstr "Källsystem"
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Start Import"
+msgstr "Starta import"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields,field_description:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__fortnox_dry_run
+msgid ""
+"Tolka filen och rapportera vad som skulle importeras, utan att skriva något "
+"i databasen."
+msgstr ""
+"Tolka filen och rapportera vad som skulle importeras, utan att skriva något "
+"i databasen."
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__state__upload
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Upload Data"
+msgstr "Ladda upp data"
+
+#. module: l10n_se_migration_fortnox
+#. odoo-python
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.p.py:0
+#: code:addons/l10n_se_migration_fortnox/wizard/migration_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_migration_fortnox.field_l10n_se_fortnox_migration_wizard__sie_file
+msgid "Upload SIE export from source system."
+msgstr "Ladda upp SIE-export från källsystemet."
+
+#. module: l10n_se_migration_fortnox
+#: model_terms:ir.ui.view,arch_db:l10n_se_migration_fortnox.view_migration_wizard_form
+msgid "Validate & Continue"
+msgstr "Validera och fortsätt"
+
+#. module: l10n_se_migration_fortnox
+#: model:ir.model.fields.selection,name:l10n_se_migration_fortnox.selection__l10n_se_fortnox_migration_wizard__source_system__visma
+msgid "Visma Spiris / eEkonomi"
+msgstr "Visma Spiris / eEkonomi"

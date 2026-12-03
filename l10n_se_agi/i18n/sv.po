@@ -1,0 +1,905 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_agi
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:37+0000\n"
+"PO-Revision-Date: 2026-12-03 13:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields.selection,name:l10n_se_agi.selection__account_agi_declaration_line__age_category__alderspension
+msgid "66-79 years — Only ålderspension"
+msgstr "66–79 år — endast ålderspension"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields.selection,name:l10n_se_agi.selection__account_agi_declaration_line__age_category__sarskild_loneskatt
+msgid "80+ years — Särskild löneskatt"
+msgstr "80+ år — särskild löneskatt"
+
+#. module: l10n_se_agi
+#: model_terms:ir.actions.act_window,help:l10n_se_agi.action_agi_declaration
+msgid ""
+"AGI (Arbetsgivardeklaration — Individuppgifter) reports individual\n"
+"                salary and tax data for each employee to Skatteverket every month."
+msgstr ""
+"AGI (Arbetsgivardeklaration — Individuppgifter) rapporterar individuella\n"
+"                lön- och skatteuppgifter för varje anställd till Skatteverket varje månad."
+
+#. module: l10n_se_agi
+#: model:ir.ui.menu,name:l10n_se_agi.menu_agi_declaration
+msgid "AGI (Individuppgifter)"
+msgstr "AGI (Individuppgifter)"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_account_config_settings_inherit_agi
+msgid "AGI API URL"
+msgstr "AGI API URL"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__agi_id
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "AGI Declaration"
+msgstr "Arbetsgivardeklaration (AGI)"
+
+#. module: l10n_se_agi
+#: model:ir.model,name:l10n_se_agi.model_account_agi_declaration
+msgid "AGI Declaration (Individuppgifter)"
+msgstr "Arbetsgivardeklaration (Individuppgifter)"
+
+#. module: l10n_se_agi
+#: model:ir.model,name:l10n_se_agi.model_account_agi_declaration_line
+msgid "AGI Declaration Line (per employee)"
+msgstr "Arbetsgivardeklarationsrad (per anställd)"
+
+#. module: l10n_se_agi
+#: model:ir.actions.act_window,name:l10n_se_agi.action_agi_declaration
+msgid "AGI Declarations"
+msgstr "Arbetsgivardeklarationer"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__agi_file
+msgid "AGI eSKD XML"
+msgstr "AGI eSKD XML"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "AGI submission failed: %s"
+msgstr "Inlämning av AGI misslyckades: %s"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "AGI submitted to Skatteverket successfully."
+msgstr "AGI har lämnats in till Skatteverket."
+
+#. module: l10n_se_agi
+#: model:ir.actions.server,name:l10n_se_agi.ir_cron_agi_declaration_ir_actions_server
+msgid "AGI: Auto-create monthly declaration"
+msgstr "AGI: Skapa månadsdeklaration automatiskt"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "API Details"
+msgstr "API-uppgifter"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_ids
+msgid "Activities"
+msgstr "Aktiviteter"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekoration för aktivitetsundantag"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_state
+msgid "Activity State"
+msgstr "Aktivitetsstatus"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon för aktivitetstyp"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__age_category
+msgid "Age Category"
+msgstr "Ålderskategori"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Calculate"
+msgstr "Beräkna"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "Cannot recalculate AGI in state %s."
+msgstr "Kan inte räkna om AGI i status %s."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__accounting_yearend
+msgid "Closing period"
+msgstr "Avslutningsperiod"
+
+#. module: l10n_se_agi
+#: model:ir.model,name:l10n_se_agi.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__company_id
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_agi
+#: model:ir.model,name:l10n_se_agi.model_res_config_settings
+msgid "Config Settings"
+msgstr "Inställningar"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Confirmed"
+msgstr "Bekräftad"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid ""
+"Could not obtain access token for Skatteverket API. Configure in Accounting "
+"> Configuration > Skatteverket API."
+msgstr ""
+"Kunde inte hämta åtkomsttoken för Skatteverkets API. Konfigurera under "
+"Bokföring > Konfiguration > Skatteverket API."
+
+#. module: l10n_se_agi
+#: model_terms:ir.actions.act_window,help:l10n_se_agi.action_agi_declaration
+msgid "Create an AGI Declaration"
+msgstr "Skapa en arbetsgivardeklaration (AGI)"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__create_uid
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__create_date
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__currency_id
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Current Month"
+msgstr "Aktuell månad"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__date_start
+msgid "Date Start"
+msgstr "Startdatum"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__date_stop
+msgid "Date Stop"
+msgstr "Slutdatum"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__date
+msgid "Declaration Date"
+msgstr "Deklarationsdatum"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__free_text
+msgid "Disclosure text"
+msgstr "Upplysningstext"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__display_name
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Done"
+msgstr "Klar"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__employee_id
+msgid "Employee"
+msgstr "Anställd"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__line_ids
+msgid "Employee Lines"
+msgstr "Anställda rader"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__employee_count
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Employees"
+msgstr "Anställda"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Employer Fee Details"
+msgstr "Uppgifter om arbetsgivaravgift"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__skattekonto_move_id
+msgid ""
+"Entry that moves the VAT liability from 2650 (VAT payable account) to 1630 "
+"(Tax account). Created automatically when the declaration is "
+"calculated/confirmed."
+msgstr ""
+"Post som flyttar momsskulden från 2650 (utgående momskonto) till 1630 "
+"(Skattekonto). Skapas automatiskt när deklarationen beräknas/bekräftas."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__event_id
+msgid "Event"
+msgstr "Händelse"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__agi_file_name
+msgid "Filename"
+msgstr "Filnamn"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Font Awesome-ikon, t.ex. fa-tasks"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Full (31.42%)"
+msgstr "Full (31,42 %)"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Generate KU10"
+msgstr "Generera KU10"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid ""
+"Generate KU10 (Kontrolluppgift) from the AGI employee data.\n"
+"                                    KU10 reports total salary and tax withheld for each employee."
+msgstr ""
+"Generera KU10 (Kontrolluppgift) från AGI:s anställdauppgifter.\n"
+"                                    KU10 rapporterar total lön och avdragen skatt för varje anställd."
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Generate XML"
+msgstr "Generera XML"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Group By"
+msgstr "Gruppera efter"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__id
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon som anger en undantagsaktivitet."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om markerad kräver nya meddelanden din uppmärksamhet."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__message_has_error
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om markerad har vissa meddelanden ett leveransfel."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__accounting_yearend
+msgid ""
+"In the closing period, outstanding receivables must also be included in the "
+"VAT return when using the cash method"
+msgstr ""
+"I avslutningsperioden måste även utestående kundfordringar ingå i "
+"momsdeklarationen vid kontantmetoden"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "KU10"
+msgstr "KU10"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "KU10 generated for %d employees."
+msgstr "KU10 genererad för %d anställda."
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Kontrolluppgift KU10"
+msgstr "Kontrolluppgift KU10"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__write_uid
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__write_date
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__payslip_run_id
+msgid "Link to the salary run this AGI is based on."
+msgstr "Länk till lönekörningen som denna AGI baseras på."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveransfel för meddelande"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__move_ids_count
+msgid "Move Ids Count"
+msgstr "Antal verifikat-ID:n"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Deadline för min aktivitet"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Kalenderhändelse för nästa aktivitet"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Deadline för nästa aktivitet"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sammanfattning av nästa aktivitet"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_type_id
+msgid "Next Activity Type"
+msgstr "Typ av nästa aktivitet"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "No data for KU10. Run Calculate first."
+msgstr "Inga data för KU10. Kör Beräkna först."
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "No employee data to generate AGI XML. Run Calculate first."
+msgstr "Inga anställdadata för att generera AGI-XML. Kör Beräkna först."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__payment_ids_count
+msgid "Payment Orders"
+msgstr "Betalningsorder"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__payslip_run_id
+msgid "Payslip Run"
+msgstr "Lönekörning"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__personal_number
+msgid "Personal Number"
+msgstr "Personnummer"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__date
+msgid ""
+"Planned date, date when to report to the Skatteverket or do the declaration."
+" Usually Monday second week after period, but check calendar at "
+"Skatteverket. (January and August differ.)"
+msgstr ""
+"Planerat datum, datum då rapportering eller deklaration ska göras till "
+"Skatteverket. Vanligen måndagen andra veckan efter perioden, men kontrollera"
+" Skatteverkets kalender. (Januari och augusti avviker.)"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__accounting_method
+msgid "Redovisningsmetod"
+msgstr "Redovisningsmetod"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__report_file
+msgid "Report-file"
+msgstr "Rapportfil"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__skv_response
+msgid "Response text from Skatteverket API (shown on error)."
+msgstr "Svarstext från Skatteverkets API (visas vid fel)."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__activity_user_id
+msgid "Responsible User"
+msgstr "Ansvarig användare"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r50_bruttolon
+msgid "Ruta 50: Bruttolön"
+msgstr "Ruta 50: Bruttolön"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r51_formaner
+msgid "Ruta 51: Förmåner"
+msgstr "Ruta 51: Förmåner"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r52_avdrag
+msgid "Ruta 52: Avdrag"
+msgstr "Ruta 52: Avdrag"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r55_full_avg_underlag
+msgid "Ruta 55: Underlag full avgift"
+msgstr "Ruta 55: Underlag full avgift"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r56_full_avg
+msgid "Ruta 56: Full arbetsgivaravgift"
+msgstr "Ruta 56: Full arbetsgivaravgift"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r57_vaxa_underlag
+msgid "Ruta 57: Underlag växa-stöd"
+msgstr "Ruta 57: Underlag växa-stöd"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r58_vaxa_avg
+msgid "Ruta 58: Växa-stöd avgift"
+msgstr "Ruta 58: Växa-stöd avgift"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r59_aldersp_underlag
+msgid "Ruta 59: Underlag ålderspension"
+msgstr "Ruta 59: Underlag ålderspension"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r60_aldersp_avg
+msgid "Ruta 60: Ålderspensionsavgift"
+msgstr "Ruta 60: Ålderspensionsavgift"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r61_sl_aldre_underlag
+msgid "Ruta 61: Underlag särskild löneskatt"
+msgstr "Ruta 61: Underlag särskild löneskatt"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r62_sl_aldre_avg
+msgid "Ruta 62: Särskild löneskatt"
+msgstr "Ruta 62: Särskild löneskatt"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r81_skatteavdrag_underlag
+msgid "Ruta 81: Underlag skatteavdrag"
+msgstr "Ruta 81: Underlag skatteavdrag"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration_line__r82_avdragen_skatt
+msgid "Ruta 82: Avdragen preliminärskatt"
+msgstr "Ruta 82: Avdragen preliminärskatt"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/res_config.p.py:0
+#: code:addons/l10n_se_agi/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_res_company__skv_agi_api_url
+#: model:ir.model.fields,field_description:l10n_se_agi.field_res_config_settings__skv_agi_api_url
+msgid "SKV AGI API URL"
+msgstr "SKV AGI API URL"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__skv_api_status
+msgid "SKV API Status"
+msgstr "SKV API-status"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+msgid "SKV API returned %d: %s"
+msgstr "SKV API returnerade %d: %s"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__skv_response
+msgid "SKV Response"
+msgstr "SKV-svar"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__skv_submitted_date
+msgid "SKV Submitted Date"
+msgstr "SKV inskickat datum"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Leveransfel för SMS"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Send to Skatteverket"
+msgstr "Skicka till Skatteverket"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__accounting_method
+msgid ""
+"Set the accounting method. Note that companies using the cash method must "
+"still select the invoice method in the final/closing period"
+msgstr ""
+"Ange redovisningsmetod. Observera att bolag med kontantmetod ändå måste "
+"välja faktureringsmetod i sista perioden/bokslutsperioden"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Skatteverket API"
+msgstr "Skatteverket API"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_search
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status baserad på aktiviteter\n"
+"Försenad: förfallodatumet har passerat\n"
+"Idag: aktivitetens datum är idag\n"
+"Planerad: framtida aktiviteter."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__skv_api_status
+msgid "Status of the submission to Skatteverket's API."
+msgstr "Status för inskickningen till Skatteverkets API."
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration_line__personal_number
+msgid "Swedish personal number (YYMMDD-XXXX)"
+msgstr "Svenskt personnummer (ÅÅMMDD-XXXX)"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Särskild löneskatt (6.15%)"
+msgstr "Särskild löneskatt (6.15%)"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__target_move
+msgid "Target Moves"
+msgstr "Målverifikat"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Tax Withholding"
+msgstr "Skatteavdrag"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Total"
+msgstr "Totalt"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__total_employer_fee
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Total Employer Fee"
+msgstr "Total arbetsgivaravgift"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__total_salary
+msgid "Total Gross Salary"
+msgstr "Total bruttolön"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Total Salary"
+msgstr "Total lön"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__total_tax_withheld
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Total Tax Withheld"
+msgstr "Totalt skatteavdrag"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/agi_declaration.p.py:0
+#: code:addons/l10n_se_agi/models/agi_declaration.py:0
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__total_to_pay
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Total to Pay"
+msgstr "Totalt att betala"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Typ av undantagsaktivitet på posten."
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_account_config_settings_inherit_agi
+msgid "URL for Skatteverket AGI (individuppgifter) API"
+msgstr "URL till Skatteverkets AGI-API (individuppgifter)"
+
+#. module: l10n_se_agi
+#. odoo-python
+#: code:addons/l10n_se_agi/models/res_config.p.py:0
+#: code:addons/l10n_se_agi/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_agi.field_res_company__skv_agi_api_url
+#: model:ir.model.fields,help:l10n_se_agi.field_res_config_settings__skv_agi_api_url
+msgid "URL for Skatteverket AGI (individuppgifter) API."
+msgstr "URL till Skatteverkets AGI-API (individuppgifter)."
+
+#. module: l10n_se_agi
+#: model:ir.model.fields.selection,name:l10n_se_agi.selection__account_agi_declaration_line__age_category__full
+msgid "Under 65 — Full arbetsgivaravgift"
+msgstr "Under 65 — Full arbetsgivaravgift"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__move_id
+msgid "Verifikat"
+msgstr "Verifikat"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__skattekonto_move_id
+msgid "Verifikat skattekonto"
+msgstr "Verifikat skattekonto"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Växa-stöd (10.21%)"
+msgstr "Växa-stöd (10.21%)"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields.selection,name:l10n_se_agi.selection__account_agi_declaration_line__age_category__vaxa
+msgid "Växa-stöd (first employee)"
+msgstr "Växa-stöd (första anställda)"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,field_description:l10n_se_agi.field_account_agi_declaration__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__website_message_ids
+msgid "Website communication history"
+msgstr "Webbplatsens kommunikationshistorik"
+
+#. module: l10n_se_agi
+#: model:ir.model.fields,help:l10n_se_agi.field_account_agi_declaration__skv_submitted_date
+msgid "When the declaration was submitted to Skatteverket."
+msgstr "När deklarationen skickades in till Skatteverket."
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "XML File"
+msgstr "XML-fil"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_account_config_settings_inherit_agi
+msgid "https://api.skatteverket.se/arbetsgivare/v2/deklaration/individuppgift"
+msgstr ""
+"https://api.skatteverket.se/arbetsgivare/v2/deklaration/individuppgift"
+
+#. module: l10n_se_agi
+#: model_terms:ir.ui.view,arch_db:l10n_se_agi.view_agi_declaration_form
+msgid "Ålderspension (16.36%)"
+msgstr "Ålderspension (16.36%)"

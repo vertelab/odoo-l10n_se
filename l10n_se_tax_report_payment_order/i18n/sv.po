@@ -1,0 +1,45 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_tax_report_payment_order
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:39+0000\n"
+"PO-Revision-Date: 2026-12-03 13:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_tax_report_payment_order
+#. odoo-python
+#: code:addons/l10n_se_tax_report_payment_order/models/declaration_payment.p.py:0
+#: code:addons/l10n_se_tax_report_payment_order/models/declaration_payment.py:0
+msgid "%s"
+msgstr "%s"
+
+#. module: l10n_se_tax_report_payment_order
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_report_payment_order.view_account_moms_declaration_payment
+msgid "<span class=\"o_stat_text\">Betalning</span>"
+msgstr "<span class=\"o_stat_text\">Betalning</span>"
+
+#. module: l10n_se_tax_report_payment_order
+#: model:ir.model,name:l10n_se_tax_report_payment_order.model_account_declaration
+msgid "Declaration Report"
+msgstr "Deklarations Rapport"
+
+#. module: l10n_se_tax_report_payment_order
+#. odoo-python
+#: code:addons/l10n_se_tax_report_payment_order/models/declaration_payment.p.py:0
+#: code:addons/l10n_se_tax_report_payment_order/models/declaration_payment.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_report_payment_order.field_account_bokslut__payment_ids_count
+#: model:ir.model.fields,field_description:l10n_se_tax_report_payment_order.field_account_declaration__payment_ids_count
+#: model:ir.model.fields,field_description:l10n_se_tax_report_payment_order.field_account_periodic_compilation__payment_ids_count
+#: model:ir.model.fields,field_description:l10n_se_tax_report_payment_order.field_account_sru_declaration__payment_ids_count
+#: model:ir.model.fields,field_description:l10n_se_tax_report_payment_order.field_account_vat_declaration__payment_ids_count
+msgid "Payment Orders"
+msgstr "Betalningsorder"

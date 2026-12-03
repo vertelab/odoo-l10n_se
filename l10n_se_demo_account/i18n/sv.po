@@ -1,0 +1,114 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_demo_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:39+0000\n"
+"PO-Revision-Date: 2026-12-03 13:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_demo_account
+#: model:account.payment.term,name:l10n_se_demo_account.payment_term_4
+msgid "30 dagar"
+msgstr "30 dagar"
+
+#. module: l10n_se_demo_account
+#: model:account.journal,name:l10n_se_demo_account.journal_26
+msgid "Allmän journal"
+msgstr "Allmän journal"
+
+#. module: l10n_se_demo_account
+#: model:account.journal,name:l10n_se_demo_account.journal_52
+msgid "Bankgiro"
+msgstr "Bankgiro"
+
+#. module: l10n_se_demo_account
+#: model:ir.model,name:l10n_se_demo_account.model_demo_dataset
+msgid "Demo dataset"
+msgstr "Demodatamängd"
+
+#. module: l10n_se_demo_account
+#: model:account.fiscal.position,name:l10n_se_demo_account.fiscal_pos_9
+msgid "Handel inom Sverige"
+msgstr "Handel inom Sverige"
+
+#. module: l10n_se_demo_account
+#: model:ir.model,name:l10n_se_demo_account.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikat"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_24
+msgid "Kikärtor"
+msgstr "Kikärtor"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_27
+msgid "Krossade tomater"
+msgstr "Krossade tomater"
+
+#. module: l10n_se_demo_account
+#: model:account.journal,name:l10n_se_demo_account.journal_51
+msgid "Leverantörs Betalningar"
+msgstr "Leverantörs Betalningar"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_31
+msgid "Loka Citron"
+msgstr "Loka Citron"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_28
+msgid "Palsternacka"
+msgstr "Palsternacka"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_30
+msgid "Pant"
+msgstr "Pant"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_25
+msgid "Potatis"
+msgstr "Potatis"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_32
+msgid "Rent (automatically created)"
+msgstr "Ränta (skapas automatiskt)"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_16
+msgid "Sempermed Syntegra Nitrile Examination Gloves - Medium, Powder-Free"
+msgstr ""
+"Sempermed Syntegra nitrilhandskar för undersökning – Medium, puderfria"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_34
+msgid "Telefonväxel"
+msgstr "Telefonväxel"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_17
+msgid "Type IIR Surgical Face Mask - 3-Ply, Fluid Resistant"
+msgstr "Typ IIR kirurgiskt munskydd – 3-lager, vätskeavvisande"
+
+#. module: l10n_se_demo_account
+#. odoo-python
+#: code:addons/l10n_se_demo_account/generate_iso20022.p.py:0
+#: code:addons/l10n_se_demo_account/generate_iso20022.py:0
+msgid "validate existing files instead of writing"
+msgstr "validera befintliga filer i stället för att skriva"
+
+#. module: l10n_se_demo_account
+#: model:product.template,name:l10n_se_demo_account.product_template_26
+msgid "Ägg"
+msgstr "Ägg"

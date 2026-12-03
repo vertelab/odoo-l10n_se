@@ -1,25 +1,230 @@
-# Swedish translations for l10n_se_intrastat_product
-# Copyright 2026 Vertel Sverige AB (https://vertel.se)
-# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_intrastat_product
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-26 12:00+0000\n"
-"PO-Revision-Date: 2026-06-26 12:00+0000\n"
-"Last-Translator: Vertel Sverige AB <info@vertel.se>\n"
-"Language-Team: Swedish\n"
+"POT-Creation-Date: 2026-12-03 13:38+0000\n"
+"PO-Revision-Date: 2026-12-03 13:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Language: sv\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid ""
+"<strong>Tröskelvärden för Intrastat:</strong><br/>\n"
+"                        Införsel: Standard ≥ 12 MSEK, Utökad ≥ 550 MSEK<br/>\n"
+"                        Utförsel: Standard ≥ 5 MSEK, Utökad ≥ 275 MSEK<br/>\n"
+"                        Rapportering sker månadsvis till SCB via EDAS XML."
+msgstr ""
+"<strong>Tröskelvärden för Intrastat:</strong><br/>\n"
+"                        Införsel: Standard ≥ 12 MSEK, Utökad ≥ 550 MSEK<br/>\n"
+"                        Utförsel: Standard ≥ 5 MSEK, Utökad ≥ 275 MSEK<br/>\n"
+"                        Rapportering sker månadsvis till SCB via EDAS XML."
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid ""
+"Användare som får påminnelse när deklarationen för månaden inte är klar."
+msgstr ""
+"Användare som får påminnelse när deklarationen för månaden inte är klar."
+
+#. module: l10n_se_intrastat_product
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_arrivals
+msgid "Arrivals"
+msgstr "Införsel"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_K
+msgid "Blekinge län"
+msgstr "Blekinge län"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.py:0
+msgid "Both year and month must be set on the Intrastat declaration."
+msgstr "Både år och månad måste anges på Intrastat-deklarationen."
 
 #. module: l10n_se_intrastat_product
 #: model:ir.model,name:l10n_se_intrastat_product.model_res_company
-msgid "Company"
-msgstr "Företag"
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_intrastat_product
+#: model:ir.model,name:l10n_se_intrastat_product.model_res_config_settings
+msgid "Config Settings"
+msgstr "Inställningar"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_company__intrastat_contact_name
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_config_settings__intrastat_contact_name
+msgid "Contact person for SCB Intrastat enquiries."
+msgstr "Kontaktperson för SCB:s Intrastat-frågor."
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_W
+msgid "Dalarnas län"
+msgstr "Dalarnas län"
+
+#. module: l10n_se_intrastat_product
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_region_id
+msgid "Default Intrastat Region"
+msgstr "Standardregion för Intrastat"
+
+#. module: l10n_se_intrastat_product
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_transport_id
+msgid "Default Transport Mode"
+msgstr "Standardtransportmedel"
+
+#. module: l10n_se_intrastat_product
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_dispatches
+msgid "Dispatches"
+msgstr "Utförsel"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_company__intrastat_contact_email
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_config_settings__intrastat_contact_email
+msgid "Email for SCB Intrastat enquiries."
+msgstr "E-post för SCB:s Intrastat-frågor."
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid ""
+"Frakt, emballage och försäkring som säljs tillsammans med varorna ska alltid"
+" ingå i det statistiska värdet enligt svensk regel (SCB Handledning 2026, "
+"avsnitt 7). Inställningen slås på automatiskt och kan inte stängas av."
+msgstr ""
+"Frakt, emballage och försäkring som säljs tillsammans med varorna ska alltid"
+" ingå i det statistiska värdet enligt svensk regel (SCB Handledning 2026, "
+"avsnitt 7). Inställningen slås på automatiskt och kan inte stängas av."
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.intrastat_product_declaration_view_form_se
+msgid "Generera EDAS XML-fil för SCB och sätt deklarationen till Klar"
+msgstr "Generera EDAS XML-fil för SCB och sätt deklarationen till Klar"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.intrastat_product_declaration_view_form_se
+msgid "Generera SCB XML-fil"
+msgstr "Generera SCB XML-fil"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_I
+msgid "Gotlands län"
+msgstr "Gotlands län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_X
+msgid "Gävleborgs län"
+msgstr "Gävleborgs län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_N
+msgid "Hallands län"
+msgstr "Hallands län"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.intrastat_product_declaration_view_form_se
+msgid "Hämta rader från fakturor"
+msgstr "Hämta rader från fakturor"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.py:0
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_intrastat_product_declaration__swedish_declaration_id
+msgid "Identifier assigned by SCB for this declaration."
+msgstr "Identifierare tilldelad av SCB för denna deklaration."
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_company__intrastat_accessory_costs
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_config_settings__intrastat_accessory_costs
+msgid ""
+"In Sweden, accessory costs (freight, insurance) must be included in the "
+"statistical value for Intrastat reporting."
+msgstr ""
+"I Sverige måste biförkostnader (frakt, försäkring) ingå i det statistiska "
+"värdet vid Intrastat-rapportering."
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_accessory_costs
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_accessory_costs
+msgid "Include Accessory Costs in Intrastat"
+msgstr "Inkludera bikostnader i Intrastat"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Införsel (Arrivals)"
+msgstr "Införsel (Arrivals)"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Inkludera biförkostnader"
+msgstr "Inkludera biförkostnader"
+
+#. module: l10n_se_intrastat_product
+#: model:ir.ui.menu,name:l10n_se_intrastat_product.menu_intrastat_config_se
+#: model:ir.ui.menu,name:l10n_se_intrastat_product.menu_intrastat_product_se
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Intrastat (SCB)"
+msgstr "Intrastat (SCB)"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_contact_email
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_contact_email
+msgid "Intrastat Contact Email"
+msgstr "Intrastat E-post"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.py:0
+msgid ""
+"Intrastat Contact Email is not set for company '%s'. Configure it in "
+"Accounting → Configuration → Settings → Intrastat."
+msgstr ""
+"Intrastat-kontaktens e-post är inte angiven för bolaget '%s'. Konfigurera "
+"den under Bokföring → Konfiguration → Inställningar → Intrastat."
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_contact_name
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_contact_name
+msgid "Intrastat Contact Person"
+msgstr "Intrastat Kontaktperson"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_contact_phone
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_contact_phone
+msgid "Intrastat Contact Phone"
+msgstr "Intrastat Telefon"
 
 #. module: l10n_se_intrastat_product
 #: model:ir.model,name:l10n_se_intrastat_product.model_intrastat_product_declaration
@@ -27,56 +232,206 @@ msgid "Intrastat Product Declaration"
 msgstr "Intrastatdeklaration"
 
 #. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_remind_user_ids
+#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_config_settings__intrastat_remind_user_ids
+msgid "Intrastat Reminder Users"
+msgstr "Användare för Intrastat-påminnelser"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_Z
+msgid "Jämtlands län"
+msgstr "Jämtlands län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_F
+msgid "Jönköpings län"
+msgstr "Jönköpings län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_H
+msgid "Kalmar län"
+msgstr "Kalmar län"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Kontaktperson för Intrastat"
+msgstr "Kontaktperson för Intrastat"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid ""
+"Kontaktuppgifter som SCB kan använda vid frågor om deklarationen. E-post "
+"krävs för att kunna generera XML-filen."
+msgstr ""
+"Kontaktuppgifter som SCB kan använda vid frågor om deklarationen. E-post "
+"krävs för att kunna generera XML-filen."
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_G
+msgid "Kronobergs län"
+msgstr "Kronobergs län"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Månadsvis rapportering till SCB via EDAS XML."
+msgstr "Månadsvis rapportering till SCB via EDAS XML."
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_BD
+msgid "Norrbottens län"
+msgstr "Norrbottens län"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_company__intrastat_contact_phone
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_config_settings__intrastat_contact_phone
+msgid "Phone number for SCB Intrastat enquiries."
+msgstr "Telefonnummer för SCB:s Intrastat-frågor."
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Påminnelseanvändare"
+msgstr "Påminnelseanvändare"
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Region (Län)"
+msgstr "Region (Län)"
+
+#. module: l10n_se_intrastat_product
+#: model:ir.ui.menu,name:l10n_se_intrastat_product.menu_intrastat_config_regions_se
+msgid "Regioner (Län)"
+msgstr "Regioner (Län)"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.py:0
 #: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_intrastat_product_declaration__swedish_declaration_id
 msgid "SCB Declaration ID"
 msgstr "SCB Deklarations-ID"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_arrivals
-msgid "Intrastat Arrivals"
-msgstr "Intrastat Införsel"
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.intrastat_product_declaration_view_form_se
+msgid "SCB Information"
+msgstr "SCB-information"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_dispatches
-msgid "Intrastat Dispatches"
-msgstr "Intrastat Utförsel"
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_M
+msgid "Skåne län"
+msgstr "Skåne län"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_accessory_costs
-msgid "Include Accessory Costs in Intrastat"
-msgstr "Inkludera bikostnader i Intrastat"
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid ""
+"Standardlän som används när ingen region kan härledas från order eller "
+"lagerställe."
+msgstr ""
+"Standardlän som används när ingen region kan härledas från order eller "
+"lagerställe."
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_contact_name
-msgid "Intrastat Contact Name"
-msgstr "Intrastat Kontaktperson"
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Standardtransportsätt för deklarationen."
+msgstr "Standardtransportsätt för deklarationen."
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_contact_phone
-msgid "Intrastat Contact Phone"
-msgstr "Intrastat Telefon"
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_AB
+msgid "Stockholms län"
+msgstr "Stockholms län"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields,field_description:l10n_se_intrastat_product.field_res_company__intrastat_contact_email
-msgid "Intrastat Contact Email"
-msgstr "Intrastat E-post"
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_D
+msgid "Södermanlands län"
+msgstr "Södermanlands län"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields.selection,name:l10n_se_intrastat_product.selection__res_company__intrastat_arrivals__standard_se
-msgid "Standard (≥ 12 MSEK)"
-msgstr "Standard (≥ 12 MSEK)"
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/intrastat_product_declaration.py:0
+msgid "The month '%(month)s' is not a valid month."
+msgstr "Månaden '%(month)s' är inte en giltig månad."
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields.selection,name:l10n_se_intrastat_product.selection__res_company__intrastat_arrivals__extended_se
-msgid "Extended (≥ 550 MSEK)"
-msgstr "Utökad (≥ 550 MSEK)"
+#: model:ir.ui.menu,name:l10n_se_intrastat_product.menu_intrastat_config_transactions_se
+msgid "Transaktionstyper"
+msgstr "Transaktionstyper"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields.selection,name:l10n_se_intrastat_product.selection__res_company__intrastat_dispatches__standard_se
-msgid "Standard (≥ 5 MSEK)"
-msgstr "Standard (≥ 5 MSEK)"
+#: model:ir.ui.menu,name:l10n_se_intrastat_product.menu_intrastat_config_transport_se
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Transportsätt"
+msgstr "Transportsätt"
 
 #. module: l10n_se_intrastat_product
-#: model:ir.model.fields.selection,name:l10n_se_intrastat_product.selection__res_company__intrastat_dispatches__extended_se
-msgid "Extended (≥ 275 MSEK)"
-msgstr "Utökad (≥ 275 MSEK)"
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Tröskelvärde för införsel: standard ≥ 12 MSEK, utökad ≥ 550 MSEK."
+msgstr "Tröskelvärde för införsel: standard ≥ 12 MSEK, utökad ≥ 550 MSEK."
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Tröskelvärde för utförsel: standard ≥ 5 MSEK, utökad ≥ 275 MSEK."
+msgstr "Tröskelvärde för utförsel: standard ≥ 5 MSEK, utökad ≥ 275 MSEK."
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_C
+msgid "Uppsala län"
+msgstr "Uppsala län"
+
+#. module: l10n_se_intrastat_product
+#. odoo-python
+#: code:addons/l10n_se_intrastat_product/models/res_company.p.py:0
+#: code:addons/l10n_se_intrastat_product/models/res_company.py:0
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_company__intrastat_remind_user_ids
+#: model:ir.model.fields,help:l10n_se_intrastat_product.field_res_config_settings__intrastat_remind_user_ids
+msgid ""
+"Users who are reminded when the Intrastat declaration for the month is not "
+"yet done."
+msgstr ""
+"Användare som påminns när Intrastat-deklarationen för månaden ännu inte är "
+"gjord."
+
+#. module: l10n_se_intrastat_product
+#: model_terms:ir.ui.view,arch_db:l10n_se_intrastat_product.view_intrastat_res_config_settings_se
+msgid "Utförsel (Dispatches)"
+msgstr "Utförsel (Dispatches)"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_S
+msgid "Värmlands län"
+msgstr "Värmlands län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_AC
+msgid "Västerbottens län"
+msgstr "Västerbottens län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_Y
+msgid "Västernorrlands län"
+msgstr "Västernorrlands län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_U
+msgid "Västmanlands län"
+msgstr "Västmanlands län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_O
+msgid "Västra Götalands län"
+msgstr "Västra Götalands län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_T
+msgid "Örebro län"
+msgstr "Örebro län"
+
+#. module: l10n_se_intrastat_product
+#: model:intrastat.region,name:l10n_se_intrastat_product.intrastat_region_E
+msgid "Östergötlands län"
+msgstr "Östergötlands län"

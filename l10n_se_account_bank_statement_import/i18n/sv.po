@@ -4,18 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20250925\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-26 09:47+0000\n"
-"PO-Revision-Date: 2026-02-24 11:40+0100\n"
-"Last-Translator: Jakob Krabbe <jakob.krabbe@vertel.se>\n"
+"POT-Creation-Date: 2026-12-03 13:39+0000\n"
+"PO-Revision-Date: 2026-12-03 13:39+0000\n"
+"Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: l10n_se_account_bank_statement_import
 #: model_terms:ir.ui.view,arch_db:l10n_se_account_bank_statement_import.view_bank_statement_form
@@ -23,21 +21,29 @@ msgid "<span> </span>("
 msgstr "<span> </span>("
 
 #. module: l10n_se_account_bank_statement_import
+#. odoo-python
+#: code:addons/l10n_se_account_bank_statement_import/models/account_bank_statement_import.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_bank_statement_import.field_account_bank_statement__account_number
 msgid "Account Number"
 msgstr "Kontonummer"
 
 #. module: l10n_se_account_bank_statement_import
+#. odoo-python
+#: code:addons/l10n_se_account_bank_statement_import/models/account_bank_statement_import.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_bank_statement_import.field_account_bank_statement_line__bg_account
 msgid "BG Account"
 msgstr "BG konto"
 
 #. module: l10n_se_account_bank_statement_import
+#. odoo-python
+#: code:addons/l10n_se_account_bank_statement_import/models/account_bank_statement_import.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_bank_statement_import.field_account_bank_statement_line__bg_serial_number
 msgid "BG Serial Number"
 msgstr "BG serienummer"
 
 #. module: l10n_se_account_bank_statement_import
+#. odoo-python
+#: code:addons/l10n_se_account_bank_statement_import/models/account_bank_statement_import.py:0
 #: model:ir.model.fields,field_description:l10n_se_account_bank_statement_import.field_account_bank_statement__bg_serial_number
 msgid "BG serial number"
 msgstr "BG serienummer"
@@ -45,12 +51,12 @@ msgstr "BG serienummer"
 #. module: l10n_se_account_bank_statement_import
 #: model:ir.model,name:l10n_se_account_bank_statement_import.model_account_bank_statement
 msgid "Bank Statement"
-msgstr "Kontoutdrag"
+msgstr "Bankkontoutdrag"
 
 #. module: l10n_se_account_bank_statement_import
 #: model:ir.model,name:l10n_se_account_bank_statement_import.model_account_bank_statement_line
 msgid "Bank Statement Line"
-msgstr "Kontoutdragsrad"
+msgstr "Rad på kontoutdrag"
 
 #. module: l10n_se_account_bank_statement_import
 #: model:ir.model.fields,field_description:l10n_se_account_bank_statement_import.field_account_bank_statement__end_balance_calc

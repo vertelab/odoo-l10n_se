@@ -4,18 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0-20211208\n"
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-12-21 15:35+0000\n"
-"PO-Revision-Date: 2026-02-24 11:23+0100\n"
-"Last-Translator: Jakob Krabbe <jakob.krabbe@vertel.se>\n"
+"POT-Creation-Date: 2026-12-03 13:38+0000\n"
+"PO-Revision-Date: 2026-12-03 13:38+0000\n"
+"Last-Translator: \n"
 "Language-Team: \n"
-"Language: sv_SE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-"X-Generator: Poedit 3.4.2\n"
 
 #. module: l10n_se_municipality_class
 #: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality__code
@@ -26,6 +24,11 @@ msgstr "Kod"
 #: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality__country_id
 msgid "Country"
 msgstr "Land"
+
+#. module: l10n_se_municipality_class
+#: model:ir.model,name:l10n_se_municipality_class.model_res_country_municipality
+msgid "Country Municipality"
+msgstr "res.country.municipality"
 
 #. module: l10n_se_municipality_class
 #: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality__create_uid
@@ -43,14 +46,14 @@ msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: l10n_se_municipality_class
+#: model:ir.model,name:l10n_se_municipality_class.model_res_partner
+msgid "Enable Banking API credentials per partner"
+msgstr "Kontakt"
+
+#. module: l10n_se_municipality_class
 #: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality__id
 msgid "ID"
 msgstr "ID"
-
-#. module: l10n_se_municipality_class
-#: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality____last_update
-msgid "Last Modified on"
-msgstr "Senast redigerad den"
 
 #. module: l10n_se_municipality_class
 #: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality__write_uid
@@ -60,11 +63,17 @@ msgstr "Senast uppdaterad av"
 #. module: l10n_se_municipality_class
 #: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_country_municipality__write_date
 msgid "Last Updated on"
-msgstr "Senast Uppdaterad den"
+msgstr "Senast uppdaterad den"
 
 #. module: l10n_se_municipality_class
+#. odoo-python
+#: code:addons/l10n_se_municipality_class/models/partner.p.py:0
+#: code:addons/l10n_se_municipality_class/models/partner.py:0
 #: model:ir.actions.act_window,name:l10n_se_municipality_class.action_municipality_view
+#: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_partner__municipality_id
+#: model:ir.model.fields,field_description:l10n_se_municipality_class.field_res_users__municipality_id
 #: model:ir.ui.menu,name:l10n_se_municipality_class.menu_municipality_view
+#: model_terms:ir.ui.view,arch_db:l10n_se_municipality_class.view_partner_form
 msgid "Municipality"
 msgstr "Kommuner"
 
@@ -77,8 +86,3 @@ msgstr "Namn"
 #: model:ir.ui.menu,name:l10n_se_municipality_class.menu_municipality
 msgid "menu_municipality"
 msgstr "menu_municipality"
-
-#. module: l10n_se_municipality_class
-#: model:ir.model,name:l10n_se_municipality_class.model_res_country_municipality
-msgid "res.country.municipality"
-msgstr "res.country.municipality"

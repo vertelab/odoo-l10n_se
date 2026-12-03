@@ -1,0 +1,105 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_ocr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:38+0000\n"
+"PO-Revision-Date: 2026-12-03 13:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_ocr
+#: model_terms:ir.ui.view,arch_db:l10n_se_ocr.report_invoice_document_inherit_swedish_ocr
+msgid "<strong>OCR Number:</strong>"
+msgstr "<strong>OCR-nummer:</strong>"
+
+#. module: l10n_se_ocr
+#: model_terms:ir.ui.view,arch_db:l10n_se_ocr.res_config_settings_view_form_inherit_swedish_ocr
+msgid "Choose how OCR numbers are validated and generated."
+msgstr "Välj hur OCR-nummer valideras och genereras."
+
+#. module: l10n_se_ocr
+#: model:ir.model,name:l10n_se_ocr.model_res_config_settings
+msgid "Config Settings"
+msgstr "Inställningar"
+
+#. module: l10n_se_ocr
+#: model:ir.model.fields.selection,name:l10n_se_ocr.selection__res_config_settings__ocr_control_level__hard_fixed
+msgid "Hard Fixed"
+msgstr "Hårt fixerad"
+
+#. module: l10n_se_ocr
+#: model:ir.model,name:l10n_se_ocr.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikat"
+
+#. module: l10n_se_ocr
+#. odoo-python
+#: code:addons/l10n_se_ocr/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_ocr/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_ocr.field_res_config_settings__ocr_control_level
+#: model_terms:ir.ui.view,arch_db:l10n_se_ocr.res_config_settings_view_form_inherit_swedish_ocr
+msgid "OCR Control Level"
+msgstr "OCR-kontrollnivå"
+
+#. module: l10n_se_ocr
+#. odoo-python
+#: code:addons/l10n_se_ocr/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_ocr/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:l10n_se_ocr.field_res_config_settings__ocr_fixed_length
+#: model_terms:ir.ui.view,arch_db:l10n_se_ocr.res_config_settings_view_form_inherit_swedish_ocr
+msgid "OCR Fixed Length"
+msgstr "OCR fast längd"
+
+#. module: l10n_se_ocr
+#. odoo-python
+#: code:addons/l10n_se_ocr/models/account_move.p.py:0
+#: code:addons/l10n_se_ocr/models/account_move.py:0
+#: model:ir.model.fields,field_description:l10n_se_ocr.field_account_bank_statement_line__ocr_number
+#: model:ir.model.fields,field_description:l10n_se_ocr.field_account_move__ocr_number
+msgid "OCR Number"
+msgstr "OCR-nummer"
+
+#. module: l10n_se_ocr
+#: model:ir.model.fields.selection,name:l10n_se_ocr.selection__res_config_settings__ocr_control_level__soft
+msgid "Soft"
+msgstr "Mjuk"
+
+#. module: l10n_se_ocr
+#. odoo-python
+#: code:addons/l10n_se_ocr/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_ocr/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_ocr.field_res_config_settings__ocr_control_level
+msgid ""
+"Soft - Only validate Luhn check digit, Hard Fixed - Fixed length, length "
+"digit included"
+msgstr ""
+"Mjuk – validera endast Luhn-kontrollsiffra, Hård fast – fast längd, "
+"längdsiffra ingår"
+
+#. module: l10n_se_ocr
+#: model_terms:ir.ui.view,arch_db:l10n_se_ocr.res_config_settings_view_form_inherit_swedish_ocr
+msgid "Swedish OCR Settings"
+msgstr "Svenska OCR-inställningar"
+
+#. module: l10n_se_ocr
+#: model_terms:ir.ui.view,arch_db:l10n_se_ocr.res_config_settings_view_form_inherit_swedish_ocr
+msgid ""
+"Total length of the OCR string (including length digit and check digit)."
+msgstr ""
+"Total längd på OCR-strängen (inklusive längdsiffra och kontrollsiffra)."
+
+#. module: l10n_se_ocr
+#. odoo-python
+#: code:addons/l10n_se_ocr/models/res_config_settings.p.py:0
+#: code:addons/l10n_se_ocr/models/res_config_settings.py:0
+#: model:ir.model.fields,help:l10n_se_ocr.field_res_config_settings__ocr_fixed_length
+msgid "Total length of the OCR string when using Hard Fixed control level."
+msgstr "Total längd på OCR-strängen vid kontrollnivån Hård fast."

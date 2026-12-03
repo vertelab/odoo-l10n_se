@@ -1,0 +1,850 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_tax_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 13:37+0000\n"
+"PO-Revision-Date: 2026-12-03 13:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "A settlement entry already exists for this reconciliation."
+msgstr "En avräkningspost finns redan för denna avstämning."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__api_state
+msgid "API State"
+msgstr "API-status"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Account 1630 (Skattekonto) not found."
+msgstr "Konto 1630 (Skattekonto) hittades inte."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Account 1630 not found."
+msgstr "Konto 1630 hittades inte."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid ""
+"Account 1630: %(booked)s\n"
+"SKV Balance: %(skv)s\n"
+"Difference: %(diff)s"
+msgstr ""
+"Konto 1630: %(booked)s\n"
+"SKV-saldo: %(skv)s\n"
+"Differens: %(diff)s"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__amount
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__amount
+msgid "Amount"
+msgstr "Belopp"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Auto-Match"
+msgstr "Automatisk matchning"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.res_config_settings_view_form_inherit_tax_account
+msgid "Auto-match Tolerance"
+msgstr "Tolerans för automatisk matchning"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__balance_difference
+msgid "Balance Difference"
+msgstr "Saldoavvikelse"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Balance Verification"
+msgstr "Saldokontroll"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__closing_balance
+msgid "Balance of account 1630 after all booked entries."
+msgstr "Saldo på konto 1630 efter alla bokförda poster."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__opening_balance
+msgid "Balance of account 1630 at start of period."
+msgstr "Saldo på konto 1630 vid periodens början."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_journal__tax_account_api_balance
+msgid "Balance reported by Skatteverket API (from latest fetch)."
+msgstr "Saldo rapporterat av Skatteverkets API (från senaste hämtning)."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__skv_balance
+msgid "Balance reported by Skatteverket for this period."
+msgstr "Saldo rapporterat av Skatteverket för denna period."
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_account_bank_statement
+msgid "Bank Statement"
+msgstr "Bankkontoutdrag"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__booked_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Booked Transactions"
+msgstr "Bokförda transaktioner"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_transaction_wizard_view
+msgid "Cancel"
+msgstr "Avbryt"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__tax_account_reconciliation__state__cancel
+msgid "Cancelled"
+msgstr "Avbruten"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Closing Balance (1630)"
+msgstr "Slutsaldo (1630)"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__closing_balance
+msgid "Closing Balance (Booked)"
+msgstr "Slutsaldo (bokfört)"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__comment
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__comment
+msgid "Comment"
+msgstr "Kommentar"
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__company_id
+msgid "Company related to this journal"
+msgstr "Bolag kopplat till denna journal"
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_res_config_settings
+msgid "Config Settings"
+msgstr "Inställningar"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid ""
+"Could not connect to Skatteverket API:\n"
+"%s"
+msgstr ""
+"Kunde inte ansluta till Skatteverkets API:\n"
+"%s"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Create Settlement"
+msgstr "Skapa avräkning"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__create_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__create_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__create_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__create_date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__create_date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__create_date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__credit
+msgid "Credit"
+msgstr "Kredit"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__currency_id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__currency_id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_journal__tax_account_balance
+msgid "Current balance of account 1630 (Skattekonto)."
+msgstr "Aktuellt saldo på konto 1630 (Skattekonto)."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__date
+msgid "Date"
+msgstr "Datum"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__debit
+msgid "Debit"
+msgstr "Debet"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__name
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__name
+msgid "Description"
+msgstr "Beskrivning"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Difference"
+msgstr "Differens"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__balance_difference
+msgid "Difference between booked closing balance and SKV balance."
+msgstr "Differens mellan bokfört slutsaldo och SKV-saldo."
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__display_name
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__display_name
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__display_name
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__tax_account_reconciliation__state__done
+msgid "Done"
+msgstr "Klar"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__tax_account_reconciliation__state__draft
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__date_to
+msgid "End date for the reconciliation period."
+msgstr "Slutdatum för avstämningsperioden."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+msgid ""
+"Failed to fetch transactions from Skatteverket:\n"
+"%s"
+msgstr ""
+"Kunde inte hämta transaktioner från Skatteverket:\n"
+"%s"
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_tax_account_transaction_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_transaction_wizard_view
+msgid "Fetch Tax Account Transactions"
+msgstr "Hämta transaktioner för Skattekonto"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_transaction_wizard_view
+msgid "Fetch and Reconcile"
+msgstr "Hämta och stäm av"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Fetch from SKV"
+msgstr "Hämta från SKV"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__date_from
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__date_from
+msgid "From Date"
+msgstr "Från datum"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__account_journal__tax_account_reconcile_state__done
+msgid "Fully Reconciled"
+msgstr "Fullt avstämd"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Imported (SKV) Transactions"
+msgstr "Importerade (SKV) transaktioner"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__imported_line_ids
+msgid "Imported Transactions"
+msgstr "Importerade transaktioner"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__account_journal__tax_account_reconcile_state__in_progress
+msgid "In Progress"
+msgstr "Pågår"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Invalid selection for matching."
+msgstr "Ogiltigt urval för matchning."
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__move_line_id
+msgid "Journal Item"
+msgstr "Verifikatrad"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.p.py:0
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_bank_statement__skv_last_fetch
+msgid "Last SKV Fetch"
+msgstr "Senaste SKV-hämtning"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_journal__tax_account_last_sync
+msgid "Last SKV Sync"
+msgstr "Senaste SKV-synk"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__write_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__write_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__write_uid
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__write_date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__write_date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__write_date
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Mass Reconcile"
+msgstr "Massavstämning"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/res_company.p.py:0
+#: code:addons/l10n_se_tax_account/models/res_company.py:0
+#: code:addons/l10n_se_tax_account/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_account/models/res_config.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_res_company__skv_match_tolerance_days
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_res_config_settings__skv_match_tolerance_days
+msgid "Match Tolerance (Days)"
+msgstr "Matchningstolerans (dagar)"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__matched_count
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__is_matched
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__is_matched
+msgid "Matched"
+msgstr "Matchad"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__matched_imported_line_id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__matched_booked_line_id
+msgid "Matched With"
+msgstr "Matchad med"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+msgid "No journal selected."
+msgstr "Ingen journal vald."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "No transactions found in Skatteverket response."
+msgstr "Inga transaktioner hittades i svaret från Skatteverket."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+msgid ""
+"No valid access token. Please authorize first via Accounting > Configuration"
+" > Skatteverket API settings."
+msgstr ""
+"Ingen giltig åtkomsttoken. Auktorisera först via Bokföring > Konfiguration >"
+" Skatteverket API-inställningar."
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__account_journal__tax_account_reconcile_state__not_started
+msgid "Not Started"
+msgstr "Ej påbörjad"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/res_company.p.py:0
+#: code:addons/l10n_se_tax_account/models/res_company.py:0
+#: code:addons/l10n_se_tax_account/models/res_config.p.py:0
+#: code:addons/l10n_se_tax_account/models/res_config.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_res_company__skv_match_tolerance_days
+#: model:ir.model.fields,help:l10n_se_tax_account.field_res_config_settings__skv_match_tolerance_days
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.res_config_settings_view_form_inherit_tax_account
+msgid ""
+"Number of days difference allowed when auto-matching tax account "
+"transactions with booked entries."
+msgstr ""
+"Antal dagars differens som tillåts vid automatisk matchning av "
+"skattekontotransaktioner mot bokförda verifikat."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_journal__tax_account_transaction_count
+msgid "Number of imported tax account transactions."
+msgstr "Antal importerade skattekontotransaktioner."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.p.py:0
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_bank_statement__skv_ocr_number
+msgid "OCR number from the Skatteverket tax account API response."
+msgstr "OCR-nummer från Skatteverkets skattekonto-API."
+
+#. module: l10n_se_tax_account
+#: model:ir.model.fields.selection,name:l10n_se_tax_account.selection__tax_account_reconciliation__state__open
+msgid "Open"
+msgstr "Öppen"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__opening_balance
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Opening Balance"
+msgstr "Ingående balans"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_booked_line__reconciliation_id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__reconciliation_id
+msgid "Reconciliation"
+msgstr "Avstämning"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Reconciliation must be in draft state to open."
+msgstr "Avstämningen måste vara i utkaststatus för att kunna öppnas."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_journal__tax_account_reconcile_state
+msgid "Reconciliation status of the tax account."
+msgstr "Avstämningsstatus för skattekontot."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_journal__tax_account_api_balance
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__skv_balance
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "SKV Balance"
+msgstr "SKV-saldo"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.p.py:0
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_bank_statement__skv_ocr_number
+msgid "SKV OCR Number"
+msgstr "SKV OCR-nummer"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation_imported_line__skv_transaction_id
+msgid "SKV Transaction ID"
+msgstr "SKV transaktions-ID"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_journal__tax_account_transaction_count
+msgid "SKV Transactions"
+msgstr "SKV-transaktioner"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__settlement_move_id
+msgid "Settlement Entry"
+msgstr "Avräkningsverifikat"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Settlement counterpart"
+msgstr "Avräkningsmotkonto"
+
+#. module: l10n_se_tax_account
+#: model:account.journal,name:l10n_se_tax_account.skattekonto_journal
+msgid "Skattekonto"
+msgstr "Skattekonto"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Skattekonto adjustment"
+msgstr "Justering av skattekonto"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid ""
+"Skatteverket API returned error %s:\n"
+"%s"
+msgstr ""
+"Skatteverket API returnerade fel %s:\n"
+"%s"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_transaction_wizard__date_from
+msgid ""
+"Start date for fetching transactions. Defaults to last sync date or 555 days"
+" ago."
+msgstr ""
+"Startdatum för hämtning av transaktioner. Standard är senaste synkdatum "
+"eller 555 dagar bakåt."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__date_from
+msgid "Start date for the reconciliation period."
+msgstr "Startdatum för avstämningsperioden."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid ""
+"Sum of selected booked lines (%s) does not match imported transaction amount"
+" (%s)."
+msgstr ""
+"Summan av valda bokförda rader (%s) matchar inte den importerade "
+"transaktionens belopp (%s)."
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.res_config_settings_view_form_inherit_tax_account
+msgid "Tax Account"
+msgstr "Skattekonto"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_journal__tax_account_balance
+msgid "Tax Account Balance (1630)"
+msgstr "Skattekontosaldo (1630)"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+#: model:ir.model,name:l10n_se_tax_account.model_tax_account_reconciliation
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_account_journal__tax_account_reconcile_state
+#: model:ir.ui.menu,name:l10n_se_tax_account.menu_tax_account_reconciliation
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Tax Account Reconciliation"
+msgstr "Avstämning skattekonto"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Tax Account Reconciliation %s → %s"
+msgstr "Avstämning skattekonto %s → %s"
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_tax_account_reconciliation_booked_line
+msgid "Tax Account Reconciliation — Booked Line"
+msgstr "Avstämning skattekonto — bokförd rad"
+
+#. module: l10n_se_tax_account
+#: model:ir.model,name:l10n_se_tax_account.model_tax_account_reconciliation_imported_line
+msgid "Tax Account Reconciliation — Imported Line"
+msgstr "Avstämning skattekonto — importerad rad"
+
+#. module: l10n_se_tax_account
+#: model:ir.actions.act_window,name:l10n_se_tax_account.action_tax_account_reconciliation
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_tree
+msgid "Tax Account Reconciliations"
+msgstr "Avstämningar skattekonto"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "Tax Account Settlement — %s"
+msgstr "Avräkning skattekonto — %s"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.p.py:0
+#: code:addons/l10n_se_tax_account/wizard/tax_account_transaction_wizard.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__journal_id
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_transaction_wizard__journal_id
+msgid "Tax Journal"
+msgstr "Momsjournal"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_tax_account_reconciliation__journal_id
+msgid "The VAT journal (Momsjournal) used for settlement entries."
+msgstr "Momsjournalen som används för avräkningsverifikat."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid "The VAT journal must have a default credit/debit account configured."
+msgstr ""
+"Momsjournalen måste ha ett standardkonto för kredit/debet konfigurerat."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+msgid ""
+"The tax journal must have a bank account with the tax account number (OCR)."
+msgstr "Momsjournalen måste ha ett bankkonto med skattekontonumret (OCR)."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__date_to
+msgid "To Date"
+msgstr "Till datum"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.res_config_settings_view_form_inherit_tax_account
+msgid "Tolerance"
+msgstr "Tolerans"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_transaction_wizard_view
+msgid ""
+"Transactions from this date will be fetched. Defaults to last sync or 555 "
+"days ago. Transactions older than 915 days cannot be fetched."
+msgstr ""
+"Transaktioner från detta datum hämtas. Standard är senaste synk eller 555 "
+"dagar bakåt. Transaktioner äldre än 915 dagar kan inte hämtas."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__unmatched_booked_count
+msgid "Unmatched (Booked)"
+msgstr "Omatchad (bokförd)"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.p.py:0
+#: code:addons/l10n_se_tax_account/models/tax_account_reconciliation.py:0
+#: model:ir.model.fields,field_description:l10n_se_tax_account.field_tax_account_reconciliation__unmatched_imported_count
+msgid "Unmatched (Imported)"
+msgstr "Omatchad (importerad)"
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.tax_account_reconciliation_view_form
+msgid "Verify Balance"
+msgstr "Verifiera saldo"
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/journal.p.py:0
+#: code:addons/l10n_se_tax_account/models/journal.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_journal__tax_account_last_sync
+msgid "When tax account transactions were last fetched from Skatteverket."
+msgstr "När skattekontotransaktioner senast hämtades från Skatteverket."
+
+#. module: l10n_se_tax_account
+#. odoo-python
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.p.py:0
+#: code:addons/l10n_se_tax_account/models/account_bank_statement.py:0
+#: model:ir.model.fields,help:l10n_se_tax_account.field_account_bank_statement__skv_last_fetch
+msgid "When transactions were last fetched from Skatteverket."
+msgstr "När transaktioner senast hämtades från Skatteverket."
+
+#. module: l10n_se_tax_account
+#: model_terms:ir.ui.view,arch_db:l10n_se_tax_account.res_config_settings_view_form_inherit_tax_account
+msgid "days"
+msgstr "dagar"
+
+#. module: l10n_se_tax_account
+#: model:ir.actions.server,name:l10n_se_tax_account.cron_get_tax_account_transactions_ir_actions_server
+msgid "l10n_se: Fetch Tax Account Transactions"
+msgstr "l10n_se: Hämta skattekontotransaktioner"
