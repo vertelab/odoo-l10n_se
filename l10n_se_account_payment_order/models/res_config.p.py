@@ -28,11 +28,11 @@ _logger = logging.getLogger(__name__)
 # ~ class ResConfigSettings(models.TransientModel):
     # ~ _inherit = 'res.config.settings'
 
-    # ~ payment_account_ids = fields.Many2many(comodel_name='account.account', relation='payment_account', string='Payment Accounts', help='Accounts should include in payment')
-    # ~ payment_account_type_ids = fields.Many2many(comodel_name='account.account.type', relation='payment_account', string='Payment Accounts', help='Accounts types should include in payment')
+    # ~ payment_account_ids = fields.Many2many(comodel_name='account.account', relation='payment_account', string=_('Payment Accounts'), help=_('Accounts should include in payment'))
+    # ~ payment_account_type_ids = fields.Many2many(comodel_name='account.account.type', relation='payment_account', string=_('Payment Accounts'), help=_('Accounts types should include in payment'))
     
-    # ~ nix_payment_account_ids = fields.Many2many(comodel_name='account.account', relation='nix_payment_account', string='Payment Accounts Nix', help='Accounts should not include in payment')
-    # ~ nixpayment_account_type_ids = fields.Many2many(comodel_name='account.account.type', relation='payment_account', string='Payment Accounts', help='Accounts types should be excluded in payments')
+    # ~ nix_payment_account_ids = fields.Many2many(comodel_name='account.account', relation='nix_payment_account', string=_('Payment Accounts Nix'), help=_('Accounts should not include in payment'))
+    # ~ nixpayment_account_type_ids = fields.Many2many(comodel_name='account.account.type', relation='payment_account', string=_('Payment Accounts'), help=_('Accounts types should be excluded in payments'))
     
     
     # ~ def set_values(self):

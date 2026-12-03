@@ -11,7 +11,7 @@ class AccountMove(models.Model):
     invoice_outstanding_mynt_credits_debits_widget = fields.Text(
         groups="account.group_account_invoice,account.group_account_readonly",
         compute='_compute_payments_widget_to_reconcile_mynt', store=True)
-    line_is_updated = fields.Boolean(string="Line is Updated")
+    line_is_updated = fields.Boolean(string=_("Line is Updated"))
 
     @api.depends('state', 'amount_total')
     def _compute_payments_widget_to_reconcile_mynt(self):
@@ -115,9 +115,9 @@ class AccountMoveMyntWizard(models.TransientModel):
         account_card_statement_id = self.env['account.card.statement'].search([('date', '=', start_of_previous_month)])
         return account_card_statement_id.id or False
 
-    account_card_transaction_id = fields.Many2one('account.card.statement', string="Account Card Transactions",
+    account_card_transaction_id = fields.Many2one('account.card.statement', string=_("Account Card Transactions"),
                                                   required=True, default=_set_default_card_mynt_transaction)
-    move_id = fields.Many2one('account.move', string="Account Move", required=True,
+    move_id = fields.Many2one('account.move', string=_("Account Move"), required=True,
                               default=lambda self: self.env.context.get('active_id', None))
 
     def reconcile_mynt_accounts(self):

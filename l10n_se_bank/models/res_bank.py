@@ -28,7 +28,7 @@ _logger = logging.getLogger(__name__)
 class ResPartnerBank(models.Model):
     _inherit = 'res.partner.bank'
 
-    clearing_number = fields.Char(string='Clearing Number')
+    clearing_number = fields.Char(string=_('Clearing Number'))
 
     @api.model
     def get_supported_account_types(self):

@@ -31,20 +31,20 @@ class DemoDataWizard(models.TransientModel):
 
     source = fields.Selection(
         SOURCES, required=True, default='account',
-        help='Which demo source to act on. Both are loaded through the '
-             'same sequence rule.',
+        help=_('Which demo source to act on. Both are loaded through the '
+             'same sequence rule.'),
     )
     loaded_through = fields.Char(
         compute='_compute_status', readonly=True,
-        help='The last quarter loaded for this source.',
+        help=_('The last quarter loaded for this source.'),
     )
     next_quarter = fields.Char(
         compute='_compute_status', readonly=True,
-        help='The quarter that may be loaded next.',
+        help=_('The quarter that may be loaded next.'),
     )
     divergence = fields.Char(
         compute='_compute_status', readonly=True,
-        help='Set when the sources are loaded to different points.',
+        help=_('Set when the sources are loaded to different points.'),
     )
     demo_company = fields.Char(
         string='Demo company',
@@ -78,14 +78,14 @@ class DemoDataWizard(models.TransientModel):
         required=True, default='load',
     )
     quarter = fields.Many2one(
-        'demo.dataset', string='Quarter',
+        'demo.dataset', string=_('Quarter'),
         domain="[('source', '=', source)]",
-        help='The quarter to act on. Loading always takes the next one.',
+        help=_('The quarter to act on. Loading always takes the next one.'),
     )
     confirm_remove = fields.Boolean(
-        string='I understand that higher quarters are removed too',
-        help='Removing a quarter also removes every higher quarter for '
-             'the same source. The list below shows what goes.',
+        string=_('I understand that higher quarters are removed too'),
+        help=_('Removing a quarter also removes every higher quarter for '
+             'the same source. The list below shows what goes.'),
     )
     removal_preview = fields.Text(
         compute='_compute_status', readonly=True,

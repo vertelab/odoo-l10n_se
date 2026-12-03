@@ -21,7 +21,7 @@
 
 {
     'name': 'l10n_se: AGI — Individual Information (Individuppgifter) + KU',
-    'version': '1.0.1',
+    'version': '18.0.1.1.0',
     'summary': 'Swedish AGI (Arbetsgivardeklaration individuppgifter) and KU (Kontrolluppgifter) generation.',
     'category': 'Accounting',
     'author': 'Vertel Sverige AB',

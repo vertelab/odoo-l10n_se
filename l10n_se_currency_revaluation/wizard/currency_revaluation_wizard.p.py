@@ -13,7 +13,7 @@ class CurrencyRevaluationWizard(models.TransientModel):
 
     date = fields.Date(
         required=True, default=fields.Date.context_today,
-        help='Translate open monetary items at the rate in force on this date.',
+        help=_('Translate open monetary items at the rate in force on this date.'),
     )
     company_id = fields.Many2one(
         'res.company', required=True,
@@ -21,7 +21,7 @@ class CurrencyRevaluationWizard(models.TransientModel):
     )
     preview = fields.Text(
         compute='_compute_preview', readonly=True,
-        help='What the revaluation would post. Nothing is booked yet.',
+        help=_('What the revaluation would post. Nothing is booked yet.'),
     )
     line_count = fields.Integer(compute='_compute_preview')
     total = fields.Monetary(compute='_compute_preview',

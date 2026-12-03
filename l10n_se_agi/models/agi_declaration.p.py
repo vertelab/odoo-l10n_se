@@ -44,18 +44,18 @@ class AGIDeclarationLine(models.Model):
     _order = 'employee_id'
 
     agi_id = fields.Many2one(
-        'account.agi.declaration', string='AGI Declaration',
+        'account.agi.declaration', string=_('AGI Declaration'),
         required=True, ondelete='cascade', index=True,
     )
     employee_id = fields.Many2one(
-        'hr.employee', string='Employee',
+        'hr.employee', string=_('Employee'),
         required=True, index=True,
     )
     personal_number = fields.Char(
-        string='Personal Number',
+        string=_('Personal Number'),
         related='employee_id.identification_id',
         store=True, readonly=False,
-        help='Swedish personal number (YYMMDD-XXXX)',
+        help=_('Swedish personal number (YYMMDD-XXXX)'),
     )
     age_category = fields.Selection(
         selection=[
@@ -64,40 +64,40 @@ class AGIDeclarationLine(models.Model):
             ('alderspension', '66-79 years — Only ålderspension'),
             ('sarskild_loneskatt', '80+ years — Särskild löneskatt'),
         ],
-        string='Age Category', compute='_compute_age_category', store=True,
+        string=_('Age Category'), compute='_compute_age_category', store=True,
     )
 
     # SKV Box 50-62: Employer fee basis and amounts
-    r50_bruttolon = fields.Monetary(string='Ruta 50: Bruttolön', currency_field='currency_id')
-    r51_formaner = fields.Monetary(string='Ruta 51: Förmåner', currency_field='currency_id')
-    r52_avdrag = fields.Monetary(string='Ruta 52: Avdrag', currency_field='currency_id')
+    r50_bruttolon = fields.Monetary(string=_('Ruta 50: Bruttolön'), currency_field='currency_id')
+    r51_formaner = fields.Monetary(string=_('Ruta 51: Förmåner'), currency_field='currency_id')
+    r52_avdrag = fields.Monetary(string=_('Ruta 52: Avdrag'), currency_field='currency_id')
 
     # Full employer fee (31.42%)
-    r55_full_avg_underlag = fields.Monetary(string='Ruta 55: Underlag full avgift', currency_field='currency_id')
-    r56_full_avg = fields.Monetary(string='Ruta 56: Full arbetsgivaravgift', currency_field='currency_id')
+    r55_full_avg_underlag = fields.Monetary(string=_('Ruta 55: Underlag full avgift'), currency_field='currency_id')
+    r56_full_avg = fields.Monetary(string=_('Ruta 56: Full arbetsgivaravgift'), currency_field='currency_id')
 
     # Växa-stöd (10.21%)
-    r57_vaxa_underlag = fields.Monetary(string='Ruta 57: Underlag växa-stöd', currency_field='currency_id')
-    r58_vaxa_avg = fields.Monetary(string='Ruta 58: Växa-stöd avgift', currency_field='currency_id')
+    r57_vaxa_underlag = fields.Monetary(string=_('Ruta 57: Underlag växa-stöd'), currency_field='currency_id')
+    r58_vaxa_avg = fields.Monetary(string=_('Ruta 58: Växa-stöd avgift'), currency_field='currency_id')
 
     # Ålderspension (16.36%)
-    r59_aldersp_underlag = fields.Monetary(string='Ruta 59: Underlag ålderspension', currency_field='currency_id')
-    r60_aldersp_avg = fields.Monetary(string='Ruta 60: Ålderspensionsavgift', currency_field='currency_id')
+    r59_aldersp_underlag = fields.Monetary(string=_('Ruta 59: Underlag ålderspension'), currency_field='currency_id')
+    r60_aldersp_avg = fields.Monetary(string=_('Ruta 60: Ålderspensionsavgift'), currency_field='currency_id')
 
     # Särskild löneskatt (6.15%)
-    r61_sl_aldre_underlag = fields.Monetary(string='Ruta 61: Underlag särskild löneskatt', currency_field='currency_id')
-    r62_sl_aldre_avg = fields.Monetary(string='Ruta 62: Särskild löneskatt', currency_field='currency_id')
+    r61_sl_aldre_underlag = fields.Monetary(string=_('Ruta 61: Underlag särskild löneskatt'), currency_field='currency_id')
+    r62_sl_aldre_avg = fields.Monetary(string=_('Ruta 62: Särskild löneskatt'), currency_field='currency_id')
 
     # SKV Box 81-82: Tax withholding
-    r81_skatteavdrag_underlag = fields.Monetary(string='Ruta 81: Underlag skatteavdrag', currency_field='currency_id')
-    r82_avdragen_skatt = fields.Monetary(string='Ruta 82: Avdragen preliminärskatt', currency_field='currency_id')
+    r81_skatteavdrag_underlag = fields.Monetary(string=_('Ruta 81: Underlag skatteavdrag'), currency_field='currency_id')
+    r82_avdragen_skatt = fields.Monetary(string=_('Ruta 82: Avdragen preliminärskatt'), currency_field='currency_id')
 
     currency_id = fields.Many2one(
-        'res.currency', string='Currency',
+        'res.currency', string=_('Currency'),
         related='agi_id.currency_id', store=True,
     )
     company_id = fields.Many2one(
-        'res.company', string='Company',
+        'res.company', string=_('Company'),
         related='agi_id.company_id', store=True,
     )
 
@@ -157,40 +157,40 @@ class AGIDeclaration(models.Model):
 
     line_ids = fields.One2many(
         'account.agi.declaration.line', 'agi_id',
-        string='Employee Lines',
+        string=_('Employee Lines'),
         copy=True,
     )
-    agi_file = fields.Binary(string='AGI eSKD XML', readonly=True, copy=False)
-    agi_file_name = fields.Char(string='Filename', compute='_compute_agi_file_name')
+    agi_file = fields.Binary(string=_('AGI eSKD XML'), readonly=True, copy=False)
+    agi_file_name = fields.Char(string=_('Filename'), compute='_compute_agi_file_name')
 
     employee_count = fields.Integer(
-        string='Employees', compute='_compute_summary', store=True,
+        string=_('Employees'), compute='_compute_summary', store=True,
     )
     total_salary = fields.Monetary(
-        string='Total Gross Salary', compute='_compute_summary', store=True,
+        string=_('Total Gross Salary'), compute='_compute_summary', store=True,
         currency_field='currency_id',
     )
     total_employer_fee = fields.Monetary(
-        string='Total Employer Fee', compute='_compute_summary', store=True,
+        string=_('Total Employer Fee'), compute='_compute_summary', store=True,
         currency_field='currency_id',
     )
     total_tax_withheld = fields.Monetary(
-        string='Total Tax Withheld', compute='_compute_summary', store=True,
+        string=_('Total Tax Withheld'), compute='_compute_summary', store=True,
         currency_field='currency_id',
     )
     total_to_pay = fields.Monetary(
-        string='Total to Pay', compute='_compute_summary', store=True,
+        string=_('Total to Pay'), compute='_compute_summary', store=True,
         currency_field='currency_id',
     )
     currency_id = fields.Many2one(
-        'res.currency', string='Currency',
+        'res.currency', string=_('Currency'),
         default=lambda self: self.env.company.currency_id,
     )
 
     # Source: either linked payslip run or manual entry
     payslip_run_id = fields.Many2one(
-        'hr.payslip.run', string='Payslip Run',
-        help='Link to the salary run this AGI is based on.',
+        'hr.payslip.run', string=_('Payslip Run'),
+        help=_('Link to the salary run this AGI is based on.'),
     )
 
     @api.onchange('date_start', 'date_stop')

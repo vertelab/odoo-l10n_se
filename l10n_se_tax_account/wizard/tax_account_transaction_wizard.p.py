@@ -17,11 +17,11 @@ class TaxAccountTransactionWizard(models.TransientModel):
 
     journal_id = fields.Many2one(
         comodel_name='account.journal', required=True,
-        string='Tax Journal')
+        string=_('Tax Journal'))
     date_from = fields.Date(
-        string='From Date',
-        help="Start date for fetching transactions. "
-             "Defaults to last sync date or 555 days ago.",
+        string=_('From Date'),
+        help=_("Start date for fetching transactions. "
+             "Defaults to last sync date or 555 days ago."),
         default=lambda self: self._default_date_from())
 
     def _default_date_from(self):

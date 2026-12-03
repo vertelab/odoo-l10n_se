@@ -15,28 +15,28 @@ class AccountJournal(models.Model):
     # Configuration
     # ------------------------------------------------------------------
     no_suspense_counterpart = fields.Boolean(
-        string="Never Use Suspense Account",
+        string=_("Never Use Suspense Account"),
         default=False,
-        help="When enabled, bank statement lines imported into this journal "
+        help=_("When enabled, bank statement lines imported into this journal "
         "are booked directly against a real counterpart account instead of "
         "the journal's suspense account. Interim/suspense accounts are "
-        "forbidden in this company's accounting policy.",
+        "forbidden in this company's accounting policy."),
     )
     counterpart_receivable_account_id = fields.Many2one(
         "account.account",
-        string="Counterpart for Incoming Amounts",
+        string=_("Counterpart for Incoming Amounts"),
         domain=[("account_type", "=", "asset_receivable")],
-        help="Account used as counterpart for incoming amounts (positive "
+        help=_("Account used as counterpart for incoming amounts (positive "
         "line amount) when no partner-specific account applies. "
-        "Typically 1510 Kundfordringar.",
+        "Typically 1510 Kundfordringar."),
     )
     counterpart_payable_account_id = fields.Many2one(
         "account.account",
-        string="Counterpart for Outgoing Amounts",
+        string=_("Counterpart for Outgoing Amounts"),
         domain=[("account_type", "=", "liability_payable")],
-        help="Account used as counterpart for outgoing amounts (negative "
+        help=_("Account used as counterpart for outgoing amounts (negative "
         "line amount) when no partner-specific account applies. "
-        "Typically 2440 Leverantörsskulder.",
+        "Typically 2440 Leverantörsskulder."),
     )
 
     # ------------------------------------------------------------------

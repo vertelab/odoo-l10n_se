@@ -451,7 +451,7 @@ class AccountBankStatement(models.Model):
     _inherit = 'account.bank.statement'
 
     start_balance_calc = fields.Float(compute='_start_end_balance')
-    account_number = fields.Char(string='Account Number')
+    account_number = fields.Char(string=_('Account Number'))
     end_balance_calc = fields.Float(compute='_start_end_balance')
 
     def _start_end_balance(self):
@@ -495,10 +495,10 @@ class AccountBankStatement(models.Model):
                 ]).mapped('balance')
             )
 
-    bg_serial_number = fields.Char(string='BG serial number')
+    bg_serial_number = fields.Char(string=_('BG serial number'))
 
     #TODO: Talk about this when we reach odoo 14
-    # ~ untrackable_journal_entries_count = fields.Integer(compute='_untrackable_journal_entries_count', string='Untrackable Entries')
+    # ~ untrackable_journal_entries_count = fields.Integer(compute='_untrackable_journal_entries_count', string=_('Untrackable Entries'))
 
     # ~ @api.one
     # ~ def _untrackable_journal_entries_count(self):
@@ -621,8 +621,8 @@ class AccountBankStatement(models.Model):
 class AccountBankStatementLine(models.Model):
     _inherit = "account.bank.statement.line"
 
-    bg_account = fields.Char(string='BG Account')
-    bg_serial_number = fields.Char(string='BG Serial Number')
+    bg_account = fields.Char(string=_('BG Account'))
+    bg_serial_number = fields.Char(string=_('BG Serial Number'))
 
     def get_move_lines_for_reconciliation(self, excluded_ids=None, str=False, offset=0, limit=None, additional_domain=None, overlook_partner=False):
         """ Return account.move.line records which can be used for bank statement reconciliation.

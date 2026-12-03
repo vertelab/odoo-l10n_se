@@ -2,7 +2,7 @@
 # Copyright (C) 2024 Vertel Sverige AB
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import fields, models, _
 
 
 class ResCompany(models.Model):
@@ -10,7 +10,7 @@ class ResCompany(models.Model):
 
     # --- Reconciliation settings ---
     skv_match_tolerance_days = fields.Integer(
-        string='Match Tolerance (Days)',
+        string=_('Match Tolerance (Days)'),
         default=3,
-        help="Number of days difference allowed when auto-matching "
-             "tax account transactions with booked entries.")
+        help=_("Number of days difference allowed when auto-matching "
+             "tax account transactions with booked entries."))

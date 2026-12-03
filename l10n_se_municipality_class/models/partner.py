@@ -9,5 +9,5 @@ class Partner(models.Model):
 
     municipality_id = fields.Many2one(
         comodel_name='res.country.municipality',
-        string='Municipality'
+        string=_('Municipality')
     )

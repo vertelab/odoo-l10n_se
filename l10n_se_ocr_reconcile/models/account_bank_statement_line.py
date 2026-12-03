@@ -1,7 +1,7 @@
 import re
 import logging
 
-from odoo import models, fields, api
+from odoo import models, fields, api, _
 
 _logger = logging.getLogger(__name__)
 
@@ -12,11 +12,11 @@ class AccountBankStatementLine(models.Model):
     _inherit = 'account.bank.statement.line'
 
     extracted_ocr = fields.Char(
-        string='Extracted OCR',
+        string=_('Extracted OCR'),
         readonly=True,
         copy=False,
         index=True,
-        help='OCR number extracted and validated from the bank transaction text.',
+        help=_('OCR number extracted and validated from the bank transaction text.'),
     )
 
     @api.model_create_multi

@@ -33,29 +33,29 @@ class MigrationWizard(models.TransientModel):
     _description = 'Migration Wizard'
 
     company_id = fields.Many2one(
-        'res.company', string='Company', required=True,
+        'res.company', string=_('Company'), required=True,
         default=lambda self: self.env.company,
     )
     source_system = fields.Selection(
-        SOURCE_SYSTEMS, string='Source System', required=True,
+        SOURCE_SYSTEMS, string=_('Source System'), required=True,
     )
     sie_file = fields.Binary(
-        string='SIE File', help='Upload SIE export from source system.',
+        string=_('SIE File'), help=_('Upload SIE export from source system.'),
     )
-    sie_filename = fields.Char(string='SIE Filename')
+    sie_filename = fields.Char(string=_('SIE Filename'))
 
     # Fortnox-specific
-    fortnox_client_id = fields.Char(string='Fortnox Client ID')
-    fortnox_client_secret = fields.Char(string='Fortnox Client Secret')
-    fortnox_access_token = fields.Char(string='Access Token')
-    fortnox_fiscal_year = fields.Integer(string='Fiscal Year to Import')
+    fortnox_client_id = fields.Char(string=_('Fortnox Client ID'))
+    fortnox_client_secret = fields.Char(string=_('Fortnox Client Secret'))
+    fortnox_access_token = fields.Char(string=_('Access Token'))
+    fortnox_fiscal_year = fields.Integer(string=_('Fiscal Year to Import'))
 
     # Options
-    import_chart_of_accounts = fields.Boolean(string='Import Chart of Accounts', default=True)
-    import_journal_entries = fields.Boolean(string='Import Journal Entries', default=True)
-    import_partners = fields.Boolean(string='Import Customers/Suppliers', default=True)
-    import_invoices = fields.Boolean(string='Import Invoices', default=False)
-    import_opening_balance = fields.Boolean(string='Import Opening Balances', default=True)
+    import_chart_of_accounts = fields.Boolean(string=_('Import Chart of Accounts'), default=True)
+    import_journal_entries = fields.Boolean(string=_('Import Journal Entries'), default=True)
+    import_partners = fields.Boolean(string=_('Import Customers/Suppliers'), default=True)
+    import_invoices = fields.Boolean(string=_('Import Invoices'), default=False)
+    import_opening_balance = fields.Boolean(string=_('Import Opening Balances'), default=True)
 
     # Results
     state = fields.Selection(
@@ -68,29 +68,29 @@ class MigrationWizard(models.TransientModel):
         ],
         default='select',
     )
-    imported_accounts = fields.Integer(string='Accounts Imported', readonly=True)
-    imported_entries = fields.Integer(string='Journal Entries Imported', readonly=True)
-    imported_partners = fields.Integer(string='Partners Imported', readonly=True)
-    imported_invoices = fields.Integer(string='Invoices Imported', readonly=True)
-    result_log = fields.Text(string='Import Log', readonly=True)
+    imported_accounts = fields.Integer(string=_('Accounts Imported'), readonly=True)
+    imported_entries = fields.Integer(string=_('Journal Entries Imported'), readonly=True)
+    imported_partners = fields.Integer(string=_('Partners Imported'), readonly=True)
+    imported_invoices = fields.Integer(string=_('Invoices Imported'), readonly=True)
+    result_log = fields.Text(string=_('Import Log'), readonly=True)
 
     # Fortnox: SIE 4 som primärväg
     fortnox_use_sie = fields.Boolean(
-        string='Använd SIE 4 (rekommenderat)',
+        string=_('Använd SIE 4 (rekommenderat)'),
         default=True,
-        help='SIE 4 ger kontoplan, ingående balans och alla verifikationer i '
+        help=_('SIE 4 ger kontoplan, ingående balans och alla verifikationer i '
              'ett anrop. Komplettera med API:t för kunder, leverantörer och '
-             'faktura-PDF:er.',
+             'faktura-PDF:er.'),
     )
     fortnox_export_pdf = fields.Boolean(
-        string='Hämta faktura-PDF:er', default=True,
+        string=_('Hämta faktura-PDF:er'), default=True,
     )
     fortnox_dry_run = fields.Boolean(
-        string='Endast förhandsgranska', default=False,
-        help='Tolka filen och rapportera vad som skulle importeras, utan att '
-             'skriva något i databasen.',
+        string=_('Endast förhandsgranska'), default=False,
+        help=_('Tolka filen och rapportera vad som skulle importeras, utan att '
+             'skriva något i databasen.'),
     )
-    sie_report = fields.Text(string='SIE-rapport', readonly=True)
+    sie_report = fields.Text(string=_('SIE-rapport'), readonly=True)
 
     # ------------------------------------------------------------------
     # Step 1: Select source

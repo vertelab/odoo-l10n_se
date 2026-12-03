@@ -38,7 +38,7 @@ class ImportBalanceAndResultReports(models.TransientModel):
     _description = 'Financial report, balance report and result'
 
     data = fields.Binary('File', required=True)
-    message = fields.Text(string='Message', readonly=True)
+    message = fields.Text(string=_('Message'), readonly=True)
 
     resultatrakning_neg_sign = ['3.5', '3.6', '3.7', '3.8', '3.9', '3.10', '3.11', '3.17', '3.18', '3.22', '3.24', '3.25']
 

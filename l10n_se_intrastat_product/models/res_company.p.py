@@ -21,9 +21,9 @@ class ResCompany(models.Model):
 
     intrastat_accessory_costs = fields.Boolean(
         default=True,
-        string="Include Accessory Costs in Intrastat",
-        help="In Sweden, accessory costs (freight, insurance) must be included "
-        "in the statistical value for Intrastat reporting.",
+        string=_("Include Accessory Costs in Intrastat"),
+        help=_("In Sweden, accessory costs (freight, insurance) must be included "
+        "in the statistical value for Intrastat reporting."),
     )
 
     @api.model
@@ -43,25 +43,25 @@ class ResCompany(models.Model):
         ]
 
     intrastat_contact_name = fields.Char(
-        string="Intrastat Contact Person",
-        help="Contact person for SCB Intrastat enquiries.",
+        string=_("Intrastat Contact Person"),
+        help=_("Contact person for SCB Intrastat enquiries."),
     )
     intrastat_contact_phone = fields.Char(
-        string="Intrastat Contact Phone",
-        help="Phone number for SCB Intrastat enquiries.",
+        string=_("Intrastat Contact Phone"),
+        help=_("Phone number for SCB Intrastat enquiries."),
     )
     intrastat_contact_email = fields.Char(
-        string="Intrastat Contact Email",
-        help="Email for SCB Intrastat enquiries.",
+        string=_("Intrastat Contact Email"),
+        help=_("Email for SCB Intrastat enquiries."),
     )
     intrastat_remind_user_ids = fields.Many2many(
         comodel_name="res.users",
         relation="res_company_intrastat_remind_user_rel",
         column1="company_id",
         column2="user_id",
-        string="Intrastat Reminder Users",
-        help="Users who are reminded when the Intrastat declaration for the "
-        "month is not yet done.",
+        string=_("Intrastat Reminder Users"),
+        help=_("Users who are reminded when the Intrastat declaration for the "
+        "month is not yet done."),
     )
 
     @api.model

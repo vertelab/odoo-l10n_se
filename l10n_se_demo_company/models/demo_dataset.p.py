@@ -71,7 +71,7 @@ class DemoDataset(models.Model):
     )
     sequence = fields.Integer(
         required=True,
-        help='Position in the 2023Q4..2027Q4 line. 2023Q4 is 1, 2027Q4 is 17.',
+        help=_('Position in the 2023Q4..2027Q4 line. 2023Q4 is 1, 2027Q4 is 17.'),
     )
     source = fields.Selection(SOURCES, required=True, index=True)
     kind = fields.Selection(KINDS, required=True, default='reconciled')

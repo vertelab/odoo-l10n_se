@@ -28,8 +28,8 @@ class IntrastatProductDeclaration(models.Model):
     _inherit = "intrastat.product.declaration"
 
     swedish_declaration_id = fields.Char(
-        string="SCB Declaration ID",
-        help="Identifier assigned by SCB for this declaration.",
+        string=_("SCB Declaration ID"),
+        help=_("Identifier assigned by SCB for this declaration."),
         readonly=True,
     )
 

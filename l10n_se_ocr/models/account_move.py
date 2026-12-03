@@ -1,12 +1,12 @@
 import re
-from odoo import models, fields, api
+from odoo import models, fields, api, _
 
 
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
     ocr_number = fields.Char(
-        string='OCR Number',
+        string=_('OCR Number'),
         compute='_compute_ocr_number',
         store=True,
         readonly=True,

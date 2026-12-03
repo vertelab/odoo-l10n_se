@@ -9,7 +9,7 @@ class AccountDeclaration(models.Model):
 
     payment_ids_count = fields.Integer(
         compute='_compute_payment_ids_count',
-        string='Payment Orders',
+        string=_('Payment Orders'),
     )
 
     def _compute_payment_ids_count(self):

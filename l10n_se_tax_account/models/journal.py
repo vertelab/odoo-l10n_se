@@ -25,34 +25,34 @@ class AccountJournal(models.Model):
     # ------------------------------------------------------------------
 
     tax_account_last_sync = fields.Datetime(
-        string='Last SKV Sync',
+        string=_('Last SKV Sync'),
         readonly=True,
-        help="When tax account transactions were last fetched "
-             "from Skatteverket.")
+        help=_("When tax account transactions were last fetched "
+             "from Skatteverket."))
 
     tax_account_transaction_count = fields.Integer(
-        string='SKV Transactions',
+        string=_('SKV Transactions'),
         compute='_compute_tax_account_counts', store=True,
-        help="Number of imported tax account transactions.")
+        help=_("Number of imported tax account transactions."))
 
     tax_account_reconcile_state = fields.Selection(
         selection=[('not_started', 'Not Started'),
                    ('in_progress', 'In Progress'),
                    ('done', 'Fully Reconciled')],
-        string='Tax Account Reconciliation',
+        string=_('Tax Account Reconciliation'),
         compute='_compute_tax_account_state', store=True,
-        help="Reconciliation status of the tax account.")
+        help=_("Reconciliation status of the tax account."))
 
     tax_account_balance = fields.Monetary(
-        string='Tax Account Balance (1630)',
+        string=_('Tax Account Balance (1630)'),
         compute='_compute_tax_account_balance',
-        help="Current balance of account 1630 (Skattekonto).")
+        help=_("Current balance of account 1630 (Skattekonto)."))
 
     tax_account_api_balance = fields.Monetary(
-        string='SKV Balance',
+        string=_('SKV Balance'),
         compute='_compute_tax_account_api_balance',
-        help="Balance reported by Skatteverket API "
-             "(from latest fetch).")
+        help=_("Balance reported by Skatteverket API "
+             "(from latest fetch)."))
 
     # ------------------------------------------------------------------
     # Computed methods

@@ -41,21 +41,21 @@ class L10nSeDemoWizard(models.TransientModel):
 
     company_id = fields.Many2one(
         'res.company',
-        string='Company',
+        string=_('Company'),
         required=True,
         default=lambda self: self.env.company,
     )
     chart_template = fields.Char(
-        string='Chart of accounts',
+        string=_('Chart of accounts'),
         compute='_compute_chart_template',
     )
     currency_id = fields.Many2one(
         'res.currency',
-        string='Currency',
+        string=_('Currency'),
         compute='_compute_chart_template',
     )
     is_compatible = fields.Boolean(
-        string='Swedish chart',
+        string=_('Swedish chart'),
         compute='_compute_chart_template',
     )
 

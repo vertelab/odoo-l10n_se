@@ -34,70 +34,70 @@ class TaxAccountReconciliation(models.Model):
 
     # -- Header -------------------------------------------------------------
     name = fields.Char(
-        string='Name', compute='_compute_name', store=True)
+        string=_('Name'), compute='_compute_name', store=True)
     journal_id = fields.Many2one(
-        comodel_name='account.journal', string='Tax Journal',
+        comodel_name='account.journal', string=_('Tax Journal'),
         required=True, ondelete='cascade',
         domain=[('type', '=', 'general')],
-        help="The VAT journal (Momsjournal) used for settlement entries.")
+        help=_("The VAT journal (Momsjournal) used for settlement entries."))
     company_id = fields.Many2one(
-        comodel_name='res.company', string='Company',
+        comodel_name='res.company', string=_('Company'),
         related='journal_id.company_id', store=True)
     currency_id = fields.Many2one(
         comodel_name='res.currency', related='company_id.currency_id')
 
     date_from = fields.Date(
-        string='From Date', required=True,
-        help="Start date for the reconciliation period.")
+        string=_('From Date'), required=True,
+        help=_("Start date for the reconciliation period."))
     date_to = fields.Date(
-        string='To Date', required=True,
-        help="End date for the reconciliation period.")
+        string=_('To Date'), required=True,
+        help=_("End date for the reconciliation period."))
 
     state = fields.Selection(
         selection=[('draft', 'Draft'), ('open', 'Open'),
                    ('done', 'Done'), ('cancel', 'Cancelled')],
-        string='State', default='draft')
+        string=_('State'), default='draft')
 
     # Balance tracking
     opening_balance = fields.Monetary(
-        string='Opening Balance', currency_field='currency_id',
+        string=_('Opening Balance'), currency_field='currency_id',
         compute='_compute_balances', store=True,
-        help="Balance of account 1630 at start of period.")
+        help=_("Balance of account 1630 at start of period."))
     closing_balance = fields.Monetary(
-        string='Closing Balance (Booked)', currency_field='currency_id',
+        string=_('Closing Balance (Booked)'), currency_field='currency_id',
         compute='_compute_balances', store=True,
-        help="Balance of account 1630 after all booked entries.")
+        help=_("Balance of account 1630 after all booked entries."))
     skv_balance = fields.Monetary(
-        string='SKV Balance', currency_field='currency_id',
-        help="Balance reported by Skatteverket for this period.")
+        string=_('SKV Balance'), currency_field='currency_id',
+        help=_("Balance reported by Skatteverket for this period."))
     balance_difference = fields.Monetary(
-        string='Balance Difference', currency_field='currency_id',
+        string=_('Balance Difference'), currency_field='currency_id',
         compute='_compute_balance_difference', store=True,
-        help="Difference between booked closing balance and SKV balance.")
+        help=_("Difference between booked closing balance and SKV balance."))
 
     # Counter
     matched_count = fields.Integer(
-        string='Matched', compute='_compute_counts', store=True)
+        string=_('Matched'), compute='_compute_counts', store=True)
     unmatched_booked_count = fields.Integer(
-        string='Unmatched (Booked)', compute='_compute_counts', store=True)
+        string=_('Unmatched (Booked)'), compute='_compute_counts', store=True)
     unmatched_imported_count = fields.Integer(
-        string='Unmatched (Imported)', compute='_compute_counts', store=True)
+        string=_('Unmatched (Imported)'), compute='_compute_counts', store=True)
 
     # One2many to child records
     booked_line_ids = fields.One2many(
         comodel_name='tax.account.reconciliation.booked.line',
-        inverse_name='reconciliation_id', string='Booked Transactions')
+        inverse_name='reconciliation_id', string=_('Booked Transactions'))
     imported_line_ids = fields.One2many(
         comodel_name='tax.account.reconciliation.imported.line',
-        inverse_name='reconciliation_id', string='Imported Transactions')
+        inverse_name='reconciliation_id', string=_('Imported Transactions'))
 
     # Created settlement
     settlement_move_id = fields.Many2one(
-        comodel_name='account.move', string='Settlement Entry',
+        comodel_name='account.move', string=_('Settlement Entry'),
         readonly=True)
 
     # API state (for OAuth2 flow)
-    api_state = fields.Char(string='API State')
+    api_state = fields.Char(string=_('API State'))
 
     # ------------------------------------------------------------------
     @api.depends('date_from', 'date_to')
@@ -445,23 +445,23 @@ class TaxAccountReconciliationBookedLine(models.Model):
 
     reconciliation_id = fields.Many2one(
         comodel_name='tax.account.reconciliation',
-        string='Reconciliation', required=True, ondelete='cascade')
+        string=_('Reconciliation'), required=True, ondelete='cascade')
     move_line_id = fields.Many2one(
-        comodel_name='account.move.line', string='Journal Item',
+        comodel_name='account.move.line', string=_('Journal Item'),
         readonly=True)
-    date = fields.Date(string='Date', readonly=True)
-    name = fields.Char(string='Description', readonly=True)
-    debit = fields.Monetary(string='Debit', readonly=True)
-    credit = fields.Monetary(string='Credit', readonly=True)
-    amount = fields.Monetary(string='Amount', readonly=True)
+    date = fields.Date(string=_('Date'), readonly=True)
+    name = fields.Char(string=_('Description'), readonly=True)
+    debit = fields.Monetary(string=_('Debit'), readonly=True)
+    credit = fields.Monetary(string=_('Credit'), readonly=True)
+    amount = fields.Monetary(string=_('Amount'), readonly=True)
     currency_id = fields.Many2one(
         related='reconciliation_id.currency_id')
 
-    is_matched = fields.Boolean(string='Matched', default=False)
+    is_matched = fields.Boolean(string=_('Matched'), default=False)
     matched_imported_line_id = fields.Many2one(
         comodel_name='tax.account.reconciliation.imported.line',
-        string='Matched With', readonly=True)
-    comment = fields.Char(string='Comment')
+        string=_('Matched With'), readonly=True)
+    comment = fields.Char(string=_('Comment'))
 
 
 # ---------------------------------------------------------------------------
@@ -476,17 +476,17 @@ class TaxAccountReconciliationImportedLine(models.Model):
 
     reconciliation_id = fields.Many2one(
         comodel_name='tax.account.reconciliation',
-        string='Reconciliation', required=True, ondelete='cascade')
+        string=_('Reconciliation'), required=True, ondelete='cascade')
     skv_transaction_id = fields.Char(
-        string='SKV Transaction ID', readonly=True)
-    date = fields.Date(string='Date', readonly=True)
-    name = fields.Char(string='Description', readonly=True)
-    amount = fields.Monetary(string='Amount', readonly=True)
+        string=_('SKV Transaction ID'), readonly=True)
+    date = fields.Date(string=_('Date'), readonly=True)
+    name = fields.Char(string=_('Description'), readonly=True)
+    amount = fields.Monetary(string=_('Amount'), readonly=True)
     currency_id = fields.Many2one(
         related='reconciliation_id.currency_id')
 
-    is_matched = fields.Boolean(string='Matched', default=False)
+    is_matched = fields.Boolean(string=_('Matched'), default=False)
     matched_booked_line_id = fields.Many2one(
         comodel_name='tax.account.reconciliation.booked.line',
-        string='Matched With', readonly=True)
-    comment = fields.Char(string='Comment')
+        string=_('Matched With'), readonly=True)
+    comment = fields.Char(string=_('Comment'))

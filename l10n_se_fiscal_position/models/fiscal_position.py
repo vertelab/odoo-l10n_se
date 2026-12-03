@@ -43,7 +43,7 @@ class AccountFiscalPosition(models.Model):
     _inherit = 'account.fiscal.position'
 
     tax_balance_ids = fields.One2many('account.fiscal.position.tax.balance', 'position_id',
-                                      string='Tax Balance Mapping', copy=True)
+                                      string=_('Tax Balance Mapping'), copy=True)
 
     # ~ @api.multi
     def get_map_balance_row(self, values):
@@ -109,10 +109,10 @@ class AccountFiscalPositionTaxBalance(models.Model):
     _description = 'Taxes Balance Fiscal Position'
     _rec_name = 'position_id'
 
-    position_id = fields.Many2one('account.fiscal.position', string='Fiscal Position',
+    position_id = fields.Many2one('account.fiscal.position', string=_('Fiscal Position'),
                                   required=True, ondelete='cascade')
-    tax_src_id = fields.Many2one('account.tax', string='Tax on Product', required=True)
-    tax_dest_id = fields.Many2one('account.tax', string='Tax to Balance Against', required=True)
+    tax_src_id = fields.Many2one('account.tax', string=_('Tax on Product'), required=True)
+    tax_dest_id = fields.Many2one('account.tax', string=_('Tax to Balance Against'), required=True)
 
     _sql_constraints = [
         ('tax_src_dest_uniq',
@@ -125,13 +125,13 @@ class AccountFiscalPositionTaxBalance(models.Model):
 #     _inherit = 'account.fiscal.position.template'
 #
 #     tax_balance_ids = fields.One2many('account.fiscal.position.tax.balance.template', 'position_id',
-#                                       string='Tax Balance Mapping', copy=True)
-#     auto_apply = fields.Boolean(string='Detect Automatically', help="Apply automatically this fiscal position.")
-#     vat_required = fields.Boolean(string='VAT required', help="Apply only if partner has a VAT number.")
-#     country_id = fields.Many2one('res.country', string='Country',
-#                                  help="Apply only if delivery or invoicing country match.")
-#     country_group_id = fields.Many2one('res.country.group', string='Country Group',
-#                                        help="Apply only if delivery or invoicing country match the group.")
+#                                       string=_('Tax Balance Mapping'), copy=True)
+#     auto_apply = fields.Boolean(string=_('Detect Automatically'), help=_("Apply automatically this fiscal position."))
+#     vat_required = fields.Boolean(string=_('VAT required'), help=_("Apply only if partner has a VAT number."))
+#     country_id = fields.Many2one('res.country', string=_('Country'),
+#                                  help=_("Apply only if delivery or invoicing country match."))
+#     country_group_id = fields.Many2one('res.country.group', string=_('Country Group'),
+#                                        help=_("Apply only if delivery or invoicing country match the group."))
 
 
 class AccountFiscalPositionTaxBalanceTemplate(models.Model):
@@ -139,10 +139,10 @@ class AccountFiscalPositionTaxBalanceTemplate(models.Model):
     _description = 'Taxes Balance Fiscal Position'
     _rec_name = 'position_id'
 
-    position_id = fields.Many2one('account.fiscal.position.template', string='Fiscal Position',
+    position_id = fields.Many2one('account.fiscal.position.template', string=_('Fiscal Position'),
                                   required=True, ondelete='cascade')
-    tax_src_id = fields.Many2one('account.tax.template', string='Tax on Product', required=True)
-    tax_dest_id = fields.Many2one('account.tax.template', string='Tax to Balance Against', required=True)
+    tax_src_id = fields.Many2one('account.tax.template', string=_('Tax on Product'), required=True)
+    tax_dest_id = fields.Many2one('account.tax.template', string=_('Tax to Balance Against'), required=True)
 
     _sql_constraints = [
         ('tax_src_dest_uniq',

@@ -548,7 +548,7 @@ def check_camt_coverage(path, moves):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true',
-                        help='validate existing files instead of writing')
+                        help=_('validate existing files instead of writing'))
     args = parser.parse_args()
 
     partners = load_partners()

@@ -9,7 +9,7 @@ _logger = logging.getLogger(__name__)
  
 class res_company(models.Model):
     _inherit = 'res.company'
-    kptyp = fields.Char(string="Kptyp")
+    kptyp = fields.Char(string=_("Kptyp"))
        
 class account_account(models.Model):
     _inherit = 'account.account'

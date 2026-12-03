@@ -34,12 +34,12 @@ class AccountPaymentMethod(models.Model):
     )
 
     se_org_id_required = fields.Boolean(
-        string="Org ID Required",
+        string=_("Org ID Required"),
         default=True,
-        help="When enabled, the Initiating Party Identifier must be set "
+        help=_("When enabled, the Initiating Party Identifier must be set "
         "on the Payment Mode or Company before a payment file can be "
         "generated. Disable only if your bank does not require an "
-        "organisation ID.",
+        "organisation ID."),
     )
 
     se_uses_agreement_ids = fields.Boolean(

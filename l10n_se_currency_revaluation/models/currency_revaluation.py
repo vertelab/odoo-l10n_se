@@ -20,8 +20,8 @@ class CurrencyRevaluation(models.Model):
     name = fields.Char(required=True, default='/')
     date = fields.Date(
         required=True, default=fields.Date.context_today,
-        help='The revaluation date. Open items are translated at the rate '
-             'in force on this date.',
+        help=_('The revaluation date. Open items are translated at the rate '
+             'in force on this date.'),
     )
     company_id = fields.Many2one(
         'res.company', required=True,
@@ -29,11 +29,11 @@ class CurrencyRevaluation(models.Model):
     )
     line_ids = fields.One2many(
         'l10n_se.currency.revaluation.line', 'revaluation_id',
-        string='Lines',
+        string=_('Lines'),
     )
-    move_id = fields.Many2one('account.move', string='Revaluation Entry',
+    move_id = fields.Many2one('account.move', string=_('Revaluation Entry'),
                               readonly=True)
-    reversal_move_id = fields.Many2one('account.move', string='Reversal',
+    reversal_move_id = fields.Many2one('account.move', string=_('Reversal'),
                                        readonly=True)
     total_amount = fields.Monetary(
         compute='_compute_totals', currency_field='currency_id',
@@ -294,21 +294,21 @@ class CurrencyRevaluationLine(models.Model):
         'l10n_se.currency.revaluation', required=True, ondelete='cascade',
     )
     partner_id = fields.Many2one('res.partner', required=True)
-    currency_id = fields.Many2one('res.currency', string='Currency',
+    currency_id = fields.Many2one('res.currency', string=_('Currency'),
                                   required=True)
     amount_currency = fields.Monetary(
-        string='Open Amount', currency_field='currency_id',
+        string=_('Open Amount'), currency_field='currency_id',
     )
     balance = fields.Monetary(
-        string='Book Value', currency_field='company_currency_id',
+        string=_('Book Value'), currency_field='company_currency_id',
     )
     historical_rate = fields.Float(digits=(12, 6))
     closing_rate = fields.Float(digits=(12, 6))
     closing_value = fields.Monetary(
-        string='Closing Value', currency_field='company_currency_id',
+        string=_('Closing Value'), currency_field='company_currency_id',
     )
     difference = fields.Monetary(
-        string='Difference', currency_field='company_currency_id',
+        string=_('Difference'), currency_field='company_currency_id',
     )
     company_currency_id = fields.Many2one(
         related='revaluation_id.currency_id', readonly=True,

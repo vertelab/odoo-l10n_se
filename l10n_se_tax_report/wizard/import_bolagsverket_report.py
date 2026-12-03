@@ -40,8 +40,8 @@ class ImportBolagsverketReports(models.TransientModel):
     _description = 'TODO'
 
     data = fields.Binary('File', required=True)
-    file_name = fields.Char(string='File Name')
-    xml_sheet = fields.Selection(string='Sheet', required=True, selection=[('simple', 'Simple'), ('complete', 'Complete')])
+    file_name = fields.Char(string=_('File Name'))
+    xml_sheet = fields.Selection(string=_('Sheet'), required=True, selection=[('simple', 'Simple'), ('complete', 'Complete')])
 
     # ~ @api.multi
     def get_workbook(self, data):

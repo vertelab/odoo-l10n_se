@@ -49,9 +49,9 @@ class ResPartnerBank(models.Model):
     acc_type = fields.Selection(
         selection=lambda x: x.env["res.partner.bank"]._get_supported_account_types(),
         compute="_compute_acc_type",
-        string="Type",
+        string=_("Type"),
         store=True,
-        help="Bank account type: IBAN, BGNR or Normal. Inferred from the account number.",
+        help=_("Bank account type: IBAN, BGNR or Normal. Inferred from the account number."),
     )
 
     @api.model
