@@ -31,6 +31,14 @@
                         <field name="state" decoration-success="state == 'loaded'"
                                decoration-warning="state == 'unreconciled'"/>
                         <field name="loaded_at"/>
+                        <button name="action_download_camt" type="object"
+                                icon="fa-bank"
+                                title="Download bank statements (camt053)"
+                                invisible="not camt_url"/>
+                        <button name="action_download_invoices" type="object"
+                                icon="fa-file-pdf-o"
+                                title="Download invoice PDFs"
+                                invisible="not invoice_url"/>
                     </list>
                 </field>
                 <footer>

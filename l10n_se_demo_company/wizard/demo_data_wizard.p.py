@@ -176,11 +176,14 @@ class DemoDataWizard(models.TransientModel):
             ]
 
     @api.model
-    def default_get(self, fields_list):
-        res = super().default_get(fields_list)
-        if 'line_ids' in fields_list:
-            res['line_ids'] = []
-        return res
+    # `default_get` rensade tidigare `line_ids` till [] for att wizarden
+    # skulle oppnas tom. Det var rimligt nar listan skulle fyllas av en
+    # knapp -- men nu ar `line_ids` ett compute-falt, och en tom lista i
+    # default_get skriver OVER computed varde: wizarden visade alltid noll
+    # rader, aven nar alla kvartal var laddade.
+    #
+    # Faltet ar transienta visningsrader som byggs om vid varje oppning, sa
+    # det finns inget att rensa. Metoden ar borttagen med flit.
 
     def action_run(self):
         """Run the selected action. Returns a notification."""
@@ -250,3 +253,44 @@ class DemoDataWizardLine(models.TransientModel):
         readonly=True,
     )
     loaded_at = fields.Datetime(readonly=True)
+    camt_url = fields.Char(
+        compute='_compute_download_urls',
+        help='Download the bank statements (camt053, one file per month) '
+             'for this quarter.',
+    )
+    invoice_url = fields.Char(
+        compute='_compute_download_urls',
+        help='Download every invoice in this quarter as PDFs, zipped. '
+             'The names sort chronologically: YYYYMM_<partner>_<number>.pdf',
+    )
+
+    def action_download_camt(self):
+        """Open the camt053 zip for this quarter in a new tab."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_url',
+            'url': self.camt_url,
+            'target': 'new',
+        }
+
+    def action_download_invoices(self):
+        """Open the invoice PDF zip for this quarter in a new tab."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_url',
+            'url': self.invoice_url,
+            'target': 'new',
+        }
+
+    @api.depends('dataset_id')
+    def _compute_download_urls(self):
+        for line in self:
+            if not line.dataset_id:
+                line.camt_url = False
+                line.invoice_url = False
+                continue
+            line.camt_url = (
+                '/l10n_se_demo_company/download/camt/%s' % line.dataset_id.id)
+            line.invoice_url = (
+                '/l10n_se_demo_company/download/invoices/%s'
+                % line.dataset_id.id)

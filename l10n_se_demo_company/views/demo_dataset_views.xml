@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- Persistent demo data control panel                           -->
+    <!--                                                              -->
+    <!-- One row per quarter. The old wizard was a TransientModel, so -->
+    <!-- the list vanished on close and was rebuilt on every open.    -->
+    <!-- This is a real list view on demo.dataset.                    -->
+    <!-- ============================================================ -->
+
+    <record id="view_demo_dataset_tree" model="ir.ui.view">
+        <field name="name">demo.dataset.list</field>
+        <field name="model">demo.dataset</field>
+        <field name="arch" type="xml">
+            <list string="Demo data" create="false" delete="false">
+                <field name="name" string="Quarter"/>
+                <field name="sequence" optional="hide"/>
+                <field name="kind"/>
+
+                <!-- Load this quarter -->
+                <button name="action_load_this" type="object"
+                        icon="fa-download"
+                        title="Load this quarter"
+                        invisible="state != 'empty'"/>
+
+                <!-- Unreconcile -->
+                <button name="action_unreconcile_this" type="object"
+                        icon="fa-unlink"
+                        title="Drop payments and reconciliation so the quarter can be matched by hand"
+                        invisible="state != 'loaded'"/>
+
+                <!-- Bank files -->
+                <button name="action_download_camt" type="object"
+                        icon="fa-bank"
+                        title="Download bank statements (camt053), one file per month"
+                        invisible="not camt_url"/>
+                <button name="action_download_pain" type="object"
+                        icon="fa-money"
+                        title="Download payment instructions (pain.001)"
+                        invisible="not pain_url"/>
+
+                <!-- Invoice PDFs -->
+                <button name="action_download_invoices" type="object"
+                        icon="fa-file-pdf-o"
+                        title="Download every invoice in this quarter as PDFs"
+                        invisible="not invoice_url"/>
+
+                <field name="accounting_state" widget="badge"
+                       decoration-success="accounting_state == 'loaded'"
+                       decoration-warning="accounting_state == 'unreconciled'"
+                       decoration-muted="accounting_state == 'empty'"/>
+                <field name="payroll_state" widget="badge"
+                       decoration-success="payroll_state == 'loaded'"
+                       decoration-warning="payroll_state == 'unreconciled'"
+                       decoration-muted="payroll_state == 'empty'"
+                       invisible="not has_payroll"
+                       string="Payroll"/>
+                <field name="has_payroll" column_invisible="True"/>
+                <field name="camt_url" column_invisible="True"/>
+                <field name="pain_url" column_invisible="True"/>
+                <field name="invoice_url" column_invisible="True"/>
+                <field name="loaded_at"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Same list, split per source, so a user can filter to accounting or
+         payroll without changing the columns. -->
+    <record id="view_demo_dataset_search" model="ir.ui.view">
+        <field name="name">demo.dataset.search</field>
+        <field name="model">demo.dataset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="filter_account" string="Accounting"
+                        domain="[('source', '=', 'account')]"/>
+                <filter name="filter_payroll" string="Payroll"
+                        domain="[('source', '=', 'payroll')]"/>
+                <separator/>
+                <filter name="filter_loaded" string="Loaded"
+                        domain="[('state', '!=', 'empty')]"/>
+                <filter name="filter_empty" string="Not loaded"
+                        domain="[('state', '=', 'empty')]"/>
+                <group expand="0" string="Group by">
+                    <filter name="group_source" string="Source"
+                            context="{'group_by': 'source'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_demo_dataset_panel" model="ir.actions.act_window">
+        <field name="name">Demo data</field>
+        <field name="res_model">demo.dataset</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_demo_dataset_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No demo datasets
+            </p>
+            <p>
+                Install <code>l10n_se_demo_company</code> to create the
+                quarter list. Each row loads one quarter, and carries its
+                own status per source.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_demo_data_panel"
+              name="Demo data"
+              parent="account.menu_finance_configuration"
+              action="action_demo_dataset_panel"
+              sequence="99"/>
+
+</odoo>
