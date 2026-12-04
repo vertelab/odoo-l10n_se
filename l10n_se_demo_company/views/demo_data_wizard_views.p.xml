@@ -24,10 +24,25 @@
                 </group>
                 <field name="removal_preview"
                        invisible="not removal_preview"/>
+                <!-- One action per source: tick what to load, press once.
+                     The datasets are independent, so the order does not
+                     matter and everything empty is filled in one go. -->
+                <group>
+                    <group string="Load">
+                        <field name="load_account"/>
+                        <field name="load_payroll"/>
+                    </group>
+                    <group>
+                        <button name="action_load_selected" type="object"
+                                string="Ladda bokföring och löner"
+                                class="btn-primary"
+                                colspan="2"/>
+                    </group>
+                </group>
                 <!-- Two columns, one per source. Each column carries its own
-                     status and its own download buttons: the accounting
-                     column has bank statements and invoices, the payroll
-                     column has none. -->
+                     status, its own load button and its own download
+                     buttons: the accounting column has bank statements and
+                     invoices, the payroll column has none. -->
                 <group>
                     <group string="Accounting">
                         <field name="account_line_ids" nolabel="1">
@@ -39,6 +54,10 @@
                                        decoration-warning="state == 'unreconciled'"/>
                                 <field name="loaded_at" optional="hide"/>
                                 <field name="has_files" column_invisible="True"/>
+                                <button name="action_load_line" type="object"
+                                        icon="fa-download"
+                                        title="Ladda bokföring för detta kvartal"
+                                        invisible="state != 'empty'"/>
                                 <button name="action_download_camt" type="object"
                                         icon="fa-bank"
                                         title="Download bank statements (camt053)"
@@ -63,6 +82,10 @@
                                        decoration-success="state == 'loaded'"
                                        decoration-warning="state == 'unreconciled'"/>
                                 <field name="loaded_at" optional="hide"/>
+                                <button name="action_load_line" type="object"
+                                        icon="fa-download"
+                                        title="Ladda löner för detta kvartal"
+                                        invisible="state != 'empty'"/>
                             </list>
                         </field>
                     </group>

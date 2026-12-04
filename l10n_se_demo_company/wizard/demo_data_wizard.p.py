@@ -94,6 +94,18 @@ class DemoDataWizard(models.TransientModel):
         help=_('The quarter to act on. Any quarter may be loaded, in any '
              'order — the datasets are independent.'),
     )
+    load_account = fields.Boolean(
+        string=_('Load accounting'),
+        default=True,
+        help=_('Tick to load every accounting quarter that is not loaded '
+             'yet. Untick to leave accounting alone.'),
+    )
+    load_payroll = fields.Boolean(
+        string=_('Load payroll'),
+        default=True,
+        help=_('Tick to load every payroll quarter that is not loaded yet. '
+             'Untick to leave payroll alone.'),
+    )
     confirm_remove = fields.Boolean(
         string=_('I understand that higher quarters are removed too'),
         help=_('Removing a quarter also removes every higher quarter for '
@@ -199,6 +211,46 @@ class DemoDataWizard(models.TransientModel):
     # Faltet ar transienta visningsrader som byggs om vid varje oppning, sa
     # det finns inget att rensa. Metoden ar borttagen med flit.
 
+    def action_load_selected(self):
+        """Load every not-yet-loaded quarter for the ticked sources.
+
+        This is the "Ladda bokföring" / "Ladda löner" action: one click
+        fills the demo up to the last quarter, for the sources the user
+        ticked. Order does not matter -- the datasets are independent.
+        """
+        self.ensure_one()
+        Dataset = self.env['demo.dataset']
+        sources = []
+        if self.load_account:
+            sources.append('account')
+        if self.load_payroll:
+            sources.append('payroll')
+        if not sources:
+            raise UserError(_(
+                'Tick at least one source: accounting or payroll.'))
+
+        loaded = []
+        for source in sources:
+            todo = Dataset.search([
+                ('source', '=', source),
+                ('state', '=', 'empty'),
+            ], order='sequence')
+            for ds in todo:
+                ds.action_load()
+                loaded.append(ds.name)
+        if not loaded:
+            raise UserError(_('Everything is already loaded.'))
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Demo data'),
+                'message': _('Loaded %(list)s.', list=', '.join(loaded)),
+                'type': 'success',
+                'sticky': False,
+            },
+        }
+
     def action_run(self):
         """Run the selected action. Returns a notification."""
         self.ensure_one()
@@ -273,6 +325,12 @@ class DemoDataWizardLine(models.TransientModel):
              '2026Q2..2026Q4 carry bank files; the other quarters are '
              'reconciled without them.'),
     )
+    has_invoices = fields.Boolean(
+        compute='_compute_has_invoices',
+        help=_('Set when the quarter is loaded and has invoices in the '
+             'database. An unloaded quarter has none, so the invoice '
+             'button stays hidden until the data is in.'),
+    )
     camt_url = fields.Char(
         compute='_compute_download_urls',
         help=_('Download the bank statements (camt053, one file per month) '
@@ -295,6 +353,16 @@ class DemoDataWizardLine(models.TransientModel):
             line.has_files = bool(
                 line.dataset_id and line.dataset_id.has_iso20022_files())
 
+    @api.depends('dataset_id', 'state')
+    def _compute_has_invoices(self):
+        """True only when this quarter is loaded and has invoices."""
+        for line in self:
+            if not line.dataset_id or line.state == 'empty':
+                line.has_invoices = False
+                continue
+            line.has_invoices = bool(
+                line.dataset_id._count_invoices_in_quarter())
+
     @api.depends('dataset_id')
     def _compute_download_urls(self):
         for line in self:
@@ -308,20 +376,51 @@ class DemoDataWizardLine(models.TransientModel):
             has = line.dataset_id.has_iso20022_files()
             line.camt_url = '%s/camt/%s' % (base, did) if has else False
             line.pain_url = '%s/pain/%s' % (base, did) if has else False
-            line.invoice_url = '%s/invoices/%s' % (base, did) if has else False
+            # The invoice bundle is rendered from the moves in the
+            # database, so it only exists once the quarter is loaded.
+            line.invoice_url = (
+                '%s/invoices/%s' % (base, did)
+                if line.dataset_id._count_invoices_in_quarter() else False)
+
+    def action_load_line(self):
+        """Load this single quarter. Any order is allowed."""
+        self.ensure_one()
+        self.dataset_id.action_load()
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Demo data'),
+                'message': _('Loaded %(name)s.', name=self.dataset_id.name),
+                'type': 'success',
+                'sticky': False,
+            },
+        }
 
     def _open(self, url):
         self.ensure_one()
         return {'type': 'ir.actions.act_url', 'url': url, 'target': 'new'}
 
+    def _require(self, url, what):
+        """Refuse to open a download that has no material behind it."""
+        if not url:
+            raise UserError(_(
+                'There is no %(what)s for %(name)s. The demo only carries '
+                'bank files for 2026Q2..2026Q4.',
+                what=what, name=self.dataset_id.name))
+        return url
+
     def action_download_camt(self):
         """Open the camt053 zip for this quarter in a new tab."""
-        return self._open(self.camt_url)
+        return self._open(self._require(
+            self.camt_url, _('bank statement')))
 
     def action_download_pain(self):
         """Open the pain.001 zip for this quarter in a new tab."""
-        return self._open(self.pain_url)
+        return self._open(self._require(
+            self.pain_url, _('payment file')))
 
     def action_download_invoices(self):
         """Open the invoice PDF zip for this quarter in a new tab."""
-        return self._open(self.invoice_url)
+        return self._open(self._require(
+            self.invoice_url, _('invoice bundle')))

@@ -167,6 +167,33 @@ class DemoDataset(models.Model):
                 return True
         return False
 
+    def _count_invoices_in_quarter(self):
+        """How many invoices the database holds for this quarter.
+
+        The invoice download renders the moves that are actually in the
+        database, so the button must follow the data, not the dataset
+        file. An unloaded quarter has none.
+        """
+        self.ensure_one()
+        if self.source != 'account':
+            return 0
+        from datetime import date
+        year, quarter = int(self.year), int(self.quarter)
+        start = date(year, (quarter - 1) * 3 + 1, 1)
+        end = (date(year + 1, 1, 1) if quarter == 4
+               else date(year, quarter * 3 + 1, 1))
+        company = self.env.ref(
+            'l10n_se_demo_company.company', raise_if_not_found=False)
+        if not company:
+            return 0
+        return self.env['account.move'].search_count([
+            ('move_type', 'in',
+             ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')),
+            ('date', '>=', start),
+            ('date', '<', end),
+            ('company_id', '=', company.id),
+        ])
+
     def _load_data(self):
         """Hook for the module that owns this source. No-op by default."""
         self.ensure_one()
