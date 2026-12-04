@@ -117,10 +117,10 @@
         </field>
     </record>
 
-    <menuitem id="menu_demo_data_panel"
-              name="Demo data"
-              parent="account.menu_finance_configuration"
-              action="action_demo_dataset_panel"
-              sequence="99"/>
+    <!-- The dataset list is reached from the wizard, not from its own
+         menu entry. Two menu items both called "Demo data" under the same
+         parent was confusing: one opened the wizard, the other a read-only
+         list of the same rows. The list action stays (the wizard links to
+         it), only the menu entry is gone. -->
 
 </odoo>
