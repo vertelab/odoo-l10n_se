@@ -67,11 +67,21 @@ class DemoDataWizard(models.TransientModel):
     line_ids = fields.One2many(
         'demo.data.wizard.line', 'wizard_id',
         compute='_compute_lines', readonly=False,
-        help=_('Every quarter for the selected source, in load order. '
-             'Computed: the rows are transient and rebuilt on each open.'),
+        help=_('Every quarter, both sources. Computed: the rows are '
+             'transient and rebuilt on each open.'),
+    )
+    account_line_ids = fields.One2many(
+        'demo.data.wizard.line', 'wizard_id',
+        compute='_compute_lines', readonly=False,
+        help=_('The accounting quarters, for the left column.'),
+    )
+    payroll_line_ids = fields.One2many(
+        'demo.data.wizard.line', 'wizard_id',
+        compute='_compute_lines', readonly=False,
+        help=_('The payroll quarters, for the right column.'),
     )
     action = fields.Selection(
-        [('load', 'Load next quarter'),
+        [('load', 'Load quarter'),
          ('remove', 'Remove selected quarter'),
          ('unreconcile', 'Make selected quarter unreconciled'),
          ('reconcile', 'Reconcile selected quarter')],
@@ -80,7 +90,9 @@ class DemoDataWizard(models.TransientModel):
     quarter = fields.Many2one(
         'demo.dataset', string=_('Quarter'),
         domain="[('source', '=', source)]",
-        help=_('The quarter to act on. Loading always takes the next one.'),
+        required=True,
+        help=_('The quarter to act on. Any quarter may be loaded, in any '
+             'order — the datasets are independent.'),
     )
     confirm_remove = fields.Boolean(
         string=_('I understand that higher quarters are removed too'),
@@ -151,7 +163,7 @@ class DemoDataWizard(models.TransientModel):
             else:
                 wizard.removal_preview = False
 
-    @api.depends('source')
+    @api.depends()
     def _compute_lines(self):
         """Fill the quarter list for the selected source.
 
@@ -162,9 +174,8 @@ class DemoDataWizard(models.TransientModel):
         """
         Dataset = self.env['demo.dataset']
         for wizard in self:
-            rows = Dataset.search(
-                [('source', '=', wizard.source)], order='sequence')
-            wizard.line_ids = [(5, 0, 0)] + [
+            rows = Dataset.search([], order='source, sequence')
+            commands = [(5, 0, 0)] + [
                 (0, 0, {
                     'dataset_id': row.id,
                     'name': row.name,
@@ -174,6 +185,9 @@ class DemoDataWizard(models.TransientModel):
                 })
                 for row in rows
             ]
+            wizard.line_ids = commands
+            wizard.account_line_ids = commands
+            wizard.payroll_line_ids = commands
 
     @api.model
     # `default_get` rensade tidigare `line_ids` till [] for att wizarden
@@ -190,14 +204,10 @@ class DemoDataWizard(models.TransientModel):
         self.ensure_one()
         Dataset = self.env['demo.dataset']
         if self.action == 'load':
-            nxt = Dataset.search([
-                ('source', '=', self.source),
-                ('state', '=', 'empty'),
-            ], order='sequence', limit=1)
-            if not nxt:
-                raise UserError(_('There is nothing left to load.'))
-            nxt.action_load()
-            message = _('Loaded %(name)s.', name=nxt.name)
+            if not self.quarter:
+                raise UserError(_('Select the quarter to load.'))
+            self.quarter.action_load()
+            message = _('Loaded %(name)s.', name=self.quarter.name)
         elif self.action == 'remove':
             if not self.quarter:
                 raise UserError(_('Select the quarter to remove.'))
@@ -236,11 +246,15 @@ class DemoDataWizard(models.TransientModel):
 class DemoDataWizardLine(models.TransientModel):
     _name = 'demo.data.wizard.line'
     _description = 'Demo data quarter'
-    _order = 'dataset_id'
+    _order = 'source, dataset_id'
 
     wizard_id = fields.Many2one('demo.data.wizard', required=True,
                                 ondelete='cascade')
     dataset_id = fields.Many2one('demo.dataset', required=True)
+    source = fields.Selection(
+        [('account', 'Accounting'), ('payroll', 'Payroll')],
+        related='dataset_id.source', readonly=True, store=False,
+    )
     name = fields.Char(readonly=True)
     state = fields.Selection(
         [('empty', 'Not loaded'), ('loaded', 'Loaded'),
@@ -253,9 +267,20 @@ class DemoDataWizardLine(models.TransientModel):
         readonly=True,
     )
     loaded_at = fields.Datetime(readonly=True)
+    has_files = fields.Boolean(
+        compute='_compute_has_files',
+        help=_('Set when this quarter has ISO 20022 files on disk. Only '
+             '2026Q2..2026Q4 carry bank files; the other quarters are '
+             'reconciled without them.'),
+    )
     camt_url = fields.Char(
         compute='_compute_download_urls',
         help=_('Download the bank statements (camt053, one file per month) '
+             'for this quarter.'),
+    )
+    pain_url = fields.Char(
+        compute='_compute_download_urls',
+        help=_('Download the payment files (pain.001, one file per month) '
              'for this quarter.'),
     )
     invoice_url = fields.Char(
@@ -264,33 +289,39 @@ class DemoDataWizardLine(models.TransientModel):
              'The names sort chronologically: YYYYMM_<partner>_<number>.pdf'),
     )
 
-    def action_download_camt(self):
-        """Open the camt053 zip for this quarter in a new tab."""
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_url',
-            'url': self.camt_url,
-            'target': 'new',
-        }
-
-    def action_download_invoices(self):
-        """Open the invoice PDF zip for this quarter in a new tab."""
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_url',
-            'url': self.invoice_url,
-            'target': 'new',
-        }
+    @api.depends('dataset_id')
+    def _compute_has_files(self):
+        for line in self:
+            line.has_files = bool(
+                line.dataset_id and line.dataset_id.has_iso20022_files())
 
     @api.depends('dataset_id')
     def _compute_download_urls(self):
         for line in self:
             if not line.dataset_id:
                 line.camt_url = False
+                line.pain_url = False
                 line.invoice_url = False
                 continue
-            line.camt_url = (
-                '/l10n_se_demo_company/download/camt/%s' % line.dataset_id.id)
-            line.invoice_url = (
-                '/l10n_se_demo_company/download/invoices/%s'
-                % line.dataset_id.id)
+            base = '/l10n_se_demo_company/download'
+            did = line.dataset_id.id
+            has = line.dataset_id.has_iso20022_files()
+            line.camt_url = '%s/camt/%s' % (base, did) if has else False
+            line.pain_url = '%s/pain/%s' % (base, did) if has else False
+            line.invoice_url = '%s/invoices/%s' % (base, did) if has else False
+
+    def _open(self, url):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_url', 'url': url, 'target': 'new'}
+
+    def action_download_camt(self):
+        """Open the camt053 zip for this quarter in a new tab."""
+        return self._open(self.camt_url)
+
+    def action_download_pain(self):
+        """Open the pain.001 zip for this quarter in a new tab."""
+        return self._open(self.pain_url)
+
+    def action_download_invoices(self):
+        """Open the invoice PDF zip for this quarter in a new tab."""
+        return self._open(self.invoice_url)

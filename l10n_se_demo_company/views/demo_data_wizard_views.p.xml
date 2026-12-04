@@ -24,7 +24,50 @@
                 </group>
                 <field name="removal_preview"
                        invisible="not removal_preview"/>
-                <field name="line_ids" nolabel="1">
+                <!-- Two columns, one per source. Each column carries its own
+                     status and its own download buttons: the accounting
+                     column has bank statements and invoices, the payroll
+                     column has none. -->
+                <group>
+                    <group string="Accounting">
+                        <field name="account_line_ids" nolabel="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="kind"/>
+                                <field name="state"
+                                       decoration-success="state == 'loaded'"
+                                       decoration-warning="state == 'unreconciled'"/>
+                                <field name="loaded_at" optional="hide"/>
+                                <field name="has_files" column_invisible="True"/>
+                                <button name="action_download_camt" type="object"
+                                        icon="fa-bank"
+                                        title="Download bank statements (camt053)"
+                                        invisible="not has_files"/>
+                                <button name="action_download_pain" type="object"
+                                        icon="fa-money"
+                                        title="Download payment files (pain.001)"
+                                        invisible="not has_files"/>
+                                <button name="action_download_invoices" type="object"
+                                        icon="fa-file-pdf-o"
+                                        title="Download invoice PDFs"
+                                        invisible="not has_files"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Payroll">
+                        <field name="payroll_line_ids" nolabel="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="kind"/>
+                                <field name="state"
+                                       decoration-success="state == 'loaded'"
+                                       decoration-warning="state == 'unreconciled'"/>
+                                <field name="loaded_at" optional="hide"/>
+                            </list>
+                        </field>
+                    </group>
+                </group>
+                <field name="line_ids" nolabel="1" invisible="1">
                     <list>
                         <field name="name"/>
                         <field name="kind"/>

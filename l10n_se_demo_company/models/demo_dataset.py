@@ -122,21 +122,20 @@ class DemoDataset(models.Model):
         ], order='sequence', limit=1)
 
     def action_load(self):
-        """Load this dataset, enforcing the sequence rule."""
+        """Load this dataset. Any order is allowed.
+
+        The sequence rule used to force 2023Q4 before 2024Q1 and so on. It
+        was wrong for the demo: the ISO 20022 bank files only exist for
+        2026Q2..2026Q4 (design D5/D6), so a quarter that carries files could
+        not be reached without first loading quarters that carry none. The
+        datasets are independent -- each one writes its own moves -- so the
+        order does not matter. ``_next_to_load`` is kept for the wizard's
+        "next quarter" hint.
+        """
         for rec in self:
             if rec.state != 'empty':
                 raise UserError(_(
                     '%(name)s is already loaded.', name=rec.name))
-            expected = rec._next_to_load()
-            if expected != rec:
-                if expected:
-                    raise UserError(_(
-                        'Load %(expected)s first. The datasets are loaded in '
-                        'order — %(name)s cannot be loaded before it.',
-                        expected=expected.name, name=rec.name))
-                raise UserError(_(
-                    'There is nothing left to load for %(source)s.',
-                    source=rec.source))
             rec._load_data()
             rec.write({
                 'state': 'loaded',
@@ -144,6 +143,29 @@ class DemoDataset(models.Model):
             })
             _logger.info('demo.dataset: loaded %s/%s', rec.source, rec.name)
         return True
+
+    def has_iso20022_files(self):
+        """True when this quarter has camt053/pain001 files on disk.
+
+        Only 2026Q2..2026Q4 carry them (design D5/D6); every other quarter
+        is reconciled without files. The wizard uses this to hide the
+        download buttons instead of letting them 404.
+        """
+        self.ensure_one()
+        if self.source != 'account':
+            return False
+        import os
+        base = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(
+                os.path.abspath(__file__)))),
+            'l10n_se_demo_account', 'data', 'files',
+        )
+        year, quarter = int(self.year), int(self.quarter)
+        for month in range((quarter - 1) * 3 + 1, quarter * 3 + 1):
+            key = '%04d-%02d.xml' % (year, month)
+            if os.path.exists(os.path.join(base, 'camt053', key)):
+                return True
+        return False
 
     def _load_data(self):
         """Hook for the module that owns this source. No-op by default."""
