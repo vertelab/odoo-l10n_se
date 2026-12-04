@@ -131,12 +131,17 @@ def fetch_partner_ids():
     return {int(r) for r in run_sql(sql) if r.isdigit()}
 
 
-def synthesise_from(template_moves, year, quarter, seed):
+def synthesise_from(template_moves, year, quarter, seed,
+                    partner_pool=None):
     """Build a quarter from another quarter's shape.
 
     Used for 2027, which does not exist in the source. Same move types,
-    journals, partners and account structure — dates shifted into the
-    target quarter and amounts scaled slightly.
+    journals and account structure — dates shifted into the target
+    quarter and amounts scaled slightly.
+
+    ``partner_pool`` (optional) lets the caller re-draw the partner on
+    each invoice, so two quarters built from the same template do not
+    invoice the exact same customers. Without it the partner is kept.
     """
     import hashlib
     import random
@@ -181,12 +186,17 @@ def synthesise_from(template_moves, year, quarter, seed):
                 biggest['debit'] = round(biggest['debit'] - gap, 2)
             else:
                 biggest['credit'] = round(biggest['credit'] + gap, 2)
+        partner_ref = m.get('partner_ref')
+        if partner_pool and m['move_type'] in (
+                'out_invoice', 'in_invoice', 'out_refund', 'in_refund'):
+            partner_ref = 'DEMO-%s' % rng.choice(partner_pool)
         out.append({
             **m,
             'name': new_name,
             'date': new_date,
             'invoice_date': new_date,
             'invoice_date_due': new_date,
+            'partner_ref': partner_ref,
             'line_ids': lines,
         })
     return out
@@ -262,26 +272,38 @@ def main():
         print(f"{year}Q{quarter}: {len(out)} moves, {size:.0f} kB",
               file=sys.stderr)
 
-    # 2027 does not exist in the source. Build it from 2026's shape so the
-    # future quarters have the same structure as the historic ones.
-    template = None
-    for year, quarter in [(2026, 1), (2025, 1), (2024, 1)]:
-        path = os.path.join(OUT_DIR, f'{year}q{quarter}.json.gz')
-        if os.path.exists(path):
-            with gzip.open(path, 'rt', encoding='utf-8') as f:
-                template = json.load(f)
-            print(f"2027 mall: {year}Q{quarter} ({len(template)} moves)",
-                  file=sys.stderr)
-            break
-    if template:
-        for quarter in (1, 2, 3, 4):
-            out = synthesise_from(template, 2027, quarter, seed=2027 * 10 + quarter)
-            path = os.path.join(OUT_DIR, f'2027q{quarter}.json.gz')
-            with gzip.open(path, 'wt', encoding='utf-8') as f:
-                json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-            total += len(out)
-            print(f"2027Q{quarter}: {len(out)} moves (syntetisk)",
-                  file=sys.stderr)
+    # 2027 does not exist in the source. Build it from the four 2026
+    # quarters so each 2027 quarter keeps the shape of "the same quarter
+    # last year" -- a business grows quarter over quarter, it does not
+    # repeat Q1 four times.
+    #
+    # The first version of this block used ONE template (2026Q1) for all
+    # four 2027 quarters. The seed only scaled the amounts, so the four
+    # quarters ended up with identical move names, identical accounts and
+    # identical invoice lines -- four copies of Q1. That is why 2027 looked
+    # cyclic in the database.
+    for quarter in (1, 2, 3, 4):
+        template = None
+        for year in (2026, 2025, 2024):
+            path = os.path.join(OUT_DIR, f'{year}q{quarter}.json.gz')
+            if os.path.exists(path):
+                with gzip.open(path, 'rt', encoding='utf-8') as f:
+                    template = json.load(f)
+                print(f"2027Q{quarter} mall: {year}Q{quarter} "
+                      f"({len(template)} moves)", file=sys.stderr)
+                break
+        if not template:
+            print(f"2027Q{quarter}: ingen mall, hoppar", file=sys.stderr)
+            continue
+        out = synthesise_from(template, 2027, quarter,
+                              seed=2027 * 10 + quarter,
+                              partner_pool=sorted(known_partners))
+        path = os.path.join(OUT_DIR, f'2027q{quarter}.json.gz')
+        with gzip.open(path, 'wt', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+        total += len(out)
+        print(f"2027Q{quarter}: {len(out)} moves (syntetisk från "
+              f"{2026 if template else '?'}Q{quarter})", file=sys.stderr)
 
     print(f"totalt {total} moves", file=sys.stderr)
 
