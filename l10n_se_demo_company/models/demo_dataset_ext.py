@@ -143,6 +143,97 @@ class DemoDataset(models.Model):
             },
         }
 
+    # ------------------------------------------------------------------
+    # Bulk actions on the selected rows (the gear menu)
+    # ------------------------------------------------------------------
+    #
+    # The per-row buttons handle one quarter. These two handle whatever is
+    # ticked in the list. They are exposed as ir.actions.server records so
+    # they appear in the list's Action menu without any client-side code.
+
+    def action_load_selected(self):
+        """Load every ticked quarter. Skips the ones already loaded.
+
+        Accounting and payroll rows are both handled: the tick is on the
+        row, and the row knows its own source. A payroll row that has no
+        loader yet is reported, not silently skipped.
+        """
+        loaded, skipped = [], []
+        for rec in self:
+            if rec.state != 'empty':
+                skipped.append(rec.name)
+                continue
+            try:
+                rec.action_load()
+                loaded.append('%s/%s' % (rec.source, rec.name))
+            except Exception as exc:  # noqa: BLE001 - one row must not stop the rest
+                skipped.append('%s/%s (%s)' % (rec.source, rec.name, exc))
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Demo data'),
+                'message': _('Loaded: %(loaded)s. Skipped: %(skipped)s.',
+                             loaded=', '.join(loaded) or _('none'),
+                             skipped=', '.join(skipped) or _('none')),
+                'type': 'success' if loaded else 'warning',
+                'sticky': bool(skipped),
+                'next': {'type': 'ir.actions.act_window_close'},
+            },
+        }
+
+    def action_unreconcile_selected(self):
+        """Drop payments and reconciliation for every ticked quarter."""
+        done, skipped = [], []
+        for rec in self:
+            if rec.state != 'loaded':
+                skipped.append(rec.name)
+                continue
+            try:
+                rec.action_unreconcile()
+                done.append('%s/%s' % (rec.source, rec.name))
+            except Exception as exc:  # noqa: BLE001
+                skipped.append('%s/%s (%s)' % (rec.source, rec.name, exc))
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Demo data'),
+                'message': _('Unreconciled: %(done)s. Skipped: %(skipped)s.',
+                             done=', '.join(done) or _('none'),
+                             skipped=', '.join(skipped) or _('none')),
+                'type': 'success' if done else 'warning',
+                'sticky': bool(skipped),
+                'next': {'type': 'ir.actions.act_window_close'},
+            },
+        }
+
+    def action_reconcile_selected(self):
+        """Reconcile every ticked quarter that is unreconciled."""
+        done, skipped = [], []
+        for rec in self:
+            if rec.state != 'unreconciled':
+                skipped.append(rec.name)
+                continue
+            try:
+                rec.action_reconcile()
+                done.append('%s/%s' % (rec.source, rec.name))
+            except Exception as exc:  # noqa: BLE001
+                skipped.append('%s/%s (%s)' % (rec.source, rec.name, exc))
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Demo data'),
+                'message': _('Reconciled: %(done)s. Skipped: %(skipped)s.',
+                             done=', '.join(done) or _('none'),
+                             skipped=', '.join(skipped) or _('none')),
+                'type': 'success' if done else 'warning',
+                'sticky': bool(skipped),
+                'next': {'type': 'ir.actions.act_window_close'},
+            },
+        }
+
     def action_download_camt(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_url', 'url': self.camt_url,
