@@ -124,9 +124,15 @@
         <field name="target">new</field>
     </record>
 
+    <!-- The menu opens the persistent control panel (demo.dataset list),
+         not the transient wizard. The wizard was a TransientModel: its
+         rows vanished on close and were rebuilt on every open, so nothing
+         could be inspected or acted on row by row. The list is a real
+         model with a real view; the wizard is kept only as the action
+         behind "Load" if a caller still needs it. -->
     <menuitem id="menu_demo_data"
               name="Demo data"
               parent="account.menu_finance_configuration"
-              action="action_demo_data_wizard"
+              action="action_demo_dataset_panel"
               sequence="90"/>
 </odoo>
