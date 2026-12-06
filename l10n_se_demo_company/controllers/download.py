@@ -144,55 +144,27 @@ class DemoDownload(http.Controller):
         type='http', auth='user',
     )
     def download_invoices(self, dataset_id, **kw):
-        """Every invoice in the quarter, rendered to PDF and zipped."""
+        """Serve the pre-generated tar.gz for this quarter.
+
+        The PDFs are built once by generate_invoice_pdfs_ai.py and stored
+        as attachments on the move (for account_invoice_ai) plus one tar
+        per quarter. Rendering on demand meant one wkhtmltopdf process per
+        invoice inside a single request -- 556 of them for a quarter, which
+        blocked the worker for minutes. This route only hands over the file.
+        """
         dataset = self._dataset(dataset_id)
-        company = request.env.ref(
-            'l10n_se_demo_company.company', raise_if_not_found=False)
-        if not company:
+        attachment = request.env['ir.attachment'].search([
+            ('res_model', '=', 'demo.dataset'),
+            ('res_id', '=', dataset.id),
+            ('name', 'like', 'leverantorsfakturor_%'),
+        ], limit=1)
+        if not attachment:
             return request.not_found()
-
-        start, end = _quarter_bounds(dataset)
-        moves = request.env['account.move'].search([
-            ('move_type', 'in',
-             ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')),
-            ('date', '>=', start),
-            ('date', '<', end),
-            ('company_id', '=', company.id),
-        ], order='date, name')
-
-        if not moves:
-            return request.not_found()
-
-        buffer = io.BytesIO()
-        with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as archive:
-            for move in moves:
-                try:
-                    pdf, _mimetype = request.env['ir.actions.report']._render_qweb_pdf(
-                        'account.report_invoice', move.ids)
-                except Exception:  # noqa: BLE001 — one bad move must not kill the zip
-                    _logger.warning(
-                        'demo: could not render %s, skipping', move.name,
-                        exc_info=True)
-                    continue
-                if not pdf:
-                    continue
-                archive.writestr(self._invoice_name(move), pdf)
-
         return request.make_response(
-            buffer.getvalue(),
+            attachment.raw,
             headers=[
-                ('Content-Type', 'application/zip'),
-                ('Content-Disposition', content_disposition(
-                    'fakturor_%s.zip' % dataset.name.lower())),
+                ('Content-Type', 'application/gzip'),
+                ('Content-Disposition', content_disposition(attachment.name)),
             ],
         )
 
-    @staticmethod
-    def _invoice_name(move):
-        """``YYYYMM_<partner>_<move name>.pdf`` — sorts chronologically."""
-        partner = (move.partner_id.name or 'okand')
-        partner = ''.join(
-            ch for ch in partner if ch.isalnum() or ch in ' -_'
-        ).strip().replace(' ', '_')[:40]
-        return '%s_%s_%s.pdf' % (
-            move.date.strftime('%Y%m'), partner, move.name.replace('/', '-'))
