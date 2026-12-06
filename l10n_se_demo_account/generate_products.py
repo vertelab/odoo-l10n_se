@@ -23,6 +23,9 @@ randomised amounts, so the median is a starting value, not a truth.
 import collections
 import re
 
+# `env` is injected by the Odoo shell; ruff cannot see it.
+# ruff: noqa: F821
+
 # The demo company's id. The script used to hardcode 14, which was the id
 # on the database it was written against; on a rebuilt database the demo
 # company has another id and the script silently found 0 lines. Resolve it
