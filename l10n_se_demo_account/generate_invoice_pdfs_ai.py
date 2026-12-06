@@ -32,6 +32,9 @@ import io
 import os
 import tarfile
 
+# `env` is injected by the Odoo shell; ruff cannot see it.
+# ruff: noqa: F821
+
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle

@@ -140,11 +140,17 @@ for p in proposals:
             'supplier_taxes_id': [(5, 0, 0)],
         })
         created += 1
-    # Backfylla product_id på raderna
-    for ln in p['lines']:
-        if not ln.product_id:
-            ln.write({'product_id': prod.product_variant_id.id})
-            linked += 1
+    # Backfylla product_id på raderna. Batch per 500 so the flush does not
+    # hold one huge write set; the demo DB has 70 000 lines and a single
+    # flush at commit collided with the running Odoo service
+    # (SerializationFailure: could not serialize access).
+    todo = [ln.id for ln in p['lines'] if not ln.product_id]
+    variant = prod.product_variant_id.id
+    for i in range(0, len(todo), 500):
+        chunk = todo[i:i + 500]
+        env['account.move.line'].browse(chunk).write({'product_id': variant})
+        env.cr.commit()
+        linked += len(chunk)
 
 env.cr.commit()
 print("created %d products, linked %d lines" % (created, linked), flush=True)
