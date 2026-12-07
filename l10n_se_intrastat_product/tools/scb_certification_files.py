@@ -431,7 +431,7 @@ invoices.append(
     make_invoice(
         "out_invoice",
         partners["Testbolaget Danmark A/S"],
-        [(products["CERT-CABLE-01"], 1, 0.01)],
+        [(products["CERT-CABLE-01"], 1, 1250.00)],
         BASE_DATE + timedelta(days=8),
         transaction=t91,
         transport=transport_3,
@@ -486,7 +486,7 @@ invoices.append(
             "Europeiska Distributions- och Logistikaktiebolaget Skandinavien "
             "Försäljning Syd GmbH"
         ],
-        [(products["CERT-PART-02"], 1, 0.01)],
+        [(products["CERT-PART-02"], 1, 875.00)],
         BASE_DATE + timedelta(days=21),
         transaction=t11,
         transport=transport_3,

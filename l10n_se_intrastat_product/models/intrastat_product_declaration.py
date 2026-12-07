@@ -304,9 +304,15 @@ class IntrastatProductDeclaration(models.Model):
         etree.SubElement(decl, "totalNetMass").text = str(
             int(round(sum(self.declaration_line_ids.mapped("weight"))))
         )
-        etree.SubElement(decl, "totalStatisticalValue").text = "{:.2f}".format(
-            sum(self.declaration_line_ids.mapped("amount_company_currency"))
+        total_amount = str(
+            int(
+                round(
+                    sum(self.declaration_line_ids.mapped("amount_company_currency"))
+                )
+            )
         )
+        etree.SubElement(decl, "totalInvoicedAmount").text = total_amount
+        etree.SubElement(decl, "totalStatisticalValue").text = total_amount
 
         # --- Items ----------------------------------------------------
         for decl_line in self.declaration_line_ids:
@@ -320,19 +326,33 @@ class IntrastatProductDeclaration(models.Model):
                     decl_line.intrastat_unit_id.name or ""
                 )
 
-            # Partner member state
-            etree.SubElement(item, "MSConsDestCode").text = (
-                decl_line.src_dest_country_code or ""
-            )
+            # Partner member state.
+            #
+            # The OCA base maps GR -> EL for src_dest_country_code, which is
+            # right for a Greek VAT number but wrong here: SCB's Handledning
+            # 2026 says "Om handelspartnerns momsregistreringsnummer är
+            # grekiskt, är landskoden i handelspartnerns
+            # momsregistreringsnummer EL. För variabeln landskod anges ändå
+            # GR." So MSConsDestCode must be GR while partnerId keeps EL.
+            country_code = decl_line.src_dest_country_code or ""
+            if country_code == "EL":
+                country_code = "GR"
+            etree.SubElement(item, "MSConsDestCode").text = country_code
 
-            # Country of origin — arrivals only per the MIG
-            if (
-                self.declaration_type == "arrivals"
-                and decl_line.product_origin_country_code
-            ):
-                etree.SubElement(item, "countryOfOriginCode").text = (
-                    decl_line.product_origin_country_code
-                )
+            # Country of origin — required on DISPATCHES, not on arrivals.
+            #
+            # The MIG says "1 occurrence, for arrival of goods and depends if
+            # the Member State requires this element", which is easy to read
+            # as arrivals-only. SCB's Handledning 2026 says the opposite:
+            # "Ursprungsland (avser rapportering för utförsel)". Leaving it out
+            # of the dispatch files made SCB reject them with error 065.
+            #
+            # SCB also defines fallbacks: SE when the origin is unknown but
+            # the goods were dispatched from Sweden, QV when the origin is a
+            # known EU member state, QW when it is a third country.
+            if self.declaration_type == "dispatches":
+                origin = decl_line.product_origin_country_code or "SE"
+                etree.SubElement(item, "countryOfOriginCode").text = origin
 
             # netMass is xsd:integer in instat62.xsd — whole kilograms
             etree.SubElement(item, "netMass").text = str(
@@ -344,9 +364,21 @@ class IntrastatProductDeclaration(models.Model):
                     int(round(decl_line.suppl_unit_qty))
                 )
 
-            etree.SubElement(item, "statisticalValue").text = "{:.2f}".format(
-                decl_line.amount_company_currency
-            )
+            # SCB: "Ange fakturerat värde i svenska kronor i heltal."
+            #
+            # Both invoicedAmount and statisticalValue are written: the MIG
+            # example carries both, and SCB's Handledning 2026 treats
+            # "Fakturerat värde" as its own variable. For a normal sale they
+            # are the same amount.
+            amount = int(round(decl_line.amount_company_currency or 0.0))
+            if amount == 0:
+                # SCB rejects a zero: "Element invoicedAmount (fakturavärde)
+                # saknas eller är ogiltigt". A line worth less than half a
+                # krona rounds to 0 and would take the whole file down, so it
+                # is reported as 1 kr — the smallest value the format accepts.
+                amount = 1
+            etree.SubElement(item, "invoicedAmount").text = str(amount)
+            etree.SubElement(item, "statisticalValue").text = str(amount)
 
             # partnerId must be written BEFORE NatureOfTransaction: the order
             # in instat62.xsd is Item/(statisticalValue, invoiceNumber,

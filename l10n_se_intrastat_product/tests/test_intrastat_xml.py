@@ -306,6 +306,62 @@ class TestIntrastatXml(TransactionCase):
         doc = etree.fromstring(self.declaration._generate_xml())
         self.assertEqual(doc.findtext(".//partnerId"), "DE554854973")
 
+    def test_dispatch_lines_carry_country_of_origin(self):
+        """countryOfOriginCode is required on DISPATCHES.
+
+        The MIG reads "for arrival of goods", but SCB's Handledning 2026 says
+        "Ursprungsland (avser rapportering för utförsel)". Leaving it out made
+        SCB reject the dispatch files with error 065.
+        """
+        doc = etree.fromstring(self.declaration._generate_xml())
+        for item in doc.findall(".//Item"):
+            self.assertTrue(
+                item.findtext("countryOfOriginCode"),
+                f"item {item.findtext('itemNumber')} has no countryOfOriginCode",
+            )
+
+    def test_amounts_are_whole_kronor(self):
+        """SCB: "Ange fakturerat värde i svenska kronor i heltal"."""
+        doc = etree.fromstring(self.declaration._generate_xml())
+        for item in doc.findall(".//Item"):
+            for tag in ("statisticalValue", "invoicedAmount"):
+                value = item.findtext(tag)
+                self.assertTrue(value, f"item has no {tag}")
+                self.assertNotIn(".", value, f"{tag} must be whole kronor: {value}")
+        for tag in ("totalStatisticalValue", "totalInvoicedAmount"):
+            value = doc.findtext(f".//{tag}")
+            self.assertTrue(value, f"declaration has no {tag}")
+            self.assertNotIn(".", value, f"{tag} must be whole kronor: {value}")
+
+    def test_invoiced_amount_is_written(self):
+        """invoicedAmount is a variable of its own in SCB's Handledning."""
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertTrue(doc.findtext(".//invoicedAmount"))
+        self.assertTrue(doc.findtext(".//totalInvoicedAmount"))
+
+    def test_greece_destination_is_gr(self):
+        """MSConsDestCode must be GR for Greece, while the VAT keeps EL.
+
+        Handledning 2026: "Om handelspartnerns momsregistreringsnummer är
+        grekiskt, är landskoden i handelspartnerns momsregistreringsnummer EL.
+        För variabeln landskod anges ändå GR." SCB rejected EL with error 786
+        ("Angiven landskod finns inte i SCB:s lista för Intrastat").
+        """
+        self.declaration.declaration_line_ids.write({"src_dest_country_code": "EL"})
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertEqual(doc.findtext(".//MSConsDestCode"), "GR")
+
+    def test_zero_amount_is_never_written(self):
+        """A line worth 0 is rejected: "invoicedAmount saknas eller är ogiltigt".
+
+        0.01 kr rounds to 0 and would take the whole file down, so the
+        smallest accepted value (1 kr) is used instead.
+        """
+        self.declaration.declaration_line_ids.write({"amount_company_currency": 0.01})
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertEqual(doc.findtext(".//invoicedAmount"), "1")
+        self.assertEqual(doc.findtext(".//statisticalValue"), "1")
+
     def _hs_code(self):
         HSCode = self.env["hs.code"]
         code = HSCode.search([("local_code", "=", "84137081")], limit=1)
