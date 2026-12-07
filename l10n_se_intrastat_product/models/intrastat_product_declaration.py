@@ -191,12 +191,19 @@ class IntrastatProductDeclaration(models.Model):
         """Attach the XML file under the name SCB requires.
 
         The base module builds the name itself: ``{year_month}_{decl_name}.xml``.
-        Calling it with a finished file name produced
-        ``2026-08_556219305100_AA26120790.xml.xml`` — a double extension and a
-        period prefix, which SCB would reject as a naming error.
+        Handing it a finished file name therefore produced
+        ``2026-08_556219305100_AA26120790.xml.xml`` — a period prefix and a
+        double extension.
 
-        The whole method is therefore overridden: the file name is exactly
-        ``<orgnr>_<envelopeId>.xml``, nothing else.
+        SCB derives the expected envelopeId from whatever follows the
+        organisation number in the name, so a period prefix is tolerated
+        (2026-08_556219305100_AA26120778.xml was accepted). The double
+        extension, however, makes the derived value "AA26120790.xml", which
+        does not match the envelopeId inside the file.
+
+        The whole method is therefore overridden: the name is exactly
+        ``<orgnr>_<envelopeId>.xml``, nothing else. Verified: SCB accepted
+        556219305100_AA26120778.xml.
         """
         self.ensure_one()
         attach = self.env["ir.attachment"].create(
@@ -486,8 +493,9 @@ class IntrastatProductDeclaration(models.Model):
         same methods that produce the envelopeId and the partyId, so the three
         cannot drift apart.
 
-        Verified against SCB's test receiving system: 556219305100_AA26120115.xml
-        was accepted.
+        Verified against SCB's receiving system: 556219305100_AA26120778.xml
+        (införsel, riktig data) and 556219305100_AA26120115.xml (nollrapport)
+        were both accepted.
         """
         return f"{self._se_party_id()}_{self._se_envelope_id()}.xml"
 
