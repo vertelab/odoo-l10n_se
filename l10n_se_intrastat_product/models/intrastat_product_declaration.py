@@ -355,8 +355,21 @@ class IntrastatProductDeclaration(models.Model):
             # number invalid ("Element 'partnerId': This element is not
             # expected"), which only shows up when validating against the
             # schema.
-            if decl_line.vat:
-                etree.SubElement(item, "partnerId").text = decl_line.vat
+            #
+            # partnerId is mandatory on dispatches. A private individual has
+            # no VAT number, so SCB has reserved codes for the cases where the
+            # partner cannot be identified (Handledning 2026, section on
+            # Partner-ID):
+            #
+            #   QN999999999999  goods delivered to a private individual
+            #   QV999999999999  trading partner unknown for another reason
+            #
+            # Leaving the element out made SCB reject the whole transmission
+            # with error 065 ("Tekniskt fel"), which is misleading — the real
+            # cause was a missing variable on item 6.
+            partner_id = self._se_get_partner_id(decl_line)
+            if partner_id:
+                etree.SubElement(item, "partnerId").text = partner_id
 
             nature = etree.SubElement(item, "NatureOfTransaction")
             etree.SubElement(nature, "natureOfTransactionACode").text = (
@@ -492,6 +505,29 @@ class IntrastatProductDeclaration(models.Model):
             hs_code = hs_code.ljust(8, "0")
         return hs_code[:8]
 
+    def _se_get_partner_id(self, decl_line):
+        """Return the partner id (the other party's VAT number) for a line.
+
+        Mandatory on dispatches. Two reserved codes cover the cases where a
+        VAT number does not exist (Handledning 2026):
+
+            QN999999999999  the goods are delivered to a private individual
+            QV999999999999  the trading partner is unknown for another reason
+
+        A B2C line (fysisk person) therefore gets QN999999999999, a B2B line
+        with a missing VAT number gets QV999999999999. Arrivals do not carry
+        partnerId — the MIG only requires it on dispatches.
+        """
+        if self.declaration_type != "dispatches":
+            return False
+        if decl_line.vat:
+            return decl_line.vat
+        transaction_code = self._se_get_transaction_code(decl_line)
+        # 12 = B2C sale/purchase, incl. distance selling to a private person
+        if transaction_code == "12":
+            return "QN999999999999"
+        return "QV999999999999"
+
     def _se_clean_org_nr(self):
         """Return the Swedish organisation number without prefix/separators.
 
@@ -551,15 +587,19 @@ class IntrastatProductDeclaration(models.Model):
           godsflöde U". The first version derived the id from the
           organisation number alone, so every dispatch for a period collided.
 
-        Format: <flow><MM><revision><sequence>, ten characters. The month and
-        the revision separate reports within the same period; the sequence is
-        derived from the record so two declarations do not collide.
+        Format: <flow><MM><sequence>, exactly ten characters. The month and
+        the sequence keep reports apart within the same organisation and flow;
+        the sequence is derived from the record so two declarations do not
+        collide.
+
+        The length is EXACTLY ten, not "at most ten". The only id SCB has
+        accepted is U562193051 (10 characters); every shorter one has been
+        rejected with error code 6.
         """
         flow = "I" if self.declaration_type == "arrivals" else "U"
         month = f"{int(self.month):02d}" if self.month else "00"
-        revision = self.revision or 1
-        sequence = (self.id or 0) % 1000
-        return f"{flow}{month}{revision % 10}{sequence:03d}"
+        sequence = (self.id or 0) % 10000000
+        return f"{flow}{month}{sequence:07d}"
 
     def _se_get_transaction_code(self, decl_line):
         """Return the EU nature-of-transaction code for SCB.

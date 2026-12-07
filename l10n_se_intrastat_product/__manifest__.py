@@ -4,7 +4,7 @@
 
 {
     "name": "Sweden - Intrastat Product Declaration",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "category": "Reporting",
     "license": "AGPL-3",
     "summary": "Swedish Intrastat Product Declaration (SCB EDAS XML)",

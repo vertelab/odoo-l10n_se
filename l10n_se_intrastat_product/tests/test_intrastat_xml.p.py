@@ -203,16 +203,27 @@ class TestIntrastatXml(TransactionCase):
             doc.findtext('.//Party[@partyRole="sender"]/partyId'), "556219305100"
         )
 
-    def test_declaration_id_is_at_most_ten_characters(self):
-        """SCB rejects a longer declarationId with error code 6.
+    def test_declaration_id_is_exactly_ten_characters(self):
+        """The declarationId must be EXACTLY ten characters.
 
-        SCB's own example U2026125562193051 is 17 characters and is NOT
-        accepted — the accompanying text ("max 10 tecken") is the rule.
+        Error code 6 ("Element declarationId is missing or incorrect") is
+        returned for any other length. SCB's own example
+        U2026125562193051 is 17 and is NOT accepted, and the 7-character ids
+        tried later were rejected too. The only accepted value is
+        U562193051 — ten characters.
         """
-        self.declaration.write({"declaration_type": "dispatches"})
-        declaration_id = self.declaration._se_generate_declaration_id()
-        self.assertLessEqual(len(declaration_id), 10, declaration_id)
-        self.assertTrue(declaration_id.startswith("U"))
+        for month in ("01", "06", "11", "12"):
+            self.declaration.write(
+                {"declaration_type": "dispatches", "month": month}
+            )
+            declaration_id = self.declaration._se_generate_declaration_id()
+            self.assertEqual(
+                len(declaration_id),
+                10,
+                f"declarationId must be exactly 10 characters, got "
+                f"{declaration_id!r} ({len(declaration_id)})",
+            )
+            self.assertTrue(declaration_id.startswith("U"))
 
     def test_declaration_id_is_unique_per_period_and_flow(self):
         """Two reports for the same org, period and flow must differ.
@@ -253,6 +264,47 @@ class TestIntrastatXml(TransactionCase):
         )
         self.assertEqual(self.declaration._se_clean_org_nr(), "5562193051")
         self.assertEqual(self.declaration._se_party_id(), "556219305100")
+
+    def test_every_dispatch_line_has_a_partner_id(self):
+        """partnerId is mandatory on dispatches — missing one rejects the file.
+
+        SCB rejected a transmission with error 065 ("Tekniskt fel"), which
+        turned out to mean a missing variable: partnerId was absent on item 6
+        (a B2C line, where the private individual has no VAT number).
+
+        The reserved codes are QN999999999999 (private individual) and
+        QV999999999999 (partner unknown for another reason).
+        """
+        doc = etree.fromstring(self.declaration._generate_xml())
+        for item in doc.findall(".//Item"):
+            self.assertTrue(
+                item.findtext("partnerId"),
+                f"item {item.findtext('itemNumber')} has no partnerId",
+            )
+
+    def test_b2c_line_gets_the_private_individual_code(self):
+        """A B2C line without a VAT number gets QN999999999999."""
+        self.declaration.declaration_line_ids.write(
+            {
+                "vat": False,
+                "transaction_id": self.env.ref(
+                    "intrastat_product.intrastat_transaction_12"
+                ).id,
+            }
+        )
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertEqual(doc.findtext(".//partnerId"), "QN999999999999")
+
+    def test_b2b_line_without_vat_gets_the_unknown_code(self):
+        """A B2B line with a missing VAT number gets QV999999999999."""
+        self.declaration.declaration_line_ids.write({"vat": False})
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertEqual(doc.findtext(".//partnerId"), "QV999999999999")
+
+    def test_b2b_line_keeps_its_vat_number(self):
+        self.declaration.declaration_line_ids.write({"vat": "DE554854973"})
+        doc = etree.fromstring(self.declaration._generate_xml())
+        self.assertEqual(doc.findtext(".//partnerId"), "DE554854973")
 
     def _hs_code(self):
         HSCode = self.env["hs.code"]
