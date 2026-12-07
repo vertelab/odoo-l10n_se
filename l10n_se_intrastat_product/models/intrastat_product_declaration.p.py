@@ -188,18 +188,26 @@ class IntrastatProductDeclaration(models.Model):
             )
 
     def _attach_xml_file(self, xml_bytes, declaration_name):
-        """Name the file the way SCB's receiving system requires.
+        """Attach the XML file under the name SCB requires.
 
-        The base module names the file ``<period>_<type>_<revision>.xml``. SCB
-        derives the expected envelopeId from the name instead of trusting the
-        one inside the file: everything after ``orgnr_`` must be identical to
-        the envelopeId. Any other name is rejected with error code 1000
-        ("Felaktig namnsättning på XML-fil") before the content is even parsed.
+        The base module builds the name itself: ``{year_month}_{decl_name}.xml``.
+        Calling it with a finished file name produced
+        ``2026-08_556219305100_AA26120790.xml.xml`` — a double extension and a
+        period prefix, which SCB would reject as a naming error.
 
-        The name is therefore built from the same method that produces the
-        envelopeId, so the two cannot drift apart.
+        The whole method is therefore overridden: the file name is exactly
+        ``<orgnr>_<envelopeId>.xml``, nothing else.
         """
-        return super()._attach_xml_file(xml_bytes, self._se_xml_filename())
+        self.ensure_one()
+        attach = self.env["ir.attachment"].create(
+            {
+                "name": self._se_xml_filename(),
+                "res_id": self.id,
+                "res_model": self._name,
+                "raw": xml_bytes,
+            }
+        )
+        return attach.id
 
     def _generate_xml(self):
         """Generate the SCB Intrastat XML file (INSTAT/XML version 6.2).

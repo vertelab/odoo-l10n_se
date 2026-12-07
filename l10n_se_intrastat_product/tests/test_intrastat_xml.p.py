@@ -170,6 +170,30 @@ class TestIntrastatXml(TransactionCase):
             f"got {filename}",
         )
 
+    def test_attached_file_has_the_exact_scb_name(self):
+        """The attachment name must be <orgnr>_<envelopeId>.xml — nothing more.
+
+        The base module builds "{year_month}_{decl_name}.xml" itself. Passing
+        a finished name to it produced
+        "2026-08_556219305100_AA26120790.xml.xml" — a period prefix and a
+        double extension. Testing _se_xml_filename() alone did not catch it,
+        because the defect was in how the name was handed to the attachment.
+        """
+        self.company.partner_id.write(
+            {"vat": "SE556219305101", "company_registry": "556219-3051"}
+        )
+        self.company.write({"intrastat_contact_email": "test@vertel.se"})
+        self.declaration.generate_xml()
+        name = self.declaration.xml_attachment_name
+        self.assertTrue(name, "no XML attachment was created")
+        self.assertFalse(name.endswith(".xml.xml"), f"double extension: {name}")
+        self.assertNotIn("_2026", name.split("_")[0], f"period prefix: {name}")
+        self.assertRegex(
+            name,
+            r"^556219305100_AA\d{8}\.xml$",
+            f"attachment name must be <orgnr>_<envelopeId>.xml, got {name}",
+        )
+
     def test_envelope_id_format(self):
         """AA + CCYYMMDD + sequence, ten alphanumeric characters."""
         envelope_id = self.declaration._se_envelope_id()
