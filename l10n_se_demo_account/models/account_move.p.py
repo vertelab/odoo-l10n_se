@@ -279,6 +279,176 @@ class AccountMove(models.Model):
             return 1.0, amount, True
         return float(quantity), round(amount / quantity, 2), False
 
+    @api.model
+    def _account_demo_incoming_picking_type(self, company):
+        """The company's incoming operation type, created if missing.
+
+        The demo company is created by l10n_se_demo_company and has no
+        warehouse: stock is installed, but a warehouse per company is not
+        automatic for a company created by code. purchase.order requires
+        picking_type_id, so the receipt type has to exist. One warehouse,
+        one location -- the same "one warehouse is enough" decision as D6.
+        """
+        Picking = self.env['stock.picking.type'].with_company(company)
+        picking = Picking.search([
+            ('code', '=', 'incoming'),
+            ('warehouse_id.company_id', '=', company.id),
+        ], limit=1)
+        if picking:
+            return picking
+        warehouse = self.env['stock.warehouse'].with_company(company).search([
+            ('company_id', '=', company.id),
+        ], limit=1)
+        if not warehouse:
+            warehouse = self.env['stock.warehouse'].with_company(company).create({
+                'name': company.name,
+                'code': company.name[:4].upper() or 'DEMO',
+                'company_id': company.id,
+            })
+        return Picking.search([
+            ('code', '=', 'incoming'),
+            ('warehouse_id', '=', warehouse.id),
+        ], limit=1)
+
+    # ------------------------------------------------------------------
+    # Purchase orders
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _account_demo_purchase_payload(self, dataset):
+        """The vendor bills in a quarter that carry articles, with the
+        lines a purchase order needs. Reads the dataset file, not the DB,
+        so the order describes the source data and not the load order."""
+        path = os.path.join(DATA_DIR, f"{dataset.name.lower()}.json.gz")
+        if not os.path.exists(path):
+            return []
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            moves = json.load(f)
+        out = []
+        for move in moves:
+            if move['move_type'] != 'in_invoice':
+                continue
+            articles = [
+                l for l in move['line_ids']
+                if l.get('display_type') == 'product' and l.get('default_code')
+            ]
+            if not articles:
+                continue
+            out.append(move)
+        return out
+
+    @api.model
+    def _account_demo_ensure_purchase_orders(self, dataset):
+        """One confirmed purchase order per vendor bill with articles.
+
+        Design D4/D5: one order per bill gives an unambiguous
+        bill <-> order <-> line link. The order is dated at the bill's
+        invoice_date minus the supplier's payment term, which is the only
+        timestamp in the data that says anything about when the purchase
+        was made. No receipt is created -- the STJ entries are the stock
+        movement, and a receipt would double the value.
+        """
+        bills = self._account_demo_purchase_payload(dataset)
+        if not bills:
+            return 0
+        company = self._account_demo_company()
+        Order = self.env['purchase.order'].with_company(company)
+        product_ids = self._account_demo_product_by_code()
+        created = 0
+        skipped = 0
+        for bill in bills:
+            partner = self.env['res.partner'].browse(
+                self._account_demo_partner_by_ref(bill.get('partner_ref')))
+            if not partner:
+                skipped += 1
+                continue
+            order_lines = []
+            for line in bill['line_ids']:
+                if line.get('display_type') != 'product':
+                    continue
+                code = line.get('default_code')
+                if not code:
+                    continue
+                product_id = product_ids.get(code)
+                if not product_id:
+                    skipped += 1
+                    continue
+                amount = abs((line.get('debit') or 0) - (line.get('credit') or 0))
+                if amount <= 0:
+                    continue
+                # The bill has already set the quantity; use the same numbers
+                # so the order sums to the bill (design D9).
+                order_lines.append((0, 0, {
+                    'product_id': product_id,
+                    'name': line.get('name') or code,
+                    'product_qty': line.get('quantity') or 1.0,
+                    'price_unit': line.get('price_unit') or amount,
+                    'date_planned': bill.get('invoice_date') or bill['date'],
+                }))
+            if not order_lines:
+                continue
+            date_order = self._account_demo_order_date(bill, partner)
+            # picking_type_id is required on purchase.order and has no
+            # default when the order is created outside the UI. Take the
+            # company's incoming type.
+            picking = self._account_demo_incoming_picking_type(company)
+            if not picking:
+                _logger.warning(
+                    'account_demo: no incoming picking type for %s; '
+                    'no purchase orders created', company.name)
+                return created
+            order = Order.create({
+                'partner_id': partner.id,
+                'company_id': company.id,
+                'picking_type_id': picking.id,
+                'date_order': date_order,
+                'order_line': order_lines,
+            })
+            order.button_confirm()
+            # Point the bill at the order. The bill is already loaded, so it
+            # is found by name; a missing bill just leaves invoice_origin
+            # empty rather than failing the quarter.
+            bill_name = bill.get('name')
+            if bill_name:
+                self.env['account.move'].search([
+                    ('name', '=', bill_name),
+                    ('company_id', '=', company.id),
+                ], limit=1).write({'invoice_origin': order.name})
+            created += 1
+        _logger.info('account_demo: %s purchase orders created, %s lines '
+                     'skipped', created, skipped)
+        return created
+
+    @api.model
+    def _account_demo_order_date(self, bill, partner):
+        """invoice_date minus the supplier's payment term.
+
+        Falls back to the invoice date when the term is unknown, and to the
+        bill's own quarter when the derived date lands in a quarter that is
+        not loaded -- an order before the data series would be worse than an
+        order a few days off (design D4).
+        """
+        from datetime import datetime, timedelta
+        raw = bill.get('invoice_date') or bill['date']
+        try:
+            invoice_date = datetime.strptime(raw, '%Y-%m-%d').date()
+        except (TypeError, ValueError):
+            return raw
+        days = 0
+        term = getattr(partner, 'property_supplier_payment_term_id', None)
+        if term:
+            line = term.line_ids[:1]
+            if line and line.delay_type == 'days_after':
+                days = line.nb_days or 0
+        order_date = invoice_date - timedelta(days=days)
+        # Stay inside the loaded series.
+        earliest = self.env['account.move'].search([
+            ('company_id', '=', self._account_demo_company().id),
+        ], order='date asc', limit=1)
+        if earliest and earliest.date and order_date < earliest.date:
+            return invoice_date
+        return order_date
+
     # ------------------------------------------------------------------
     # Loading one quarter
     # ------------------------------------------------------------------
@@ -353,6 +523,12 @@ class AccountMove(models.Model):
             count += 1
         _logger.info('account_demo: %s loaded, %s moves, %s skipped',
                      dataset.name, count, skipped)
+
+        # Purchase orders come after the bills: the order needs the bill's
+        # derived quantity and price, and the bill needs the order's name in
+        # invoice_origin. Creating them first made the order sum to nothing
+        # and left invoice_origin empty.
+        self._account_demo_ensure_purchase_orders(dataset)
         return count
 
     @api.model

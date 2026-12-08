@@ -26,7 +26,12 @@ Account Demo Data
 
         - Extends Odoo: Builds on account.move.
     ''',
-    'depends': ['account', 'l10n_se', 'l10n_se_demo_company'],
+    # purchase and stock: the demo creates a purchase order per vendor bill
+    # that carries articles, and stock moves from the STJ entries, so the
+    # goods can be matched against an order and the stock value against
+    # account 1459.
+    'depends': ['account', 'l10n_se', 'l10n_se_demo_company',
+                'purchase', 'stock'],
     'data': [
         'data/account_demo.xml',
     ],
