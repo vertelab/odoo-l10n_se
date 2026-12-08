@@ -27,9 +27,14 @@ PRODUCTS_PATH = os.path.join(HERE, 'data', 'products.json.gz')
 ARTNR = re.compile(r'\[([A-Z0-9]+)\]')
 PURCHASE = ('in_invoice', 'in_refund')
 SALE = ('out_invoice', 'out_refund')
-# The only account that carries article numbers on the purchase side. An
-# article invoiced here is a stock item; anything else is a cost.
-STOCK_ACCOUNT = '1459'
+# An article is a stock item when it is invoiced on a stock account. The
+# vendor bills book articles on 1459 ("Change in stocks of finished
+# goods"), the stock journal moves them between 1450 and 1455, and 1450
+# ("Stocks of finished goods") is the balance the stock report must match.
+# All three say "this is a stock item"; 1450 alone would miss every
+# article that is only ever bought.
+STOCK_ACCOUNTS = ('1450', '1455', '1459')
+STOCK_BALANCE_ACCOUNT = '1450'
 
 # Article numbers and article names are NOT anonymised. They are product
 # designations (Sanicubic, Saniaccess), not personal data, and they carry no
@@ -217,7 +222,7 @@ def build_product_registry():
     products = {}
     for article in sorted(accounts):
         accs = sorted(accounts[article])
-        stocked = STOCK_ACCOUNT in accs
+        stocked = any(a in accs for a in STOCK_ACCOUNTS)
         buys = buy_prices.get(article) or []
         sells = sell_prices.get(article) or []
         products[article] = {

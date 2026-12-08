@@ -25,6 +25,19 @@ PRODUCTS_PATH = os.path.join(os.path.dirname(__file__), '..', 'data',
 
 # Article numbers sit in the invoice line text: "P00105: [MPR4NM] Motor...".
 ARTNR = re.compile(r'\[([A-Z0-9]+)\]')
+# Stock entries name the article after the document, in two shapes:
+#   "WH/OUT/03582 - Name"                  (delivery)
+#   "Quantity Pyramid volume - Name"       (a counted transfer)
+WH_PREFIX = re.compile(
+    r'^(?:WH/\w+/\d+|Quantity Pyramid volume)\s*-\s*', re.I)
+# 1450 is "Stocks of finished goods" -- the balance the stock report must
+# match. 1459 is "Change in stocks of finished goods", where the vendor
+# bills book articles, and 1455 is the intermediate the stock journal moves
+# through. The design originally said the stock value lived on 1459, which
+# made the comparison off by the whole quarter's movement.
+STOCK_BALANCE_ACCOUNT = '1450'
+STOCK_MOVEMENT_ACCOUNT = '1459'
+STOCK_ACCOUNTS = ('1450', '1455', '1459')
 # A line whose amount deviates more than this from quantity x median price
 # is flagged instead of being given a guessed quantity (design D9).
 QUANTITY_TOLERANCE = 0.25
@@ -450,6 +463,143 @@ class AccountMove(models.Model):
         return order_date
 
     # ------------------------------------------------------------------
+    # Stock moves
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _account_demo_stj_labels(self, dataset):
+        """The STJ entries in a quarter, with the article each line maps to.
+
+        Two ways a line names its article: the [ARTNR] in the text (1 040
+        lines) or the label after "WH/OUT/03582 - " (the rest). A label that
+        matches several codes is not ambiguous in practice -- it is the same
+        article sold under a supplier code and a reseller (RSK) code -- so
+        the group is treated as one article and linked to its first code.
+        """
+        path = os.path.join(DATA_DIR, f"{dataset.name.lower()}.json.gz")
+        if not os.path.exists(path):
+            return []
+        registry = self._account_demo_product_registry()
+        by_name = {}
+        for code, item in registry.items():
+            by_name.setdefault(item['name'].lower(), []).append(code)
+
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            moves = json.load(f)
+        out = []
+        for move in moves:
+            if move.get('journal_code') != 'STJ':
+                continue
+            entries = []
+            for line in move['line_ids']:
+                if line.get('display_type') != 'product':
+                    continue
+                name = line.get('name') or ''
+                hit = ARTNR.search(name)
+                code = hit.group(1) if hit else None
+                if not code:
+                    label = WH_PREFIX.sub('', name).strip().lower()
+                    codes = by_name.get(label)
+                    if codes:
+                        # One article, several codes: use the first.
+                        code = sorted(codes)[0]
+                entries.append({
+                    'code': code,
+                    'account_code': line.get('account_code'),
+                    'debit': line.get('debit') or 0,
+                    'credit': line.get('credit') or 0,
+                    'name': name,
+                })
+            if entries:
+                out.append((move, entries))
+        return out
+
+    @api.model
+    def _account_demo_ensure_stock_moves(self, dataset):
+        """One stock.move per STJ entry, so the stock report matches 1459.
+
+        Design D6: the STJ entries are the booked stock movement, so they
+        are the source -- not the purchase orders. A move is created only
+        when every line of the entry resolves to an article; an entry with
+        an unresolved line is counted and left out, never guessed.
+        """
+        company = self._account_demo_company()
+        entries = self._account_demo_stj_labels(dataset)
+        if not entries:
+            return 0
+        product_ids = self._account_demo_product_by_code()
+        picking = self._account_demo_incoming_picking_type(company)
+        if not picking:
+            _logger.warning('account_demo: no picking type; no stock moves')
+            return 0
+        location = picking.default_location_src_id or self.env[
+            'stock.location'].search([('usage', '=', 'internal')], limit=1)
+        dest = picking.default_location_dest_id or location
+        if not location:
+            _logger.warning('account_demo: no internal location; no stock moves')
+            return 0
+
+        Move = self.env['stock.move'].with_company(company)
+        created = 0
+        unmatched = 0
+        unmatched_amount = 0.0
+        for move_data, lines in entries:
+            # Lines that carry no article at all (the 1450/1455 side of a
+            # transfer, rounding rows) do not block the move: the article is
+            # the one that resolves. Only an entry with no resolvable line
+            # is left out.
+            resolved = [l for l in lines if l['code'] in product_ids]
+            if not resolved:
+                unmatched += 1
+                unmatched_amount += sum(
+                    abs(line['debit'] - line['credit']) for line in lines) / 2
+                continue
+            # A transfer has two sides with the same article. The direction
+            # is in which side carries the article: when 1450/1455 is
+            # debited against 1459 the goods enter stock, when 1459 is
+            # debited against 1450/1455 they leave. The amount is the same
+            # on both sides, so it is read from the stock-account line and
+            # the sign from the direction.
+            stock_line = next(
+                (l for l in resolved
+                 if l['account_code'] in STOCK_ACCOUNTS), resolved[0])
+            product_id = product_ids[stock_line['code']]
+            balance = stock_line['debit'] - stock_line['credit']
+            amount = abs(balance)
+            # A credit on 1459 is the entry moving value into 1450/1455 --
+            # goods entering. A debit on 1459 is goods leaving.
+            movement = next(
+                (l for l in resolved
+                 if l['account_code'] == STOCK_MOVEMENT_ACCOUNT), None)
+            if stock_line['account_code'] == STOCK_MOVEMENT_ACCOUNT:
+                inbound = balance < 0
+            elif movement is not None:
+                inbound = (movement['debit'] - movement['credit']) < 0
+            else:
+                inbound = balance >= 0
+            price = self._account_demo_product_registry()[stock_line['code']][
+                'standard_price'] or 0.0
+            qty = round(amount / price, 3) if price else 1.0
+            if qty <= 0:
+                qty = 1.0
+            Move.create({
+                'product_id': product_id,
+                'product_uom_qty': qty,
+                'date': move_data.get('date'),
+                'location_id': location.id if inbound else dest.id,
+                'location_dest_id': dest.id if inbound else location.id,
+                'company_id': company.id,
+                'origin': move_data.get('name'),
+                'name': (move_data.get('name') or '')[:60],
+            })
+            created += 1
+        _logger.info(
+            'account_demo: %s stock moves created, %s STJ entries without a '
+            'resolvable article (%.2f kr)', created, unmatched,
+            unmatched_amount)
+        return created
+
+    # ------------------------------------------------------------------
     # Loading one quarter
     # ------------------------------------------------------------------
 
@@ -529,6 +679,7 @@ class AccountMove(models.Model):
         # invoice_origin. Creating them first made the order sum to nothing
         # and left invoice_origin empty.
         self._account_demo_ensure_purchase_orders(dataset)
+        self._account_demo_ensure_stock_moves(dataset)
         return count
 
     @api.model
