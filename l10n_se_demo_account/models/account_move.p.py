@@ -9,14 +9,29 @@ import gzip
 import json
 import logging
 import os
+import re
+import statistics
+from collections import Counter
 
 from odoo import api, models
 
 _logger = logging.getLogger(__name__)
 
-LOADER_VERSION = 'v10-rounding-in-generator'
+LOADER_VERSION = 'v11-products-and-quantities'
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data', 'datasets')
+PRODUCTS_PATH = os.path.join(os.path.dirname(__file__), '..', 'data',
+                             'products.json.gz')
+
+# Article numbers sit in the invoice line text: "P00105: [MPR4NM] Motor...".
+ARTNR = re.compile(r'\[([A-Z0-9]+)\]')
+# A line whose amount deviates more than this from quantity x median price
+# is flagged instead of being given a guessed quantity (design D9).
+QUANTITY_TOLERANCE = 0.25
+# dms_oca_fixes creates a folder per product and uses the label as the
+# folder name; '/' and friends are rejected by check_name(). Labels are
+# display text, not identity.
+NAME_UNSAFE = re.compile(r'[/\\:*?"<>|]')
 
 
 class AccountMove(models.Model):
@@ -133,6 +148,138 @@ class AccountMove(models.Model):
         return partner.id if partner else False
 
     # ------------------------------------------------------------------
+    # Products and quantities
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _account_demo_product_registry(self):
+        """The article registry, read from products.json.gz.
+
+        Cached on the registry so a quarter load reads the file once, not
+        once per line.
+        """
+        cache = getattr(self.env.registry, '_account_demo_products', None)
+        if cache is None:
+            cache = self.env.registry._account_demo_products = {}
+        if 'data' not in cache:
+            if not os.path.exists(PRODUCTS_PATH):
+                _logger.warning(
+                    'account_demo: no product registry (%s); article lines '
+                    'will be left unlinked', PRODUCTS_PATH)
+                cache['data'] = {}
+            else:
+                with gzip.open(PRODUCTS_PATH, 'rt', encoding='utf-8') as f:
+                    cache['data'] = json.load(f)
+        return cache['data']
+
+    @api.model
+    def _account_demo_enrich_products(self):
+        """Put the registry's metadata on the products that already exist.
+
+        The products are created by generate_products.py from the line
+        texts (c45646bd). This does not create products -- it fills in what
+        that script leaves out: is_storable from the stock account,
+        standard_price/list_price from the purchase and sale medians, and
+        the supplier. A product whose default_code is not in the registry
+        is left alone.
+        """
+        registry = self._account_demo_product_registry()
+        if not registry:
+            return 0
+        Product = self.env['product.template'].with_context(active_test=False)
+        products = Product.search([('default_code', 'in', list(registry))])
+        if not products:
+            return 0
+
+        category = {}
+        for name in ('lager', 'kostnad'):
+            cat = self.env['product.category'].search(
+                [('name', '=', f'Demo {name}')], limit=1)
+            if not cat:
+                cat = self.env['product.category'].create(
+                    {'name': f'Demo {name}'})
+            category[name] = cat.id
+
+        enriched = 0
+        for product in products:
+            item = registry[product.default_code]
+            vals = {
+                'is_storable': item['is_storable'],
+                'categ_id': category[item['category']],
+            }
+            if item['standard_price']:
+                vals['standard_price'] = item['standard_price']
+            if item['list_price']:
+                vals['list_price'] = item['list_price']
+            product.write(vals)
+            enriched += 1
+
+        # Supplier info: the article's main supplier, at its median cost.
+        Supplierinfo = self.env['product.supplierinfo']
+        for product in products:
+            item = registry[product.default_code]
+            if not item.get('supplier_ref') or not item['standard_price']:
+                continue
+            if Supplierinfo.search_count([
+                    ('product_tmpl_id', '=', product.id)]):
+                continue
+            partner = self.env['res.partner'].search(
+                [('ref', '=', item['supplier_ref'])], limit=1)
+            if not partner:
+                continue
+            Supplierinfo.create({
+                'partner_id': partner.id,
+                'product_tmpl_id': product.id,
+                'price': item['standard_price'],
+                'min_qty': 1.0,
+            })
+        _logger.info('account_demo: enriched %s products', enriched)
+        return enriched
+
+    @api.model
+    def _account_demo_product_by_code(self):
+        """default_code -> product.product id."""
+        cache = getattr(self.env.registry, '_account_demo_product_ids', None)
+        if cache is None:
+            cache = self.env.registry._account_demo_product_ids = {}
+        if 'data' not in cache:
+            products = self.env['product.product'].with_context(
+                active_test=False).search([('default_code', '!=', False)])
+            cache['data'] = {p.default_code: p.id for p in products}
+        return cache['data']
+
+    @api.model
+    def _account_demo_median_prices(self):
+        """Median price per article and side, from the registry."""
+        registry = self._account_demo_product_registry()
+        return {
+            code: {'buy': item['standard_price'],
+                   'sell': item['list_price']}
+            for code, item in registry.items()
+        }
+
+    @staticmethod
+    def _account_demo_derive_quantity(amount, median, repeated):
+        """Quantity and unit price for one line (design D9).
+
+        Returns (quantity, price_unit, flagged). The price is always exact:
+        quantity * price_unit == amount. The quantity is a derivation and is
+        flagged when it deviates more than QUANTITY_TOLERANCE from the median.
+        """
+        amount = round(amount, 2)
+        if repeated > 1:
+            # Several lines for the same article on one invoice: the count
+            # is the quantity, and the line amount is the unit price.
+            return repeated, amount, False
+        if not median or median <= 0:
+            return 1.0, amount, False
+        quantity = max(1, round(amount / median))
+        expected = quantity * median
+        if amount and abs(amount - expected) / abs(amount) > QUANTITY_TOLERANCE:
+            return 1.0, amount, True
+        return float(quantity), round(amount / quantity, 2), False
+
+    # ------------------------------------------------------------------
     # Loading one quarter
     # ------------------------------------------------------------------
 
@@ -149,10 +296,16 @@ class AccountMove(models.Model):
         _logger.warning('account_demo: LOADER %s loading %s (%s moves)',
                         LOADER_VERSION, dataset.name, len(moves))
 
+        # The products must carry their metadata before a line is linked.
+        self._account_demo_enrich_products()
+        product_ids = self._account_demo_product_by_code()
+        medians = self._account_demo_median_prices()
+
         count = 0
         skipped = 0
         for move_data in moves:
-            vals = self._account_demo_prepare_move(move_data)
+            vals = self._account_demo_prepare_move(
+                move_data, product_ids, medians)
             if not vals.get('journal_id'):
                 _logger.warning(
                     'account_demo: skipping %s, journal not resolved',
@@ -216,7 +369,8 @@ class AccountMove(models.Model):
         return False
 
     @api.model
-    def _account_demo_prepare_move(self, move_data):
+    def _account_demo_prepare_move(self, move_data, product_ids=None,
+                                   medians=None):
         journal = self.env['account.journal'].search([
             ('code', '=', move_data.get('journal_code')),
             ('company_id', '=', self._account_demo_company().id),
@@ -236,6 +390,13 @@ class AccountMove(models.Model):
             'payment_reference': move_data.get('payment_reference'),
             'line_ids': [],
         }
+        # How many product lines this invoice has for each article. Several
+        # lines for one article mean the quantity is the count (design D9).
+        repeated = Counter(
+            line.get('default_code')
+            for line in move_data.get('line_ids', [])
+            if line.get('display_type') == 'product' and line.get('default_code')
+        )
         for line in move_data.get('line_ids', []):
             # Zero-amount lines carry nothing and break the balance when
             # Odoo merges or drops them. SFA has a few (empty payment_term
@@ -267,7 +428,10 @@ class AccountMove(models.Model):
                                   'rounding')
                                  else 'product'),
                 'journal_id': vals['journal_id'],
-                'name': line.get('name'),
+                # dms_oca_fixes creates a folder per product and uses the
+                # label as the folder name; a slash in it ("2023/11/01",
+                # "O-ring R3/R4") fails the create.
+                'name': NAME_UNSAFE.sub('-', line.get('name') or ''),
             }
             # On an invoice, _compute_balance resets balance to 0 and
             # recomputes it from price_unit * quantity. Without this the
@@ -287,8 +451,32 @@ class AccountMove(models.Model):
                 # payable account; Odoo expects a negative price_unit there.
                 if vals['move_type'] == 'in_refund':
                     amount = -amount
-                line_vals['price_unit'] = amount
-                line_vals['quantity'] = 1.0
+
+                # Link the article (design D2) and derive quantity/price
+                # (design D9). An article number that is not in the registry
+                # leaves the line unlinked and is logged.
+                code = line.get('default_code')
+                if code and product_ids:
+                    product_id = product_ids.get(code)
+                    if product_id:
+                        line_vals['product_id'] = product_id
+                    else:
+                        _logger.info(
+                            'account_demo: article %s on %s is not in the '
+                            'registry; line left unlinked', code,
+                            move_data.get('name'))
+                side = ('buy' if vals['move_type'] in
+                        ('in_invoice', 'in_refund') else 'sell')
+                median = (medians or {}).get(code, {}).get(side) if code else None
+                qty, price, flagged = self._account_demo_derive_quantity(
+                    amount, median, repeated.get(code, 0))
+                line_vals['price_unit'] = price
+                line_vals['quantity'] = qty
+                if flagged:
+                    _logger.info(
+                        'account_demo: quantity flagged on %s (%s): '
+                        'amount %.2f vs median %.2f',
+                        move_data.get('name'), code, amount, median)
             if not line_vals.get('date_maturity'):
                 line_vals['date_maturity'] = (
                     move_data.get('invoice_date_due') or move_data.get('date'))
