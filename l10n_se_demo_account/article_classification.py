@@ -140,9 +140,13 @@ P_PERIOD_RANGE = re.compile(
     r'\s*,?\s*\b(?:%s)\s*[-–]\s*(?:%s)\b(\s+\d{4})?\s*$' % (MONTHS, MONTHS), re.I)
 # " juni", " maj 2027" -- month, as a whole word, at the end
 P_PERIOD_SINGLE = re.compile(r'\s*,?\s*\b(?:%s)\b(\s+\d{4})?\s*$' % MONTHS, re.I)
-# Leading "[ARTNR] " prefix
+# Leading document prefix and "[ARTNR] ":
+#   "P00006: [BL120163] Inloppsmuff" -> "Inloppsmuff"
+#   "[MPR4NM] Motor"                  -> "Motor"
 P_ARTNR_PREFIX = re.compile(
-    r'^\s*\[[A-Z0-9][A-Z0-9-]*(?:\s+[A-Z0-9][A-Z0-9-]*)*\]\s*')
+    r'^\s*(?:P\d{5}:\s*)?\[[A-Z0-9][A-Z0-9-]*(?:\s+[A-Z0-9][A-Z0-9-]*)*\]\s*')
+# The characters dms_oca_fixes rejects when it uses the name as a folder.
+NAME_UNSAFE = re.compile(r'[/\\:*?"<>|]')
 
 
 def strip_period(text):
@@ -161,6 +165,7 @@ def strip_period(text):
     out = P_PERIOD_RANGE.sub('', out)
     out = P_PERIOD_SINGLE.sub('', out)
     out = P_ARTNR_PREFIX.sub('', out.strip())
+    out = NAME_UNSAFE.sub('-', out)
     return out.strip().rstrip(',').strip()
 
 

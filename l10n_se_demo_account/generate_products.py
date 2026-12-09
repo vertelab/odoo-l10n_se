@@ -25,13 +25,25 @@ import gzip
 import json
 import os
 import re
+import sys
 
-import article_classification as ac
+# The script is piped into the Odoo shell, which does not put the module
+# directory on sys.path and does not define __file__. Add the directory the
+# script actually lives in -- found by walking up from the current file if
+# __file__ exists, otherwise from the module's known install path.
+if '__file__' in globals():
+    HERE = os.path.dirname(os.path.abspath(__file__))
+else:
+    HERE = os.environ.get(
+        'DEMO_MODULE_DIR', '/usr/share/odoo-l10n_se/l10n_se_demo_account')
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import article_classification as ac  # noqa: E402
 
 # `env` is injected by the Odoo shell; ruff cannot see it.
 # ruff: noqa: F821
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 ARTICLES_PATH = os.path.join(HERE, 'data', 'articles.json.gz')
 
 
