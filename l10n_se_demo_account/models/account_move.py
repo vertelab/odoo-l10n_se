@@ -13,6 +13,7 @@ import re
 from collections import Counter
 
 from odoo import api, models
+from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -315,7 +316,10 @@ class AccountMove(models.Model):
                                  ).mapped('product_id.product_tmpl_id.id'))
 
         Product = self.env['product.template'].with_context(active_test=False)
-        products = Product.search([])
+        # Only the demo's own products: the database has products from
+        # other modules (the assistant's DMS folders, the payroll demo),
+        # and a flag on those is not this loader's business.
+        products = Product.search([('default_code', '!=', False)])
         has_expense_field = 'can_be_expensed' in Product._fields
         changed = 0
         for product in products:
@@ -329,7 +333,11 @@ class AccountMove(models.Model):
             diff = {k: v for k, v in vals.items()
                     if product[k] != v}
             if diff:
-                product.write(diff)
+                # skip_dms_record_mixin: the product bridge renames the
+                # DMS folder when the record changes, and a product name
+                # with '/' (an article name) is rejected as a folder name.
+                product.with_context(
+                    skip_dms_record_mixin=True).write(diff)
                 changed += 1
         _logger.info(
             'account_demo: product flags -- %s sold, %s bought, %s products '
@@ -747,7 +755,15 @@ class AccountMove(models.Model):
                     'account_demo: skipping empty move %s', vals.get('name'))
                 skipped += 1
                 continue
-            move = self.with_context(check_move_validity=False).create(vals)
+            # skip_dms_record_mixin: the DMS bridge creates a folder per
+            # record, named after display_name. SFA's document numbers are
+            # "BILL/2023/11/0001" -- 305 of the 1 355 moves in 2023Q4 --
+            # and dms_oca_fixes rejects '/' in a folder name. The folder
+            # is a document-management convenience, not part of the demo
+            # accounting data, so the bridge is skipped for the load.
+            move = self.with_context(
+                check_move_validity=False,
+                skip_dms_record_mixin=True).create(vals)
             for ml in move.line_ids:
                 if ml.display_type == 'product':
                     tax_ids = move.line_ids.filtered(
@@ -851,8 +867,12 @@ class AccountMove(models.Model):
                 'journal_id': vals['journal_id'],
                 # dms_oca_fixes creates a folder per product and uses the
                 # label as the folder name; a slash in it ("2023/11/01",
-                # "O-ring R3/R4") fails the create.
-                'name': NAME_UNSAFE.sub('-', line.get('name') or ''),
+                # "O-ring R3/R4") fails the create. An empty label fails it
+                # too ("The directory name is invalid"), and SFA has 563
+                # such product lines in 2023Q4 alone (account 5611, a
+                # person's car costs, carries no text).
+                'name': (NAME_UNSAFE.sub('-', line.get('name') or '').strip()
+                         or (line.get('default_code') or '') or 'Rad'),
             }
             # On an invoice, _compute_balance resets balance to 0 and
             # recomputes it from price_unit * quantity. Without this the
@@ -971,18 +991,28 @@ class AccountMove(models.Model):
         count = len(moves)
 
         # The bills of this quarter, by name, before they are deleted: the
-        # orders are found through invoice_origin.
+        # orders are found through the origin string.
         bill_names = moves.filtered(
             lambda m: m.move_type in ('in_invoice', 'in_refund')).mapped('name')
+        move_ids = moves.ids
 
         # 1. Stock moves: the STJ entries of this quarter. A move that was
         # done has a stock valuation layer behind it, and stock.move
         # refuses to unlink while one exists -- so the layers go first.
+        # The origin string is not enough: a move created by Odoo's own
+        # stock machinery (a picking) has no origin at all, so the date is
+        # the fallback -- but on `date`, not on `create_date`. The moves
+        # the loader creates carry the STJ entry's date; the ones Odoo
+        # creates while loading are stamped with today, which would make a
+        # date filter match every quarter's moves.
         stj_names = moves.filtered(
             lambda m: m.journal_id.code == 'STJ').mapped('name')
         stock_moves = self.env['stock.move'].with_company(company).search([
             ('company_id', '=', company.id),
+            '|',
             ('origin', 'in', stj_names),
+            ('date', '>=', start),
+            ('date', '<', end),
         ])
         stock_count = len(stock_moves)
         if stock_count:
@@ -990,32 +1020,117 @@ class AccountMove(models.Model):
                 company).search([('stock_move_id', 'in', stock_moves.ids)])
             if layers:
                 layers.with_context(force_delete=True).unlink()
-            stock_moves.with_context(force_delete=True).unlink()
+            # The pickings these moves belong to go with them: a picking
+            # left behind is a receipt for goods that are no longer there.
+            # The picking is unlinked first -- stock.move.unlink refuses
+            # while its picking is still there -- and a move with no
+            # picking (a done adjustment) cannot be unlinked at all
+            # ("you can only correct the done quantities"), so those rows
+            # go with SQL.
+            pickings = stock_moves.mapped('picking_id')
+            if pickings:
+                pickings.with_context(force_delete=True).unlink()
+            # The rows go with SQL, not with unlink(): a move whose picking
+            # is done refuses to be unlinked ("you can only correct the
+            # done quantities"), and the picking it belonged to no longer
+            # exists to be corrected. The move lines go first.
+            self.env.cr.execute(
+                'DELETE FROM stock_move_line WHERE move_id = ANY(%s)',
+                (stock_moves.ids,))
+            self.env.cr.execute(
+                'DELETE FROM stock_move WHERE id = ANY(%s)',
+                (stock_moves.ids,))
 
-        # 2. Purchase orders: those whose invoice_origin is a bill of this
-        # quarter, plus those dated inside it (an order dated from a bill
-        # of the previous quarter). A confirmed order must be cancelled
-        # before it can be deleted.
+        # 2. Purchase orders: those dated inside the quarter, plus those
+        # whose bill is one of this quarter's -- an order dated from a bill
+        # of the previous quarter would otherwise survive as an orphan.
+        # purchase.order has no invoice_origin (that field is on the bill,
+        # pointing back at the order), so the order is found through its
+        # origin string, which the loader sets to the bill's name.
+        # The date filter is on the date part: date_order is a Datetime,
+        # and a string bound would be compared as midnight.
+        # The loader does not set company_id on the orders (it relies on
+        # with_company), so the company filter is left out: the orders are
+        # found by their bill or their date, and both are unique enough.
         Order = self.env['purchase.order'].with_company(company)
         orders = Order.search([
-            ('company_id', '=', company.id),
             '|',
-            ('invoice_origin', 'in', bill_names),
+            ('origin', 'in', bill_names),
             '&', ('date_order', '>=', start), ('date_order', '<', end),
         ])
         order_count = len(orders)
+        # Every state must be cancelled, not only the confirmed ones:
+        # purchase.order.unlink refuses a 'sent' RFQ as well as a 'purchase'
+        # ("you must cancel it first"). Cancel first, then write 'cancel'
+        # directly for the ones button_cancel does not reach.
         for order in orders:
-            if order.state in ('purchase', 'to approve'):
-                order.button_cancel()
+            if order.state != 'cancel':
+                try:
+                    order.button_cancel()
+                except Exception:  # noqa: BLE001 - reported by the unlink
+                    pass
         if order_count:
+            orders.filtered(lambda o: o.state != 'cancel').write(
+                {'state': 'cancel'})
             orders.with_context(force_delete=True).unlink()
 
-        # 3. The moves.
+        # 3. The payments. A payment is a move plus an account.payment row;
+        # deleting the move alone leaves the payment behind, and it then
+        # fails on its own outstanding account ("cannot be confirmed
+        # without having a journal entry"). Payments go before their moves.
+        Payment = self.env['account.payment'].with_company(company)
+        payments = Payment.search([
+            ('company_id', '=', company.id),
+            ('date', '>=', start),
+            ('date', '<', end),
+        ])
+        pay_count = len(payments)
+        if pay_count:
+            # account.payment.unlink() deletes the move first and then
+            # recomputes _check_move_id on the payment it is still holding,
+            # which raises "cannot be confirmed without having a journal
+            # entry" -- on every payment. The row goes first, the moves go
+            # with step 4 below.
+            self.env.cr.execute(
+                'DELETE FROM account_payment WHERE id = ANY(%s)',
+                (payments.ids,))
+
+        # 4. The moves. Invoice lines are recomputed on write, so a posted
+        # invoice whose lines are being removed is reported as unbalanced
+        # mid-delete unless move validation is off -- the same context the
+        # loader uses when it creates them.
         if count:
-            moves.with_context(force_delete=True).unlink()
+            moves.with_context(force_delete=True,
+                               check_move_validity=False).unlink()
+
+        # 5. The DMS folders the records created. dms_record names a folder
+        # after the record and refuses a second folder with the same name
+        # -- so a quarter that is loaded again without its folders gone
+        # fails on the first bill. The folders are found through the record
+        # they were created for, not by name: a name pattern would take
+        # other quarters' folders too.
+        #
+        # The record name is NOT sanitised for the folder: dms_record
+        # already replaces the characters it rejects when it builds the
+        # folder name, and doing it here too changed the move's own number
+        # (BILL/2023/11/0001 became BILL-2023-11-0001, and the next load
+        # collided on account_move_unique_name).
+        # The record is gone by the time the folders are removed, and
+        # dms.directory's own unlink refuses a folder whose record no
+        # longer exists -- so the rows go with SQL, the same way the
+        # payments do. The storage's root directory is NOT a record folder:
+        # it carries res_model='account.move' too, and deleting it leaves
+        # the storage without a root ("Storage Journal entry documents has
+        # no root directory"). The root is matched on its own flag.
+        self.env.cr.execute(
+            "DELETE FROM dms_directory WHERE res_model = %s "
+            "AND res_id = ANY(%s) AND is_root_directory = false",
+            (self._name, move_ids))
+        dir_count = self.env.cr.rowcount
         _logger.info(
             'account_demo: unloaded %s, %s moves, %s purchase orders, '
-            '%s stock moves', dataset.name, count, order_count, stock_count)
+            '%s stock moves, %s payments, %s folders', dataset.name, count,
+            order_count, stock_count, pay_count, dir_count)
         return count
 
     @api.model
