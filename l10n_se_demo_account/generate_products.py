@@ -19,6 +19,14 @@ What it deliberately skips:
 
 Prices are the median of the observed price_unit. The demo data has
 randomised amounts, so the median is a starting value, not a truth.
+
+The sale/purchase flags are NOT decided here. They are derived in
+``_account_demo_enrich_products()`` (l10n-se-demo-article-quality, design
+D7), because they must reflect every invoice in the database -- this
+script only sees the lines that exist the moment it runs, and it runs
+once. What is set here is the floor: an expense is never saleable or
+purchasable, whatever the invoices say. Do not "fix" that by moving the
+flags here.
 """
 import collections
 import gzip
@@ -144,7 +152,7 @@ for ln in lines:
     if not name:
         skipped['tom text'] += 1
         continue
-    groups[key].append((ln, name, cls))
+    groups[key].append((ln, name, cls, raw))
 
 print("%d groups, %d skipped" % (len(groups), sum(skipped.values())), flush=True)
 for k, v in skipped.items():
@@ -156,16 +164,19 @@ proposals = []
 for key, entries in groups.items():
     # Only lines that are still unlinked need a product. A second run must
     # not propose products for lines that already have one.
-    entries = [(ln, name, cls) for ln, name, cls in entries if not ln.product_id]
+    entries = [(ln, name, cls, raw) for ln, name, cls, raw in entries
+               if not ln.product_id]
     if not entries:
         continue
     lns = [e[0] for e in entries]
     name = entries[0][1]
     cls = entries[0][2]
     prices = sorted(ln.price_unit for ln in lns if ln.price_unit)
-    if not prices:
-        continue
-    median = prices[len(prices) // 2]
+    # An expense or a subscription has no price of its own: the amount
+    # belongs to the line (a taxi ride, a month of Google), not to the
+    # product. Without this the product took the median of every taxi ride
+    # and every Google invoice -- a number that means nothing.
+    median = prices[len(prices) // 2] if prices and cls == 'article' else 0.0
 
     if key.startswith('UTL-'):
         # An expense: one product per type, named what an expense report
@@ -173,7 +184,7 @@ for key, entries in groups.items():
         code = key
         name = ac.EXPENSE_TYPES.get(key.replace('UTL-', ''), 'Utlägg')
         ptype = 'service'
-    elif key.startswith('TJN-') or key.startswith('FOR-'):
+    elif key.startswith(('TJN-', 'FOR-')):
         code = key
         ptype = 'service' if key.startswith('TJN-') else 'consu'
     elif key.startswith('TXT:'):
@@ -215,6 +226,9 @@ for p in proposals:
         # The flags follow the class, not Odoo's default (design D7).
         # An expense is only an expense: not saleable, not purchasable.
         is_expense = p['class'] == 'expense'
+        # A consumable is bought, not sold: the office coffee is not a
+        # product line on a customer invoice.
+        is_consumable = p['class'] == 'consumable'
         vals = {
             'name': p['name'],
             'default_code': p['code'],
@@ -223,7 +237,7 @@ for p in proposals:
             'uom_id': env.ref('uom.product_uom_unit').id,
             'uom_po_id': env.ref('uom.product_uom_unit').id,
             'company_id': False,          # delad mellan bolag
-            'sale_ok': not is_expense,
+            'sale_ok': not (is_expense or is_consumable),
             'purchase_ok': not is_expense,
             'taxes_id': [(5, 0, 0)],      # inga skatter (demodata saknar)
             'supplier_taxes_id': [(5, 0, 0)],
