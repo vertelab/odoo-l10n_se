@@ -136,20 +136,19 @@
                 <field name="data" filename="filename"/>
               </group>
 
-              <notebook>
-                <page string="Settings">
-                  <group>
-                    <group string="Balance Posts">
-                          <field name="create_balance_posts"/>
-                          <field name="balance_journal_id" required="create_balance_posts" invisible="create_balance_posts == False"/>
-                    </group>
+              <group>
+                <group string="Balance Posts">
+                      <field name="create_balance_posts"/>
+                      <field name="balance_journal_id" required="create_balance_posts" invisible="create_balance_posts == False"/>
+                </group>
 
-                    <group string="Choose a journal">
-                          <field name="move_journal_id"/>
-                          <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
-                    </group>
-                  </group>
-                </page>
+                <group string="Choose a journal">
+                      <field name="move_journal_id"/>
+                      <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                </group>
+              </group>
+
+              <notebook>
                 <page string="Serie to Journal">
                   <group string="Configure Serie To Journal">
                         <field name="serie_to_journal_ids">
