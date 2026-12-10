@@ -282,7 +282,6 @@ class AccountMove(models.Model):
                 'min_qty': 1.0,
             })
         _logger.info('account_demo: enriched %s products', enriched)
-        self._account_demo_set_product_flags()
         return enriched
 
     @api.model
@@ -518,10 +517,16 @@ class AccountMove(models.Model):
             # empty rather than failing the quarter.
             bill_name = bill.get('name')
             if bill_name:
-                self.env['account.move'].search([
-                    ('name', '=', bill_name),
-                    ('company_id', '=', company.id),
-                ], limit=1).write({'invoice_origin': order.name})
+                # check_move_validity=False: the bill is already posted, and
+                # a posted move is re-validated on every write. The loader
+                # creates its moves with the same context; without it the
+                # write can fail on "The entry is not balanced" for a bill
+                # whose lines are still being flushed.
+                self.env['account.move'].with_context(
+                    check_move_validity=False).search([
+                        ('name', '=', bill_name),
+                        ('company_id', '=', company.id),
+                    ], limit=1).write({'invoice_origin': order.name})
             created += 1
         _logger.info('account_demo: %s purchase orders created, %s lines '
                      'skipped', created, skipped)
@@ -784,6 +789,11 @@ class AccountMove(models.Model):
         # and left invoice_origin empty.
         self._account_demo_ensure_purchase_orders(dataset)
         self._account_demo_ensure_stock_moves(dataset)
+        # The flags last: they are derived from the invoices, so they can
+        # only be right once the quarter is in the database (design D7).
+        # Running them in the enrichment -- before the load -- left every
+        # product unsaleable until the next quarter was loaded.
+        self._account_demo_set_product_flags()
         return count
 
     @api.model
