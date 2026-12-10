@@ -13,7 +13,6 @@ import re
 from collections import Counter
 
 from odoo import api, models
-from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
