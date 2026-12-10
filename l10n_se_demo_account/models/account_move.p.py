@@ -949,6 +949,12 @@ class AccountMove(models.Model):
         exists. The products stay: they are the registry, not a
         transaction (spec: Lossning tar bort rörelserna).
         """
+        return self._account_demo_unload_quarter_impl(dataset)
+
+    @api.model
+    def _account_demo_unload_quarter_impl(self, dataset):
+        """The unload itself. Public name kept as a thin wrapper so a test
+        can call it without the demo.dataset state machine."""
         year = dataset.year
         quarter = int(dataset.quarter)
         start = f'{year}-{(quarter - 1) * 3 + 1:02d}-01'
