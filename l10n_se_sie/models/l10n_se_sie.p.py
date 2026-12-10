@@ -64,7 +64,10 @@ class account_sie_account(models.TransientModel):
         default="asset_fixed",
     )
 
-    parent_id = fields.Many2one(comodel_name='account.account', string=_('Parent'), domain=[('type', '=', 'view')])
+    # Odoo 18 removed account.account.type, so there is no "view" accounts to
+    # pick as a parent. The field is kept (the list view references it) but is
+    # no longer written to root_id, which is computed from the code.
+    parent_id = fields.Many2one(comodel_name='account.account', string=_('Parent'))
 
 class account_sie(models.TransientModel):
     _name = 'account.sie'
@@ -187,8 +190,6 @@ class account_sie(models.TransientModel):
         default="asset_fixed",
     )
 
-    accounts_parent_id = fields.Many2one(comodel_name='account.account', string=_('Parent'),
-                                         domain=[('type', '=', 'view')])
 
     def _get_rar_code(self, fiscalyear):
         # Ported 2026-10-30: account.fiscalyear -> account.fiscal.year.
@@ -267,7 +268,8 @@ class account_sie(models.TransientModel):
                 'code': line.code,
                 'account_type': line.account_type,
                 # 'user_type_id': line.user_type.id,
-                'root_id': line.parent_id and line.parent_id.id or None,
+                # root_id is computed from the code in Odoo 18 -- writing it
+                # raises "Invalid field account.account.root_id in leaf".
                 'reconcile': line.reconcile,
             })
         self.account_line_ids = None
