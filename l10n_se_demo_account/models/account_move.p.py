@@ -10,7 +10,6 @@ import json
 import logging
 import os
 import re
-import statistics
 from collections import Counter
 
 from odoo import api, models
@@ -22,6 +21,16 @@ LOADER_VERSION = 'v11-products-and-quantities'
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data', 'datasets')
 PRODUCTS_PATH = os.path.join(os.path.dirname(__file__), '..', 'data',
                              'products.json.gz')
+# The line classification: one entry per distinct invoice line text, with
+# the class and the key its product is grouped on (l10n-se-demo-article-
+# quality, design D1). An expense line is linked to UTL-HOTELL, not to a
+# product named after the person who paid for the hotel.
+ARTICLES_PATH = os.path.join(os.path.dirname(__file__), '..', 'data',
+                             'articles.json.gz')
+# The prefix the classification gives an expense product (UTL-HOTELL,
+# UTL-PARK, ...). It is the only class that is never saleable or
+# purchasable, whatever the invoices say.
+EXPENSE_PREFIX = 'UTL-'
 
 # Article numbers sit in the invoice line text: "P00105: [MPR4NM] Motor...".
 ARTNR = re.compile(r'\[([A-Z0-9]+)\]')
@@ -186,6 +195,27 @@ class AccountMove(models.Model):
         return cache['data']
 
     @api.model
+    def _account_demo_articles(self):
+        """The line classification, read from articles.json.gz.
+
+        Cached on the registry, like the article registry: a quarter load
+        looks up one text per line and the file must be read once.
+        """
+        cache = getattr(self.env.registry, '_account_demo_articles', None)
+        if cache is None:
+            cache = self.env.registry._account_demo_articles = {}
+        if 'data' not in cache:
+            if not os.path.exists(ARTICLES_PATH):
+                _logger.warning(
+                    'account_demo: no line classification (%s); expense '
+                    'lines will be left unlinked', ARTICLES_PATH)
+                cache['data'] = {}
+            else:
+                with gzip.open(ARTICLES_PATH, 'rt', encoding='utf-8') as f:
+                    cache['data'] = json.load(f)
+        return cache['data']
+
+    @api.model
     def _account_demo_enrich_products(self):
         """Put the registry's metadata on the products that already exist.
 
@@ -195,6 +225,10 @@ class AccountMove(models.Model):
         standard_price/list_price from the purchase and sale medians, and
         the supplier. A product whose default_code is not in the registry
         is left alone.
+
+        The sale/purchase flags are set here too (design D7): they are
+        derived from the invoices in the database, and only the enrichment
+        runs often enough -- once per quarter load -- to see them all.
         """
         registry = self._account_demo_product_registry()
         if not registry:
@@ -247,7 +281,60 @@ class AccountMove(models.Model):
                 'min_qty': 1.0,
             })
         _logger.info('account_demo: enriched %s products', enriched)
+        self._account_demo_set_product_flags()
         return enriched
+
+    @api.model
+    def _account_demo_set_product_flags(self):
+        """sale_ok / purchase_ok / can_be_expensed from the invoices.
+
+        Design D7: the flags must be true for the whole database, not for
+        the quarter being loaded, so they are recomputed from the invoices
+        every time a quarter is loaded -- not set once at creation.
+
+            sale_ok         appears on an out_invoice/out_refund
+            purchase_ok     appears on an in_invoice/in_refund
+            can_be_expensed the product is an expense (UTL-*)
+
+        An expense is the exception to the first two rules: it does appear
+        on vendor bills (that is where the receipt is booked), but it must
+        not be purchasable. The class wins over the invoice for that class.
+        """
+        company = self._account_demo_company()
+        Line = self.env['account.move.line'].with_company(company)
+        base = [
+            ('company_id', '=', company.id),
+            ('display_type', '=', 'product'),
+            ('product_id', '!=', False),
+        ]
+        sold = set(Line.search(base + [('move_id.move_type', 'in',
+                                        ('out_invoice', 'out_refund'))]
+                               ).mapped('product_id.product_tmpl_id.id'))
+        bought = set(Line.search(base + [('move_id.move_type', 'in',
+                                          ('in_invoice', 'in_refund'))]
+                                 ).mapped('product_id.product_tmpl_id.id'))
+
+        Product = self.env['product.template'].with_context(active_test=False)
+        products = Product.search([])
+        has_expense_field = 'can_be_expensed' in Product._fields
+        changed = 0
+        for product in products:
+            is_expense = (product.default_code or '').startswith(
+                EXPENSE_PREFIX)
+            sale_ok = (not is_expense) and product.id in sold
+            purchase_ok = (not is_expense) and product.id in bought
+            vals = {'sale_ok': sale_ok, 'purchase_ok': purchase_ok}
+            if has_expense_field:
+                vals['can_be_expensed'] = is_expense
+            diff = {k: v for k, v in vals.items()
+                    if product[k] != v}
+            if diff:
+                product.write(diff)
+                changed += 1
+        _logger.info(
+            'account_demo: product flags -- %s sold, %s bought, %s products '
+            'changed', len(sold), len(bought), changed)
+        return changed
 
     @api.model
     def _account_demo_product_by_code(self):
@@ -620,12 +707,13 @@ class AccountMove(models.Model):
         self._account_demo_enrich_products()
         product_ids = self._account_demo_product_by_code()
         medians = self._account_demo_median_prices()
+        articles = self._account_demo_articles()
 
         count = 0
         skipped = 0
         for move_data in moves:
             vals = self._account_demo_prepare_move(
-                move_data, product_ids, medians)
+                move_data, product_ids, medians, articles)
             if not vals.get('journal_id'):
                 _logger.warning(
                     'account_demo: skipping %s, journal not resolved',
@@ -697,7 +785,7 @@ class AccountMove(models.Model):
 
     @api.model
     def _account_demo_prepare_move(self, move_data, product_ids=None,
-                                   medians=None):
+                                   medians=None, articles=None):
         journal = self.env['account.journal'].search([
             ('code', '=', move_data.get('journal_code')),
             ('company_id', '=', self._account_demo_company().id),
@@ -719,10 +807,16 @@ class AccountMove(models.Model):
         }
         # How many product lines this invoice has for each article. Several
         # lines for one article mean the quantity is the count (design D9).
+        # The key is the classification's key, not the raw default_code: an
+        # expense line has no article number, and its quantity is 1.
         repeated = Counter(
-            line.get('default_code')
+            (articles or {}).get((line.get('name') or '').strip(), {}).get('key')
+            or line.get('default_code')
             for line in move_data.get('line_ids', [])
-            if line.get('display_type') == 'product' and line.get('default_code')
+            if line.get('display_type') == 'product'
+            and (line.get('default_code')
+                 or (articles or {}).get((line.get('name') or '').strip(),
+                                         {}).get('key'))
         )
         for line in move_data.get('line_ids', []):
             # Zero-amount lines carry nothing and break the balance when
@@ -783,6 +877,15 @@ class AccountMove(models.Model):
                 # (design D9). An article number that is not in the registry
                 # leaves the line unlinked and is logged.
                 code = line.get('default_code')
+                # The classification decides what a line without an article
+                # number is (l10n-se-demo-article-quality, design D1). An
+                # expense is linked to its expense product -- UTL-HOTELL,
+                # not a product named after the person who paid for the
+                # hotel. A line the classification does not know keeps the
+                # old behaviour: unlinked, with its own text.
+                info = (articles or {}).get((line.get('name') or '').strip())
+                if not code and info and info.get('key'):
+                    code = info['key']
                 if code and product_ids:
                     product_id = product_ids.get(code)
                     if product_id:
@@ -837,7 +940,15 @@ class AccountMove(models.Model):
 
     @api.model
     def _account_demo_unload_quarter(self, dataset):
-        """Remove every move dated inside the quarter. Returns the count."""
+        """Remove every move dated inside the quarter. Returns the count.
+
+        The purchase orders and the stock moves go first: they are dated
+        from the bill (an order at invoice_date minus the payment term) and
+        from the STJ entry, so they can fall outside the quarter their bill
+        is in -- an order left behind would point at a bill that no longer
+        exists. The products stay: they are the registry, not a
+        transaction (spec: Lossning tar bort rörelserna).
+        """
         year = dataset.year
         quarter = int(dataset.quarter)
         start = f'{year}-{(quarter - 1) * 3 + 1:02d}-01'
@@ -845,15 +956,60 @@ class AccountMove(models.Model):
             end = f'{year + 1}-01-01'
         else:
             end = f'{year}-{quarter * 3 + 1:02d}-01'
+        company = self._account_demo_company()
         moves = self.search([
             ('date', '>=', start),
             ('date', '<', end),
-            ('company_id', '=', self._account_demo_company().id),
+            ('company_id', '=', company.id),
         ])
         count = len(moves)
+
+        # The bills of this quarter, by name, before they are deleted: the
+        # orders are found through invoice_origin.
+        bill_names = moves.filtered(
+            lambda m: m.move_type in ('in_invoice', 'in_refund')).mapped('name')
+
+        # 1. Stock moves: the STJ entries of this quarter. A move that was
+        # done has a stock valuation layer behind it, and stock.move
+        # refuses to unlink while one exists -- so the layers go first.
+        stj_names = moves.filtered(
+            lambda m: m.journal_id.code == 'STJ').mapped('name')
+        stock_moves = self.env['stock.move'].with_company(company).search([
+            ('company_id', '=', company.id),
+            ('origin', 'in', stj_names),
+        ])
+        stock_count = len(stock_moves)
+        if stock_count:
+            layers = self.env['stock.valuation.layer'].with_company(
+                company).search([('stock_move_id', 'in', stock_moves.ids)])
+            if layers:
+                layers.with_context(force_delete=True).unlink()
+            stock_moves.with_context(force_delete=True).unlink()
+
+        # 2. Purchase orders: those whose invoice_origin is a bill of this
+        # quarter, plus those dated inside it (an order dated from a bill
+        # of the previous quarter). A confirmed order must be cancelled
+        # before it can be deleted.
+        Order = self.env['purchase.order'].with_company(company)
+        orders = Order.search([
+            ('company_id', '=', company.id),
+            '|',
+            ('invoice_origin', 'in', bill_names),
+            '&', ('date_order', '>=', start), ('date_order', '<', end),
+        ])
+        order_count = len(orders)
+        for order in orders:
+            if order.state in ('purchase', 'to approve'):
+                order.button_cancel()
+        if order_count:
+            orders.with_context(force_delete=True).unlink()
+
+        # 3. The moves.
         if count:
             moves.with_context(force_delete=True).unlink()
-        _logger.info('account_demo: unloaded %s, %s moves', dataset.name, count)
+        _logger.info(
+            'account_demo: unloaded %s, %s moves, %s purchase orders, '
+            '%s stock moves', dataset.name, count, order_count, stock_count)
         return count
 
     @api.model
