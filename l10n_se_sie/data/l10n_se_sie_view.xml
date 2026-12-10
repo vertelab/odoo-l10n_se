@@ -133,13 +133,13 @@
             </page>
             <page string="Import" invisible="state != 'choose'">
               <group>
-                <field name="data" filename="filename"/>
-              </group>
-
-              <group>
                 <group string="Balance Posts">
                       <field name="create_balance_posts"/>
                       <field name="balance_journal_id" required="create_balance_posts" invisible="create_balance_posts == False"/>
+                      <field name="data" filename="filename"/>
+                      <div>
+                        <button string="Import File" name="import_sie" type="object" class="oe_highlight"/>
+                      </div>
                 </group>
 
                 <group string="Choose a journal">
