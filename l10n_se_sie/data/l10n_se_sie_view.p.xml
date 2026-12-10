@@ -94,8 +94,8 @@
       <field name="arch" type="xml">
         <form string="Export SIE-files">
           <field name="state" invisible="1" />
-          <notebook invisible="state != 'choose'">>
-            <page string="Export" invisible="state != 'choose'">>
+          <notebook invisible="state != 'choose'">
+            <page string="Export" invisible="state != 'choose'">
               <group>
                   <field name="sie_type" required="1"/>
                   <field name="current_transaction_year" required="1"/>
@@ -104,48 +104,64 @@
 				  <separator string="Transaction"/>
 		      </group>
               <group>
-			      <group>
-                      <field name="date_start" widget="daterange" options="{'end_date_field': 'date_stop'}"/>
-                      <field name="date_stop" invisible="1"/>
-                  </group>
+                <group>
+                  <field name="use_date_interval"/>
+                  <field name="date_start" widget="daterange"
+                         options="{'end_date_field': 'date_stop'}"
+                         invisible="not use_date_interval"/>
+                  <field name="date_stop" invisible="1"/>
+                  <field name="fiscalyear_ids" invisible="use_date_interval"/>
+                  <field name="period_ids" widget="many2many_tags"
+                         invisible="use_date_interval"/>
+                </group>
+                <group>
+                  <field name="journal_ids" widget="many2many_tags" />
+                  <field name="partner_ids" widget="many2many_tags" />
+                  <field name="account_ids" widget="many2many_tags" />
+                </group>
               </group>
-              <group>
-                <field name="fiscalyear_ids" />
-                <field name="period_ids" widget="many2many_tags" />
-                <field name="journal_ids" widget="many2many_tags" />
-                <field name="partner_ids" widget="many2many_tags" />
-                <field name="account_ids" widget="many2many_tags" />
-              </group>
-            <group groups="base.group_user" invisible="sie_type != '4e'">
+            <group invisible="sie_type != '4e'">
 				  <separator string="Settings for IB/UB/RES posts"/>
 		      </group>
 		      <group invisible="sie_type != '4e'">
                   <field name="date_field_to_use" widget="selection"/>
 				  <field name="fiscalyear_4e_ids" widget="many2many_tags"/>
 			  </group> 
+              <div>
+                <button string="Create File" name="send_form" type="object" class="oe_highlight"/>
+              </div>
             </page>
-            <page string="Import" invisible="state != 'choose'">>
+            <page string="Import" invisible="state != 'choose'">
               <group rowspan="4" string="File to upload">
                 <field name="data" />
               </group>
-              
-              <group string="Balance Posts">
-                    <field name="create_balance_posts"/>
-                    <field name="balance_journal_id" required="1" invisible="create_balance_posts == False"/>
-              </group>
-              
-              <group string="Choose a journal">
-                    <field name="move_journal_id"/>
-                    <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+
+              <group>
+                <group string="Balance Posts">
+                      <field name="create_balance_posts"/>
+                      <field name="balance_journal_id" required="create_balance_posts" invisible="create_balance_posts == False"/>
                 </group>
-                <group string="Configure Serie To Journal" invisible="move_journal_id != False">
+
+                <group string="Choose a journal">
+                      <field name="move_journal_id"/>
+                      <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                </group>
+              </group>
+              <div>
+                <button string="Create File" name="send_form" type="object" class="oe_highlight"/>
+              </div>
+            </page>
+            <page string="Serie to Journal" invisible="state != 'choose' or move_journal_id != False">
+              <group string="Configure Serie To Journal">
                     <field name="serie_to_journal_ids">
                         <list editable="bottom">
                             <field name="name"/>
                             <field name="journal_id" required="1" />
                         </list>
                     </field>
-                </group>
+              </group>
+            </page>
+            <page string="New Accounts" invisible="state != 'choose'">
               <field name="show_account_lines" invisible="1"/>
               <div>
                 <field name="account_line_ids">
@@ -185,12 +201,12 @@
 <!--                    </footer>-->
          </div>
 
-         <!-- <footer invisible="state != 'choose'">>
+         <!-- <footer invisible="state != 'choose'">
             <button string="Create File" name="send_form" type="object" class="oe_highlight" />
             or
             <button string="Cancel" special="cancel" class="oe_link" />
           </footer>
-          <footer invisible="state != 'get'">>
+          <footer invisible="state != 'get'">
             <button special="cancel" string="Close" type="object" />
           </footer>-->
         </form>
