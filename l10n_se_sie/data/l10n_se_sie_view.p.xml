@@ -147,9 +147,6 @@
                       <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
                 </group>
               </group>
-              <div>
-                <button string="Create File" name="send_form" type="object" class="oe_highlight"/>
-              </div>
             </page>
             <page string="Serie to Journal" invisible="state != 'choose' or move_journal_id != False">
               <group string="Configure Serie To Journal">
