@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate anonymised demo partners.
+"""Generate anonymised demo partners from the SFA production database.
 
 Reads the partners that actually have invoices in 2024-2027, replaces every
 identifying field (name, org number, VAT, address, bank giro) with invented
@@ -14,9 +14,11 @@ import os
 import subprocess
 import sys
 
-
-SSH_HOST = ''
-SSH_DB = ''
+# The SFA database is only reachable over SSH on that host, not over TCP
+# from here. The query is run through ssh and the rows are read from stdin
+# instead — see fetch_rows() below.
+SSH_HOST = '192.168.11.145'
+SSH_DB = 'odoo-sfa-ce-18-se-production'
 
 OUT = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
@@ -225,7 +227,7 @@ def main():
         f.write('        <!-- ================================================== -->\n')
         f.write('        <!-- Customers and suppliers                                    -->\n')
         f.write('        <!--                                                             -->\n')
-        f.write('        <!-- Generated from a production database and anonymised:  -->\n')
+        f.write('        <!-- Generated from the SFA production database and anonymised:  -->\n')
         f.write('        <!-- name, org number, VAT, address and bank giro are invented.  -->\n')
         f.write('        <!-- Structure (count, customer/supplier split, company vs       -->\n')
         f.write('        <!-- person) is preserved from the source.                       -->\n')

@@ -49,6 +49,12 @@ SERVICE_CODES = {
 }
 
 
+# dms_oca_fixes creates a folder per product and uses the name as the
+# folder name; '/' and friends are rejected by check_name(). Product names
+# are display text, not identity, so the unsafe characters are replaced.
+NAME_UNSAFE = re.compile(r'[/\\:*?"<>|]')
+
+
 def normalise(text):
     """Radtext -> produktnamn. Tar bort [KOD]-prefix och kollapsar space."""
     if not text:
@@ -58,7 +64,7 @@ def normalise(text):
     # Ta bort [NRF ...]-infix
     t = re.sub(r'\s*\[NRF[^\]]*\]', '', t)
     t = re.sub(r'\s+', ' ', t).strip()
-    return t
+    return NAME_UNSAFE.sub('-', t)
 
 
 def extract_code(text):
@@ -70,12 +76,17 @@ def extract_code(text):
 
 
 print("reading invoice lines...", flush=True)
-lines = env['account.move.line'].search([
+# Only invoice lines. The first version counted every product line in the
+# company -- including the 50 000 payroll and journal lines -- which made
+# the coverage figure (89.7%) meaningless: invoices were already fully
+# linked, the denominator was wrong.
+INVOICE_LINES = [
     ('company_id', '=', COMPANY),
     ('display_type', '=', 'product'),
     ('move_id.move_type', 'in',
      ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')),
-])
+]
+lines = env['account.move.line'].search(INVOICE_LINES)
 print("%d lines" % len(lines), flush=True)
 
 groups = collections.defaultdict(list)
@@ -99,6 +110,11 @@ for k, v in skipped.items():
 # Bygg produktförslag
 proposals = []
 for name, lns in groups.items():
+    # Only lines that are still unlinked need a product. A second run must
+    # not propose products for lines that already have one.
+    lns = [ln for ln in lns if not ln.product_id]
+    if not lns:
+        continue
     prices = sorted(ln.price_unit for ln in lns if ln.price_unit)
     if not prices:
         continue
@@ -140,28 +156,31 @@ for p in proposals:
             'supplier_taxes_id': [(5, 0, 0)],
         })
         created += 1
-    # Backfylla product_id på raderna
-    for ln in p['lines']:
-        if not ln.product_id:
-            ln.write({'product_id': prod.product_variant_id.id})
-            linked += 1
+    # Backfylla product_id på raderna. Batch per 500 so the flush does not
+    # hold one huge write set; the demo DB has 70 000 lines and a single
+    # flush at commit collided with the running Odoo service
+    # (SerializationFailure: could not serialize access).
+    #
+    # The lines are re-read by id: the prefetched records hold a stale
+    # product_id after a rollback, and filtering on that skipped lines that
+    # a previous run had already linked.
+    todo = [ln.id for ln in p['lines']]
+    variant = prod.product_variant_id.id
+    for i in range(0, len(todo), 500):
+        chunk = todo[i:i + 500]
+        env.cr.execute(
+            "UPDATE account_move_line SET product_id = %s "
+            "WHERE id = ANY(%s) AND product_id IS NULL",
+            (variant, chunk))
+        linked += env.cr.rowcount
+        env.cr.commit()
 
 env.cr.commit()
 print("created %d products, linked %d lines" % (created, linked), flush=True)
 
 # Verifiering
-total = env['account.move.line'].search_count([
-    ('company_id', '=', COMPANY),
-    ('display_type', '=', 'product'),
-    ('move_id.move_type', 'in',
-     ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')),
-])
-with_prod = env['account.move.line'].search_count([
-    ('company_id', '=', COMPANY),
-    ('display_type', '=', 'product'),
-    ('move_id.move_type', 'in',
-     ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')),
-    ('product_id', '!=', False),
-])
+total = env['account.move.line'].search_count(INVOICE_LINES)
+with_prod = env['account.move.line'].search_count(
+    INVOICE_LINES + [('product_id', '!=', False)])
 print("lines with product: %d / %d (%.1f%%)" % (
     with_prod, total, 100.0 * with_prod / total if total else 0), flush=True)

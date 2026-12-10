@@ -44,7 +44,6 @@ class FinancialReportsInstance(models.Model):
         required=True,
         readonly=True,
         copy=False,
-        tracking=True,
         default='draft',
     )
 
@@ -61,7 +60,6 @@ class FinancialReportsInstance(models.Model):
         required=True,
         readonly=True,
         copy=False,
-        tracking=True,
         default='posted',
     )
     
