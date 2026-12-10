@@ -532,3 +532,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_se_sie.selection__account_sie__state__get
 msgid "get"
 msgstr ""
+
+#. module: l10n_se_sie_minimal
+#: model_terms:ir.ui.view,arch_db:l10n_se_sie_minimal.wizard_account_sie
+msgid "Create File"
+msgstr "Skapa fil"
