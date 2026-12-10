@@ -139,7 +139,7 @@
                       <field name="data" filename="filename"/>
                       <separator string="Import"/>
                       <div>
-                        <button string="Import File" name="import_sie" type="object" class="oe_highlight"/>
+                        <button string="Start Import" name="import_sie" type="object" class="oe_highlight"/>
                       </div>
                 </group>
 
