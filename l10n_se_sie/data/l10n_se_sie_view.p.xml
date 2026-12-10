@@ -137,6 +137,7 @@
                       <field name="create_balance_posts"/>
                       <field name="balance_journal_id" required="create_balance_posts" invisible="create_balance_posts == False"/>
                       <field name="data" filename="filename"/>
+                      <separator string="Import"/>
                       <div>
                         <button string="Import File" name="import_sie" type="object" class="oe_highlight"/>
                       </div>
