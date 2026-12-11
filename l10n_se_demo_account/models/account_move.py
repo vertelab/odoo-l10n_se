@@ -646,6 +646,14 @@ class AccountMove(models.Model):
                 'order_line': order_lines,
             })
             order.button_confirm()
+            # button_confirm stamps date_approve with "now", which makes
+            # every order look confirmed today. The order was confirmed the
+            # day it was placed -- the bill's date is the only date in the
+            # data that says when.
+            order.with_context(check_move_validity=False).write({
+                'date_approve': bill.get('invoice_date') or bill['date'],
+                'date_planned': bill.get('invoice_date') or bill['date'],
+            })
             # Point the bill at the order. The bill is already loaded, so it
             # is found by name; a missing bill just leaves invoice_origin
             # empty rather than failing the quarter.
@@ -1417,6 +1425,12 @@ class AccountMove(models.Model):
                 'order_line': order_lines,
             })
             order.action_confirm()
+            # Same as the purchase side: the order date is the invoice
+            # date, not the day the demo happened to be loaded.
+            order.with_context(check_move_validity=False).write({
+                'date_order': bill.get('invoice_date') or bill['date'],
+                'commitment_date': bill.get('invoice_date') or bill['date'],
+            })
             bill_name = bill.get('name')
             if bill_name:
                 self.env['account.move'].with_context(
