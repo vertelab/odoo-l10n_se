@@ -2,7 +2,7 @@
     'name': 'l10n_se: Account Demo Data',
 'author': 'Vertel Sverige AB',
 'website': 'https://vertel.se/apps/odoo-l10n_se/l10n_se_demo_account',
-    'version': '2.9.23',
+    'version': '2.9.32',
     'category': 'Accounting/Localization',
     'license': 'AGPL-3',
     'summary': 'Swedish demo accounting data — journal entries, invoices and partners for a fictional demo company.',

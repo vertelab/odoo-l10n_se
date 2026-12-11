@@ -793,6 +793,8 @@ class AccountMove(models.Model):
         # Running them in the enrichment -- before the load -- left every
         # product unsaleable until the next quarter was loaded.
         self._account_demo_set_product_flags()
+        # Then the leftovers: a product nothing points at is not data.
+        self._account_demo_purge_orphan_products()
         return count
 
     @api.model
@@ -1141,6 +1143,129 @@ class AccountMove(models.Model):
             '%s stock moves, %s payments, %s folders', dataset.name, count,
             order_count, stock_count, pay_count, dir_count)
         return count
+
+    @api.model
+    def _account_demo_purge_orphan_products(self):
+        """Delete the products no invoice line and no stock move points at.
+
+        generate_products.py proposes a product per unlinked line text, and
+        a run after the quarters are loaded creates products for texts that
+        the loader then links elsewhere -- 866 of them in account18_test,
+        most with a person's name. A product nothing points at is not data,
+        it is a leftover (design D8: remove, do not deactivate).
+
+        The registry is kept: an article number in products.json.gz is an
+        article whether or not this database happens to use it yet.
+        """
+        registry = set(self._account_demo_product_registry())
+        self.env.cr.execute("""
+            SELECT pt.id
+              FROM product_template pt
+             WHERE NOT EXISTS (
+                   SELECT 1 FROM account_move_line l
+                     JOIN product_product pp ON pp.id = l.product_id
+                    WHERE pp.product_tmpl_id = pt.id)
+               AND NOT EXISTS (
+                   SELECT 1 FROM stock_move sm
+                     JOIN product_product pp ON pp.id = sm.product_id
+                    WHERE pp.product_tmpl_id = pt.id)
+        """)
+        ids = [r[0] for r in self.env.cr.fetchall()]
+        if not ids:
+            return 0
+        Product = self.env['product.template'].with_context(
+            active_test=False).browse(ids)
+        keep = Product.filtered(
+            lambda p: (p.default_code or '') in registry).ids
+        drop = [i for i in ids if i not in keep]
+        if not drop:
+            return 0
+        # The DMS folder is named after the product and refuses a name with
+        # '/', so the bridge is skipped; the folders go with SQL, the same
+        # way the moves' folders do.
+        # A folder can hold files; they go first, or the FK stops the delete.
+        self.env.cr.execute(
+            "DELETE FROM dms_file WHERE directory_id IN ("
+            "  SELECT id FROM dms_directory WHERE res_model = 'product.template'"
+            "  AND res_id = ANY(%s) AND is_root_directory = false)", (drop,))
+        self.env.cr.execute(
+            "DELETE FROM dms_directory WHERE res_model = 'product.template' "
+            "AND res_id = ANY(%s) AND is_root_directory = false", (drop,))
+        # The other tables that can point at a product. A product that
+        # nothing refers to still has rows in the combo and optional-rel
+        # tables (Odoo's own demo data) -- the FK would stop the delete.
+        self.env.cr.execute(
+            'DELETE FROM product_supplierinfo WHERE product_tmpl_id = ANY(%s)',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM product_combo_item WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM product_optional_rel WHERE src_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))'
+            ' OR dest_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop, drop))
+        # Quants, lots and their move lines, then the products themselves.
+        # A quant is the on-hand row; it exists for a product nothing else
+        # refers to, and it holds the lot.
+        self.env.cr.execute(
+            'DELETE FROM stock_valuation_layer WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM stock_quant WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM stock_move_line WHERE lot_id IN ('
+            '  SELECT id FROM stock_lot WHERE product_id IN ('
+            '    SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s)))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM stock_lot WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        # Sale order lines: Odoo's own demo data has 30 orders that point
+        # at products nothing else uses. They are not this module's data,
+        # but they are the only thing holding the products back -- and a
+        # sale order for a product no invoice mentions is the same leftover
+        # as the product itself. The orders go with their lines.
+        # The sale order templates first: a template line cannot be
+        # orphaned (a check constraint demands a product), so the line and
+        # option rows go, and the template with them.
+        self.env.cr.execute(
+            'DELETE FROM sale_order_template_line WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM sale_order_template_option WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM sale_order_template WHERE id NOT IN ('
+            '  SELECT DISTINCT sale_order_template_id FROM sale_order_template_line)')
+        self.env.cr.execute(
+            'DELETE FROM sale_order_line WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM sale_order WHERE id NOT IN ('
+            '  SELECT DISTINCT order_id FROM sale_order_line)')
+        # Expense reports: nine of them point at a product nothing else
+        # uses. They are not this module's data either, but an expense
+        # report for a product no invoice mentions is the same leftover.
+        self.env.cr.execute(
+            'DELETE FROM hr_expense WHERE product_id IN ('
+            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
+            (drop,))
+        self.env.cr.execute(
+            'DELETE FROM product_template WHERE id = ANY(%s)', (drop,))
+        _logger.info(
+            'account_demo: purged %s orphan products (%s kept: they are in '
+            'the registry)', len(drop), len(keep))
+        return len(drop)
 
     @api.model
     def _account_demo_unreconcile_quarter(self, dataset):
