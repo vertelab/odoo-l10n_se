@@ -105,6 +105,12 @@ class account_sie(models.TransientModel):
                                          domain=_set_period_fiscal_domain)
     #### 
 
+    use_date_interval = fields.Boolean(
+        string=_("Use Date Interval"),
+        help=_("Filter on a date range instead of a fiscal year and its "
+               "periods. When ticked, date_start/date_stop apply and the "
+               "fiscal year and period fields are hidden."),
+    )
     date_start = fields.Date(string=_("Date interval"))
     date_stop = fields.Date(string=_("Stop Date"))
     period_ids = fields.Many2many(comodel_name="account.period",
@@ -416,17 +422,22 @@ class account_sie(models.TransientModel):
                 search = []
                 search.append(('state', '=', 'posted'))
                 search.append(('company_id.id', '=', self.env.company.id))
-                if self.date_start:
-                    search.append(('date', '>=', self.date_start))
-                    search.append(('date', '<=', self.date_stop))
-                # Ported 2026-10-30: account.move has no period_id. Filter on
-                # the date window of the selected fiscal year / periods.
-                if self.fiscalyear_ids:
-                    search.append(('date', '>=', self.fiscalyear_ids.date_from))
-                    search.append(('date', '<=', self.fiscalyear_ids.date_to))
-                if self.period_ids:
-                    search.append(('date', '>=', min(self.period_ids.mapped('date_start'))))
-                    search.append(('date', '<=', max(self.period_ids.mapped('date_stop'))))
+                # Two ways to narrow the export, and the view shows one at a
+                # time: a date interval, or a fiscal year with its periods.
+                if self.use_date_interval:
+                    if self.date_start:
+                        search.append(('date', '>=', self.date_start))
+                    if self.date_stop:
+                        search.append(('date', '<=', self.date_stop))
+                else:
+                    # Ported 2026-10-30: account.move has no period_id. Filter
+                    # on the date window of the fiscal year / its periods.
+                    if self.fiscalyear_ids:
+                        search.append(('date', '>=', self.fiscalyear_ids.date_from))
+                        search.append(('date', '<=', self.fiscalyear_ids.date_to))
+                    if self.period_ids:
+                        search.append(('date', '>=', min(self.period_ids.mapped('date_start'))))
+                        search.append(('date', '<=', max(self.period_ids.mapped('date_stop'))))
                 if self.journal_ids:
                     search.append(('journal_id', 'in', [j.id for j in self.journal_ids]))
                 if self.partner_ids:
