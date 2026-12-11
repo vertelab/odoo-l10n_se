@@ -50,9 +50,10 @@ EXPENSE_PATTERNS = [
     ('MALTID', r'\bmiddag\b|\blunch\b|\bfrukost\b|\bfika\b|restaurang|'
                r'\brepresentation|\brepres|\bsnacks\b|office dinner'),
     ('FORDON', r'\bbil\b|\bbilar\b|hyrbil|\bcar\b|drivmedel|bensin|diesel|'
+               r'\bbiltvätt\b|\btvätt\b|\bwash\b|'
                r'laddning|charging|biltvätt|bilskatt|försäkring|försäkr|'
                r'\binsurance\b|leasing|\bservice\b|\bdäck\b|vinterhjul|'
-               r'\breg avg\b|\bavg\b'),
+               r'\breg avg\b|\bavg\b|biltvätt|tvätt|wash'),
     ('UTB', r'\bkurs\b|litteratur|utbildning|konferens|\bmässa\b|\bmassa\b|'
             r'\bid06\b|utbildningsmaterial'),
 ]
@@ -218,6 +219,13 @@ def classify(text, account_code=None, first_names=None):
     # 4. An expense account.
     if account_code in EXPENSE_ACCOUNTS:
         return EXPENSE, 'UTL-' + expense_type(raw, account_code), 'expense-account'
+    # 4b. A person's name at the start of the line, without a colon:
+    #     "Jimmy Biltvätt", "Björn Karlsson Train ticket". The name is the
+    #     person who paid; the rest is what for. Only the first word has to
+    #     be a known first name -- "Maria KINLEY" is a supplier, so a
+    #     second name word alone is not enough.
+    if person and person.match(raw + ' '):
+        return EXPENSE, 'UTL-' + expense_type(raw, account_code), 'person-name'
     # 5. An expense word even without a person or an expense account.
     #    "Bolt Hotell-Oslo" has neither -- the transport and the hotel are
     #    what make it an expense. The patterns are the same as for the type,

@@ -48,6 +48,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import article_classification as ac  # noqa: E402
+from generate_articles import FIRST_NAMES  # noqa: E402
 
 # `env` is injected by the Odoo shell; ruff cannot see it.
 # ruff: noqa: F821
@@ -146,9 +147,13 @@ for ln in lines:
         name = info.get('name') or normalise(raw)
         cls = info['class']
     else:
-        key = 'TXT:' + normalise(raw).casefold()
-        name = normalise(raw)
-        cls = 'article'
+        # A text the artefact does not know is classified now, with the
+        # module's own rules -- not turned into a product named after the
+        # line. Without this, "Jimmy biltvätt" became a product.
+        cls, key, _rule = ac.classify(raw, ln.account_id.code, FIRST_NAMES)
+        name = ac.strip_period(raw)
+        if not key:
+            key = 'TXT:' + normalise(raw).casefold()
     if not name:
         skipped['tom text'] += 1
         continue
@@ -180,7 +185,8 @@ for key, entries in groups.items():
 
     if key.startswith('UTL-'):
         # An expense: one product per type, named what an expense report
-        # shows. Never saleable or purchasable (design D4).
+        # shows -- "Biltvätt", not "Jimmy biltvätt". Never saleable or
+        # purchasable (design D4).
         code = key
         name = ac.EXPENSE_TYPES.get(key.replace('UTL-', ''), 'Utlägg')
         ptype = 'service'

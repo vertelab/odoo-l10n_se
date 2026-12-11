@@ -10,9 +10,21 @@ import json
 import logging
 import os
 import re
+import sys
 from collections import Counter
 
 from odoo import api, models
+
+# The classifier lives beside the module, not inside the package: it is a
+# plain script module, and generate_articles imports it by that name. Add
+# the directory to sys.path once and import it the same way.
+_MODULE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _MODULE_DIR not in sys.path:
+    sys.path.insert(0, _MODULE_DIR)
+
+from article_classification import (  # noqa: E402
+    classify as _classify, strip_period as _strip_period)
+from generate_articles import FIRST_NAMES  # noqa: E402
 
 _logger = logging.getLogger(__name__)
 
@@ -195,6 +207,29 @@ class AccountMove(models.Model):
         return cache['data']
 
     @api.model
+    def _account_demo_classified(self, text, account_code=None):
+        """The class and key for one line text, from the artefact or now."""
+        data = self._account_demo_articles()
+        hit = data.get(text)
+        if hit:
+            return hit
+        cache = getattr(self.env.registry, '_account_demo_classified', None)
+        if cache is None:
+            cache = self.env.registry._account_demo_classified = {
+                'data': {}, 'names': None}
+        if text in cache['data']:
+            return cache['data'][text]
+        if cache['names'] is None:
+            cache['names'] = FIRST_NAMES
+        classify, strip_period = _classify, _strip_period
+        cls, key, rule = classify(text, account_code, cache['names'])
+        cache['data'][text] = {
+            'class': cls, 'key': key, 'rule': rule,
+            'name': strip_period(text),
+        }
+        return cache['data'][text]
+
+    @api.model
     def _account_demo_articles(self):
         """The line classification, read from articles.json.gz.
 
@@ -356,13 +391,21 @@ class AccountMove(models.Model):
 
     @api.model
     def _account_demo_median_prices(self):
-        """Median price per article and side, from the registry."""
+        """Median price per article and side, from the registry.
+
+        Falls back to the other side's price when one side has none: an
+        article that is only sold has no purchase price, and a quantity
+        derived from 0 is 1 with a price of 0 -- which is how 3 706 vendor
+        bill lines ended up with price_unit 0 and a balance they could not
+        reproduce.
+        """
         registry = self._account_demo_product_registry()
-        return {
-            code: {'buy': item['standard_price'],
-                   'sell': item['list_price']}
-            for code, item in registry.items()
-        }
+        out = {}
+        for code, item in registry.items():
+            buy = item['standard_price']
+            sell = item['list_price']
+            out[code] = {'buy': buy or sell, 'sell': sell or buy}
+        return out
 
     @staticmethod
     def _account_demo_derive_quantity(amount, median, repeated):
@@ -373,6 +416,10 @@ class AccountMove(models.Model):
         flagged when it deviates more than QUANTITY_TOLERANCE from the median.
         """
         amount = round(amount, 2)
+        if not amount:
+            # A zero-amount line has no price to derive; 1 x 0 keeps the
+            # balance (0) intact.
+            return 1.0, 0.0, False
         if repeated > 1:
             # Several lines for the same article on one invoice: the count
             # is the quantity, and the line amount is the unit price.
@@ -483,12 +530,31 @@ class AccountMove(models.Model):
                 if amount <= 0:
                     continue
                 # The bill has already set the quantity; use the same numbers
-                # so the order sums to the bill (design D9).
+                # so the order sums to the bill (design D9). The quantity
+                # is read from the bill line in the database, not from the
+                # dataset: derive_quantity runs while the bill is created
+                # and the dataset row still carries the raw amount.
+                bill_line = self.env['account.move.line'].search([
+                    ('move_id.name', '=', bill.get('name')),
+                    ('product_id', '=', product_id),
+                    ('display_type', '=', 'product'),
+                    ('balance', 'in', (amount, -amount)),
+                ], limit=1)
+                qty = bill_line.quantity if bill_line else (line.get('quantity') or 1.0)
+                price = (bill_line.price_unit if bill_line
+                         else (line.get('price_unit') or amount))
+                if not price:
+                    price = amount
                 order_lines.append((0, 0, {
                     'product_id': product_id,
-                    'name': line.get('name') or code,
-                    'product_qty': line.get('quantity') or 1.0,
-                    'price_unit': line.get('price_unit') or amount,
+                    # The order line text is the article, not the bill's
+                    # document prefix: "P00112: [KITTURBINEMAXLITE]
+                    # Impeller kit Maxlite+" is the bill's reference, not
+                    # the product's name.
+                    'name': self._account_demo_order_line_name(
+                        line.get('name') or code),
+                    'product_qty': qty,
+                    'price_unit': price,
                     'date_planned': bill.get('invoice_date') or bill['date'],
                 }))
             if not order_lines:
@@ -530,6 +596,19 @@ class AccountMove(models.Model):
         _logger.info('account_demo: %s purchase orders created, %s lines '
                      'skipped', created, skipped)
         return created
+
+    @staticmethod
+    def _account_demo_order_line_name(text):
+        """The order line text: the bill's document prefix is not a name.
+
+        A vendor bill line reads "P00112: [KITTURBINEMAXLITE] Impeller kit
+        Maxlite+" -- P00112 is the supplier's document number, and it has
+        no place on a purchase order line. The prefix goes; the article
+        number stays, because it is what the article is called.
+        """
+        if not text:
+            return ''
+        return re.sub(r'^P\d{5}:\s*', '', text).strip()
 
     @api.model
     def _account_demo_order_date(self, bill, partner):
@@ -787,6 +866,7 @@ class AccountMove(models.Model):
         # invoice_origin. Creating them first made the order sum to nothing
         # and left invoice_origin empty.
         self._account_demo_ensure_purchase_orders(dataset)
+        self._account_demo_ensure_sale_orders(dataset)
         self._account_demo_ensure_stock_moves(dataset)
         # The flags last: they are derived from the invoices, so they can
         # only be right once the quarter is in the database (design D7).
@@ -914,7 +994,8 @@ class AccountMove(models.Model):
                 # not a product named after the person who paid for the
                 # hotel. A line the classification does not know keeps the
                 # old behaviour: unlinked, with its own text.
-                info = (articles or {}).get((line.get('name') or '').strip())
+                info = self._account_demo_classified(
+                    (line.get('name') or '').strip(), line.get('account_code'))
                 if not code and info and info.get('key'):
                     code = info['key']
                 if code and product_ids:
@@ -929,6 +1010,12 @@ class AccountMove(models.Model):
                 side = ('buy' if vals['move_type'] in
                         ('in_invoice', 'in_refund') else 'sell')
                 median = (medians or {}).get(code, {}).get(side) if code else None
+                if not median and code:
+                    # No price for this side: use the other side's. The
+                    # quantity is a derivation either way; the price is
+                    # always the line amount divided by it (design D9).
+                    median = (medians or {}).get(code, {}).get(
+                        'sell' if side == 'buy' else 'buy')
                 qty, price, flagged = self._account_demo_derive_quantity(
                     amount, median, repeated.get(code, 0))
                 line_vals['price_unit'] = price
@@ -1052,6 +1139,24 @@ class AccountMove(models.Model):
                 'DELETE FROM stock_move WHERE id = ANY(%s)',
                 (stock_moves.ids,))
 
+        # 1b. Sale orders of this quarter, the same way: a confirmed order
+        # must be cancelled before it can be deleted.
+        SaleOrder = self.env['sale.order'].with_company(company)
+        sale_orders = SaleOrder.search([
+            '|',
+            ('origin', 'in', bill_names),
+            '&', ('date_order', '>=', start), ('date_order', '<', end),
+        ])
+        # A sent quotation or a confirmed order cannot be deleted; the
+        # state is written directly, because _action_cancel can fail on a
+        # module that is not installed (hr_expense_advance_clearing looks
+        # up an xmlid the demo database does not have).
+        sale_orders.filtered(
+            lambda o: o.state not in ('cancel', 'draft')).write(
+                {'state': 'cancel'})
+        if sale_orders:
+            sale_orders.with_context(force_delete=True).unlink()
+
         # 2. Purchase orders: those dated inside the quarter, plus those
         # whose bill is one of this quarter's -- an order dated from a bill
         # of the previous quarter would otherwise survive as an orphan.
@@ -1078,8 +1183,9 @@ class AccountMove(models.Model):
             if order.state != 'cancel':
                 try:
                     order.button_cancel()
-                except Exception:  # noqa: BLE001 - reported by the unlink
-                    pass
+                except Exception:  # noqa: BLE001 - the unlink reports it
+                    _logger.info('account_demo: could not cancel %s',
+                                 order.name, exc_info=True)
         if order_count:
             orders.filtered(lambda o: o.state != 'cancel').write(
                 {'state': 'cancel'})
@@ -1145,6 +1251,103 @@ class AccountMove(models.Model):
         return count
 
     @api.model
+    def _account_demo_ensure_sale_orders(self, dataset):
+        """One confirmed sale order per customer invoice with articles.
+
+        Design D10 said no sale order is created -- "the invoice is the
+        order" in Swedish small-business bookkeeping. That held for the
+        accounting, but it leaves the sales side without an order to
+        deliver against, and the customer's purchase history is only
+        visible as invoices. The order is dated at the invoice date minus
+        the customer's payment term, like the purchase side (D4), and no
+        delivery is created: the STJ entries are the stock movement (D6).
+
+        The invoice is posted before the order exists, so invoice_origin
+        is written with check_move_validity=False -- the same context the
+        loader creates its moves with.
+        """
+        path = os.path.join(DATA_DIR, f"{dataset.name.lower()}.json.gz")
+        if not os.path.exists(path):
+            return 0
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            moves = json.load(f)
+        bills = []
+        for move in moves:
+            if move['move_type'] != 'out_invoice':
+                continue
+            articles = [
+                line for line in move['line_ids']
+                if line.get('display_type') == 'product'
+                and (line.get('default_code') or self._account_demo_classified(
+                    (line.get('name') or '').strip(),
+                    line.get('account_code')).get('key'))
+            ]
+            if articles:
+                bills.append(move)
+        if not bills:
+            return 0
+        company = self._account_demo_company()
+        Order = self.env['sale.order'].with_company(company)
+        product_ids = self._account_demo_product_by_code()
+        created = 0
+        for bill in bills:
+            partner = self.env['res.partner'].browse(
+                self._account_demo_partner_by_ref(bill.get('partner_ref')))
+            if not partner:
+                continue
+            order_lines = []
+            for line in bill['line_ids']:
+                if line.get('display_type') != 'product':
+                    continue
+                code = line.get('default_code') or self._account_demo_classified(
+                    (line.get('name') or '').strip(),
+                    line.get('account_code')).get('key')
+                product_id = product_ids.get(code) if code else None
+                if not product_id:
+                    continue
+                amount = abs((line.get('debit') or 0) - (line.get('credit') or 0))
+                if amount <= 0:
+                    continue
+                # The bill line is matched on the article AND the amount:
+                # one bill can carry the same article twice with different
+                # amounts, and matching on the article alone gave the order
+                # line the wrong quantity and price.
+                bill_line = self.env['account.move.line'].search([
+                    ('move_id.name', '=', bill.get('name')),
+                    ('product_id', '=', product_id),
+                    ('display_type', '=', 'product'),
+                    ('balance', 'in', (amount, -amount)),
+                ], limit=1)
+                qty = bill_line.quantity if bill_line else 1.0
+                price = bill_line.price_unit if bill_line else amount
+                order_lines.append((0, 0, {
+                    'product_id': product_id,
+                    'name': self._account_demo_order_line_name(
+                        line.get('name') or code),
+                    'product_uom_qty': qty,
+                    'price_unit': price or amount,
+                }))
+            if not order_lines:
+                continue
+            order = Order.create({
+                'partner_id': partner.id,
+                'company_id': company.id,
+                'date_order': self._account_demo_order_date(bill, partner),
+                'order_line': order_lines,
+            })
+            order.action_confirm()
+            bill_name = bill.get('name')
+            if bill_name:
+                self.env['account.move'].with_context(
+                    check_move_validity=False).search([
+                        ('name', '=', bill_name),
+                        ('company_id', '=', company.id),
+                    ], limit=1).write({'invoice_origin': order.name})
+            created += 1
+        _logger.info('account_demo: %s sale orders created', created)
+        return created
+
+    @api.model
     def _account_demo_purge_orphan_products(self):
         """Delete the products no invoice line and no stock move points at.
 
@@ -1155,7 +1358,10 @@ class AccountMove(models.Model):
         it is a leftover (design D8: remove, do not deactivate).
 
         The registry is kept: an article number in products.json.gz is an
-        article whether or not this database happens to use it yet.
+        article whether or not this database happens to use it yet. So is
+        every product a sale order line or an expense report points at --
+        deleting the product under such a row leaves a dangling reference
+        that fails on the next load.
         """
         registry = set(self._account_demo_product_registry())
         self.env.cr.execute("""
@@ -1175,8 +1381,24 @@ class AccountMove(models.Model):
             return 0
         Product = self.env['product.template'].with_context(
             active_test=False).browse(ids)
+        # The registry, and every product a sale order line or an expense
+        # report points at: those rows were created by Odoo's own demo data
+        # and the loader's own sale orders, and deleting the product under
+        # them leaves a dangling reference that fails on the next load.
+        self.env.cr.execute("""
+            SELECT DISTINCT pp.product_tmpl_id
+              FROM product_product pp
+             WHERE pp.id IN (
+                   SELECT product_id FROM sale_order_line
+                    WHERE product_id IS NOT NULL
+                   UNION ALL
+                   SELECT product_id FROM hr_expense
+                    WHERE product_id IS NOT NULL)
+        """)
+        in_use = {r[0] for r in self.env.cr.fetchall()}
         keep = Product.filtered(
-            lambda p: (p.default_code or '') in registry).ids
+            lambda p: (p.default_code or '') in registry
+            or p.id in in_use).ids
         drop = [i for i in ids if i not in keep]
         if not drop:
             return 0
@@ -1227,11 +1449,6 @@ class AccountMove(models.Model):
             'DELETE FROM stock_lot WHERE product_id IN ('
             '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
             (drop,))
-        # Sale order lines: Odoo's own demo data has 30 orders that point
-        # at products nothing else uses. They are not this module's data,
-        # but they are the only thing holding the products back -- and a
-        # sale order for a product no invoice mentions is the same leftover
-        # as the product itself. The orders go with their lines.
         # The sale order templates first: a template line cannot be
         # orphaned (a check constraint demands a product), so the line and
         # option rows go, and the template with them.
@@ -1246,16 +1463,9 @@ class AccountMove(models.Model):
         self.env.cr.execute(
             'DELETE FROM sale_order_template WHERE id NOT IN ('
             '  SELECT DISTINCT sale_order_template_id FROM sale_order_template_line)')
-        self.env.cr.execute(
-            'DELETE FROM sale_order_line WHERE product_id IN ('
-            '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
-            (drop,))
-        self.env.cr.execute(
-            'DELETE FROM sale_order WHERE id NOT IN ('
-            '  SELECT DISTINCT order_id FROM sale_order_line)')
-        # Expense reports: nine of them point at a product nothing else
-        # uses. They are not this module's data either, but an expense
-        # report for a product no invoice mentions is the same leftover.
+        # Expense reports and sale order lines that point at a product we
+        # drop: the product goes, so the row goes with it. A product we
+        # keep is in `keep` above and is never reached here.
         self.env.cr.execute(
             'DELETE FROM hr_expense WHERE product_id IN ('
             '  SELECT id FROM product_product WHERE product_tmpl_id = ANY(%s))',
