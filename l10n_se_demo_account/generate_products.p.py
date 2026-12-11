@@ -236,7 +236,14 @@ for p in proposals:
             'list_price': p['price'],
             'uom_id': env.ref('uom.product_uom_unit').id,
             'uom_po_id': env.ref('uom.product_uom_unit').id,
-            'company_id': False,          # delad mellan bolag
+            # The demo company, not False: a shared product gets OdooBot as
+            # responsible, and OdooBot belongs to another company -- the
+            # create is rejected with "Incompatible companies on records".
+            'company_id': COMPANY,
+            # The responsible user defaults to OdooBot, which belongs to
+            # another company; a product in the demo company cannot have
+            # him. No responsible is a valid state.
+            'responsible_id': False,
             'sale_ok': not (is_expense or is_consumable),
             'purchase_ok': not is_expense,
             'taxes_id': [(5, 0, 0)],      # inga skatter (demodata saknar)
