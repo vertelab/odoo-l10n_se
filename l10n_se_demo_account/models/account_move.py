@@ -23,8 +23,20 @@ if _MODULE_DIR not in sys.path:
     sys.path.insert(0, _MODULE_DIR)
 
 from article_classification import (  # noqa: E402
-    classify as _classify, strip_period as _strip_period)
+    SUBSCRIPTION_SUPPLIERS, classify as _classify,
+    strip_period as _strip_period)
 from generate_articles import FIRST_NAMES  # noqa: E402
+
+# The service codes, in the same shape generate_products.py uses. They are
+# not imported from that script: it runs its whole body at import time
+# (it is written for `odoo shell < script`), so importing it would load
+# every quarter. The table is three entries and a comment; keeping it here
+# is cheaper than making the script importable.
+SERVICE_CODES = {
+    'Frakt Sverige': ('TJN-FRAKTS', 160.00),
+    'Frakt Norge': ('TJN-FRAKTN', 1756.80),
+    'Helpall': ('TJN-HELPALL', 130.00),
+}
 
 _logger = logging.getLogger(__name__)
 
@@ -205,6 +217,63 @@ class AccountMove(models.Model):
                 with gzip.open(PRODUCTS_PATH, 'rt', encoding='utf-8') as f:
                     cache['data'] = json.load(f)
         return cache['data']
+
+    @api.model
+    def _account_demo_link_service_lines(self):
+        """Link the invoice lines the loader left unlinked.
+
+        Two groups: a service line with no article number (freight,
+        pallets, subscriptions) and a line whose article number is not in
+        the registry. Both get a product now, so the invoice can be read
+        as a sale of something. The line is written with
+        check_move_validity=False -- a posted move is re-validated on every
+        write, and the demo's invoices do not balance line by line.
+        """
+        company = self._account_demo_company()
+        lines = self.env['account.move.line'].with_company(company).search([
+            ('company_id', '=', company.id),
+            ('display_type', '=', 'product'),
+            ('product_id', '=', False),
+            ('move_id.move_type', 'in',
+             ('in_invoice', 'in_refund', 'out_invoice', 'out_refund')),
+        ])
+        if not lines:
+            return 0
+        products = self._account_demo_product_by_code()
+        linked = 0
+        for line in lines:
+            text = (line.name or '').strip()
+            code = self._account_demo_service_code(text)
+            if not code:
+                info = self._account_demo_classified(text, line.account_id.code)
+                code = info.get('key') if info else None
+            product_id = products.get(code) if code else None
+            if not product_id:
+                continue
+            line.with_context(check_move_validity=False).write(
+                {'product_id': product_id})
+            linked += 1
+        _logger.info('account_demo: linked %s unlinked invoice lines', linked)
+        return linked
+
+    @staticmethod
+    def _account_demo_service_code(text):
+        """The service code for a freight/pallet/subscription line.
+
+        Mirrors SERVICE_CODES and the subscription rule in
+        generate_products.py: same table, same names, so a line that is
+        linked by the loader gets the product the generator would have
+        created.
+        """
+        if not text:
+            return None
+        if text in SERVICE_CODES:
+            return SERVICE_CODES[text][0]
+        low = text.casefold()
+        for name, code in SUBSCRIPTION_SUPPLIERS.items():
+            if name in low:
+                return 'TJN-' + code.strip()
+        return None
 
     @api.model
     def _account_demo_classified(self, text, account_code=None):
@@ -873,6 +942,9 @@ class AccountMove(models.Model):
         # Running them in the enrichment -- before the load -- left every
         # product unsaleable until the next quarter was loaded.
         self._account_demo_set_product_flags()
+        # The lines the loader could not link: a service with no article
+        # number, or an article number outside the registry.
+        self._account_demo_link_service_lines()
         # Then the leftovers: a product nothing points at is not data.
         self._account_demo_purge_orphan_products()
         return count
@@ -998,6 +1070,15 @@ class AccountMove(models.Model):
                     (line.get('name') or '').strip(), line.get('account_code'))
                 if not code and info and info.get('key'):
                     code = info['key']
+                # A service line with no article number: freight, pallets,
+                # a subscription. The classifier leaves them unmatched, and
+                # they were the largest group of unlinked lines (4 880 of
+                # 5 689). The service codes are the same table
+                # generate_products.py uses, so the product is created the
+                # same way in both paths.
+                if not code:
+                    code = self._account_demo_service_code(
+                        (line.get('name') or '').strip())
                 if code and product_ids:
                     product_id = product_ids.get(code)
                     if product_id:
