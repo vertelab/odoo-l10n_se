@@ -95,6 +95,21 @@ class account_sie(models.TransientModel):
     def _set_account_domain(self):
         return [('company_ids', 'in', [self.env.company.id])]
 
+    @api.onchange("fiscalyear_ids")
+    def _onchange_fiscalyear_ids(self):
+        """Drop periods outside the newly chosen fiscal year.
+
+        The domain narrows the picker, but a value already selected survives
+        a change of fiscal year. Clearing the mismatch here keeps the export
+        from silently spanning two years.
+        """
+        if not self.fiscalyear_ids:
+            return
+        keep = self.period_ids.filtered(
+            lambda period: period.fiscalyear_id == self.fiscalyear_ids)
+        if keep != self.period_ids:
+            self.period_ids = keep
+
     current_transaction_year = fields.Many2one(comodel_name="account.fiscal.year", string=_("Current Fiscal Year"),
                                                help=_("Posts are relative to this year"),
                                                domain=_set_period_fiscal_domain,
@@ -113,8 +128,15 @@ class account_sie(models.TransientModel):
     )
     date_start = fields.Date(string=_("Date interval"))
     date_stop = fields.Date(string=_("Stop Date"))
-    period_ids = fields.Many2many(comodel_name="account.period",
-                                  string=_("Periods"), domain=_set_period_fiscal_domain)
+    period_ids = fields.Many2many(
+        comodel_name="account.period",
+        string=_("Periods"),
+        domain="[('company_id', '=', company_id), "
+               "('fiscalyear_id', '=', fiscalyear_ids)]",
+        help=_("Only periods of the selected fiscal year. Without a fiscal "
+               "year the picker is empty, so a period from another year "
+               "cannot widen the export by accident."),
+    )
 
     fiscalyear_ids = fields.Many2one(comodel_name="account.fiscal.year", string=_("Fiscal Year"),
                                      help=_("Moves in this fiscal years"), domain=_set_period_fiscal_domain)
