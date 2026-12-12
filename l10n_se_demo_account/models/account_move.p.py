@@ -752,7 +752,19 @@ class AccountMove(models.Model):
             for move in picking.move_ids:
                 if move.state in ('draft', 'cancel'):
                     continue
-                move.quantity = move.product_uom_qty
+                # A delivery leaves the stock: the quantity is what the
+                # sale order line says was sold. Without this the delivery
+                # validated 0 and the quant went negative by the whole
+                # series' stock.
+                qty = move.product_uom_qty
+                if picking.picking_type_code == 'outgoing':
+                    sale_line = self.env['sale.order.line'].search([
+                        ('order_id.name', '=', picking.origin),
+                        ('product_id', '=', move.product_id.id),
+                    ], limit=1)
+                    if sale_line and sale_line.product_uom_qty:
+                        qty = sale_line.product_uom_qty
+                move.quantity = qty
             try:
                 picking.with_context(
                     skip_backorder=True,
