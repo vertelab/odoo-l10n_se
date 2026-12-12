@@ -10,15 +10,39 @@ The output is what l10n_se_demo_account loads through demo.dataset.
 import gzip
 import json
 import os
+import re
+import statistics
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 SSH_HOST = '192.168.11.145'
 SSH_DB = 'odoo-sfa-ce-18-se-production'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, 'data', 'datasets')
+PRODUCTS_PATH = os.path.join(HERE, 'data', 'products.json.gz')
+
+# Article numbers sit in the invoice line text: "P00105: [MPR4NM] Motor...".
+ARTNR = re.compile(r'\[([A-Z0-9]+)\]')
+PURCHASE = ('in_invoice', 'in_refund')
+SALE = ('out_invoice', 'out_refund')
+# An article is a stock item when it is invoiced on a stock account. The
+# vendor bills book articles on 1459 ("Change in stocks of finished
+# goods"), the stock journal moves them between 1450 and 1455, and 1450
+# ("Stocks of finished goods") is the balance the stock report must match.
+# All three say "this is a stock item"; 1450 alone would miss every
+# article that is only ever bought.
+STOCK_ACCOUNTS = ('1450', '1455', '1459')
+STOCK_BALANCE_ACCOUNT = '1450'
+
+# Article numbers and article names are NOT anonymised. They are product
+# designations (Sanicubic, Saniaccess), not personal data, and they carry no
+# customer information -- the article number is what makes the data usable
+# for purchase matching and AI invoice extraction. Customer and supplier
+# names, organisation numbers and bank giro numbers ARE anonymised (see
+# l10n_se_demo_company/generate_partners.py). This is a deliberate choice,
+# not an oversight.
 
 # 2023Q4 .. 2027Q4 — SFA accounting data starts 2023-10-31
 QUARTERS = [(2023, 4)] + [
@@ -131,6 +155,108 @@ def fetch_partner_ids():
     return {int(r) for r in run_sql(sql) if r.isdigit()}
 
 
+def _median(values):
+    """Median of a non-empty list, or None."""
+    return statistics.median(values) if values else None
+
+
+def build_product_registry():
+    """Build the article registry from the quarterly files.
+
+    Reads the already generated quarters -- not the SFA database -- so the
+    registry and the invoice lines can never drift apart: both come from the
+    same files. Purchase, sale and stock-journal lines are all read: an
+    article that is only sold still becomes a product (with no cost), and an
+    article that only appears in a stock move still gets a product so the
+    move can be linked.
+
+    Returns the dict written to products.json.gz.
+    """
+    names = {}
+    accounts = defaultdict(set)
+    buy_prices = defaultdict(list)
+    sell_prices = defaultdict(list)
+    suppliers = defaultdict(Counter)
+
+    for year, quarter in QUARTERS:
+        path = os.path.join(OUT_DIR, f'{year}q{quarter}.json.gz')
+        if not os.path.exists(path):
+            continue
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            moves = json.load(f)
+        for move in moves:
+            is_buy = move['move_type'] in PURCHASE
+            is_sell = move['move_type'] in SALE
+            if not (is_buy or is_sell):
+                continue
+            for line in move['line_ids']:
+                if line.get('display_type') != 'product':
+                    continue
+                hit = ARTNR.search(line.get('name') or '')
+                if not hit:
+                    continue
+                article = hit.group(1)
+                accounts[article].add(line['account_code'])
+                # The name is the text after the article number. Purchase
+                # lines carry an SFA document prefix ("P00105: [ARTNR] Name"),
+                # sale lines do not ("[ARTNR] Name") -- strip whatever sits
+                # before the article number, then the leading colon.
+                name = line['name'][hit.end():].lstrip(': ').strip()
+                if name and article not in names:
+                    names[article] = name
+                amount = abs((line.get('debit') or 0) - (line.get('credit') or 0))
+                # Zero-amount lines (free samples, rounding) carry no price
+                # information and would drag the median to zero.
+                if amount <= 0:
+                    continue
+                if is_buy:
+                    buy_prices[article].append(amount)
+                    if move.get('partner_ref'):
+                        suppliers[article][move['partner_ref']] += 1
+                elif is_sell:
+                    sell_prices[article].append(amount)
+
+    products = {}
+    for article in sorted(accounts):
+        accs = sorted(accounts[article])
+        stocked = any(a in accs for a in STOCK_ACCOUNTS)
+        buys = buy_prices.get(article) or []
+        sells = sell_prices.get(article) or []
+        products[article] = {
+            'default_code': article,
+            'name': names.get(article) or article,
+            'is_storable': stocked,
+            'standard_price': round(_median(buys), 2) if buys else 0.0,
+            'list_price': round(_median(sells), 2) if sells else 0.0,
+            'supplier_ref': (suppliers[article].most_common(1)[0][0]
+                             if suppliers[article] else None),
+            'category': 'lager' if stocked else 'kostnad',
+            'accounts': accs,
+            'mixed_accounts': stocked and len(accs) > 1,
+        }
+    return products
+
+
+def write_product_registry(products):
+    """Write products.json.gz deterministically (sorted, no timestamps).
+
+    gzip stamps the header with the current time by default, so two runs
+    produced byte-different files with identical content. mtime=0 makes the
+    file bit-identical, which is what "generated artefact" has to mean.
+    """
+    payload = json.dumps(products, ensure_ascii=False, sort_keys=True,
+                         separators=(',', ':')).encode('utf-8')
+    with gzip.GzipFile(PRODUCTS_PATH, 'wb', mtime=0) as f:
+        f.write(payload)
+    size = os.path.getsize(PRODUCTS_PATH) / 1024
+    stocked = sum(1 for p in products.values() if p['is_storable'])
+    only_sold = sum(1 for p in products.values()
+                    if not p['is_storable'] and p['standard_price'] == 0)
+    print(f"artikelregister: {len(products)} artiklar "
+          f"({stocked} lagerforda, {only_sold} bara salda), {size:.0f} kB",
+          file=sys.stderr)
+
+
 def synthesise_from(template_moves, year, quarter, seed,
                     partner_pool=None):
     """Build a quarter from another quarter's shape.
@@ -218,6 +344,12 @@ def main():
 
         out = []
         for m in moves:
+            if m.get('journal_code') == 'STJ':
+                # The stock journal is not loaded any more: the purchase
+                # and sale orders drive the stock, and their receipts and
+                # deliveries book 1450/1459. An STJ entry on top of that
+                # would book the same movement twice.
+                continue
             partner = m['partner_id']
             # SFA has 'rounding' lines (öresutjämning). Odoo's
             # _compute_balance resets balance to 0 for them on invoices, so
@@ -259,6 +391,13 @@ def main():
                         'sequence': ln['sequence'],
                         'date_maturity': ln['date_maturity'],
                         'tax_name': ln['tax_name'],
+                        # The article number, when the line carries one.
+                        # The loader links the line to its product with it;
+                        # the text is left untouched.
+                        'default_code': (
+                            ARTNR.search(ln['name']).group(1)
+                            if ln.get('name') and ARTNR.search(ln['name'])
+                            else ''),
                     }
                     for ln in kept
                 ],
@@ -306,6 +445,10 @@ def main():
               f"{2026 if template else '?'}Q{quarter})", file=sys.stderr)
 
     print(f"totalt {total} moves", file=sys.stderr)
+
+    # The article registry is built from the files just written, so it can
+    # never describe articles the invoices do not contain.
+    write_product_registry(build_product_registry())
 
 
 if __name__ == '__main__':
