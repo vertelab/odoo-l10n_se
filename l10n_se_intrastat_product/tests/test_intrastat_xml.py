@@ -2,6 +2,7 @@
 # Copyright 2026 Vertel Sverige AB (https://vertel.se)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import base64
 import os
 from unittest.mock import patch
 
@@ -168,6 +169,37 @@ class TestIntrastatXml(TransactionCase):
             f"556219305100_{envelope_id}.xml",
             "file name must be <orgnr with tilläggsnummer>_<envelopeId>.xml, "
             f"got {filename}",
+        )
+
+    def test_attachment_name_matches_envelope_id_inside(self):
+        """The file name and the envelopeId inside it must be identical.
+
+        _se_envelope_id() is time-based, so calling it separately for the XML
+        and for the file name produced different values when the two calls
+        landed on different seconds: the attachment was named
+        ...AA26121437.xml while the file inside said AA26121436. SCB derives
+        the expected envelopeId from the name and rejects a mismatch with
+        error 1000.
+
+        Found by generating the file through the UI, which is the only path
+        that exercises both calls together.
+        """
+        self.company.partner_id.write(
+            {"vat": "SE556219305101", "company_registry": "556219-3051"}
+        )
+        self.company.write({"intrastat_contact_email": "test@vertel.se"})
+        self.declaration.generate_xml()
+
+        name = self.declaration.xml_attachment_name
+        inside = etree.fromstring(
+            base64.b64decode(self.declaration.xml_attachment_datas)
+        ).findtext(".//envelopeId")
+
+        self.assertTrue(name and inside, "attachment or envelopeId missing")
+        self.assertEqual(
+            name.removesuffix(".xml").split("_")[-1],
+            inside,
+            f"file name {name!r} does not match envelopeId {inside!r}",
         )
 
     def test_attached_file_has_the_exact_scb_name(self):

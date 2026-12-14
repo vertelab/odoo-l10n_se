@@ -32,6 +32,13 @@ class IntrastatProductDeclaration(models.Model):
         help=_("Identifier assigned by SCB for this declaration."),
         readonly=True,
     )
+    se_envelope_id = fields.Char(
+        string="SCB Envelope ID",
+        help="Identifier written both in the file name and in the envelopeId "
+        "element. Generated once per submission so the two cannot diverge.",
+        readonly=True,
+        copy=False,
+    )
 
     # ----------------------------------------------------------
     # Swedish-specific invoice domain
@@ -244,7 +251,14 @@ class IntrastatProductDeclaration(models.Model):
         envelope = etree.SubElement(root, "Envelope")
 
         # --- Envelope -------------------------------------------------
-        etree.SubElement(envelope, "envelopeId").text = self._se_envelope_id()
+        # The envelopeId is computed ONCE and stored on the record, so the
+        # file name and the element inside the file cannot diverge. Calling
+        # _se_envelope_id() separately in _se_xml_filename() produced
+        # different values when the two calls landed on different seconds —
+        # the attachment was named ...AA26121437.xml while the file inside
+        # said AA26121436, which SCB rejects with error 1000.
+        envelope_id = self._se_get_envelope_id()
+        etree.SubElement(envelope, "envelopeId").text = envelope_id
 
         dt = etree.SubElement(envelope, "DateTime")
         etree.SubElement(dt, "date").text = now.date().isoformat()
@@ -484,6 +498,18 @@ class IntrastatProductDeclaration(models.Model):
         sequence = (seconds + (self.id or 0)) % 99 + 1
         return "AA{}{:02d}".format(now.strftime("%y%m%d"), sequence)
 
+    def _se_get_envelope_id(self):
+        """Return the envelopeId for this declaration, generating it once.
+
+        The value is stored on the record so the file name and the element
+        inside the file always carry the same id. It is unique per submission
+        (SCB rejects a re-used file name with error code 13), so a new one is
+        generated whenever the XML is (re)generated.
+        """
+        if not self.se_envelope_id:
+            self.se_envelope_id = self._se_envelope_id()
+        return self.se_envelope_id
+
     def _se_xml_filename(self):
         """File name for the SCB transfer: ``<orgnr>_<envelopeId>.xml``.
 
@@ -497,7 +523,7 @@ class IntrastatProductDeclaration(models.Model):
         (införsel, riktig data) and 556219305100_AA26120115.xml (nollrapport)
         were both accepted.
         """
-        return f"{self._se_party_id()}_{self._se_envelope_id()}.xml"
+        return f"{self._se_party_id()}_{self._se_get_envelope_id()}.xml"
 
     def _se_party_id(self):
         """Return the organisation number with the supplementary number.
