@@ -1,15 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">
+    <data>
 
         <!-- ================================================== -->
         <!-- Customers and suppliers                                    -->
         <!--                                                             -->
-        <!-- Generated from a production database and anonymised:  -->
+        <!-- Generated from the SFA production database and anonymised:  -->
         <!-- name, org number, VAT, address and bank giro are invented.  -->
         <!-- Structure (count, customer/supplier split, company vs       -->
         <!-- person) is preserved from the source.                       -->
         <!-- ================================================== -->
+
+        <!-- ================================================== -->
+        <!-- Payment terms, one per delay the invoices use          -->
+        <!-- ================================================== -->
+
+        <record id="payment_term_0" model="account.payment.term">
+            <field name="name">0 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 0, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_1" model="account.payment.term">
+            <field name="name">1 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 1, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_7" model="account.payment.term">
+            <field name="name">7 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 7, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_9" model="account.payment.term">
+            <field name="name">9 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 9, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_10" model="account.payment.term">
+            <field name="name">10 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 10, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_12" model="account.payment.term">
+            <field name="name">12 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 12, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_13" model="account.payment.term">
+            <field name="name">13 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 13, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_14" model="account.payment.term">
+            <field name="name">14 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 14, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_15" model="account.payment.term">
+            <field name="name">15 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 15, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_20" model="account.payment.term">
+            <field name="name">20 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 20, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_21" model="account.payment.term">
+            <field name="name">21 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 21, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_22" model="account.payment.term">
+            <field name="name">22 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 22, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_25" model="account.payment.term">
+            <field name="name">25 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 25, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_26" model="account.payment.term">
+            <field name="name">26 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 26, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_27" model="account.payment.term">
+            <field name="name">27 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 27, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_29" model="account.payment.term">
+            <field name="name">29 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 29, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_30" model="account.payment.term">
+            <field name="name">30 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 30, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_31" model="account.payment.term">
+            <field name="name">31 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 31, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_33" model="account.payment.term">
+            <field name="name">33 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 33, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_45" model="account.payment.term">
+            <field name="name">45 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 45, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_50" model="account.payment.term">
+            <field name="name">50 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 50, 'delay_type': 'days_after'})]"/>
+        </record>
+
+        <record id="payment_term_60" model="account.payment.term">
+            <field name="name">60 days</field>
+            <field name="line_ids" eval="[Command.clear(), Command.create({'value': 'percent', 'value_amount': 100.0, 'nb_days': 60, 'delay_type': 'days_after'})]"/>
+        </record>
 
         <record id="partner_1" model="res.partner">
             <field name="name">Ytterby Industri AB</field>
@@ -22,6 +136,7 @@
             <field name="company_registry">556011-2905</field>
             <field name="ref">DEMO-1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_7" model="res.partner">
@@ -33,6 +148,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-7</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_23" model="res.partner">
@@ -46,6 +162,7 @@
             <field name="company_registry">556289-5879</field>
             <field name="ref">DEMO-23</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_275" model="res.partner">
@@ -58,7 +175,9 @@
             <field name="vat">SE556554664401</field>
             <field name="company_registry">556554-6644</field>
             <field name="ref">DEMO-275</field>
+            <field name="customer_rank">1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_278" model="res.partner">
@@ -98,6 +217,7 @@
             <field name="company_registry">556117-0407</field>
             <field name="ref">DEMO-280</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_316" model="res.partner">
@@ -110,7 +230,9 @@
             <field name="vat">SE556511900401</field>
             <field name="company_registry">556511-9004</field>
             <field name="ref">DEMO-316</field>
+            <field name="customer_rank">1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_329" model="res.partner">
@@ -136,6 +258,19 @@
             <field name="vat">SE556457466201</field>
             <field name="company_registry">556457-4662</field>
             <field name="ref">DEMO-337</field>
+            <field name="customer_rank">1</field>
+        </record>
+
+        <record id="partner_340" model="res.partner">
+            <field name="name">Västanvik Teknik AB</field>
+            <field name="company_type">company</field>
+            <field name="street">Smedjegatan 57</field>
+            <field name="zip">252 20</field>
+            <field name="city">Helsingborg</field>
+            <field name="country_id" ref="base.se"/>
+            <field name="vat">SE556711343501</field>
+            <field name="company_registry">556711-3435</field>
+            <field name="ref">DEMO-340</field>
             <field name="customer_rank">1</field>
         </record>
 
@@ -189,6 +324,7 @@
             <field name="company_registry">556283-3177</field>
             <field name="ref">DEMO-363</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_45"/>
         </record>
 
         <record id="partner_368" model="res.partner">
@@ -215,6 +351,7 @@
             <field name="company_registry">556773-9932</field>
             <field name="ref">DEMO-370</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_392" model="res.partner">
@@ -228,6 +365,7 @@
             <field name="company_registry">556000-0415</field>
             <field name="ref">DEMO-392</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_396" model="res.partner">
@@ -241,6 +379,7 @@
             <field name="company_registry">556829-3657</field>
             <field name="ref">DEMO-396</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_407" model="res.partner">
@@ -254,6 +393,7 @@
             <field name="company_registry">556458-2483</field>
             <field name="ref">DEMO-407</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_408" model="res.partner">
@@ -293,6 +433,7 @@
             <field name="company_registry">556244-9370</field>
             <field name="ref">DEMO-434</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_439" model="res.partner">
@@ -306,6 +447,7 @@
             <field name="company_registry">556584-7349</field>
             <field name="ref">DEMO-439</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_440" model="res.partner">
@@ -319,6 +461,7 @@
             <field name="company_registry">556019-1735</field>
             <field name="ref">DEMO-440</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_441" model="res.partner">
@@ -332,6 +475,7 @@
             <field name="company_registry">556012-7424</field>
             <field name="ref">DEMO-441</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_445" model="res.partner">
@@ -345,6 +489,7 @@
             <field name="company_registry">556885-9549</field>
             <field name="ref">DEMO-445</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_447" model="res.partner">
@@ -358,6 +503,7 @@
             <field name="company_registry">556843-1810</field>
             <field name="ref">DEMO-447</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_450" model="res.partner">
@@ -371,6 +517,7 @@
             <field name="company_registry">556326-3952</field>
             <field name="ref">DEMO-450</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_451" model="res.partner">
@@ -384,6 +531,7 @@
             <field name="company_registry">556642-0401</field>
             <field name="ref">DEMO-451</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_60"/>
         </record>
 
         <record id="partner_455" model="res.partner">
@@ -397,6 +545,7 @@
             <field name="company_registry">556365-4390</field>
             <field name="ref">DEMO-455</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_459" model="res.partner">
@@ -410,6 +559,7 @@
             <field name="company_registry">556985-0067</field>
             <field name="ref">DEMO-459</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_460" model="res.partner">
@@ -418,11 +568,12 @@
             <field name="street">Södra Esplanaden 58</field>
             <field name="zip">582 20</field>
             <field name="city">Linköping</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556915884201</field>
+            <field name="country_id" ref="base.de"/>
+            <field name="vat">DE260430145</field>
             <field name="company_registry">556915-8842</field>
             <field name="ref">DEMO-460</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_462" model="res.partner">
@@ -436,6 +587,7 @@
             <field name="company_registry">556253-3041</field>
             <field name="ref">DEMO-462</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_463" model="res.partner">
@@ -449,6 +601,7 @@
             <field name="company_registry">556917-6653</field>
             <field name="ref">DEMO-463</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_465" model="res.partner">
@@ -462,6 +615,7 @@
             <field name="company_registry">556560-0383</field>
             <field name="ref">DEMO-465</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_467" model="res.partner">
@@ -475,6 +629,7 @@
             <field name="company_registry">556663-7723</field>
             <field name="ref">DEMO-467</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_469" model="res.partner">
@@ -488,6 +643,7 @@
             <field name="company_registry">556145-1880</field>
             <field name="ref">DEMO-469</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_470" model="res.partner">
@@ -501,6 +657,7 @@
             <field name="company_registry">556747-6030</field>
             <field name="ref">DEMO-470</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_471" model="res.partner">
@@ -514,6 +671,7 @@
             <field name="company_registry">556422-8228</field>
             <field name="ref">DEMO-471</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_33"/>
         </record>
 
         <record id="partner_472" model="res.partner">
@@ -527,6 +685,7 @@
             <field name="company_registry">556147-8230</field>
             <field name="ref">DEMO-472</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_473" model="res.partner">
@@ -540,6 +699,7 @@
             <field name="company_registry">556295-6507</field>
             <field name="ref">DEMO-473</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_29"/>
         </record>
 
         <record id="partner_474" model="res.partner">
@@ -553,6 +713,7 @@
             <field name="company_registry">556384-7663</field>
             <field name="ref">DEMO-474</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_475" model="res.partner">
@@ -566,6 +727,7 @@
             <field name="company_registry">556521-7576</field>
             <field name="ref">DEMO-475</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_476" model="res.partner">
@@ -579,6 +741,7 @@
             <field name="company_registry">556832-1011</field>
             <field name="ref">DEMO-476</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_477" model="res.partner">
@@ -592,6 +755,7 @@
             <field name="company_registry">556986-1858</field>
             <field name="ref">DEMO-477</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_478" model="res.partner">
@@ -600,11 +764,12 @@
             <field name="street">Sjövägen 167</field>
             <field name="zip">111 20</field>
             <field name="city">Stockholm</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556932489901</field>
+            <field name="country_id" ref="base.fi"/>
+            <field name="vat">FI24779637</field>
             <field name="company_registry">556932-4899</field>
             <field name="ref">DEMO-478</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_31"/>
         </record>
 
         <record id="partner_479" model="res.partner">
@@ -618,6 +783,7 @@
             <field name="company_registry">556084-2287</field>
             <field name="ref">DEMO-479</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_480" model="res.partner">
@@ -631,6 +797,7 @@
             <field name="company_registry">556573-9538</field>
             <field name="ref">DEMO-480</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_50"/>
         </record>
 
         <record id="partner_481" model="res.partner">
@@ -644,6 +811,7 @@
             <field name="company_registry">556030-6994</field>
             <field name="ref">DEMO-481</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_26"/>
         </record>
 
         <record id="partner_482" model="res.partner">
@@ -657,6 +825,7 @@
             <field name="company_registry">556554-4995</field>
             <field name="ref">DEMO-482</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_484" model="res.partner">
@@ -670,6 +839,7 @@
             <field name="company_registry">556376-4082</field>
             <field name="ref">DEMO-484</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_486" model="res.partner">
@@ -678,11 +848,12 @@
             <field name="street">Järnvägsgatan 14</field>
             <field name="zip">221 00</field>
             <field name="city">Lund</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556500764701</field>
+            <field name="country_id" ref="base.fi"/>
+            <field name="vat">FI23201411</field>
             <field name="company_registry">556500-7647</field>
             <field name="ref">DEMO-486</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_31"/>
         </record>
 
         <record id="partner_487" model="res.partner">
@@ -696,6 +867,7 @@
             <field name="company_registry">556883-8287</field>
             <field name="ref">DEMO-487</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_488" model="res.partner">
@@ -709,6 +881,7 @@
             <field name="company_registry">556299-9093</field>
             <field name="ref">DEMO-488</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_489" model="res.partner">
@@ -722,6 +895,7 @@
             <field name="company_registry">556373-0505</field>
             <field name="ref">DEMO-489</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_490" model="res.partner">
@@ -735,6 +909,7 @@
             <field name="company_registry">556252-1293</field>
             <field name="ref">DEMO-490</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_491" model="res.partner">
@@ -748,6 +923,7 @@
             <field name="company_registry">556563-6635</field>
             <field name="ref">DEMO-491</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_13"/>
         </record>
 
         <record id="partner_492" model="res.partner">
@@ -761,6 +937,7 @@
             <field name="company_registry">556146-8975</field>
             <field name="ref">DEMO-492</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_26"/>
         </record>
 
         <record id="partner_493" model="res.partner">
@@ -774,6 +951,7 @@
             <field name="company_registry">556705-3250</field>
             <field name="ref">DEMO-493</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_494" model="res.partner">
@@ -787,6 +965,7 @@
             <field name="company_registry">556749-7937</field>
             <field name="ref">DEMO-494</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_495" model="res.partner">
@@ -800,6 +979,7 @@
             <field name="company_registry">556847-9504</field>
             <field name="ref">DEMO-495</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_14"/>
         </record>
 
         <record id="partner_496" model="res.partner">
@@ -813,6 +993,7 @@
             <field name="company_registry">556343-2185</field>
             <field name="ref">DEMO-496</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_21"/>
         </record>
 
         <record id="partner_497" model="res.partner">
@@ -826,6 +1007,7 @@
             <field name="company_registry">556875-5614</field>
             <field name="ref">DEMO-497</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_27"/>
         </record>
 
         <record id="partner_498" model="res.partner">
@@ -839,6 +1021,7 @@
             <field name="company_registry">556328-0873</field>
             <field name="ref">DEMO-498</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_499" model="res.partner">
@@ -852,6 +1035,7 @@
             <field name="company_registry">556685-1852</field>
             <field name="ref">DEMO-499</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_22"/>
         </record>
 
         <record id="partner_501" model="res.partner">
@@ -865,6 +1049,7 @@
             <field name="company_registry">556784-2397</field>
             <field name="ref">DEMO-501</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_26"/>
         </record>
 
         <record id="partner_502" model="res.partner">
@@ -878,6 +1063,7 @@
             <field name="company_registry">556552-2165</field>
             <field name="ref">DEMO-502</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_503" model="res.partner">
@@ -891,6 +1077,7 @@
             <field name="company_registry">556108-5092</field>
             <field name="ref">DEMO-503</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_504" model="res.partner">
@@ -904,6 +1091,7 @@
             <field name="company_registry">556276-4943</field>
             <field name="ref">DEMO-504</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_505" model="res.partner">
@@ -917,6 +1105,7 @@
             <field name="company_registry">556741-1664</field>
             <field name="ref">DEMO-505</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_506" model="res.partner">
@@ -925,12 +1114,13 @@
             <field name="street">Lagervägen 34</field>
             <field name="zip">651 80</field>
             <field name="city">Karlstad</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556776277701</field>
+            <field name="country_id" ref="base.de"/>
+            <field name="vat">DE596580984</field>
             <field name="company_registry">556776-2777</field>
             <field name="ref">DEMO-506</field>
             <field name="customer_rank">1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_31"/>
         </record>
 
         <record id="partner_508" model="res.partner">
@@ -944,6 +1134,7 @@
             <field name="company_registry">556345-3934</field>
             <field name="ref">DEMO-508</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_12"/>
         </record>
 
         <record id="partner_509" model="res.partner">
@@ -957,6 +1148,7 @@
             <field name="company_registry">556272-5084</field>
             <field name="ref">DEMO-509</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_25"/>
         </record>
 
         <record id="partner_650" model="res.partner">
@@ -1553,6 +1745,7 @@
             <field name="company_registry">556637-4657</field>
             <field name="ref">DEMO-852</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_853" model="res.partner">
@@ -1564,6 +1757,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-853</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_866" model="res.partner">
@@ -1649,6 +1843,7 @@
             <field name="company_registry">556891-4625</field>
             <field name="ref">DEMO-889</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_891" model="res.partner">
@@ -1662,6 +1857,7 @@
             <field name="company_registry">556061-1468</field>
             <field name="ref">DEMO-891</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_892" model="res.partner">
@@ -1783,6 +1979,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-938</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_941" model="res.partner">
@@ -1829,6 +2026,7 @@
             <field name="company_registry">556313-2769</field>
             <field name="ref">DEMO-944</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_945" model="res.partner">
@@ -1862,6 +2060,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-951</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_953" model="res.partner">
@@ -1873,6 +2072,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-953</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_956" model="res.partner">
@@ -1964,11 +2164,12 @@
             <field name="street">Skolgatan 54</field>
             <field name="zip">553 20</field>
             <field name="city">Jönköping</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556528342001</field>
+            <field name="country_id" ref="base.dk"/>
+            <field name="vat">DK41004444</field>
             <field name="company_registry">556528-3420</field>
             <field name="ref">DEMO-974</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_50"/>
         </record>
 
         <record id="partner_977" model="res.partner">
@@ -1982,6 +2183,7 @@
             <field name="company_registry">556868-8047</field>
             <field name="ref">DEMO-977</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_980" model="res.partner">
@@ -1995,6 +2197,7 @@
             <field name="company_registry">556591-6227</field>
             <field name="ref">DEMO-980</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_981" model="res.partner">
@@ -2008,6 +2211,7 @@
             <field name="company_registry">556590-7507</field>
             <field name="ref">DEMO-981</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_50"/>
         </record>
 
         <record id="partner_984" model="res.partner">
@@ -2034,6 +2238,7 @@
             <field name="company_registry">556601-7264</field>
             <field name="ref">DEMO-988</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_991" model="res.partner">
@@ -2442,6 +2647,7 @@
             <field name="company_registry">556134-3954</field>
             <field name="ref">DEMO-1075</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_14"/>
         </record>
 
         <record id="partner_1076" model="res.partner">
@@ -2468,6 +2674,7 @@
             <field name="company_registry">556949-7414</field>
             <field name="ref">DEMO-1085</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1091" model="res.partner">
@@ -2563,7 +2770,7 @@
         </record>
 
         <record id="partner_1108" model="res.partner">
-            <field name="name">Västanvik Teknik AB</field>
+            <field name="name">Solvik Industri AB</field>
             <field name="company_type">company</field>
             <field name="street">Fabriksgatan 148</field>
             <field name="zip">501 10</field>
@@ -2656,6 +2863,7 @@
             <field name="company_registry">556272-1380</field>
             <field name="ref">DEMO-1130</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_1131" model="res.partner">
@@ -2965,6 +3173,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1174</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_0"/>
         </record>
 
         <record id="partner_1177" model="res.partner">
@@ -3897,6 +4106,7 @@
             <field name="company_registry">556912-0149</field>
             <field name="ref">DEMO-1352</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1357" model="res.partner">
@@ -3965,6 +4175,7 @@
             <field name="company_registry">556260-3810</field>
             <field name="ref">DEMO-1367</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1368" model="res.partner">
@@ -4135,6 +4346,7 @@
             <field name="ref">DEMO-1393</field>
             <field name="customer_rank">1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_1395" model="res.partner">
@@ -4359,6 +4571,7 @@
             <field name="company_registry">556767-0772</field>
             <field name="ref">DEMO-1424</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1427" model="res.partner">
@@ -4418,6 +4631,7 @@
             <field name="company_registry">556156-2579</field>
             <field name="ref">DEMO-1433</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1434" model="res.partner">
@@ -4736,6 +4950,7 @@
             <field name="company_registry">556771-6641</field>
             <field name="ref">DEMO-1502</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1503" model="res.partner">
@@ -4956,7 +5171,7 @@
         </record>
 
         <record id="partner_1541" model="res.partner">
-            <field name="name">Solvik Industri AB</field>
+            <field name="name">Havsörn Handel AB</field>
             <field name="company_type">company</field>
             <field name="street">Skolgatan 106</field>
             <field name="zip">632 20</field>
@@ -5282,6 +5497,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1594</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1595" model="res.partner">
@@ -5389,6 +5605,7 @@
             <field name="company_registry">556620-3880</field>
             <field name="ref">DEMO-1608</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1609" model="res.partner">
@@ -5427,6 +5644,7 @@
             <field name="ref">DEMO-1612</field>
             <field name="customer_rank">1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1615" model="res.partner">
@@ -5451,6 +5669,7 @@
             <field name="company_registry">556154-2621</field>
             <field name="ref">DEMO-1616</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1617" model="res.partner">
@@ -5582,11 +5801,12 @@
             <field name="street">Fabriksgatan 46</field>
             <field name="zip">753 20</field>
             <field name="city">Uppsala</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556922499001</field>
+            <field name="country_id" ref="base.at"/>
+            <field name="vat">ATU79104782</field>
             <field name="company_registry">556922-4990</field>
             <field name="ref">DEMO-1634</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1636" model="res.partner">
@@ -5751,6 +5971,7 @@
             <field name="company_registry">556060-3788</field>
             <field name="ref">DEMO-1659</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1662" model="res.partner">
@@ -5808,6 +6029,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1668</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1671" model="res.partner">
@@ -5845,6 +6067,7 @@
             <field name="company_registry">556196-5434</field>
             <field name="ref">DEMO-1674</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1675" model="res.partner">
@@ -5891,6 +6114,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1679</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_9"/>
         </record>
 
         <record id="partner_1680" model="res.partner">
@@ -5902,6 +6126,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1680</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_9"/>
         </record>
 
         <record id="partner_1681" model="res.partner">
@@ -5913,6 +6138,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1681</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1682" model="res.partner">
@@ -6042,6 +6268,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1700</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1704" model="res.partner">
@@ -6088,6 +6315,7 @@
             <field name="company_registry">556881-7570</field>
             <field name="ref">DEMO-1713</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1714" model="res.partner">
@@ -6101,6 +6329,7 @@
             <field name="company_registry">556505-8236</field>
             <field name="ref">DEMO-1714</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1717" model="res.partner">
@@ -6138,6 +6367,7 @@
             <field name="company_registry">556124-8484</field>
             <field name="ref">DEMO-1722</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1725" model="res.partner">
@@ -6151,6 +6381,7 @@
             <field name="company_registry">556982-8147</field>
             <field name="ref">DEMO-1725</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1726" model="res.partner">
@@ -6164,6 +6395,7 @@
             <field name="company_registry">556178-8554</field>
             <field name="ref">DEMO-1726</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1727" model="res.partner">
@@ -6199,6 +6431,7 @@
             <field name="company_registry">556254-8015</field>
             <field name="ref">DEMO-1731</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1737" model="res.partner">
@@ -6256,6 +6489,7 @@
             <field name="company_registry">556661-0621</field>
             <field name="ref">DEMO-1747</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_33"/>
         </record>
 
         <record id="partner_1748" model="res.partner">
@@ -6313,6 +6547,7 @@
             <field name="company_registry">556539-5950</field>
             <field name="ref">DEMO-1755</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1756" model="res.partner">
@@ -6370,6 +6605,7 @@
             <field name="company_registry">556423-4697</field>
             <field name="ref">DEMO-1761</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1763" model="res.partner">
@@ -6464,6 +6700,7 @@
             <field name="company_registry">556005-9866</field>
             <field name="ref">DEMO-1774</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_1775" model="res.partner">
@@ -6488,6 +6725,7 @@
             <field name="company_registry">556189-2083</field>
             <field name="ref">DEMO-1777</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1780" model="res.partner">
@@ -6556,6 +6794,7 @@
             <field name="company_registry">556701-9988</field>
             <field name="ref">DEMO-1792</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_33"/>
         </record>
 
         <record id="partner_1793" model="res.partner">
@@ -6727,6 +6966,7 @@
             <field name="company_registry">556124-1943</field>
             <field name="ref">DEMO-1833</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1835" model="res.partner">
@@ -6774,6 +7014,7 @@
             <field name="ref">DEMO-1839</field>
             <field name="customer_rank">1</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_15"/>
         </record>
 
         <record id="partner_1840" model="res.partner">
@@ -6820,6 +7061,7 @@
             <field name="company_registry">556555-9357</field>
             <field name="ref">DEMO-1844</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1845" model="res.partner">
@@ -6831,6 +7073,7 @@
             <field name="country_id" ref="base.se"/>
             <field name="ref">DEMO-1845</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_9"/>
         </record>
 
         <record id="partner_1847" model="res.partner">
@@ -6855,6 +7098,7 @@
             <field name="company_registry">556683-7273</field>
             <field name="ref">DEMO-1849</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1850" model="res.partner">
@@ -6879,6 +7123,7 @@
             <field name="company_registry">556547-2312</field>
             <field name="ref">DEMO-1853</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_7"/>
         </record>
 
         <record id="partner_1859" model="res.partner">
@@ -6903,6 +7148,7 @@
             <field name="company_registry">556007-4386</field>
             <field name="ref">DEMO-1861</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_14"/>
         </record>
 
         <record id="partner_1862" model="res.partner">
@@ -6938,6 +7184,7 @@
             <field name="company_registry">556872-4925</field>
             <field name="ref">DEMO-1869</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_7"/>
         </record>
 
         <record id="partner_1870" model="res.partner">
@@ -6951,6 +7198,7 @@
             <field name="company_registry">556036-4852</field>
             <field name="ref">DEMO-1870</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1876" model="res.partner">
@@ -7010,6 +7258,7 @@
             <field name="company_registry">556367-4802</field>
             <field name="ref">DEMO-1882</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1888" model="res.partner">
@@ -7067,6 +7316,7 @@
             <field name="company_registry">556717-5921</field>
             <field name="ref">DEMO-1908</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1915" model="res.partner">
@@ -7168,6 +7418,7 @@
             <field name="company_registry">556870-2814</field>
             <field name="ref">DEMO-1935</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1936" model="res.partner">
@@ -7225,6 +7476,7 @@
             <field name="company_registry">556897-2847</field>
             <field name="ref">DEMO-1944</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_14"/>
         </record>
 
         <record id="partner_1945" model="res.partner">
@@ -7238,6 +7490,7 @@
             <field name="company_registry">556274-8128</field>
             <field name="ref">DEMO-1945</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_10"/>
         </record>
 
         <record id="partner_1947" model="res.partner">
@@ -7251,6 +7504,7 @@
             <field name="company_registry">556610-0649</field>
             <field name="ref">DEMO-1947</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_1"/>
         </record>
 
         <record id="partner_1948" model="res.partner">
@@ -7319,6 +7573,7 @@
             <field name="company_registry">556651-6315</field>
             <field name="ref">DEMO-1961</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_1963" model="res.partner">
@@ -7389,6 +7644,7 @@
             <field name="company_registry">556212-4205</field>
             <field name="ref">DEMO-1992</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_12"/>
         </record>
 
         <record id="partner_1994" model="res.partner">
@@ -7483,6 +7739,7 @@
             <field name="company_registry">556301-3738</field>
             <field name="ref">DEMO-2016</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_2020" model="res.partner">
@@ -7524,11 +7781,12 @@
             <field name="street">Ekvägen 37</field>
             <field name="zip">553 20</field>
             <field name="city">Jönköping</field>
-            <field name="country_id" ref="base.se"/>
-            <field name="vat">SE556151666601</field>
+            <field name="country_id" ref="base.pl"/>
+            <field name="vat">PL1641421569</field>
             <field name="company_registry">556151-6666</field>
             <field name="ref">DEMO-2032</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_2034" model="res.partner">
@@ -7564,6 +7822,7 @@
             <field name="company_registry">556184-1700</field>
             <field name="ref">DEMO-2045</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_30"/>
         </record>
 
         <record id="partner_2046" model="res.partner">
@@ -7577,6 +7836,7 @@
             <field name="company_registry">556022-6093</field>
             <field name="ref">DEMO-2046</field>
             <field name="supplier_rank">1</field>
+            <field name="property_supplier_payment_term_id" ref="payment_term_20"/>
         </record>
 
         <record id="partner_2048" model="res.partner">

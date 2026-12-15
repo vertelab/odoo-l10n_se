@@ -44,9 +44,28 @@ sheets, general ledger, aged lists, bank reconciliation.
 
 Module | Description
 --- | ---
-l10n_se_demo_company | The company, 619 anonymised customers and suppliers, 9 employees, the journals, the `demo.dataset` model and the wizard. No transactions.
-l10n_se_demo_account | Customer and supplier invoices, bank transactions and stock moves, 2023Q4–2027Q4, loaded through the wizard. Also generates the ISO 20022 files (pain.001, camt.053) for 2026Q2–Q4.
+l10n_se_demo_company | The company, 648 anonymised customers and suppliers (with payment terms, country and VAT derived from the invoices), 9 employees, the journals, the `demo.dataset` model and the wizard. No transactions.
+l10n_se_demo_account | Customer and supplier invoices, bank transactions, articles, purchase orders and stock moves, 2023Q4–2027Q4, loaded through the wizard. Also generates the ISO 20022 files (pain.001, camt.053) for 2026Q2–Q4.
 l10n_se_payroll_demo (in odoo-l10n_se_payroll) | Payroll runs for the same quarters, posted and paid.
+
+### What the accounting demo contains
+
+Loaded quarter by quarter, the whole series is 29 880 journal entries,
+2 473 products, 191 purchase orders and 13 294 stock moves. Three things
+are worth knowing before you read the data:
+
+- **Articles.** Every invoice line that carries an article number is
+  linked to its product; the product's cost and price are the medians
+  from the purchase and sale invoices. No markup is applied — the
+  difference between them is whatever the invoices say.
+- **Purchase orders are confirmed but receive nothing.** One order per
+  vendor bill with articles, dated at the bill's date minus the supplier's
+  payment term. `qty_received` is 0 by design: the stock movement is
+  already booked in the STJ entries, and a receipt would count it twice.
+  "0 received" is not a broken demo.
+- **Removing a quarter** takes its journal entries, its purchase orders
+  and its stock moves, and leaves the products. The products are the
+  registry, not a transaction.
 
 ### Loading
 

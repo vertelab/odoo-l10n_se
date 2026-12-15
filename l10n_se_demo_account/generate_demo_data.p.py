@@ -216,12 +216,19 @@ def build_product_registry():
                 # information and would drag the median to zero.
                 if amount <= 0:
                     continue
+                # The unit price from SFA, not the line amount: a purchase
+                # line of 144 232 kr is 88 pumps at 1 639 -- a median of the
+                # amounts sets the standard price 88 times too high, and the
+                # stock value with it. Fall back to the amount when the
+                # source has no price.
+                unit = line.get('price_unit') or 0.0
+                value = unit if unit > 0 else amount
                 if is_buy:
-                    buy_prices[article].append(amount)
+                    buy_prices[article].append(value)
                     if move.get('partner_ref'):
                         suppliers[article][move['partner_ref']] += 1
                 elif is_sell:
-                    sell_prices[article].append(amount)
+                    sell_prices[article].append(value)
 
     products = {}
     for article in sorted(accounts):

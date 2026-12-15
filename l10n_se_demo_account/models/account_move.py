@@ -22,10 +22,10 @@ _MODULE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _MODULE_DIR not in sys.path:
     sys.path.insert(0, _MODULE_DIR)
 
-from article_classification import SUBSCRIPTION_SUPPLIERS
-from article_classification import classify as _classify
-from article_classification import strip_period as _strip_period
-from generate_articles import FIRST_NAMES
+from article_classification import (  # noqa: E402
+    SUBSCRIPTION_SUPPLIERS, classify as _classify,
+    strip_period as _strip_period)
+from generate_articles import FIRST_NAMES  # noqa: E402
 
 # The service codes, in the same shape generate_products.py uses. They are
 # not imported from that script: it runs its whole body at import time
