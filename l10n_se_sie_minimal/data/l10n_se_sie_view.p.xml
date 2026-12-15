@@ -105,7 +105,7 @@
                          
          <div>
 				<br/>
-				<button string="Send" name="send_form" type="object" class="oe_highlight" invisible="state != 'choose'"/>
+				<button string="Create File" name="send_form" type="object" class="oe_highlight" invisible="state != 'choose'"/>
          </div>
 
         </form>

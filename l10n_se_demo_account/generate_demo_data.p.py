@@ -117,7 +117,8 @@ def fetch_lines(move_ids):
                COALESCE(aml.partner_id, 0), aml.debit, aml.credit,
                regexp_replace(COALESCE(aml.name, ''), E'[\\n\\r\\t]+', ' ', 'g'), COALESCE(aml.display_type, ''),
                COALESCE(aml.sequence, 0), COALESCE(aml.date_maturity, aml.date),
-               COALESCE(at.name->>'en_US', '')
+               COALESCE(at.name->>'en_US', ''),
+               COALESCE(aml.quantity, 0), COALESCE(aml.price_unit, 0)
         FROM account_move_line aml
         LEFT JOIN account_account aa ON aa.id = aml.account_id
         LEFT JOIN account_tax at ON at.id = aml.tax_line_id
@@ -127,7 +128,7 @@ def fetch_lines(move_ids):
     result = {}
     for line in run_sql(sql):
         parts = line.split('~|~')
-        if len(parts) != 10:
+        if len(parts) != 12:
             continue
         mid = int(parts[0])
         result.setdefault(mid, []).append({
@@ -140,6 +141,12 @@ def fetch_lines(move_ids):
             'sequence': int(parts[7] or 0),
             'date_maturity': parts[8],
             'tax_name': parts[9],
+            # SFA has a quantity and a unit price. The first version of the
+            # loader did not read them: a purchase line on 144 232 kr for an
+            # article that sells for 7 311 kr was read as one article, not
+            # as 20, and the derived quantity had to guess.
+            'quantity': float(parts[10] or 0),
+            'price_unit': float(parts[11] or 0),
         })
     return result
 
@@ -187,10 +194,7 @@ def build_product_registry():
         for move in moves:
             is_buy = move['move_type'] in PURCHASE
             is_sell = move['move_type'] in SALE
-            # STJ (stock journal) entries carry [ARTNR] too -- they are the
-            # stock moves the loader turns into stock.move records.
-            is_stock = move.get('journal_code') == 'STJ'
-            if not (is_buy or is_sell or is_stock):
+            if not (is_buy or is_sell):
                 continue
             for line in move['line_ids']:
                 if line.get('display_type') != 'product':
@@ -212,12 +216,19 @@ def build_product_registry():
                 # information and would drag the median to zero.
                 if amount <= 0:
                     continue
+                # The unit price from SFA, not the line amount: a purchase
+                # line of 144 232 kr is 88 pumps at 1 639 -- a median of the
+                # amounts sets the standard price 88 times too high, and the
+                # stock value with it. Fall back to the amount when the
+                # source has no price.
+                unit = line.get('price_unit') or 0.0
+                value = unit if unit > 0 else amount
                 if is_buy:
-                    buy_prices[article].append(amount)
+                    buy_prices[article].append(value)
                     if move.get('partner_ref'):
                         suppliers[article][move['partner_ref']] += 1
                 elif is_sell:
-                    sell_prices[article].append(amount)
+                    sell_prices[article].append(value)
 
     products = {}
     for article in sorted(accounts):
@@ -347,6 +358,12 @@ def main():
 
         out = []
         for m in moves:
+            if m.get('journal_code') == 'STJ':
+                # The stock journal is not loaded any more: the purchase
+                # and sale orders drive the stock, and their receipts and
+                # deliveries book 1450/1459. An STJ entry on top of that
+                # would book the same movement twice.
+                continue
             partner = m['partner_id']
             # SFA has 'rounding' lines (öresutjämning). Odoo's
             # _compute_balance resets balance to 0 for them on invoices, so
@@ -395,6 +412,12 @@ def main():
                             ARTNR.search(ln['name']).group(1)
                             if ln.get('name') and ARTNR.search(ln['name'])
                             else ''),
+                        # The quantity and the unit price from SFA. They were
+                        # in the source all along; the generator simply did
+                        # not carry them. Without them a purchase line of
+                        # 144 232 kr had to be guessed as "1 x 144 232".
+                        'quantity': ln.get('quantity') or 0.0,
+                        'price_unit': ln.get('price_unit') or 0.0,
                     }
                     for ln in kept
                 ],

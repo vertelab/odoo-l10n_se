@@ -651,3 +651,8 @@ msgstr "välj"
 #: model:ir.model.fields.selection,name:l10n_se_sie.selection__account_sie__state__get
 msgid "get"
 msgstr "få"
+
+#. module: l10n_se_sie
+#: model_terms:ir.ui.view,arch_db:l10n_se_sie.wizard_account_sie
+msgid "Create File"
+msgstr "Skapa fil"

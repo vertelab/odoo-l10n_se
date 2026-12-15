@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+import re
+import unicodedata
+
 from odoo import models, fields, api, _
 from odoo.exceptions import RedirectWarning, UserError
 from odoo import http
@@ -95,6 +98,21 @@ class account_sie(models.TransientModel):
     def _set_account_domain(self):
         return [('company_ids', 'in', [self.env.company.id])]
 
+    @api.onchange("fiscalyear_ids")
+    def _onchange_fiscalyear_ids(self):
+        """Drop periods outside the newly chosen fiscal year.
+
+        The domain narrows the picker, but a value already selected survives
+        a change of fiscal year. Clearing the mismatch here keeps the export
+        from silently spanning two years.
+        """
+        if not self.fiscalyear_ids:
+            return
+        keep = self.period_ids.filtered(
+            lambda period: period.fiscalyear_id == self.fiscalyear_ids)
+        if keep != self.period_ids:
+            self.period_ids = keep
+
     current_transaction_year = fields.Many2one(comodel_name="account.fiscal.year", string=_("Current Fiscal Year"),
                                                help=_("Posts are relative to this year"),
                                                domain=_set_period_fiscal_domain,
@@ -105,10 +123,23 @@ class account_sie(models.TransientModel):
                                          domain=_set_period_fiscal_domain)
     #### 
 
+    use_date_interval = fields.Boolean(
+        string=_("Use Date Interval"),
+        help=_("Filter on a date range instead of a fiscal year and its "
+               "periods. When ticked, date_start/date_stop apply and the "
+               "fiscal year and period fields are hidden."),
+    )
     date_start = fields.Date(string=_("Date interval"))
     date_stop = fields.Date(string=_("Stop Date"))
-    period_ids = fields.Many2many(comodel_name="account.period",
-                                  string=_("Periods"), domain=_set_period_fiscal_domain)
+    period_ids = fields.Many2many(
+        comodel_name="account.period",
+        string=_("Periods"),
+        domain="[('company_id', '=', company_id), "
+               "('fiscalyear_id', '=', fiscalyear_ids)]",
+        help=_("Only periods of the selected fiscal year. Without a fiscal "
+               "year the picker is empty, so a period from another year "
+               "cannot widen the export by accident."),
+    )
 
     fiscalyear_ids = fields.Many2one(comodel_name="account.fiscal.year", string=_("Fiscal Year"),
                                      help=_("Moves in this fiscal years"), domain=_set_period_fiscal_domain)
@@ -415,17 +446,22 @@ class account_sie(models.TransientModel):
                 search = []
                 search.append(('state', '=', 'posted'))
                 search.append(('company_id.id', '=', self.env.company.id))
-                if self.date_start:
-                    search.append(('date', '>=', self.date_start))
-                    search.append(('date', '<=', self.date_stop))
-                # Ported 2026-10-30: account.move has no period_id. Filter on
-                # the date window of the selected fiscal year / periods.
-                if self.fiscalyear_ids:
-                    search.append(('date', '>=', self.fiscalyear_ids.date_from))
-                    search.append(('date', '<=', self.fiscalyear_ids.date_to))
-                if self.period_ids:
-                    search.append(('date', '>=', min(self.period_ids.mapped('date_start'))))
-                    search.append(('date', '<=', max(self.period_ids.mapped('date_stop'))))
+                # Two ways to narrow the export, and the view shows one at a
+                # time: a date interval, or a fiscal year with its periods.
+                if self.use_date_interval:
+                    if self.date_start:
+                        search.append(('date', '>=', self.date_start))
+                    if self.date_stop:
+                        search.append(('date', '<=', self.date_stop))
+                else:
+                    # Ported 2026-10-30: account.move has no period_id. Filter
+                    # on the date window of the fiscal year / its periods.
+                    if self.fiscalyear_ids:
+                        search.append(('date', '>=', self.fiscalyear_ids.date_from))
+                        search.append(('date', '<=', self.fiscalyear_ids.date_to))
+                    if self.period_ids:
+                        search.append(('date', '>=', min(self.period_ids.mapped('date_start'))))
+                        search.append(('date', '<=', max(self.period_ids.mapped('date_stop'))))
                 if self.journal_ids:
                     search.append(('journal_id', 'in', [j.id for j in self.journal_ids]))
                 if self.partner_ids:
@@ -455,7 +491,7 @@ class account_sie(models.TransientModel):
                 res_dict = self.get_sie_value_dict(result_accounts, just_current_year = True)
             self.write(
                 {'state': 'get', 'data': base64.encodebytes(self.make_sie(move_ids, ib_dict, ub_dict, res_dict)),
-                 'filename': 'filename.se'})
+                 'filename': self._sie_export_filename()})
 
         return {
             'type': 'ir.actions.act_window',
@@ -514,6 +550,33 @@ class account_sie(models.TransientModel):
                 formated_result.append(better_dict)
         return formated_result
         
+    def _sie_export_filename(self):
+        """Build a readable SIE file name instead of the hardcoded 'filename.se'.
+
+        The SIE4 convention is <company>-<from>-<to>.se, e.g.
+        aronssons-montage-ab-2026-01-01-2026-12-31.se. The company part is
+        slugified (lowercase, ASCII, dashes) because the file ends up in
+        browsers and mail clients where a name with spaces and a-ring is
+        mangled. The period falls back to the fiscal year, then to today.
+        """
+        self.ensure_one()
+        company = self.company_id or self.env.company
+        name = company.name or "company"
+        slug = unicodedata.normalize("NFKD", name)
+        slug = slug.encode("ascii", "ignore").decode("ascii")
+        slug = re.sub(r"[^a-zA-Z0-9]+", "-", slug).strip("-").lower() or "company"
+
+        date_from = self.date_start
+        date_to = self.date_stop
+        if not (date_from and date_to) and self.fiscalyear_ids:
+            date_from = date_from or self.fiscalyear_ids.date_from
+            date_to = date_to or self.fiscalyear_ids.date_to
+        if not (date_from and date_to):
+            today = fields.Date.context_today(self)
+            date_from = date_to = today
+
+        return "%s-%s-%s.se" % (slug, date_from, date_to)
+
     def make_sie(self, ver_ids, ib_dict, ub_dict, res_dict):
         def get_fiscalyears(ver_ids):
             # Ported 2026-10-30: account.move has no period_id. Derive the
@@ -692,7 +755,7 @@ class account_sie(models.TransientModel):
         result = sie_form.make_sie(ver_ids)
         filetest = base64.b64encode(result)
         sie_form.write(
-            {'state': 'get', 'data': base64.b64encode(sie_form.make_sie(ver_ids)), 'filename': 'filename.se'})
+            {'state': 'get', 'data': base64.b64encode(sie_form.make_sie(ver_ids)), 'filename': self._sie_export_filename()})
         view = self.env.ref('l10n_se_sie.wizard_account_sie', False)
         _logger.info('view %s sie_form %s %s %s' % (
             view, sie_form, sie_form.sie_file, base64.b64encode(sie_form.make_sie(ver_ids))))

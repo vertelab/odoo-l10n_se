@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+import re
+import unicodedata
+
 from odoo import models, fields, api, _
 from odoo.exceptions import RedirectWarning, UserError
 from odoo import http
@@ -337,7 +340,7 @@ class account_sie(models.TransientModel):
                     
             self.write(
                 {'state': 'get', 'data': base64.encodebytes(self.make_sie(move_ids)),
-                 'filename': 'filename.se'})
+                 'filename': self._sie_export_filename()})
 
         return {
             'type': 'ir.actions.act_window',
@@ -349,6 +352,33 @@ class account_sie(models.TransientModel):
             'target': 'new',
         }
     
+    def _sie_export_filename(self):
+        """Build a readable SIE file name instead of the hardcoded 'filename.se'.
+
+        The SIE4 convention is <company>-<from>-<to>.se, e.g.
+        aronssons-montage-ab-2026-01-01-2026-12-31.se. The company part is
+        slugified (lowercase, ASCII, dashes) because the file ends up in
+        browsers and mail clients where a name with spaces and a-ring is
+        mangled. The period falls back to the fiscal year, then to today.
+        """
+        self.ensure_one()
+        company = self.company_id or self.env.company
+        name = company.name or "company"
+        slug = unicodedata.normalize("NFKD", name)
+        slug = slug.encode("ascii", "ignore").decode("ascii")
+        slug = re.sub(r"[^a-zA-Z0-9]+", "-", slug).strip("-").lower() or "company"
+
+        date_from = self.date_start
+        date_to = self.date_stop
+        if not (date_from and date_to) and self.fiscalyear_ids:
+            date_from = date_from or self.fiscalyear_ids.date_from
+            date_to = date_to or self.fiscalyear_ids.date_to
+        if not (date_from and date_to):
+            today = fields.Date.context_today(self)
+            date_from = date_to = today
+
+        return "%s-%s-%s.se" % (slug, date_from, date_to)
+
     def make_sie(self, ver_ids):
         def get_accounts_ver(ver_ids):
             return ver_ids.mapped('line_ids.account_id')
@@ -429,7 +459,7 @@ class account_sie(models.TransientModel):
         result = sie_form.make_sie(ver_ids)
         filetest = base64.b64encode(result)
         sie_form.write(
-            {'state': 'get', 'data': base64.b64encode(sie_form.make_sie(ver_ids)), 'filename': 'filename.se'})
+            {'state': 'get', 'data': base64.b64encode(sie_form.make_sie(ver_ids)), 'filename': self._sie_export_filename()})
         view = self.env.ref('l10n_se_sie_minimal.wizard_account_sie', False)
         _logger.info('view %s sie_form %s %s %s' % (
             view, sie_form, sie_form.sie_file, base64.b64encode(sie_form.make_sie(ver_ids))))
