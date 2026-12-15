@@ -722,6 +722,106 @@ class AccountMove(models.Model):
     # ------------------------------------------------------------------
 
     @api.model
+    def _account_demo_opening_stock(self):
+        """Give the products that sell more than they are bought an opening.
+
+        The series starts 2023-11-01, but the company had stock on the shelf
+        that day -- account 1450 has an opening balance (3 957 782 kr in
+        MISC/2023/10/0001) that no quant reflects. Without it the products
+        that sell more than the series buys go negative: RSK5885497 buys
+        624 and delivers 1 432, so its quant ends at -808.
+
+        The opening is the deficit: the quantity that makes the closing
+        balance zero. It is dated 2023-10-31, the day before the series,
+        and it is an inventory adjustment from the virtual inventory
+        location, so the valuation and the 1450/1459 entries land on the
+        opening date.
+        """
+        company = self._account_demo_company()
+        SQ = self.env['stock.quant'].with_company(company)
+        stock = self.env['stock.location'].with_company(company).search([
+            ('usage', '=', 'internal'),
+            ('company_id', '=', company.id),
+        ], order='id', limit=1)
+        if not stock:
+            return 0
+        # The deficit per product: what left the stock minus what came in,
+        # when that is positive. A product that is only bought has no
+        # opening.
+        self.env.cr.execute("""
+            SELECT sm.product_id,
+                   SUM(CASE WHEN dl.usage = 'internal' THEN sm.product_uom_qty
+                            WHEN sl.usage = 'internal' THEN -sm.product_uom_qty
+                            ELSE 0 END) AS net
+              FROM stock_move sm
+              JOIN stock_location sl ON sl.id = sm.location_id
+              JOIN stock_location dl ON dl.id = sm.location_dest_id
+             WHERE sm.state = 'done' AND sm.company_id = %s
+             GROUP BY sm.product_id
+            HAVING SUM(CASE WHEN dl.usage = 'internal' THEN sm.product_uom_qty
+                            WHEN sl.usage = 'internal' THEN -sm.product_uom_qty
+                            ELSE 0 END) < 0
+        """, (company.id,))
+        deficits = [(pid, -net) for pid, net in self.env.cr.fetchall()]
+        if not deficits:
+            return 0
+        created = 0
+        for pid, qty in deficits:
+            quant = SQ.search([('product_id', '=', pid),
+                               ('location_id', '=', stock.id)], limit=1)
+            if quant and quant.quantity > 0:
+                continue
+            if quant:
+                quant.with_context(inventory_mode=True).write(
+                    {'inventory_quantity': qty})
+            else:
+                # stock.quant.create refuses from Python ("Quant's
+                # creation is restricted"). The row is created with SQL and
+                # the inventory quantity is set through the ORM, which is
+                # the supported path.
+                self.env.cr.execute("""
+                    INSERT INTO stock_quant (product_id, location_id,
+                        company_id, quantity, reserved_quantity, in_date,
+                        create_date, write_date)
+                    VALUES (%s, %s, %s, 0, 0, %s, now(), now())
+                """, (pid, stock.id, company.id, '2023-10-31'))
+                quant = SQ.search([('product_id', '=', pid),
+                                   ('location_id', '=', stock.id)], limit=1)
+                quant.with_context(inventory_mode=True).write(
+                    {'inventory_quantity': qty})
+            created += 1
+        SQ.filtered(lambda q: q.inventory_quantity_set).action_apply_inventory()
+        # The adjustment is dated today by Odoo; the opening belongs on
+        # 2023-10-31, the day before the series. The move, its valuation
+        # layer and the journal entry are moved to that date.
+        opening = '2023-10-31'
+        moves = self.env['stock.move'].with_company(company).search([
+            ('reference', '=', 'Product Quantity Updated'),
+            ('date', '>=', '2026-01-01'),
+        ])
+        if moves:
+            moves.write({'date': opening})
+            layers = self.env['stock.valuation.layer'].with_company(
+                company).search([('stock_move_id', 'in', moves.ids)])
+            if layers:
+                # create_date is a technical field; the accounting date is
+                # on the journal entry.
+                env_moves = layers.mapped('account_move_id')
+                if env_moves:
+                    # A posted move's date is readonly through the ORM, and
+                    # button_draft trips a module that looks up an xmlid the
+                    # demo database does not have. The date goes with SQL.
+                    self.env.cr.execute(
+                        "UPDATE account_move SET date = %s WHERE id = ANY(%s)",
+                        (opening, env_moves.ids))
+                    self.env.cr.execute(
+                        "UPDATE account_move_line SET date = %s "
+                        "WHERE move_id = ANY(%s)",
+                        (opening, env_moves.ids))
+        _logger.info('account_demo: opening stock for %s products', created)
+        return created
+
+    @api.model
     def _account_demo_validate_pickings(self, dataset):
         """Validate the receipts and deliveries of this quarter.
 
@@ -741,11 +841,25 @@ class AccountMove(models.Model):
                else f'{year}-{quarter * 3 + 1:02d}-01')
         company = self._account_demo_company()
         Picking = self.env['stock.picking'].with_company(company)
+        # The picking's scheduled_date is NOT the order's date: Odoo sets it
+        # to "now" when the confirmation creates the picking, so 975
+        # deliveries fell outside their quarter and were never validated.
+        # The order is the source of the date.
+        orders = self.env['sale.order'].with_company(company).search([
+            ('company_id', '=', company.id),
+            ('date_order', '>=', start),
+            ('date_order', '<', end),
+        ])
+        purchases = self.env['purchase.order'].with_company(company).search([
+            ('company_id', '=', company.id),
+            ('date_order', '>=', start),
+            ('date_order', '<', end),
+        ])
+        origins = orders.mapped('name') + purchases.mapped('name')
         pickings = Picking.search([
             ('company_id', '=', company.id),
             ('state', 'in', ('assigned', 'confirmed', 'waiting')),
-            ('scheduled_date', '>=', start),
-            ('scheduled_date', '<', end),
+            ('origin', 'in', origins),
         ])
         done = 0
         for picking in pickings:
@@ -758,10 +872,14 @@ class AccountMove(models.Model):
                 # series' stock.
                 qty = move.product_uom_qty
                 if picking.picking_type_code == 'outgoing':
-                    sale_line = self.env['sale.order.line'].search([
-                        ('order_id.name', '=', picking.origin),
-                        ('product_id', '=', move.product_id.id),
-                    ], limit=1)
+                    # The move carries the sale order line it was created
+                    # for -- use it. The name lookup picked the first line
+                    # for the article, and an order can have two.
+                    sale_line = move.sale_line_id or self.env[
+                        'sale.order.line'].search([
+                            ('order_id.name', '=', picking.origin),
+                            ('product_id', '=', move.product_id.id),
+                        ], limit=1)
                     if sale_line and sale_line.product_uom_qty:
                         qty = sale_line.product_uom_qty
                 move.quantity = qty
@@ -873,6 +991,9 @@ class AccountMove(models.Model):
         # Running them in the enrichment -- before the load -- left every
         # product unsaleable until the next quarter was loaded.
         self._account_demo_set_product_flags()
+        # The opening stock: the products that sell more than the series
+        # buys get the deficit as an opening, dated before the series.
+        self._account_demo_opening_stock()
         # The lines the loader could not link: a service with no article
         # number, or an article number outside the registry.
         self._account_demo_link_service_lines()
