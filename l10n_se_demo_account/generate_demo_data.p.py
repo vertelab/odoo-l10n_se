@@ -117,7 +117,8 @@ def fetch_lines(move_ids):
                COALESCE(aml.partner_id, 0), aml.debit, aml.credit,
                regexp_replace(COALESCE(aml.name, ''), E'[\\n\\r\\t]+', ' ', 'g'), COALESCE(aml.display_type, ''),
                COALESCE(aml.sequence, 0), COALESCE(aml.date_maturity, aml.date),
-               COALESCE(at.name->>'en_US', '')
+               COALESCE(at.name->>'en_US', ''),
+               COALESCE(aml.quantity, 0), COALESCE(aml.price_unit, 0)
         FROM account_move_line aml
         LEFT JOIN account_account aa ON aa.id = aml.account_id
         LEFT JOIN account_tax at ON at.id = aml.tax_line_id
@@ -127,7 +128,7 @@ def fetch_lines(move_ids):
     result = {}
     for line in run_sql(sql):
         parts = line.split('~|~')
-        if len(parts) != 10:
+        if len(parts) != 12:
             continue
         mid = int(parts[0])
         result.setdefault(mid, []).append({
@@ -140,6 +141,12 @@ def fetch_lines(move_ids):
             'sequence': int(parts[7] or 0),
             'date_maturity': parts[8],
             'tax_name': parts[9],
+            # SFA has a quantity and a unit price. The first version of the
+            # loader did not read them: a purchase line on 144 232 kr for an
+            # article that sells for 7 311 kr was read as one article, not
+            # as 20, and the derived quantity had to guess.
+            'quantity': float(parts[10] or 0),
+            'price_unit': float(parts[11] or 0),
         })
     return result
 
@@ -398,6 +405,12 @@ def main():
                             ARTNR.search(ln['name']).group(1)
                             if ln.get('name') and ARTNR.search(ln['name'])
                             else ''),
+                        # The quantity and the unit price from SFA. They were
+                        # in the source all along; the generator simply did
+                        # not carry them. Without them a purchase line of
+                        # 144 232 kr had to be guessed as "1 x 144 232".
+                        'quantity': ln.get('quantity') or 0.0,
+                        'price_unit': ln.get('price_unit') or 0.0,
                     }
                     for ln in kept
                 ],

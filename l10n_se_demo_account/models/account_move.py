@@ -1028,8 +1028,16 @@ class AccountMove(models.Model):
                     # always the line amount divided by it (design D9).
                     median = (medians or {}).get(code, {}).get(
                         'sell' if side == 'buy' else 'buy')
-                qty, price, flagged = self._account_demo_derive_quantity(
-                    amount, median, repeated.get(code, 0))
+                # SFA carries the quantity and the unit price. They are the
+                # truth; the median derivation is only the fallback for the
+                # quarters generated before the generator read them.
+                src_qty = line.get('quantity')
+                src_price = line.get('price_unit')
+                if src_qty and src_price and abs(src_qty * src_price - amount) < 0.02:
+                    qty, price, flagged = src_qty, src_price, False
+                else:
+                    qty, price, flagged = self._account_demo_derive_quantity(
+                        amount, median, repeated.get(code, 0))
                 line_vals['price_unit'] = price
                 line_vals['quantity'] = qty
                 if flagged:
