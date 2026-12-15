@@ -69,7 +69,15 @@ template; it is inert on other charts.
         'l10n_se_extended',
     ],
     'data': [
+        # #if VERSION >= "20.0"
+        # Odoo 20 bytte form pa ir.model.access: filnamnet bestammer modellen
+        # (ir.access.csv, inte ir.model.access.csv), model_id ar ett bart
+        # modellnamn, och perm_* ersatts av operation + domain. Bada filerna
+        # ligger i security/; manifestet valjer.
+        'security/ir.access.csv',
+        # #else
         'security/ir.model.access.csv',
+        # #endif
         'wizard/l10n_se_demo_wizard_views.xml',
         'views/res_config_settings_views.xml',
     ],

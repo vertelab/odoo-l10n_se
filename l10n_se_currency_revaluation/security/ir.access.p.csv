@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_currency_revaluation_user,l10n_se.currency.revaluation,l10n_se.currency.revaluation,account.group_account_user,crud,
+access_currency_revaluation_line_user,l10n_se.currency.revaluation.line,l10n_se.currency.revaluation.line,account.group_account_user,crud,

@@ -44,7 +44,15 @@ Fortnox Migration
         'account',
     ],
     'data': [
+        # #if VERSION >= "20.0"
+        # Odoo 20 bytte form pa ir.model.access: filnamnet bestammer modellen
+        # (ir.access.csv, inte ir.model.access.csv), model_id ar ett bart
+        # modellnamn, och perm_* ersatts av operation + domain. Bada filerna
+        # ligger i security/; manifestet valjer.
+        'security/ir.access.csv',
+        # #else
         'security/ir.model.access.csv',
+        # #endif
         'views/migration_wizard_views.xml',
         'views/migration_menus.xml',
     ],
