@@ -100,6 +100,14 @@ class DemoDataset(models.Model):
 
     @api.depends('name', 'source')
     def _compute_download_urls(self):
+        """Set a download URL only when the material behind it exists.
+
+        The list view hides the button when the field is False, so the
+        button is only shown when a click will actually serve a file:
+        camt/pain when the quarter has ISO 20022 files on disk, the
+        invoice bundle when the quarter has invoices in the database.
+        Same rule as the wizard line (demo.data.wizard.line).
+        """
         base = '/l10n_se_demo_company/download'
         for rec in self:
             if not rec.id or rec.source != 'account':
@@ -107,9 +115,12 @@ class DemoDataset(models.Model):
                 rec.pain_url = False
                 rec.invoice_url = False
                 continue
-            rec.camt_url = '%s/camt/%s' % (base, rec.id)
-            rec.pain_url = '%s/pain/%s' % (base, rec.id)
-            rec.invoice_url = '%s/invoices/%s' % (base, rec.id)
+            has_files = rec.has_iso20022_files()
+            rec.camt_url = '%s/camt/%s' % (base, rec.id) if has_files else False
+            rec.pain_url = '%s/pain/%s' % (base, rec.id) if has_files else False
+            rec.invoice_url = (
+                '%s/invoices/%s' % (base, rec.id)
+                if rec._count_invoices_in_quarter() else False)
 
     # ------------------------------------------------------------------
     # Row actions
