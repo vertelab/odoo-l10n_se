@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 4: Huvudbok och verifikationslista -->
+    <record id="slide_category_s4" model="slide.slide">
+        <field name="name">4. Huvudbok och verifikationslista</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="sequence">150</field>
+    </record>
+
+    <record id="slide_s4_01" model="slide.slide">
+        <field name="name">Huvudboken — vad består saldot av?</field>
+        <field name="sequence">160</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Huvudboken</h2>
+        <p>Huvudboken är <strong>alla konteringar per konto</strong> under en period. Grundfrågan: vad består saldot på kontot av?</p>
+        <table class="table table-bordered">
+            <tr><th>Kolumn</th><th>Innehåll</th></tr>
+            <tr><td>Datum</td><td>Affärshändelsens datum</td></tr>
+            <tr><td>Verifikation</td><td>Verifikationsnummer</td></tr>
+            <tr><td>Konto</td><td>Kontonummer</td></tr>
+            <tr><td>Debet / Kredit</td><td>Belopp</td></tr>
+            <tr><td>Saldo</td><td>Löpande saldo</td></tr>
+        </table>
+        <p><strong>Hur du läser:</strong> börja på kontots ingående saldo, lägg till debet och kredit rad för rad — och du får det utgående saldo som syns i balansrapporten.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Vad huvudboken visar och hur den läses per konto.</field>
+    </record>
+
+    <record id="slide_s4_02" model="slide.slide">
+        <field name="name">Verifikationslistan — affärshändelsen i sin helhet</field>
+        <field name="sequence">170</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Verifikationslistan</h2>
+        <p>Huvudboken är <em>per konto</em>. Verifikationslistan är <strong>per verifikation</strong> — alla konteringsrader för samma affärshändelse.</p>
+        <p>Enligt bokföringslagen ska varje affärshändelse bokföras som en <strong>verifikation</strong>, numrerad i en obruten serie. Verifikationslistan är därför också underlaget vid revision.</p>
+        <table class="table table-bordered">
+            <tr><th>Kontroll</th><th>Betyder</th></tr>
+            <tr><td>Debet = Kredit</td><td>Verifikationen är i balans</td></tr>
+            <tr><td>Serie och nummer</td><td>Inga luckor i numreringen</td></tr>
+            <tr><td>Bokföringsdag</td><td>Verifikationen bokförd i rätt period</td></tr>
+        </table>
+        <p><strong>Observa:</strong> kontonummer och benämning kan skilja sig mellan versioner — i Odoo 18 visas kontonummer i listan om kolumnen är tillagd.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Verifikationslistan — affärshändelsen och dess kontroller.</field>
+    </record>
+
+    </data>
+</odoo>

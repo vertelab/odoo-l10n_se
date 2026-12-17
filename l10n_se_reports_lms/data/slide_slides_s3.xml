@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 3: MIS-rapport (K2/K3) -->
+    <record id="slide_category_s3" model="slide.slide">
+        <field name="name">3. MIS-rapport — K2 och K3</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="slide_s3_01" model="slide.slide">
+        <field name="name">Vad är en MIS-rapport?</field>
+        <field name="sequence">110</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>MIS = Management Information System</h2>
+        <p>En <strong>MIS-rapport</strong> är en egendefinierad rapport byggd av formler över konton. Den svarar på frågor som de fasta rapporterna inte svarar på — t.ex. nyckeltal eller en uppställning enligt K2/K3.</p>
+        <table class="table table-bordered">
+            <tr><th>Begrepp</th><th>Betyder</th></tr>
+            <tr><td>Rapportmal</td><td>En definition: rader med formler</td></tr>
+            <tr><td>Period</td><td>Månad, kvartal eller år</td></tr>
+            <tr><td>Konto</td><td>Formlerna refererar till BAS-konton</td></tr>
+        </table>
+        <p><strong>Varför MIS?</strong> Sveriges redovisningsregler har två uppställningsformer — <strong>K2</strong> (förenklat) och <strong>K3</strong> (huvudregel). En MIS-rapport kan spegla exakt den uppställning som gäller för bolaget.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Vad en MIS-rapport är och varför den finns.</field>
+    </record>
+
+    <record id="slide_s3_02" model="slide.slide">
+        <field name="name">K2 eller K3 — vilken gäller?</field>
+        <field name="sequence">120</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>K2 eller K3?</h2>
+        <table class="table table-bordered">
+            <tr><th></th><th>K2</th><th>K3</th></tr>
+            <tr><td>Vem</td><td>Mindre företag</td><td>Större företag</td></tr>
+            <tr><td>Regelverk</td><td>BFNAR 2016:10</td><td>BFNAR 2012:1</td></tr>
+            <tr><td>Avskrivningar</td><td>Enklare regler</td><td>Komponentavskrivning kan krävas</td></tr>
+            <tr><td>Uppställning</td><td>Förenklad</td><td>Fullständig</td></tr>
+        </table>
+        <p>Gränsen går vid två av tre: fler än 3 anställda, mer än 15 Mkr balansomslutning, mer än 30 Mkr nettoomsättning. Under gränsen får en K2-rapport användas.</p>
+        <p><strong>I Odoo:</strong> MIS-rapportdefinitionerna följer med modulerna <code>l10n_se_mis_k2</code> och <code>l10n_se_mis_k3</code>.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Skillnaden mellan K2 och K3 och när respektive regelverk gäller.</field>
+    </record>
+
+    <record id="slide_s3_03" model="slide.slide">
+        <field name="name">Skapa en enkel MIS-rapport</field>
+        <field name="sequence">130</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Från formel till rapport</h2>
+        <p>En MIS-rapport har <strong>rader</strong> och varje rad har en <strong>formel</strong>. Formeln kan vara ett konto, ett intervall eller en summa.</p>
+        <pre>Nettoomsättning     = balp[3000:3999]
+Rörelsekostnader    = -balp[4000:6999]
+Avskrivningar       = -balp[7000:7999]
+Rörelseresultat     = Nettoomsättning - Rörelsekostnader - Avskrivningar</pre>
+        <p>Resultatet blir en rapport som kan läsas per period och jämföras år för år.</p>
+        <p><strong>Observa:</strong> MIS-rapporter kräver <code>mis_builder</code> (OCA). Rapporterna underhålls inte automatiskt — uppdatera definitionerna när kontoplanen ändras.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Hur en MIS-rapport byggs av rader och formler.</field>
+    </record>
+
+    </data>
+</odoo>

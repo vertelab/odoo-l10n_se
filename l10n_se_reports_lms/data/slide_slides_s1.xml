@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 1: Rapportens roll i bokföringen -->
+    <record id="slide_category_s1" model="slide.slide">
+        <field name="name">1. Rapportens roll i bokföringen</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="sequence">0</field>
+    </record>
+
+    <record id="slide_s1_01" model="slide.slide">
+        <field name="name">Vem läser vilken rapport?</field>
+        <field name="sequence">10</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="True"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_cover parallax o_cc o_cc5 pt200 pb200" data-scroll-background-ratio="1">
+    <span class="s_parallax_bg oe_img_bg" style="background-color: #2c5282;"/>
+    <div class="container">
+        <h1 class="display-3-fs" style="text-align: center;">Rapporter i bokföringen</h1>
+        <p class="lead" style="text-align: center;">Balans, resultat och huvudbok — samma siffror, olika frågor.</p>
+    </div>
+</section>
+
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Tre rapporter, tre frågor</h2>
+        <table class="table table-bordered">
+            <tr><th>Rapport</th><th>Frågan den svarar på</th><th>Läses av</th></tr>
+            <tr><td><strong>Balansrapport</strong></td><td>Vad äger vi och vad är vi skyldiga vid en given tidpunkt?</td><td>Styrelse, bank, revisor</td></tr>
+            <tr><td><strong>Resultatrapport</strong></td><td>Gick vi med vinst eller förlust under perioden?</td><td>Styrelse, ägare, Skatteverket</td></tr>
+            <tr><td><strong>Huvudbok</strong></td><td>Vad består saldot av — vilka affärshändelser?</td><td>Revisor, utredning</td></tr>
+        </table>
+        <p><strong>Princip:</strong> balansen är ett ögonblick, resultatet är en period. De hänger samman: resultatet hamnar i balansen som eget kapital.</p>
+    </div>
+</section>
+
+<section class="s_text_block pt40 pb64">
+    <div class="container s_allow_columns">
+        <h2>Bokföringslagen styr</h2>
+        <p>Bokföringslagen (1999:1078) kräver att verifikationer, huvudbok och balans/resultat kan tas fram. Rapporter är inte en rapporteringsfunktion — det är <em>beviset</em> att bokföringen är fullständig.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Vad varje rapport svarar på och vem som läser den.</field>
+    </record>
+
+    <record id="slide_s1_02" model="slide.slide">
+        <field name="name">Var hittar du rapporterna i Odoo?</field>
+        <field name="sequence">20</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Rapporter-menyn</h2>
+        <p>Under <strong>Bokföring → Rapporter</strong> ligger rapporterna. Huvudgrupperna i Community-utgåvan är:</p>
+        <ul>
+            <li><strong>Balansrapport</strong> och <strong>Resultatrapport</strong> — dynamiska rapporter med periodfilter</li>
+            <li><strong>Huvudbok</strong> och <strong>Verifikationslista</strong> — detaljvisning per konto/verifikation</li>
+        </ul>
+        <p>Utöver det kommer <strong>MIS-rapporter</strong> från <code>mis_builder</code> — en egen meny byggd av rapportdefinitioner för K2/K3.</p>
+        <p><strong>Observa:</strong> menyernas exakta plats beror på vilka bokföringsmoduler som är installerade. I en CE-installation kan rapporternas sökväg skilja sig från Enterprise.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Var rapporterna hittas under Bokföring i Odoo.</field>
+    </record>
+
+    <record id="slide_s1_03" model="slide.slide">
+        <field name="name">Frågan rapporten ska svara på</field>
+        <field name="sequence">30</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Börja med frågan, inte med rapporten</h2>
+        <p>Innan du öppnar en rapport — bestäm vilken fråga du svarar på. Rapporten är ett svar på en fråga, inte tvärtom.</p>
+        <table class="table table-bordered">
+            <tr><th>Fråga</th><th>Rapport</th></tr>
+            <tr><td>Står bolaget i balans?</td><td>Balansrapport</td></tr>
+            <tr><td>Hur gick perioden?</td><td>Resultatrapport</td></tr>
+            <tr><td>Varför är kontot så stort?</td><td>Huvudbok för kontot</td></tr>
+            <tr><td>Vad hände i den här affärshändelsen?</td><td>Verifikationslistan</td></tr>
+        </table>
+        <p><strong>God sed:</strong> ett tal utan kontext kan missförstås. Skriv alltid ut period och datum.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Bestäm frågan innan du väljer rapport.</field>
+    </record>
+
+    </data>
+</odoo>

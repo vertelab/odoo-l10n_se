@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 2: Balans- och resultatrapport -->
+    <record id="slide_category_s2" model="slide.slide">
+        <field name="name">2. Balans- och resultatrapport</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="slide_s2_01" model="slide.slide">
+        <field name="name">Balansrapporten — tillgångar och skulder</field>
+        <field name="sequence">60</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Balansrapporten</h2>
+        <p>Balansrapporten visar <strong>tillgångar</strong> (klass 1) och <strong>skulder + eget kapital</strong> (klass 2) vid en viss tidpunkt — normalt periodens sista dag.</p>
+        <table class="table table-bordered">
+            <tr><th>Sida</th><th>BAS-klass</th><th>Exempel</th></tr>
+            <tr><td>Tillgångar</td><td>1</td><td>1930 Bank, 1510 Kundfordringar, 1220 Inventarier</td></tr>
+            <tr><td>Skulder</td><td>2 (20–24)</td><td>2440 Leverantörsskulder, 2611 Utgående moms</td></tr>
+            <tr><td>Eget kapital</td><td>2 (20)</td><td>2081 Aktiekapital, 2091 Balanserat resultat</td></tr>
+        </table>
+        <p><strong>Kontroll:</strong> summa tillgångar = summa skulder + eget kapital. Stämmer det inte är bokföringen inte i balans.</p>
+        <p>Välj <em>datum</em> i rapportens filter för att se balansen vid en annan tidpunkt. Balansräkningen är alltid <strong>kumulativ från företagets start</strong> — till skillnad från resultatet.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Hur balansrapporten är uppbyggd och vad den visar.</field>
+    </record>
+
+    <record id="slide_s2_02" model="slide.slide">
+        <field name="name">Resultatrapporten — intäkter och kostnader</field>
+        <field name="sequence">70</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Resultatrapporten</h2>
+        <p>Resultatrapporten visar <strong>intäkter</strong> (klass 3) och <strong>kostnader</strong> (klass 4–8) för en <em>period</em> — normalt en månad eller ett räkenskapsår.</p>
+        <table class="table table-bordered">
+            <tr><th>Rad</th><th>BAS-klass</th><th>Exempel</th></tr>
+            <tr><td>Intäkter</td><td>3</td><td>3010 Försäljning, 3041 Försäljning tjänst</td></tr>
+            <tr><td>Kostnader</td><td>4–6</td><td>4010 Inköp varor, 6110 Kontorsmaterial</td></tr>
+            <tr><td>Avskrivningar</td><td>7</td><td>7832 Avskrivning inventarier</td></tr>
+            <tr><td>Finansiella</td><td>8</td><td>8310 Ränteintäkter, 8410 Räntekostnader</td></tr>
+        </table>
+        <p><strong>Periodfiltret</strong> är avgörande: samma siffror kan ge helt olika bild beroende på från/till-datum. Kontrollera alltid att perioden stämmer innan du skickar rapporten vidare.</p>
+        <p><strong>Kontroll:</strong> resultatet (intäkter − kostnader) ska hamna i balansen som årets resultat.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Hur resultatrapporten är uppbyggd och vad periodfiltret betyder.</field>
+    </record>
+
+    <record id="slide_s2_03" model="slide.slide">
+        <field name="name">Periodfilter och jämförelseår</field>
+        <field name="sequence">80</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Periodfilter och jämförelseår</h2>
+        <p>Både balans- och resultatrapporten har filter för <strong>datum</strong> och <strong>jämförelseperiod</strong> (föregående år, föregående period).</p>
+        <table class="table table-bordered">
+            <tr><th>Filter</th><th>Betyder</th></tr>
+            <tr><td>Från / Till</td><td>Perioden som rapporten gäller</td></tr>
+            <tr><td>Jämförelseår</td><td>Visa föregående årssiffror parallellt</td></tr>
+            <tr><td>Detaljnivå</td><td>Aggregerat per kontogrupp eller per konto</td></tr>
+        </table>
+        <p><strong>Fällan:</strong> att jämföra ett delår med ett helår. Kontrollera att båda perioderna har samma längd.</p>
+        <p>En vanlig arbetsgång är att läsa balansrapporten vid räkenskapsårets slut, resultatrapporten för helåret, och sedan jämföra med budget eller föregående år.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Vad periodfilter och jämförelseår gör i rapporterna.</field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 5: Manuellt test -->
+    <record id="slide_category_s5" model="slide.slide">
+        <field name="name">5. Manuellt test</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="sequence">200</field>
+    </record>
+
+    <record id="slide_s5_01" model="slide.slide">
+        <field name="name">Övning: ta fram balans, resultat och huvudbok</field>
+        <field name="sequence">210</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_reports_lms.slide_channel_reports"/>
+        <field name="is_published" eval="False"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb64">
+    <div class="container s_allow_columns">
+        <h2>Övning</h2>
+        <p>Gör det här i ett demobolag (eller i din egen miljö):</p>
+        <ol>
+            <li>Öppna <strong>Bokföring → Rapporter</strong>.</li>
+            <li>Välj <strong>balansrapport</strong> och sätt datum till räkenskapsårets slut. Läs av summa tillgångar och summa skulder + eget kapital — de ska vara lika.</li>
+            <li>Välj <strong>resultatrapport</strong> för samma räkenskapsår. Notera resultatet och avstäm det mot balansen (raden Årets resultat).</li>
+            <li>Öppna <strong>huvudbok</strong> för ett konto med rörelse. Summera debet och kredit för perioden — saldot ska stämma med balansrapporten.</li>
+            <li>Öppna <strong>verifikationslistan</strong> och kontrollera att debet = kredit på en större verifikation.</li>
+        </ol>
+        <p><strong>När du är klar:</strong> du kan nu ta fram rapporterna själv — och veta om de är i balans.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Praktisk övning: balans, resultat, huvudbok och verifikationslista.</field>
+    </record>
+
+    </data>
+</odoo>
