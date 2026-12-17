@@ -1,7 +1,7 @@
 # Copyright 2026 Vertel Sverige AB (https://vertel.se)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
 # Payment methods whose file generation lives in this module — the ones that
@@ -43,12 +43,12 @@ class AccountPaymentMethod(models.Model):
     )
 
     se_uses_agreement_ids = fields.Boolean(
-        string="Uses SE Agreement IDs",
+        string=_("Uses SE Agreement IDs"),
         default=True,
-        help="When enabled, the payment mode form shows the Swedish bank "
+        help=_("When enabled, the payment mode form shows the Swedish bank "
         "agreement fields (SE Initiating Party Identifier and SE Corporate "
         "Pay Agreement ID). Disable for a Swedish method that does not read "
-        "them — e.g. Autogiro, whose file is produced by the bank.",
+        "them — e.g. Autogiro, whose file is produced by the bank."),
     )
 
     def get_xsd_file_path(self):
