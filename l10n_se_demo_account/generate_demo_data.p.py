@@ -24,7 +24,12 @@ OUT_DIR = os.path.join(HERE, 'data', 'datasets')
 PRODUCTS_PATH = os.path.join(HERE, 'data', 'products.json.gz')
 
 # Article numbers sit in the invoice line text: "P00105: [MPR4NM] Motor...".
-ARTNR = re.compile(r'\[([A-Z0-9]+)\]')
+# Article numbers come in two shapes: "[MPR4NM]" and "[NRF 9046022]" /
+# "[SN31-12V]". The first version matched only the first, so 838 lines
+# carried an article number that never became a default_code -- and the
+# loader could not link them. The classification module already had the
+# wider pattern.
+ARTNR = re.compile(r'\[([A-Z0-9][A-Z0-9-]*(?:\s+[A-Z0-9][A-Z0-9-]*)*)\]')
 PURCHASE = ('in_invoice', 'in_refund')
 SALE = ('out_invoice', 'out_refund')
 # An article is a stock item when it is invoiced on a stock account. The

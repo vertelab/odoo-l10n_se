@@ -240,6 +240,15 @@ class AccountMove(models.Model):
         if not lines:
             return 0
         products = self._account_demo_product_by_code()
+        # A line whose article number is not in the registry may still name
+        # an article that IS in the registry under the supplier's code:
+        # [NRF 6201785] is sold, RSK5885406 is bought. The supplier info
+        # carries the link, so the line is linked through it.
+        supplier = {}
+        for si in self.env['product.supplierinfo'].with_company(company).search([
+                ('product_code', '!=', False)]):
+            if si.product_code and si.product_tmpl_id:
+                supplier[si.product_code] = si.product_tmpl_id.product_variant_id.id
         linked = 0
         for line in lines:
             text = (line.name or '').strip()
@@ -248,6 +257,8 @@ class AccountMove(models.Model):
                 info = self._account_demo_classified(text, line.account_id.code)
                 code = info.get('key') if info else None
             product_id = products.get(code) if code else None
+            if not product_id and code:
+                product_id = supplier.get(code)
             if not product_id:
                 continue
             line.with_context(check_move_validity=False).write(
@@ -440,6 +451,22 @@ class AccountMove(models.Model):
                 # with '/' (an article name) is rejected as a folder name.
                 product.with_context(
                     skip_dms_record_mixin=True).write(diff)
+                changed += 1
+        # A product with no default_code is not the demo's: the 11 that are
+        # sale_ok without a code are Odoo's own demo products (Ägg, Kikärtor,
+        # Potatis) and none of them appears on a customer invoice. Their
+        # flags follow the same rule -- otherwise the count of sale_ok
+        # products does not match the invoices.
+        others = Product.search([('default_code', '=', False)])
+        for product in others:
+            sale_ok = product.id in sold
+            purchase_ok = product.id in bought
+            vals = {'sale_ok': sale_ok, 'purchase_ok': purchase_ok}
+            if has_expense_field:
+                vals['can_be_expensed'] = False
+            diff = {k: v for k, v in vals.items() if product[k] != v}
+            if diff:
+                product.with_context(skip_dms_record_mixin=True).write(diff)
                 changed += 1
         _logger.info(
             'account_demo: product flags -- %s sold, %s bought, %s products '
@@ -766,6 +793,7 @@ class AccountMove(models.Model):
         if not deficits:
             return 0
         created = 0
+        to_apply = self.env['stock.quant']
         for pid, qty in deficits:
             quant = SQ.search([('product_id', '=', pid),
                                ('location_id', '=', stock.id)], limit=1)
@@ -789,8 +817,19 @@ class AccountMove(models.Model):
                                    ('location_id', '=', stock.id)], limit=1)
                 quant.with_context(inventory_mode=True).write(
                     {'inventory_quantity': qty})
+            to_apply |= quant
             created += 1
-        SQ.filtered(lambda q: q.inventory_quantity_set).action_apply_inventory()
+        # One quant at a time: a batch call creates one journal entry whose
+        # name collides with an existing one (account_move_unique_name).
+        applied = 0
+        for quant in to_apply:
+            try:
+                quant.with_context(inventory_mode=True).action_apply_inventory()
+                applied += 1
+            except Exception:  # noqa: BLE001 - one quant must not stop the load
+                self.env.cr.rollback()
+                _logger.info('account_demo: could not apply the opening for '
+                             'quant %s', quant.id, exc_info=True)
         # The adjustment is dated today by Odoo; the opening belongs on
         # 2023-10-31, the day before the series. The move, its valuation
         # layer and the journal entry are moved to that date.
@@ -818,7 +857,8 @@ class AccountMove(models.Model):
                         "UPDATE account_move_line SET date = %s "
                         "WHERE move_id = ANY(%s)",
                         (opening, env_moves.ids))
-        _logger.info('account_demo: opening stock for %s products', created)
+        _logger.info('account_demo: opening stock for %s products (%s applied)',
+                     created, applied)
         return created
 
     @api.model
