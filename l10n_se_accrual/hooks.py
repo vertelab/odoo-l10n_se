@@ -77,10 +77,13 @@ def _mark_template_done(env, company, name):
 
 def _create_accrual_templates(env, source='l10n_se_accrual'):
     """Skapa periodiseringsmallarna för varje bolag som saknar dem."""
-    Profile = env['account.deferred.profile'].sudo()
+    base_profile = env['account.deferred.profile'].sudo()
     created = 0
 
     for company in env['res.company'].sudo().search([]):
+        # Skapa i bolagets kontext - samma skal som avskrivningsmodulen
+        # (company-beroende falt skrivs med self.env.company).
+        Profile = base_profile.with_company(company)
         journal = _l10n_se_general_journal(env, company)
         if not journal:
             _logger.warning(

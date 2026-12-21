@@ -94,10 +94,14 @@ def _mark_template_done(env, company, name):
 
 def _create_asset_templates(env, source='l10n_se_asset_management'):
     """Skapa avskrivningsmallarna för varje bolag som saknar dem."""
-    Profile = env['account.asset.profile'].sudo()
+    base_profile = env['account.asset.profile'].sudo()
     created = 0
 
     for company in env['res.company'].sudo().search([]):
+        # Profilen maste skapas i bolagets kontext: OCA:s create() skriver
+        # det company-beroende faltet asset_profile_id pa kontot med
+        # self.env.company, och _check_company faller om det ar fel bolag.
+        Profile = base_profile.with_company(company)
         journal = _l10n_se_general_journal(env, company)
         if not journal:
             _logger.warning(
