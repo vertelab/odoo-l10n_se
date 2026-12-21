@@ -2,30 +2,29 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   xmlns:osb="http://www.openswatchbook.org/uri/2009/osb"
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    width="560px"
    height="280px"
    viewBox="0 0 560 280"
    version="1.1"
    id="SVGRoot"
-   inkscape:version="0.92.5 (2060ec1f9f, 2020-04-08)"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
    sodipodi:docname="banner_560x280.svg"
-   inkscape:export-filename="/run/user/1000/gvfs/sftp:host=marina/usr/share/odoo-l10n_se/l10n_se_municipality_class/filez/banner_560x280.png"
+   inkscape:export-filename="/usr/share/odoo-l10n_se/l10n_se_municipality_class/static/description/banner.png"
    inkscape:export-xdpi="92.61972"
-   inkscape:export-ydpi="92.61972">
+   inkscape:export-ydpi="92.61972"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <defs
      id="defs1502">
     <linearGradient
        id="linearGradient4211"
-       osb:paint="solid">
+       inkscape:swatch="solid">
       <stop
          style="stop-color:#930a57;stop-opacity:0.64959568;"
          offset="0"
@@ -57,16 +56,17 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1"
-     inkscape:cx="198.12419"
-     inkscape:cy="115.78164"
+     inkscape:cx="164"
+     inkscape:cy="105"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
      inkscape:window-width="1625"
      inkscape:window-height="773"
-     inkscape:window-x="589"
-     inkscape:window-y="119"
-     inkscape:window-maximized="0">
+     inkscape:window-x="295"
+     inkscape:window-y="104"
+     inkscape:window-maximized="0"
+     inkscape:pagecheckerboard="0">
     <inkscape:grid
        type="xygrid"
        id="grid2236" />
@@ -79,7 +79,6 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -137,7 +136,7 @@
     </g>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:15px;line-height:125%;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Normal';text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.99999994px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:15px;line-height:125%;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Normal';text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="319.77063"
        y="153.03708"
        id="text2039"><tspan
@@ -145,56 +144,38 @@
          id="tspan2037"
          x="319.77063"
          y="153.03708"
-         style="stroke-width:0.99999994px">Bokföring</tspan><tspan
+         style="stroke-width:1px">odoo-l10n_se</tspan><tspan
          sodipodi:role="line"
          x="319.77063"
          y="171.78708"
-         style="stroke-width:0.99999994px"
          id="tspan2041" /></text>
+    <image
+       width="22.4"
+       height="26.0"
+       preserveAspectRatio="none"
+       style="stroke-width:1.40431;image-rendering:optimizeQuality"
+       xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAADiklEQVR4nO3ZW6jUVRTH8Y+aRWZlmRSWspLqxbQbJCF0MyJIKiGowKAsoqBA6yELe1QMTcqkkCCNbvTWBYN8sJIwQajULlBhC4zycDQkzcprD3uO/T3MnJkzHmSQ+cJmZvZ//dfev733+v/3XkOXLl0GYljfl4h4Ei/0u34EszLzgxPaqzYYBhExEr04u47N1sycekJ71Qan1D4vUF8EXDYYhxExFpfjfIzBP/gDO/FdZu5pq6f125qOwPt9QnqwD6Pq2P/SxNkozMRtuAUTBjA/FBFb8Dney8yNg+v60TavxhLcXKtaU42RhXi2zn1zMnNVHWdT8TjuwVntdAg/YTVWZuauZsYRMbnWx/tU4hsHq0JGYCUeqhgsyMyF/ZzNwHxl9IeKv/EGlmfmD/3aOxe34mHMaOSgqkpEzMablarr+qY/IqbhedzQwNchbFaWzSZlufbgNIzFRZiO63HpAKK24mecqizTyRgxgD3+D/YBiYhnsKjB5S1Yhbcyc2cTV6tq/q7EA5itiKwypVYG4nvsxbV9FcOb3NDH/Dp1azE9M6/IzBdbEHGUzPwmM+diIp7Q5IFS4zDW4W7lqbiperGlGXFsMG/Go+0+capk5j6siIhXlfV/rzIb45WXcS++xRdYk5m/9t0bEcf4alVIlc+GQkSVzDykzPDadn20urQ6nq6QTqMrpNPoCuk0ukI6ja6QTuOkEdLOprEhEXEOrqmVUM4aY5Szwy7swNdYl5m7h7Lt4xYSEVNwF2bhqhZvOxARa/EaPsrMw4NsczQmVevaElJzdD8e0/w0V4+RuL1WtkXEUryemf82aXccHsE8x54sD7Yj5A7MwZlN7PbjN2VZnaHkueqlmybhFSyIiGV4JzN/r3R+Im5UZn2mMgj9+aQdIRc3qO/Bx/gUX2JbdclExHBcgptwp5IZqSYVxmMplkTELmUAximD0IjdWI7Fxxsje/Eu3sb6zDzSyLAm6sdaWRkRE/CUslROr5gOw3m10ohevISXM/NPWo+RvRhd+b1dyfStbjcFmpnbMTciFuNpPKhx2hYOKEfh1fgwM/dXL7YqZBmeUx6hi7AiMw8Mruv1ycwdmBcR85Xgn4YLlRjsVQZtAzZk5l+N/AwmQTcGe2qJgo6j5RgZ6hfYUHPSbFG6QjqNrpBOoyuk0+gvpP9eqeHeqdPo/0LciK+UPU+P8s9Qly5dTgL+A3ZKDbf9YKX1AAAAAElFTkSuQmCC"
+       id="image7153"
+       x="293.1"
+       y="131.30089" />
     <text
        xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:31.13401604px;line-height:1.25;font-family:'Futura PT';-inkscape-font-specification:'Futura PT, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:0;stroke:none;stroke-width:0.99999994"
-       x="290.98041"
-       y="-104.52473"
-       id="text827"><tspan
-         sodipodi:role="line"
-         id="tspan825"
-         x="290.98041"
-         y="-104.52473"
-         style="fill:#000000;fill-opacity:1;stroke-width:0.99999994"></tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:36.44100952px;line-height:1.25;font-family:'Futura PT';-inkscape-font-specification:'Futura PT, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#ffffff;fill-opacity:0;stroke:none;stroke-width:0.99999994"
-       x="351.74457"
-       y="-100.83463"
-       id="text823"><tspan
-         sodipodi:role="line"
-         id="tspan821"
-         x="351.74457"
-         y="-100.83463"
-         style="fill:#000000;fill-opacity:1;stroke-width:0.99999994"></tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:15px;line-height:125%;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Normal';text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.99999994px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:26.6667px;line-height:125%;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Normal';text-align:end;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        x="518.0"
-       y="93.199997"
+       y="77.2"
        id="text2035"
        inkscape:export-xdpi="92"
-       inkscape:export-ydpi="92"><tspan
-         sodipodi:role="line"
-         x="518.0"
-         y="93.199997"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:26.66666603px;font-family:Ubuntu;-inkscape-font-specification:'Ubuntu, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:end;stroke-width:0.99999994px"
-         id="tspan832">Municipality_class</tspan></text>
+       inkscape:export-ydpi="92"><tspan sodipodi:role="line" x="518.0" y="77.2" style="font-size:26.6667px;text-anchor:end;fill:#000000">l10n_se Municipality</tspan><tspan sodipodi:role="line" x="518.0" y="110.53" style="font-size:26.6667px;text-anchor:end;fill:#000000">Swedish Municipalities</tspan></text>
     <flowRoot
        xml:space="preserve"
        id="flowRoot844"
-       style="fill:black;fill-opacity:1;stroke:none;font-family:'Futura PT';font-style:normal;font-weight:500;font-size:53.33333333px;line-height:1.25;letter-spacing:0px;word-spacing:0px;-inkscape-font-specification:'Futura PT, Medium';font-stretch:normal;font-variant:normal;text-anchor:start;text-align:start;writing-mode:lr;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal"><flowRegion
+       style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:53.3333px;line-height:1.25;font-family:'Futura PT';-inkscape-font-specification:'Futura PT, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none"><flowRegion
          id="flowRegion846"><rect
            id="rect848"
            width="100"
            height="83"
            x="206"
            y="-32" /></flowRegion><flowPara
-         id="flowPara850"></flowPara></flowRoot>  </g>
+         id="flowPara850" /></flowRoot>
+  </g>
 </svg>
