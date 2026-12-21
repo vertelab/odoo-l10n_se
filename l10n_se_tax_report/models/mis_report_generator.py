@@ -262,8 +262,11 @@ class account_vat_declaration(models.Model):
         self.write({'move_id': entry.id})
         entry.vat_declaration_id = self.id
 
-        # Step 2: move the VAT debt from 2650 to the tax account (1630).
-        self._create_tax_account_transfer()
+        # The VAT debt stays on 2650 (Redovisningskonto för moms) until the
+        # payment is reconciled against 1630 (Skattekonto). The 2650 -> 1630
+        # transfer is therefore NOT created here; it is created when the
+        # bank statement line is reconciled against 1630 (see
+        # account_reconcile_enhanced / vat-settlement-reconcile-2650-1630).
 
     def _get_lines_for_box(self, code):
         """The move lines behind one report box, via the report's drill-down."""
