@@ -22,6 +22,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Huvudboken</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/huvudbok_07.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Huvudboken — konteringar per konto"/>
+            <figcaption class="text-muted small mt-2">Huvudboken — konteringar per konto</figcaption>
+        </figure>
+
         <p>Huvudboken är <strong>alla konteringar per konto</strong> under en period. Grundfrågan: vad består saldot på kontot av?</p>
         <table class="table table-bordered">
             <tr><th>Kolumn</th><th>Innehåll</th></tr>
@@ -50,6 +57,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Verifikationslistan</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/verifikationer_09.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Verifikationslistan — alla rader för samma affärshändelse"/>
+            <figcaption class="text-muted small mt-2">Verifikationslistan — alla rader för samma affärshändelse</figcaption>
+        </figure>
+
         <p>Huvudboken är <em>per konto</em>. Verifikationslistan är <strong>per verifikation</strong> — alla konteringsrader för samma affärshändelse.</p>
         <p>Enligt bokföringslagen ska varje affärshändelse bokföras som en <strong>verifikation</strong>, numrerad i en obruten serie. Verifikationslistan är därför också underlaget vid revision.</p>
         <table class="table table-bordered">

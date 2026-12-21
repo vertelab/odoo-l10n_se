@@ -22,6 +22,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Övning</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/dynamisk_05.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Dynamic Reports — välj rapport innan du kör"/>
+            <figcaption class="text-muted small mt-2">Dynamic Reports — välj rapport innan du kör</figcaption>
+        </figure>
+
         <p>Gör det här i ett demobolag (eller i din egen miljö):</p>
         <ol>
             <li>Öppna <strong>Bokföring → Rapporter</strong>.</li>

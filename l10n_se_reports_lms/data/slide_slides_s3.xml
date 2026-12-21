@@ -48,6 +48,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>K2 eller K3?</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/k2_06.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Balansräkning K2 — den svenska uppställningen"/>
+            <figcaption class="text-muted small mt-2">Balansräkning K2 — den svenska uppställningen</figcaption>
+        </figure>
+
         <table class="table table-bordered">
             <tr><th></th><th>K2</th><th>K3</th></tr>
             <tr><td>Vem</td><td>Mindre företag</td><td>Större företag</td></tr>

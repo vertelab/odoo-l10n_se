@@ -62,6 +62,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Rapporter-menyn</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/meny_02.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Rapportlistan under Bokföring → Rapporter"/>
+            <figcaption class="text-muted small mt-2">Rapportlistan under Bokföring → Rapporter</figcaption>
+        </figure>
+
         <p>Under <strong>Bokföring → Rapporter</strong> ligger rapporterna. Huvudgrupperna i Community-utgåvan är:</p>
         <ul>
             <li><strong>Balansrapport</strong> och <strong>Resultatrapport</strong> — dynamiska rapporter med periodfilter</li>

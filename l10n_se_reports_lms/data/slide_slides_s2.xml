@@ -22,6 +22,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Balansrapporten</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/balans_01.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Balansräkningen i Aronssons Montage AB"/>
+            <figcaption class="text-muted small mt-2">Balansräkningen i Aronssons Montage AB</figcaption>
+        </figure>
+
         <p>Balansrapporten visar <strong>tillgångar</strong> (klass 1) och <strong>skulder + eget kapital</strong> (klass 2) vid en viss tidpunkt — normalt periodens sista dag.</p>
         <table class="table table-bordered">
             <tr><th>Sida</th><th>BAS-klass</th><th>Exempel</th></tr>
@@ -49,6 +56,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Resultatrapporten</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/resultat_04.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Resultaträkningen i Aronssons Montage AB"/>
+            <figcaption class="text-muted small mt-2">Resultaträkningen i Aronssons Montage AB</figcaption>
+        </figure>
+
         <p>Resultatrapporten visar <strong>intäkter</strong> (klass 3) och <strong>kostnader</strong> (klass 4–8) för en <em>period</em> — normalt en månad eller ett räkenskapsår.</p>
         <table class="table table-bordered">
             <tr><th>Rad</th><th>BAS-klass</th><th>Exempel</th></tr>
