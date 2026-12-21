@@ -91,6 +91,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Periodfilter och jämförelseår</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/periodfilter_12.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Datumfiltret i den dynamiska rapporten"/>
+            <figcaption class="text-muted small mt-2">Datumfiltret i den dynamiska rapporten</figcaption>
+        </figure>
+
         <p>Både balans- och resultatrapporten har filter för <strong>datum</strong> och <strong>jämförelseperiod</strong> (föregående år, föregående period).</p>
         <table class="table table-bordered">
             <tr><th>Filter</th><th>Betyder</th></tr>

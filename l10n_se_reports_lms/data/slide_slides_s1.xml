@@ -30,6 +30,13 @@
 <section class="s_text_block pt64 pb40">
     <div class="container s_allow_columns">
         <h2>Tre rapporter, tre frågor</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/oversikt_10.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Bokföringens översikt — rapportingången i Odoo"/>
+            <figcaption class="text-muted small mt-2">Bokföringens översikt — rapportingången i Odoo</figcaption>
+        </figure>
+
         <table class="table table-bordered">
             <tr><th>Rapport</th><th>Frågan den svarar på</th><th>Läses av</th></tr>
             <tr><td><strong>Balansrapport</strong></td><td>Vad äger vi och vad är vi skyldiga vid en given tidpunkt?</td><td>Styrelse, bank, revisor</td></tr>
@@ -94,6 +101,13 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Börja med frågan, inte med rapporten</h2>
+        <figure class="o_image mb-4">
+            <img src="/l10n_se_reports_lms/static/src/img/reports/fraga_11.png"
+                 class="img-fluid o_we_custom_image border rounded"
+                 alt="Resultatrapporten — frågan om hur perioden gick"/>
+            <figcaption class="text-muted small mt-2">Resultatrapporten — frågan om hur perioden gick</figcaption>
+        </figure>
+
         <p>Innan du öppnar en rapport — bestäm vilken fråga du svarar på. Rapporten är ett svar på en fråga, inte tvärtom.</p>
         <table class="table table-bordered">
             <tr><th>Fråga</th><th>Rapport</th></tr>
