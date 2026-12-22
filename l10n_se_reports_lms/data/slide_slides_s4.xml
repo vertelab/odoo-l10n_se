@@ -22,9 +22,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Huvudboken</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/huvudbok_07.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Huvudboken — konteringar per konto"/>
             <figcaption class="text-muted small mt-2">Huvudboken — konteringar per konto</figcaption>
         </figure>
@@ -57,9 +57,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Verifikationslistan</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/verifikationer_09.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Verifikationslistan — alla rader för samma affärshändelse"/>
             <figcaption class="text-muted small mt-2">Verifikationslistan — alla rader för samma affärshändelse</figcaption>
         </figure>

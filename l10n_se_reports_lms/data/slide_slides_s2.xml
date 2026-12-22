@@ -22,9 +22,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Balansrapporten</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/balans_01.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Balansräkningen i Aronssons Montage AB"/>
             <figcaption class="text-muted small mt-2">Balansräkningen i Aronssons Montage AB</figcaption>
         </figure>
@@ -56,9 +56,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Resultatrapporten</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/resultat_04.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Resultaträkningen i Aronssons Montage AB"/>
             <figcaption class="text-muted small mt-2">Resultaträkningen i Aronssons Montage AB</figcaption>
         </figure>
@@ -91,9 +91,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Periodfilter och jämförelseår</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/periodfilter_12.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Datumfiltret i den dynamiska rapporten"/>
             <figcaption class="text-muted small mt-2">Datumfiltret i den dynamiska rapporten</figcaption>
         </figure>

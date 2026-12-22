@@ -34,9 +34,9 @@
                 <p>Alla rapporter nås från rapportlistan. Välj <strong>Dynamiska rapporter</strong> för balans och resultat, <strong>Huvudbok</strong> för kontonivå.</p>
             </div>
             <div class="col-lg-6">
-                <figure class="o_image mb-0">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
                     <img src="/l10n_se_reports_lms/static/src/img/reports/meny_02.png"
-                         class="img-fluid o_we_custom_image border rounded"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                          alt="Rapportlistan under Bokföring → Rapporter"/>
                     <figcaption class="text-muted small mt-2">Rapportlistan under Bokföring → Rapporter</figcaption>
                 </figure>
@@ -53,9 +53,9 @@
                 <p>Sätt datum till räkenskapsårets slut. Läs av <strong>summa tillgångar</strong> och <strong>summa skulder + eget kapital</strong> — de ska vara lika.</p>
             </div>
             <div class="col-lg-6 order-lg-1">
-                <figure class="o_image mb-0">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
                     <img src="/l10n_se_reports_lms/static/src/img/reports/balans_01.png"
-                         class="img-fluid o_we_custom_image border rounded"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                          alt="Balansräkningen i Aronssons Montage AB"/>
                     <figcaption class="text-muted small mt-2">Balansräkningen i Aronssons Montage AB</figcaption>
                 </figure>
@@ -72,9 +72,9 @@
                 <p>Välj resultatrapport för samma räkenskapsår. Notera resultatet och avstäm det mot balansen (raden Årets resultat).</p>
             </div>
             <div class="col-lg-6">
-                <figure class="o_image mb-0">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
                     <img src="/l10n_se_reports_lms/static/src/img/reports/resultat_04.png"
-                         class="img-fluid o_we_custom_image border rounded"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                          alt="Resultaträkningen i Aronssons Montage AB"/>
                     <figcaption class="text-muted small mt-2">Resultaträkningen i Aronssons Montage AB</figcaption>
                 </figure>
@@ -91,9 +91,9 @@
                 <p>Öppna huvudbok för ett konto med rörelse. Summera debet och kredit för perioden — saldot ska stämma med balansrapporten.</p>
             </div>
             <div class="col-lg-6 order-lg-1">
-                <figure class="o_image mb-0">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
                     <img src="/l10n_se_reports_lms/static/src/img/reports/huvudbok_07.png"
-                         class="img-fluid o_we_custom_image border rounded"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                          alt="Huvudboken — konteringar per konto"/>
                     <figcaption class="text-muted small mt-2">Huvudboken — konteringar per konto</figcaption>
                 </figure>
@@ -111,9 +111,9 @@
                 <p><strong>När du är klar:</strong> du kan nu ta fram rapporterna själv — och veta om de är i balans.</p>
             </div>
             <div class="col-lg-6">
-                <figure class="o_image mb-0">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
                     <img src="/l10n_se_reports_lms/static/src/img/reports/verifikationer_09.png"
-                         class="img-fluid o_we_custom_image border rounded"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                          alt="Verifikationslistan — alla rader för samma affärshändelse"/>
                     <figcaption class="text-muted small mt-2">Verifikationslistan — alla rader för samma affärshändelse</figcaption>
                 </figure>

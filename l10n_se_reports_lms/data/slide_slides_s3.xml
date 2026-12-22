@@ -22,9 +22,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>MIS = Management Information System</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/mislista_14.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Dynamic Reports — rapportlistan"/>
             <figcaption class="text-muted small mt-2">Dynamic Reports — rapportlistan</figcaption>
         </figure>
@@ -55,9 +55,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>K2 eller K3?</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/k2_06.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Balansräkning K2 — den svenska uppställningen"/>
             <figcaption class="text-muted small mt-2">Balansräkning K2 — den svenska uppställningen</figcaption>
         </figure>
@@ -89,9 +89,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Från formel till rapport</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/ny_rapport_15.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Ny rapport — rapportdefinitionen"/>
             <figcaption class="text-muted small mt-2">Ny rapport — rapportdefinitionen</figcaption>
         </figure>

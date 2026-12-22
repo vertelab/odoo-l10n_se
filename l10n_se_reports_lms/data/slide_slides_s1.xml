@@ -30,9 +30,9 @@
 <section class="s_text_block pt64 pb40">
     <div class="container s_allow_columns">
         <h2>Tre rapporter, tre frågor</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/oversikt_10.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Bokföringens översikt — rapportingången i Odoo"/>
             <figcaption class="text-muted small mt-2">Bokföringens översikt — rapportingången i Odoo</figcaption>
         </figure>
@@ -69,9 +69,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Rapporter-menyn</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/meny_02.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Rapportlistan under Bokföring → Rapporter"/>
             <figcaption class="text-muted small mt-2">Rapportlistan under Bokföring → Rapporter</figcaption>
         </figure>
@@ -101,9 +101,9 @@
 <section class="s_text_block pt64 pb64">
     <div class="container s_allow_columns">
         <h2>Börja med frågan, inte med rapporten</h2>
-        <figure class="o_image mb-4">
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
             <img src="/l10n_se_reports_lms/static/src/img/reports/fraga_11.png"
-                 class="img-fluid o_we_custom_image border rounded"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
                  alt="Resultatrapporten — frågan om hur perioden gick"/>
             <figcaption class="text-muted small mt-2">Resultatrapporten — frågan om hur perioden gick</figcaption>
         </figure>
