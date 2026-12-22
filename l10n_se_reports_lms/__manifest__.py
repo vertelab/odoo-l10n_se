@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     'name': 'l10n_se: Rapporter — Utbildning (LMS)',
-    'version': '18.0.1.2.0',
+    'version': '18.0.1.3.0',
     'summary': 'Swedish accounting reports training — balance sheet, P&L, general ledger',
     'category': 'Accounting/Training',
     'author': 'Vertel Sverige AB',

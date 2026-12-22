@@ -19,25 +19,106 @@
         <field name="is_preview" eval="False"/>
         <field name="completion_time">0.5</field>
         <field name="html_content" type="html">
-<section class="s_text_block pt64 pb64">
+<section class="s_text_block pt64 pb32">
     <div class="container s_allow_columns">
         <h2>Övning</h2>
-        <figure class="o_image mb-4">
-            <img src="/l10n_se_reports_lms/static/src/img/reports/dynamisk_05.png"
-                 class="img-fluid o_we_custom_image border rounded"
-                 alt="Dynamic Reports — välj rapport innan du kör"/>
-            <figcaption class="text-muted small mt-2">Dynamic Reports — välj rapport innan du kör</figcaption>
-        </figure>
+        <p>Gör det här i ett demobolag (eller i din egen miljö) — fem steg, ett steg per rapport.</p>
+    </div>
+</section>
 
-        <p>Gör det här i ett demobolag (eller i din egen miljö):</p>
-        <ol>
-            <li>Öppna <strong>Bokföring → Rapporter</strong>.</li>
-            <li>Välj <strong>balansrapport</strong> och sätt datum till räkenskapsårets slut. Läs av summa tillgångar och summa skulder + eget kapital — de ska vara lika.</li>
-            <li>Välj <strong>resultatrapport</strong> för samma räkenskapsår. Notera resultatet och avstäm det mot balansen (raden Årets resultat).</li>
-            <li>Öppna <strong>huvudbok</strong> för ett konto med rörelse. Summera debet och kredit för perioden — saldot ska stämma med balansrapporten.</li>
-            <li>Öppna <strong>verifikationslistan</strong> och kontrollera att debet = kredit på en större verifikation.</li>
-        </ol>
-        <p><strong>När du är klar:</strong> du kan nu ta fram rapporterna själv — och veta om de är i balans.</p>
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>1. Öppna Bokföring → Rapporter</h3>
+                <p>Alla rapporter nås från rapportlistan. Välj <strong>Dynamiska rapporter</strong> för balans och resultat, <strong>Huvudbok</strong> för kontonivå.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_image mb-0">
+                    <img src="/l10n_se_reports_lms/static/src/img/reports/meny_02.png"
+                         class="img-fluid o_we_custom_image border rounded"
+                         alt="Rapportlistan under Bokföring → Rapporter"/>
+                    <figcaption class="text-muted small mt-2">Rapportlistan under Bokföring → Rapporter</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h3>2. Balansrapporten — stäm av</h3>
+                <p>Sätt datum till räkenskapsårets slut. Läs av <strong>summa tillgångar</strong> och <strong>summa skulder + eget kapital</strong> — de ska vara lika.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <figure class="o_image mb-0">
+                    <img src="/l10n_se_reports_lms/static/src/img/reports/balans_01.png"
+                         class="img-fluid o_we_custom_image border rounded"
+                         alt="Balansräkningen i Aronssons Montage AB"/>
+                    <figcaption class="text-muted small mt-2">Balansräkningen i Aronssons Montage AB</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>3. Resultatrapporten — samma period</h3>
+                <p>Välj resultatrapport för samma räkenskapsår. Notera resultatet och avstäm det mot balansen (raden Årets resultat).</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_image mb-0">
+                    <img src="/l10n_se_reports_lms/static/src/img/reports/resultat_04.png"
+                         class="img-fluid o_we_custom_image border rounded"
+                         alt="Resultaträkningen i Aronssons Montage AB"/>
+                    <figcaption class="text-muted small mt-2">Resultaträkningen i Aronssons Montage AB</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h3>4. Huvudboken — vad består saldot av?</h3>
+                <p>Öppna huvudbok för ett konto med rörelse. Summera debet och kredit för perioden — saldot ska stämma med balansrapporten.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <figure class="o_image mb-0">
+                    <img src="/l10n_se_reports_lms/static/src/img/reports/huvudbok_07.png"
+                         class="img-fluid o_we_custom_image border rounded"
+                         alt="Huvudboken — konteringar per konto"/>
+                    <figcaption class="text-muted small mt-2">Huvudboken — konteringar per konto</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb32">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>5. Verifikationslistan — debet = kredit</h3>
+                <p>Öppna verifikationslistan och kontrollera att debet = kredit på en större verifikation.</p>
+                <p><strong>När du är klar:</strong> du kan nu ta fram rapporterna själv — och veta om de är i balans.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_image mb-0">
+                    <img src="/l10n_se_reports_lms/static/src/img/reports/verifikationer_09.png"
+                         class="img-fluid o_we_custom_image border rounded"
+                         alt="Verifikationslistan — alla rader för samma affärshändelse"/>
+                    <figcaption class="text-muted small mt-2">Verifikationslistan — alla rader för samma affärshändelse</figcaption>
+                </figure>
+            </div>
+        </div>
     </div>
 </section>
         </field>
