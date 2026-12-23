@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_fetch_reference_rates" model="ir.cron">
+        <field name="name">Riksbank: fetch reference rate (SECBREFEFF)</field>
+        <field name="model_id" ref="model_l10n_se_reference_rate"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_fetch_reference_rates()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
