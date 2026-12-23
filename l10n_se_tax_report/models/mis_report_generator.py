@@ -701,9 +701,15 @@ class account_vat_declaration(models.Model):
 
         moves_to_post = []
 
+        partner_outer = partner
         def create_invoice(move_type, date_str, lines, journal=None, partner_id=None):
             jrnl = journal or (sale_journal if move_type == 'out_invoice' else purchase_journal)
-            partner = partner_id or (partner_eu if move_type == 'out_invoice' else partner)
+            # The default must be a DIFFERENT name. Assigning to `partner`
+            # makes it local to create_invoice, so the right-hand `partner`
+            # read the local before it was set (F823 UnboundLocalError).
+            # The outer partner is the fallback the callers passed before.
+            default_partner = partner_eu if move_type == 'out_invoice' else partner_outer
+            partner = partner_id or default_partner
             inv_lines = []
             for name, qty, price, acc_code, tax_names in lines:
                 acc = find_acc(acc_code)
