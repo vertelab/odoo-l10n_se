@@ -126,7 +126,7 @@ class AccountMoveSend(models.AbstractModel):
                 invoice.kivra_delivery_ids[:1]
 
     def _kivra_send_invoice(self, invoice, invoice_data):
-        """Build, store and post one invoice payload."""
+        """Build the payload, store it and hand it to the transport."""
         connection = invoice.company_id._kivra_connection()
         if not connection:
             raise UserError(_("No active Kivra connection."))
@@ -134,7 +134,6 @@ class AccountMoveSend(models.AbstractModel):
             # Already delivered — nothing to do (task 4.5).
             return invoice._kivra_sent_delivery()
         payload_builder = self.env['l10n_se_kivra.payload']
-        client = self.env['l10n_se_kivra.client']
         recipient = invoice.partner_id._kivra_match(connection)
         if not recipient:
             raise UserError(_(
@@ -156,6 +155,18 @@ class AccountMoveSend(models.AbstractModel):
             'state': 'sending',
             'attempt_count': 1,
         })
+        return self._kivra_transmit(invoice, delivery, connection, payload,
+                                    payload_json)
+
+    def _kivra_transmit(self, invoice, delivery, connection, payload,
+                        payload_json):
+        """Send the stored payload now.
+
+        This is the seam: the bridge module ``l10n_se_kivra_edi`` overrides
+        it and puts the shipment in the ``edi.envelope`` queue instead of
+        posting synchronously.
+        """
+        client = self.env['l10n_se_kivra.client']
         try:
             content_key, response = client.post_content(connection, payload)
         except Exception as error:

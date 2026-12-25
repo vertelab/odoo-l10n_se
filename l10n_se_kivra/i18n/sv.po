@@ -1065,3 +1065,9 @@ msgstr "fakturan har redan en skickad Kivra-leverans."
 #: model:ir.model.fields.selection,name:l10n_se_kivra.selection__res_partner__invoice_sending_method__kivra
 msgid "via Kivra"
 msgstr "via Kivra"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_bank_statement_line__kivra_delivery_count
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_move__kivra_delivery_count
+msgid "Number of Kivra Deliveries"
+msgstr "Antal Kivra-leveranser"

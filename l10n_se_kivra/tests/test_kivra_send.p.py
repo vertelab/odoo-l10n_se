@@ -43,6 +43,15 @@ class TestKivraSend(TransactionCase):
                 'name': 'Kivra Sales', 'code': 'KIVS', 'type': 'sale',
                 'company_id': cls.company.id})
         cls.send = cls.env['account.move.send']
+        # The bridge module `l10n_se_kivra_edi` (auto-installed with
+        # edi_base) queues the shipment in an edi.envelope. These tests
+        # cover the direct path — the one that runs without edi_base — so
+        # the Kivra transport is removed in this test class.
+        kivra_channel = cls.env['edi.channel'].search(
+            [('code', '=', 'kivra')], limit=1)
+        cls.env['edi.transport'].search([
+            ('channel_id', '=', kivra_channel.id),
+            ('transport_type', '=', 'kivra')]).unlink()
 
     def _sek(self):
         sek = self.env.ref('base.SEK')
