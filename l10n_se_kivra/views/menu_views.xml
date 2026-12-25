@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_kivra_root" name="Kivra"
+              parent="account.menu_finance_configuration"
+              sequence="60"/>
+    <menuitem id="menu_kivra_connections" name="Connections"
+              parent="menu_kivra_root"
+              action="action_l10n_se_kivra_connection"
+              groups="l10n_se_kivra.group_kivra_connection_manager"/>
+    <menuitem id="menu_kivra_deliveries" name="Deliveries"
+              parent="menu_kivra_root"
+              action="action_l10n_se_kivra_delivery"/>
+    <menuitem id="menu_kivra_webhook_events" name="Webhook Events"
+              parent="menu_kivra_root"
+              action="action_l10n_se_kivra_webhook_event"
+              groups="l10n_se_kivra.group_kivra_connection_manager"/>
+</odoo>

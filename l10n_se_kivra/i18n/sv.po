@@ -1,0 +1,1067 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_kivra
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 14:58+0000\n"
+"PO-Revision-Date: 2026-12-25 14:58+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move.py:0
+msgid "%s has no rendered PDF to send to Kivra."
+msgstr "%s har ingen renderad PDF att skicka till Kivra."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid "A Kivra content needs a subject."
+msgstr "Ett Kivra-innehåll behöver ett ämne."
+
+#. module: l10n_se_kivra
+#: model:ir.model.constraint,message:l10n_se_kivra.constraint_l10n_se_kivra_connection_company_environment_uniq
+msgid "A company can have one Kivra connection per environment."
+msgstr "Ett bolag kan ha en Kivra-anslutning per miljö."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid "A payable Kivra content needs a positive amount."
+msgstr "Ett betalbart Kivra-innehåll behöver ett positivt belopp."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__access_token
+msgid "Access Token"
+msgstr "Åtkomsttoken"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__account
+msgid "Account"
+msgstr "Konto"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_account_move_send
+msgid "Account Move Send"
+msgstr "Kontoutskick"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__amount
+msgid "Amount"
+msgstr "Belopp"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__attempt_count
+msgid "Attempts"
+msgstr "Försök"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_connection__payment_method__bankgiro
+msgid "Bankgiro"
+msgstr "Bankgiro"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__account
+msgid "Bankgiro or plusgiro number for payment_multiple_options."
+msgstr "Bankgiro- eller plusgironummer för payment_multiple_options."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__base_url
+msgid "Base URL"
+msgstr "Bas-URL"
+
+#. module: l10n_se_kivra
+#: model:res.groups,comment:l10n_se_kivra.group_kivra_connection_manager
+msgid ""
+"Can read and change the Kivra connection's credentials (client secret, "
+"tenant key, webhook secret)."
+msgstr ""
+"Kan läsa och ändra Kivra-anslutningens uppgifter (client secret, tenant key,"
+" webhook-hemlighet)."
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_partner_form_kivra
+msgid "Check Kivra"
+msgstr "Kontrollera Kivra"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__client_id
+msgid "Client ID"
+msgstr "Client ID"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__client_secret
+msgid "Client Secret"
+msgstr "Client Secret"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "Code: %s"
+msgstr "Kod: %s"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__company_id
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__connection_id
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__connection_id
+msgid "Connection"
+msgstr "Anslutning"
+
+#. module: l10n_se_kivra
+#: model:ir.ui.menu,name:l10n_se_kivra.menu_kivra_connections
+msgid "Connections"
+msgstr "Anslutningar"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__content_key
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__content_key
+msgid "Content Key"
+msgstr "Innehållsnyckel"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__correlation_id
+msgid "Correlation ID"
+msgstr "Korrelations-ID"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "Correlation ID: %s"
+msgstr "Korrelations-ID: %s"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__create_uid
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__create_uid
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__create_date
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__create_date
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__currency
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Delete Webhook"
+msgstr "Ta bort webhook"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__delivery_ids
+#: model:ir.ui.menu,name:l10n_se_kivra.menu_kivra_deliveries
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Deliveries"
+msgstr "Leveranser"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "Details: %s"
+msgstr "Detaljer: %s"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__display_name
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__display_name
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_delivery__state__draft
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__environment
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__environment
+msgid "Environment"
+msgstr "Miljö"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__account_move__kivra_delivery_state__error
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_delivery__state__error
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_webhook_event__state__error
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_delivery_form
+msgid "Error"
+msgstr "Fel"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__error_code
+msgid "Error Code"
+msgstr "Felkod"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__error_message
+msgid "Error Message"
+msgstr "Felmeddelande"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__event_id
+msgid "Event ID"
+msgstr "Händelse-ID"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid ""
+"Exactly one recipient identifier (email, ssn or vat_number) is required."
+msgstr "Exakt en mottagaridentifierare (email, ssn eller vat_number) krävs."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__http_status
+msgid "HTTP Status"
+msgstr "HTTP-status"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__tenant_key
+msgid ""
+"Hexadecimal tenant key; it goes into the URL path /v2/tenant/{tenantKey}/..."
+msgstr ""
+"Hexadecimal tenant key; den går in i URL-sökvägen /v2/tenant/{tenantKey}/..."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__id
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__id
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om ikryssad kräver nya meddelanden din uppmärksamhet."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__message_has_error
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om ikryssad har vissa meddelanden ett leveransfel."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_webhook_event__state__ignored
+msgid "Ignored"
+msgstr "Ignorerad"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__res_partner__kivra_recipient_status__ok
+msgid "In Kivra"
+msgstr "I Kivra"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__move_id
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__move_id
+msgid "Invoice"
+msgstr "Faktura"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move.py:0
+msgid "Invoice %s"
+msgstr "Faktura %s"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "Invoice declined (not an invoice type this module sends)."
+msgstr "Faktura nekad (ingen fakturatyp denna modul skickar)."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_partner__invoice_sending_method
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_users__invoice_sending_method
+msgid "Invoice sending"
+msgstr "Fakturautskick"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikation"
+
+#. module: l10n_se_kivra
+#: model:ir.ui.menu,name:l10n_se_kivra.menu_kivra_root
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_company_form_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_move_form_kivra
+msgid "Kivra"
+msgstr "Kivra"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_l10n_se_kivra_connection
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Kivra Connection"
+msgstr "Kivra-anslutning"
+
+#. module: l10n_se_kivra
+#: model:res.groups,name:l10n_se_kivra.group_kivra_connection_manager
+msgid "Kivra Connection Manager"
+msgstr "Kivra-anslutningshanterare"
+
+#. module: l10n_se_kivra
+#: model:ir.actions.act_window,name:l10n_se_kivra.action_l10n_se_kivra_connection
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_company__kivra_connection_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_list
+msgid "Kivra Connections"
+msgstr "Kivra-anslutningar"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_bank_statement_line__kivra_content_key
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_move__kivra_content_key
+msgid "Kivra Content Key"
+msgstr "Kivra-innehållsnyckel"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_l10n_se_kivra_payload
+msgid "Kivra Content Payload Builder"
+msgstr "Kivra-innehållsbyggare"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move.py:0
+#: model:ir.actions.act_window,name:l10n_se_kivra.action_l10n_se_kivra_delivery
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_bank_statement_line__kivra_delivery_count
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_bank_statement_line__kivra_delivery_ids
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_move__kivra_delivery_count
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_move__kivra_delivery_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_delivery_list
+msgid "Kivra Deliveries"
+msgstr "Kivra-leveranser"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_l10n_se_kivra_delivery
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_delivery_form
+msgid "Kivra Delivery"
+msgstr "Kivra-leverans"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_partner__kivra_recipient_identifier
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_users__kivra_recipient_identifier
+msgid "Kivra Identifier"
+msgstr "Kivra-identifierare"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_partner__kivra_recipient_status
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_res_users__kivra_recipient_status
+msgid "Kivra Recipient"
+msgstr "Kivra-mottagare"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_bank_statement_line__kivra_delivery_state
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_account_move__kivra_delivery_state
+msgid "Kivra Status"
+msgstr "Kivra-status"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_l10n_se_kivra_client
+msgid "Kivra Tenant API Client"
+msgstr "Kivra Tenant API-klient"
+
+#. module: l10n_se_kivra
+#: model:ir.model,name:l10n_se_kivra.model_l10n_se_kivra_webhook_event
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_webhook_event_form
+msgid "Kivra Webhook Event"
+msgstr "Kivra-webhookhändelse"
+
+#. module: l10n_se_kivra
+#: model:ir.actions.act_window,name:l10n_se_kivra.action_l10n_se_kivra_webhook_event
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_webhook_event_list
+msgid "Kivra Webhook Events"
+msgstr "Kivra-webhookhändelser"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "Kivra cannot send %(count)s invoice(s): %(reason)s"
+msgstr "Kivra kan inte skicka %(count)s fakturor: %(reason)s"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid ""
+"Kivra payment %(event)s for %(amount)s %(currency)s (reference "
+"%(reference)s)."
+msgstr ""
+"Kivra-betalning %(event)s för %(amount)s %(currency)s (referens "
+"%(reference)s)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid ""
+"Kivra payment settled: %(amount)s %(currency)s (reference %(reference)s)."
+msgstr ""
+"Kivra-betalning reglerad: %(amount)s %(currency)s (referens %(reference)s)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "Kivra rejected the content because a field is invalid."
+msgstr "Kivra avvisade innehållet eftersom ett fält är ogiltigt."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "Kivra returned an error (%(status)s)."
+msgstr "Kivra svarade med ett fel (%(status)s)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "Kivra settled payment in %s — not booked."
+msgstr "Kivra reglerad betalning i %s — inte bokförd."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__content_key
+msgid "Kivra's `kivra-objkey` header (hexadecimal)."
+msgstr "Kivras rubrik kivra-objkey (hexadecimal)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "Kivra: %s"
+msgstr "Kivra: %s"
+
+#. module: l10n_se_kivra
+#: model:ir.actions.server,name:l10n_se_kivra.ir_cron_kivra_webhook_process_ir_actions_server
+msgid "Kivra: process payment webhooks"
+msgstr "Kivra: bearbeta betalningswebhooks"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__write_uid
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__write_uid
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__write_date
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__write_date
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__message
+msgid "Message"
+msgstr "Meddelande"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_has_error
+msgid "Message Delivery error"
+msgstr "Fel vid meddelandeleverans"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_type
+msgid "Message Type"
+msgstr "Meddelandetyp"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_webhook_event__state__new
+msgid "New"
+msgstr "Ny"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/res_partner.py:0
+msgid "No active Kivra connection is configured for the company."
+msgstr "Ingen aktiv Kivra-anslutning är konfigurerad för bolaget."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move.py:0
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "No active Kivra connection."
+msgstr "Ingen aktiv Kivra-anslutning."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_delivery.py:0
+msgid "No invoice"
+msgstr "Ingen faktura"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "No invoice matches the reference %s."
+msgstr "Ingen faktura matchar referensen %s."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__res_partner__kivra_recipient_status__none
+msgid "Not checked"
+msgstr "Ej kontrollerad"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__res_partner__kivra_recipient_status__not_matched
+msgid "Not in Kivra"
+msgstr "Inte i Kivra"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__account_move__kivra_delivery_state__none
+msgid "Not sent"
+msgstr "Inte skickad"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__type
+msgid "Notification Type"
+msgstr "Notifieringstyp"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_kivra
+#: model:ir.model.constraint,message:l10n_se_kivra.constraint_l10n_se_kivra_webhook_event_webhook_event_uniq
+msgid "One event per webhook delivery and event id."
+msgstr "En händelse per webhookleverans och händelse-ID."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__active
+msgid "Only an active connection makes the sending method applicable."
+msgstr "Endast en aktiv anslutning gör sändmetoden tillämplig."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__payload_json
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__payload_json
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_webhook_event_form
+msgid "Payload"
+msgstr "Payload"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__payload_hash
+msgid "Payload Hash"
+msgstr "Payload-hash"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__payload_kind
+msgid "Payload Kind"
+msgstr "Payload-typ"
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Payment"
+msgstr "Betalning"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__payment_event
+msgid "Payment Event"
+msgstr "Betalningshändelse"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__payment_method
+msgid "Payment Method"
+msgstr "Betalningsmetod"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "Payment event %s logged."
+msgstr "Betalningshändelsen %s loggad."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "Payment registered on the invoice."
+msgstr "Betalning registrerad på fakturan."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_connection__payment_method__plusgiro
+msgid "Plusgiro"
+msgstr "Plusgiro"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_webhook_event__state__processed
+msgid "Processed"
+msgstr "Bearbetad"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__processed_at
+msgid "Processed At"
+msgstr "Bearbetad den"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_connection__environment__production
+msgid "Production"
+msgstr "Produktion"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__partner_id
+msgid "Recipient"
+msgstr "Mottagare"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__name
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__name
+msgid "Reference"
+msgstr "Referens"
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Register Webhook"
+msgstr "Registrera webhook"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_connection.py:0
+msgid "Register the webhook definition first."
+msgstr "Registrera webhookdefinitionen först."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move.py:0
+msgid "Reminder %s"
+msgstr "Påminnelse %s"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__remittance_string
+msgid "Remittance String"
+msgstr "Referenssträng"
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_delivery_form
+msgid "Result"
+msgstr "Resultat"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS-leveransfel"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_connection__environment__sandbox
+msgid "Sandbox"
+msgstr "Sandbox"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__environment
+msgid ""
+"Sandbox and production have completely separate credentials, tenants and "
+"recipients — they are two connections."
+msgstr ""
+"Sandbox och produktion har helt skilda uppgifter, tenants och mottagare — de"
+" är två anslutningar."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_delivery__state__sending
+msgid "Sending"
+msgstr "Skickar"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__account_move__kivra_delivery_state__sent
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__l10n_se_kivra_delivery__state__sent
+msgid "Sent"
+msgstr "Skickad"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__sent_at
+msgid "Sent At"
+msgstr "Skickad den"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "Sent to Kivra (content key %s)."
+msgstr "Skickad till Kivra (innehållsnyckel %s)."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__base_url
+msgid "Set by the environment; never typed."
+msgstr "Sätts av miljön; skrivs aldrig in."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__state
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__swish_alias
+msgid "Swish Alias"
+msgstr "Swish-alias"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__swish_enabled
+msgid "Swish Enabled"
+msgstr "Swish aktiverad"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__tenant_key
+msgid "Tenant Key"
+msgstr "Tenant Key"
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Test Webhook"
+msgstr "Testa webhook"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "The 'requests' library is required."
+msgstr "Biblioteket requests krävs."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid ""
+"The Kivra content is %(size)s bytes; the limit is %(limit)s bytes. Reduce "
+"the content (fewer or smaller attachments)."
+msgstr ""
+"Kivra-innehållet är %(size)s byte; gränsen är %(limit)s byte. Minska "
+"innehållet (färre eller mindre bilagor)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid "The Kivra content type '%s' is not known."
+msgstr "Kivra-innehållstypen '%s' är inte känd."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__message_type
+msgid ""
+"The Kivra content type (`invoice`, `invoice.reminder`, `letter`, "
+"`salaryslip`, ...)."
+msgstr ""
+"Kivra-innehållstypen (invoice, invoice.reminder, letter, salaryslip, ...)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid ""
+"The Kivra type '%s' cannot be retained — Kivra refuses retain for a payable "
+"type."
+msgstr ""
+"Kivra-typen '%s' kan inte hållas — Kivra avvisar retain för en betalbar typ."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid "The Kivra type '%s' cannot be retained."
+msgstr "Kivra-typen '%s' kan inte hållas."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid "The Kivra type '%s' is not payable and cannot carry payment details."
+msgstr ""
+"Kivra-typen '%s' är inte betalbar och kan inte bära betalningsuppgifter."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_payload.py:0
+msgid "The Kivra type '%s' is payable and needs payment details."
+msgstr "Kivra-typen '%s' är betalbar och behöver betalningsuppgifter."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "The OCR reference is not valid."
+msgstr "OCR-referensen är inte giltig."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_url
+msgid "The URL registered at Kivra for this connection."
+msgstr "URL:en som är registrerad hos Kivra för denna anslutning."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_webhook_event__event_id
+msgid "The `id` inside the payload."
+msgstr "id inne i payloaden."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_webhook_event__webhook_id
+msgid "The `webhook-id` header — one per delivery."
+msgstr "Rubriken webhook-id — en per leverans."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__payment_method
+msgid "The account type Kivra puts in payment_multiple_options."
+msgstr "Kontotypen Kivra får i payment_multiple_options."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_account_bank_statement_line__kivra_content_key
+#: model:ir.model.fields,help:l10n_se_kivra.field_account_move__kivra_content_key
+msgid "The content key of the last successful delivery."
+msgstr "Innehållsnyckeln för den senaste lyckade leveransen."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "The content type is not allowed."
+msgstr "Innehållstypen är inte tillåten."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__payload_json
+msgid ""
+"The exact JSON that was sent, kept so a retry sends the same bytes (Kivra's "
+"duplicate control is payload based)."
+msgstr ""
+"Den exakta JSON som skickades, sparad så att ett omförsök skickar samma "
+"bytes (Kivras duplicate control är payload-baserad)."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "The file type is not allowed."
+msgstr "Filtypen är inte tillåten."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "The invoice is already paid."
+msgstr "Fakturan är redan betald."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid ""
+"The personal identity number has the wrong format. Kivra wants YYYYMMDDnnnn "
+"without a hyphen."
+msgstr ""
+"Personnumret har fel format. Kivra vill ha YYYYMMDDnnnn utan bindestreck."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "The recipient has no Kivra account."
+msgstr "Mottagaren har inget Kivra-konto."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move.py:0
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "The recipient of %s is not in Kivra."
+msgstr "Mottagaren av %s finns inte i Kivra."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_res_partner__kivra_recipient_status
+#: model:ir.model.fields,help:l10n_se_kivra.field_res_users__kivra_recipient_status
+msgid "The result of the last recipient check against Kivra."
+msgstr "Resultatet av den senaste mottagarkontrollen mot Kivra."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_connection.py:0
+msgid "The tenant key is hexadecimal."
+msgstr "Tenant key är hexadecimal."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__token_expires_at
+msgid "Token Expires At"
+msgstr "Token går ut"
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_client.py:0
+msgid "Too many requests to Kivra. Try again later."
+msgstr "För många anrop till Kivra. Försök igen senare."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "Unknown notification type %s."
+msgstr "Okänd notifieringstyp %s."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/l10n_se_kivra_webhook_event.py:0
+msgid "Unknown payment event %s."
+msgstr "Okänd betalningshändelse %s."
+
+#. module: l10n_se_kivra
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Webhook"
+msgstr "Webhook"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_cid_filter
+msgid "Webhook Client ID Filter"
+msgstr "Webhook client ID-filter"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_definition_id
+msgid "Webhook Definition ID"
+msgstr "Webhook-definitions-ID"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_event_ids
+#: model:ir.ui.menu,name:l10n_se_kivra.menu_kivra_webhook_events
+#: model_terms:ir.ui.view,arch_db:l10n_se_kivra.view_l10n_se_kivra_connection_form
+msgid "Webhook Events"
+msgstr "Webhookhändelser"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_webhook_event__webhook_id
+msgid "Webhook ID"
+msgstr "Webhook-ID"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_secret
+msgid "Webhook Secret"
+msgstr "Webhook-hemlighet"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_tkey_filter
+msgid "Webhook Tenant Key Filter"
+msgstr "Webhook tenant key-filter"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_connection__webhook_url
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,field_description:l10n_se_kivra.field_l10n_se_kivra_delivery__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__website_message_ids
+msgid "Website communication history"
+msgstr "Webbplatsens kommunikationshistorik"
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_connection__swish_enabled
+msgid "When off, swish_alias is sent as 'disable'."
+msgstr "När avstängd skickas swish_alias som 'disable'."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__environment
+msgid ""
+"Which environment the delivery went to — a sandbox delivery must never be "
+"mistaken for a live one."
+msgstr ""
+"Vilken miljö leveransen gick mot — en sandboxleverans får aldrig förväxlas "
+"med en skarp."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_res_partner__kivra_recipient_identifier
+#: model:ir.model.fields,help:l10n_se_kivra.field_res_users__kivra_recipient_identifier
+msgid "Which identifier matched: `email` or `ssn`."
+msgstr "Vilken identifierare som matchade: email eller ssn."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields,help:l10n_se_kivra.field_l10n_se_kivra_delivery__payload_kind
+msgid "Which payload builder produced the content."
+msgstr "Vilken payloadbyggare som producerade innehållet."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "only invoices in SEK can be sent through Kivra."
+msgstr "endast fakturor i SEK kan skickas via Kivra."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "only outgoing invoices are supported."
+msgstr "endast utgående fakturor stöds."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "only private persons can receive Kivra content in this module."
+msgstr "endast privatpersoner kan ta emot Kivra-innehåll i denna modul."
+
+#. module: l10n_se_kivra
+#. odoo-python
+#: code:addons/l10n_se_kivra/models/account_move_send.py:0
+msgid "the invoice already has a sent Kivra delivery."
+msgstr "fakturan har redan en skickad Kivra-leverans."
+
+#. module: l10n_se_kivra
+#: model:ir.model.fields.selection,name:l10n_se_kivra.selection__res_partner__invoice_sending_method__kivra
+msgid "via Kivra"
+msgstr "via Kivra"

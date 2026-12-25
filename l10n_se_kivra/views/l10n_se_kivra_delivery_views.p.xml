@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_kivra_delivery_list" model="ir.ui.view">
+        <field name="name">l10n_se_kivra.delivery.list</field>
+        <field name="model">l10n_se_kivra.delivery</field>
+        <field name="arch" type="xml">
+            <list string="Kivra Deliveries">
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="environment"/>
+                <field name="message_type"/>
+                <field name="state"/>
+                <field name="content_key"/>
+                <field name="attempt_count"/>
+                <field name="sent_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_kivra_delivery_form" model="ir.ui.view">
+        <field name="name">l10n_se_kivra.delivery.form</field>
+        <field name="model">l10n_se_kivra.delivery</field>
+        <field name="arch" type="xml">
+            <form string="Kivra Delivery">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="move_id"/>
+                            <field name="partner_id"/>
+                            <field name="connection_id"/>
+                            <field name="environment"/>
+                        </group>
+                        <group>
+                            <field name="message_type"/>
+                            <field name="payload_kind"/>
+                            <field name="state"/>
+                            <field name="attempt_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Result">
+                            <field name="content_key"/>
+                            <field name="http_status"/>
+                            <field name="sent_at"/>
+                            <field name="payload_hash"/>
+                        </group>
+                        <group string="Error">
+                            <field name="error_code"/>
+                            <field name="correlation_id"/>
+                            <field name="error_message"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_kivra_delivery" model="ir.actions.act_window">
+        <field name="name">Kivra Deliveries</field>
+        <field name="res_model">l10n_se_kivra.delivery</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

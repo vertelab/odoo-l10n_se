@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_kivra_webhook_event_list" model="ir.ui.view">
+        <field name="name">l10n_se_kivra.webhook.event.list</field>
+        <field name="model">l10n_se_kivra.webhook.event</field>
+        <field name="arch" type="xml">
+            <list string="Kivra Webhook Events">
+                <field name="name"/>
+                <field name="connection_id"/>
+                <field name="webhook_id"/>
+                <field name="payment_event"/>
+                <field name="amount"/>
+                <field name="remittance_string"/>
+                <field name="state"/>
+                <field name="move_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_kivra_webhook_event_form" model="ir.ui.view">
+        <field name="name">l10n_se_kivra.webhook.event.form</field>
+        <field name="model">l10n_se_kivra.webhook.event</field>
+        <field name="arch" type="xml">
+            <form string="Kivra Webhook Event">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="connection_id"/>
+                            <field name="webhook_id"/>
+                            <field name="event_id"/>
+                            <field name="type"/>
+                        </group>
+                        <group>
+                            <field name="payment_event"/>
+                            <field name="amount"/>
+                            <field name="currency"/>
+                            <field name="remittance_string"/>
+                            <field name="content_key"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="state"/>
+                        <field name="move_id"/>
+                        <field name="processed_at"/>
+                        <field name="message"/>
+                    </group>
+                    <notebook>
+                        <page string="Payload" name="payload">
+                            <field name="payload_json"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_kivra_webhook_event" model="ir.actions.act_window">
+        <field name="name">Kivra Webhook Events</field>
+        <field name="res_model">l10n_se_kivra.webhook.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

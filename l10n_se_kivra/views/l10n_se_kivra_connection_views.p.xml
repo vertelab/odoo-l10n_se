@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_kivra_connection_list" model="ir.ui.view">
+        <field name="name">l10n_se_kivra.connection.list</field>
+        <field name="model">l10n_se_kivra.connection</field>
+        <field name="arch" type="xml">
+            <list string="Kivra Connections">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="environment"/>
+                <field name="tenant_key" groups="l10n_se_kivra.group_kivra_connection_manager"/>
+                <field name="webhook_definition_id" groups="l10n_se_kivra.group_kivra_connection_manager"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_kivra_connection_form" model="ir.ui.view">
+        <field name="name">l10n_se_kivra.connection.form</field>
+        <field name="model">l10n_se_kivra.connection</field>
+        <field name="arch" type="xml">
+            <form string="Kivra Connection">
+                <header>
+                    <button name="action_kivra_register_webhook" type="object"
+                            string="Register Webhook" class="btn-primary"
+                            groups="l10n_se_kivra.group_kivra_connection_manager"/>
+                    <button name="action_kivra_test_webhook" type="object"
+                            string="Test Webhook"
+                            groups="l10n_se_kivra.group_kivra_connection_manager"/>
+                    <button name="action_kivra_delete_webhook" type="object"
+                            string="Delete Webhook"
+                            groups="l10n_se_kivra.group_kivra_connection_manager"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="environment"/>
+                            <field name="base_url" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group groups="l10n_se_kivra.group_kivra_connection_manager">
+                            <field name="client_id"/>
+                            <field name="client_secret" password="True"/>
+                            <field name="tenant_key"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Payment">
+                            <field name="payment_method"/>
+                            <field name="account"/>
+                            <field name="swish_enabled"/>
+                            <field name="swish_alias"/>
+                        </group>
+                        <group string="Webhook"
+                               groups="l10n_se_kivra.group_kivra_connection_manager">
+                            <field name="webhook_url" readonly="1"/>
+                            <field name="webhook_definition_id" readonly="1"/>
+                            <field name="webhook_secret" password="True"/>
+                            <field name="webhook_cid_filter"/>
+                            <field name="webhook_tkey_filter"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Deliveries" name="deliveries">
+                            <field name="delivery_ids" readonly="1"/>
+                        </page>
+                        <page string="Webhook Events" name="events">
+                            <field name="webhook_event_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_kivra_connection" model="ir.actions.act_window">
+        <field name="name">Kivra Connections</field>
+        <field name="res_model">l10n_se_kivra.connection</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_kivra" model="ir.ui.view">
+        <field name="name">res.partner.form.kivra</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="kivra_recipient_status" readonly="1"/>
+                <field name="kivra_recipient_identifier" readonly="1"
+                       invisible="not kivra_recipient_identifier"/>
+                <button name="action_kivra_check" type="object"
+                        string="Check Kivra"
+                        groups="account.group_account_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

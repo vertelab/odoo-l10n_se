@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_se_kivra_connection_user,l10n_se_kivra.connection.user,model_l10n_se_kivra_connection,account.group_account_user,1,0,0,0
+access_l10n_se_kivra_connection_manager,l10n_se_kivra.connection.manager,model_l10n_se_kivra_connection,group_kivra_connection_manager,1,1,1,1
+access_l10n_se_kivra_delivery_user,l10n_se_kivra.delivery.user,model_l10n_se_kivra_delivery,account.group_account_user,1,0,0,0
+access_l10n_se_kivra_delivery_manager,l10n_se_kivra.delivery.manager,model_l10n_se_kivra_delivery,group_kivra_connection_manager,1,1,1,1
+access_l10n_se_kivra_webhook_event_user,l10n_se_kivra.webhook.event.user,model_l10n_se_kivra_webhook_event,account.group_account_user,1,0,0,0
+access_l10n_se_kivra_webhook_event_manager,l10n_se_kivra.webhook.event.manager,model_l10n_se_kivra_webhook_event,group_kivra_connection_manager,1,1,1,1

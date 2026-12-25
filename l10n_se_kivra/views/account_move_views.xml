@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_kivra" model="ir.ui.view">
+        <field name="name">account.move.form.kivra</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_kivra_deliveries" type="object"
+                        class="oe_stat_button" icon="fa-envelope"
+                        invisible="kivra_delivery_count == 0">
+                    <field name="kivra_delivery_count" widget="statinfo"
+                           string="Kivra"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='invoice_origin']" position="after">
+                <field name="kivra_delivery_state" readonly="1"
+                       invisible="kivra_delivery_state == 'none'"/>
+                <field name="kivra_content_key" readonly="1"
+                       invisible="not kivra_content_key"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
