@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20261201\n"
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 11:00+0000\n"
-"PO-Revision-Date: 2026-12-01 11:00+0000\n"
+"POT-Creation-Date: 2026-12-26 13:23+0000\n"
+"PO-Revision-Date: 2026-12-26 13:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1172,6 +1172,19 @@ msgstr "Betalorder för skatt"
 #: model:ir.model.fields,field_description:l10n_se_extended.field_res_config_settings__module_l10n_se_tax_report
 msgid "Tax Reports & SKV API"
 msgstr "Skatte rapporter & SKV API"
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/chart_template.p.py:0
+#: code:addons/l10n_se_extended/models/chart_template.py:0
+msgid ""
+"The chart template %(template)s declares %(declared)s accounts but only "
+"%(loaded)s were loaded for %(company)s. The load was rolled back and the "
+"company keeps its chart."
+msgstr ""
+"Kontomallen %(template)s deklarerar %(declared)s konton men bara %(loaded)s "
+"laddades för %(company)s. Laddningen rullades tillbaka och bolaget behåller "
+"sin kontoplan."
 
 #. module: l10n_se_extended
 #. odoo-python

@@ -1,7 +1,8 @@
 # Copyright 2026 Vertel Sverige AB (https://vertel.se)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import models
+from odoo import _, models
+from odoo.exceptions import UserError
 
 import logging
 
@@ -57,6 +58,65 @@ class AccountChartTemplate(models.AbstractModel):
         "account_journal_payment_debit_account_id",
         "account_journal_payment_credit_account_id",
     )
+
+    def _load(self, template_code, company, install_demo, force_create=True):
+        """Refuse a chart load that loads less than the template declares.
+
+        ``try_loading`` raises nothing when a chart fails to produce accounts:
+        it unlinks the company's accounts and journals first, loads whatever
+        the template yields, and returns normally. On 2026-11-17 that left a
+        company with 1 account of 337 and no journals, reporting success.
+
+        The load now runs inside a savepoint and is measured against what
+        the template *declares*: a load that ends with less than half the
+        declared account rows raises ``UserError`` and the savepoint is
+        rolled back, so the company keeps its chart. Comparing against the
+        declared rows rather than the previous count means a legitimate
+        switch to a smaller chart still works.
+        """
+        if template_code not in self._SE_NO_INTERIM_TEMPLATES:
+            return super()._load(template_code, company, install_demo, force_create)
+
+        company_sudo = company.sudo()
+        declared = len(
+            self._get_chart_template_data(template_code).get(
+                "account.account", {}
+            )
+        )
+
+        with self.env.cr.savepoint():
+            result = super()._load(template_code, company, install_demo, force_create)
+
+            accounts_after = self.env["account.account"].sudo().with_context(
+                active_test=False
+            ).search_count([("company_ids", "in", company_sudo.ids)])
+            self._se_verify_loaded_accounts(
+                template_code, company_sudo, declared, accounts_after
+            )
+            return result
+
+    def _se_verify_loaded_accounts(self, template_code, company, declared, loaded):
+        """Raise when a chart load brought less than half of what it declares.
+
+        The 2026-11-17 failure loaded 1 account of 337 and returned normally.
+        Measuring against the template's own rows — not against the previous
+        chart — means a deliberate switch to a smaller chart still passes.
+
+        :param template_code: the chart template code being loaded
+        :param company: the company (sudo recordset) the chart is loaded on
+        :param declared: how many account rows the template declares
+        :param loaded: how many accounts the company has after the load
+        """
+        if not declared or loaded < declared // 2:
+            raise UserError(_(
+                "The chart template %(template)s declares %(declared)s "
+                "accounts but only %(loaded)s were loaded for %(company)s. "
+                "The load was rolled back and the company keeps its chart.",
+                template=template_code,
+                declared=declared,
+                loaded=loaded,
+                company=company.display_name,
+            ))
 
     def _post_load_data(self, template_code, company, template_data):
         res = super()._post_load_data(template_code, company, template_data)
