@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261101\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 13:23+0000\n"
-"PO-Revision-Date: 2026-12-26 13:23+0000\n"
+"POT-Creation-Date: 2026-12-26 15:24+0000\n"
+"PO-Revision-Date: 2026-12-26 15:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1185,6 +1185,17 @@ msgstr ""
 "Kontomallen %(template)s deklarerar %(declared)s konton men bara %(loaded)s "
 "laddades för %(company)s. Laddningen rullades tillbaka och bolaget behåller "
 "sin kontoplan."
+
+#. module: l10n_se_extended
+#. odoo-python
+#: code:addons/l10n_se_extended/models/chart_template.p.py:0
+#: code:addons/l10n_se_extended/models/chart_template.py:0
+msgid ""
+"The company %(company)s has posted journal entries and cannot change chart "
+"of accounts from %(current)s to %(template)s. The chart was left untouched."
+msgstr ""
+"Bolaget %(company)s har bokförda verifikationer och kan inte byta kontoplan "
+"från %(current)s till %(template)s. Kontoplanen lämnades orörd."
 
 #. module: l10n_se_extended
 #. odoo-python

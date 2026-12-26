@@ -78,6 +78,28 @@ class AccountChartTemplate(models.AbstractModel):
             return super()._load(template_code, company, install_demo, force_create)
 
         company_sudo = company.sudo()
+
+        # A company that has already booked entries cannot change chart: Odoo
+        # keeps the old accounts (the wipe only happens when there is no
+        # accounting) and the new chart then adds a second account with type
+        # equity_unaffected -- 2091 in extended_se_K2 against se_K2's 999999
+        # -- which trips UniqueViolation-ish ValidationError deep inside the
+        # load. Say so in plain words and leave the company alone.
+        current = company_sudo.chart_template
+        if (
+            current
+            and current != template_code
+            and company_sudo._existing_accounting()
+        ):
+            raise UserError(_(
+                "The company %(company)s has posted journal entries and "
+                "cannot change chart of accounts from %(current)s to "
+                "%(template)s. The chart was left untouched.",
+                company=company_sudo.display_name,
+                current=current,
+                template=template_code,
+            ))
+
         declared = len(
             self._get_chart_template_data(template_code).get(
                 "account.account", {}

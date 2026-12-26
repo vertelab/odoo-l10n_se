@@ -60,3 +60,33 @@ class TestChartLoadGuard(TransactionCase):
         accounts = self.env["account.account"].with_company(company).search(
             [("company_ids", "in", company.ids)])
         self.assertGreater(len(accounts), 100)
+
+    def test_07_a_company_with_entries_cannot_change_chart(self):
+        """se_K2 has 999999 as equity_unaffected, extended_se_K2 has 2091.
+        Switching a company that has already booked entries tripped
+        ValidationError deep inside the load; it must be refused up front."""
+        company = self._company("Guard Has Entries")
+        self.chart.try_loading("se_K2", company)
+        accounts = self.env["account.account"].with_company(company).search(
+            [("company_ids", "in", company.ids)])
+        bank = accounts.filtered(lambda a: a.code == "1930")[:1] or accounts[0]
+        other = accounts.filtered(lambda a: a.code == "1510")[:1] or accounts[-1]
+        journal = self.env["account.journal"].search(
+            [("company_id", "=", company.id), ("type", "=", "general")], limit=1
+        ) or self.env["account.journal"].search(
+            [("company_id", "=", company.id)], limit=1)
+        move = self.env["account.move"].with_company(company).create({
+            "move_type": "entry",
+            "journal_id": journal.id,
+            "line_ids": [
+                (0, 0, {"account_id": bank.id, "debit": 100.0, "name": "x"}),
+                (0, 0, {"account_id": other.id, "credit": 100.0, "name": "x"}),
+            ],
+        })
+        move.action_post()
+
+        with self.assertRaises(UserError):
+            self.chart.try_loading("extended_se_K2", company)
+
+        company.invalidate_recordset()
+        self.assertEqual(company.chart_template, "se_K2")
