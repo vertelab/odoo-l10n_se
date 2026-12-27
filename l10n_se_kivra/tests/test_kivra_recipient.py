@@ -65,11 +65,15 @@ class TestKivraRecipient(TransactionCase):
     # ── 3.3 identifier choice ──────────────────────────────────────────
 
     def test_03_email_wins_when_both_exist(self):
+        if 'social_sec_nr' not in self.env['res.partner']._fields:
+            self.skipTest('partner_ssn is not installed')
         self.partner.social_sec_nr = '19800101-1234'
         self.assertEqual(self.partner._kivra_identifier(),
                          {'email': 'person@example.com'})
 
     def test_04_ssn_is_normalized_without_touching_the_source(self):
+        if 'social_sec_nr' not in self.env['res.partner']._fields:
+            self.skipTest('partner_ssn is not installed')
         partner = self.env['res.partner'].create({
             'name': 'SSN Person', 'is_company': False,
             'social_sec_nr': '19800101-1234'})
@@ -78,6 +82,8 @@ class TestKivraRecipient(TransactionCase):
         self.assertEqual(partner.social_sec_nr, '19800101-1234')
 
     def test_05_ssn_is_used_when_there_is_no_email(self):
+        if 'social_sec_nr' not in self.env['res.partner']._fields:
+            self.skipTest('partner_ssn is not installed')
         partner = self.env['res.partner'].create({
             'name': 'SSN Only', 'is_company': False,
             'social_sec_nr': '19800101-1234'})
