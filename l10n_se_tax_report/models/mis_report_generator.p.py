@@ -563,8 +563,15 @@ class account_vat_declaration(models.Model):
             },
             'company_ids': [self.company_id.id],
         }
+        # An EMPTY list must mean "every box", as it did in the MIS Builder
+        # era (that version looped over every row when the list was empty).
+        # After the move to account.report an empty list simply iterated
+        # nothing, so the "Verifikat" smart button on the declaration always
+        # opened an empty list.
+        if not row_kpi_names:
+            row_kpi_names = list(self.KPI_TO_CODE)
         move_line_recordset = self.env['account.move.line']
-        for kpi_name in (row_kpi_names or []):
+        for kpi_name in row_kpi_names:
             code = self.KPI_TO_CODE.get(kpi_name, kpi_name)
             line = report.line_ids.filtered(lambda l: l.code == code)
             if not line:
@@ -588,6 +595,13 @@ class account_vat_declaration(models.Model):
     def show_journal_entries_mis(self):
         move_line_recordset= self.get_move_line_recordset([])
         move_recordset = self.get_move_recordset_from_line_recordset(move_line_recordset)
+        # The declaration's OWN entries book the net VAT on 2650 and move it
+        # to 1630 (Skattekonto); those lines are not part of any VAT box, so
+        # the drill-down above never returns them. Include them here so the
+        # button shows the whole chain: declaration entry + tax-account
+        # transfer.
+        for move in self.move_id | self.skattekonto_move_id:
+            move_recordset |= move
 
         action = self.env['ir.actions.act_window']._for_xml_id('account.action_move_journal_line')
         action.update({
