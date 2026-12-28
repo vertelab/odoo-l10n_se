@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_efaktura" model="ir.ui.view">
+        <field name="name">account.move.form.efaktura</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_efaktura_deliveries" type="object"
+                        class="oe_stat_button" icon="fa-bank"
+                        invisible="efaktura_delivery_count == 0">
+                    <field name="efaktura_delivery_count" widget="statinfo"
+                           string="e-faktura"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='invoice_origin']" position="after">
+                <field name="efaktura_delivery_state" readonly="1"
+                       invisible="not efaktura_delivery_state"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

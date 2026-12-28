@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_efaktura" model="ir.ui.view">
+        <field name="name">res.partner.form.efaktura</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="efaktura_bank_id"/>
+                <field name="efaktura_bank_code"
+                       invisible="not efaktura_bank_id"/>
+                <field name="efaktura_personnummer"/>
+                <field name="efaktura_address_verified"
+                       invisible="not efaktura_personnummer"/>
+                <field name="efaktura_registry_status" readonly="1"/>
+                <field name="efaktura_registry_checked_at" readonly="1"
+                       invisible="not efaktura_registry_checked_at"/>
+                <button name="action_efaktura_registry_check" type="object"
+                        string="Check the address register"
+                        groups="account.group_account_user"
+                        invisible="not efaktura_personnummer"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

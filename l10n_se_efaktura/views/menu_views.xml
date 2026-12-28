@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_efaktura_root" name="e-faktura"
+              parent="account.menu_finance_configuration"
+              sequence="63"/>
+    <menuitem id="menu_efaktura_connections" name="Connections"
+              parent="menu_efaktura_root"
+              action="action_l10n_se_efaktura_connection"
+              groups="l10n_se_efaktura.group_efaktura_connection_manager"/>
+    <menuitem id="menu_efaktura_files" name="Files"
+              parent="menu_efaktura_root"
+              action="action_l10n_se_efaktura_batch"/>
+    <menuitem id="menu_efaktura_deliveries" name="Deliveries"
+              parent="menu_efaktura_root"
+              action="action_l10n_se_efaktura_delivery"/>
+    <menuitem id="menu_efaktura_reports" name="Reports"
+              parent="menu_efaktura_root"
+              action="action_l10n_se_efaktura_report"/>
+</odoo>

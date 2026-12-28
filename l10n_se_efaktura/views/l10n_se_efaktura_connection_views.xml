@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_efaktura_connection_list" model="ir.ui.view">
+        <field name="name">l10n_se_efaktura.connection.list</field>
+        <field name="model">l10n_se_efaktura.connection</field>
+        <field name="arch" type="xml">
+            <list string="e-faktura Connections">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="environment"/>
+                <field name="status_marker"/>
+                <field name="agreement_bgnr"/>
+                <field name="transport_type"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_efaktura_connection_form" model="ir.ui.view">
+        <field name="name">l10n_se_efaktura.connection.form</field>
+        <field name="model">l10n_se_efaktura.connection</field>
+        <field name="arch" type="xml">
+            <form string="e-faktura Connection">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="environment"/>
+                            <field name="status_marker"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Agreement">
+                            <field name="agreement_bgnr"/>
+                            <field name="customer_no"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Seal"
+                               groups="l10n_se_efaktura.group_efaktura_connection_manager">
+                            <field name="seal_method"/>
+                            <field name="seal_key" password="True"/>
+                            <field name="seal_signed_externally"/>
+                        </group>
+                        <group string="Payment Account">
+                            <field name="payment_method"/>
+                            <field name="account"/>
+                            <field name="print_policy"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Transport">
+                            <field name="transport_type"/>
+                            <field name="transport_host"
+                                   invisible="transport_type == 'none'"/>
+                            <field name="transport_port"
+                                   invisible="transport_type == 'none'"/>
+                            <field name="transport_user"
+                                   invisible="transport_type == 'none'"/>
+                            <field name="transport_password" password="True"
+                                   invisible="transport_type == 'none'"
+                                   groups="l10n_se_efaktura.group_efaktura_connection_manager"/>
+                            <field name="transport_path"
+                                   invisible="transport_type == 'none'"/>
+                        </group>
+                        <group string="Address Register (CAR)">
+                            <field name="car_active" readonly="1"/>
+                            <field name="car_endpoint"/>
+                            <field name="car_token" password="True"
+                                   groups="l10n_se_efaktura.group_efaktura_connection_manager"/>
+                            <field name="registry_validity_days"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Batching">
+                            <field name="batch_max_documents"/>
+                            <field name="batch_max_bytes"/>
+                            <field name="waiting_window_days"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Files" name="batches">
+                            <field name="batch_ids" readonly="1"/>
+                        </page>
+                        <page string="Deliveries" name="deliveries">
+                            <field name="delivery_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_efaktura_connection" model="ir.actions.act_window">
+        <field name="name">e-faktura Connections</field>
+        <field name="res_model">l10n_se_efaktura.connection</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

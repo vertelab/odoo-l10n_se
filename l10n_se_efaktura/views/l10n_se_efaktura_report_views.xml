@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_efaktura_report_list" model="ir.ui.view">
+        <field name="name">l10n_se_efaktura.report.list</field>
+        <field name="model">l10n_se_efaktura.report</field>
+        <field name="arch" type="xml">
+            <list string="e-faktura Reports">
+                <field name="name"/>
+                <field name="connection_id"/>
+                <field name="state"/>
+                <field name="rejected_count"/>
+                <field name="printed_count"/>
+                <field name="parsed_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_efaktura_report_form" model="ir.ui.view">
+        <field name="name">l10n_se_efaktura.report.form</field>
+        <field name="model">l10n_se_efaktura.report</field>
+        <field name="arch" type="xml">
+            <form string="e-faktura Report">
+                <header>
+                    <button name="action_parse" type="object"
+                            string="Parse" class="btn-primary"
+                            invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="connection_id" readonly="1"/>
+                            <field name="file_name" readonly="1"/>
+                            <field name="batch_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="parsed_at" readonly="1"/>
+                            <field name="rejected_count" readonly="1"/>
+                            <field name="printed_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="error" readonly="1" invisible="not error"/>
+                    </group>
+                    <notebook>
+                        <page string="Statuses" name="statuses">
+                            <field name="status_ids" readonly="1"/>
+                        </page>
+                        <page string="Content" name="content">
+                            <field name="content" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_efaktura_report" model="ir.actions.act_window">
+        <field name="name">e-faktura Reports</field>
+        <field name="res_model">l10n_se_efaktura.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

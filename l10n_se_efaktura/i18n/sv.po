@@ -1,0 +1,1585 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_efaktura
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 15:47+0000\n"
+"PO-Revision-Date: 2026-12-28 15:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification__personnummer
+msgid ""
+"12 digits (CCYYMMDDnnnn). Identifies the row before the partner is known."
+msgstr "12 siffror (ÅÅÅÅMMDDnnnn). Identifierar raden innan partnern är känd."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_partner__efaktura_personnummer
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_users__efaktura_personnummer
+msgid ""
+"12 digits (CCYYMMDDnnnn). Used in buyer/@id and in "
+"buyer/bankCustomer/identifier."
+msgstr "12 siffror (ÅÅÅÅMMDDnnnn). Används i buyer/@id och i buyer/bankCustomer/identifier."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.constraint,message:l10n_se_efaktura.constraint_l10n_se_efaktura_connection_company_environment_uniq
+msgid "A company can have one e-faktura connection per environment."
+msgstr "Ett bolag kan ha en e-faktura-anslutning per miljö."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__car_active
+msgid "A lookup is only made when the adapter is configured."
+msgstr "Ett uppslag görs bara när adaptern är konfigurerad."
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_account_move_send
+msgid "Account Move Send"
+msgstr "Kontoflyttning, sändning"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__payment_method
+msgid "Account Type"
+msgstr "Kontotyp"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Address Register (CAR)"
+msgstr "Adressregister (CAR)"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Agreement"
+msgstr "Avtal"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__agreement_bgnr
+msgid "Agreement Bankgiro"
+msgstr "Avtalsbankgiro"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__attempt_count
+msgid "Attempts"
+msgstr "Försök"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__agreement_bgnr
+msgid ""
+"Avtalsbankgironummer, 10 digits without hyphens. It goes into "
+"batchDetails/bgnr and documentDetails/originatorBgnr."
+msgstr "Avtalsbankgironummer, 10 siffror utan bindestreck. Det hamnar i batchDetails/bgnr och documentDetails/originatorBgnr."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "B2B e-faktura (e-faktura företag) is outside this change; B2C only."
+msgstr "B2B-e-faktura (e-faktura företag) ligger utanför denna ändring; endast B2C."
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_builder
+msgid "BGC Invoice Builder"
+msgstr "BGC Invoice-byggare"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__bank_code
+msgid "Bank Code"
+msgstr "Bankkod"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__bank_id
+msgid "Bank Identity"
+msgstr "Bankidentitet"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__payment_method__bg
+msgid "Bankgiro"
+msgstr "Bankgiro"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__account
+msgid "Bankgiro or plusgiro number, 10 digits without hyphens."
+msgstr "Bankgiro- eller plusgironummer, 10 siffror utan bindestreck."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__waiting_window_days
+msgid ""
+"Bankgirot reports only errors. A file with no report after this many days is"
+" accepted (silence is acceptance)."
+msgstr "Bankgirot återredovisar bara fel. En fil utan återrapportering efter så här många dagar godkänns (tystnad är godkännande)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__error_code
+msgid "Bankgirot's four character status code (VBxx/VSxx/VDxx)."
+msgstr "Bankgirots fyrställiga statuskod (VBxx/VSxx/VDxx)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__status_marker
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__status_marker
+msgid "Batch Status"
+msgstr "Batchstatus"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Batching"
+msgstr "Batchning"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_batch__state__built
+msgid "Built"
+msgstr "Byggd"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__car_active
+msgid "CAR Configured"
+msgstr "CAR konfigurerad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__car_endpoint
+msgid "CAR Endpoint"
+msgstr "CAR-ändpunkt"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__car_token
+msgid "CAR Token"
+msgstr "CAR-token"
+
+#. module: l10n_se_efaktura
+#: model:res.groups,comment:l10n_se_efaktura.group_efaktura_connection_manager
+msgid ""
+"Can read and change the e-faktura connection's secrets (seal key, transport "
+"password, CAR token)."
+msgstr "Kan läsa och ändra e-faktura-anslutningens hemligheter (sigillnyckel, transportlösenord, CAR-token)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_registry_source__car
+msgid "Central address register (CAR)"
+msgstr "Centralt adressregister (CAR)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__status_marker__c
+msgid "Certification"
+msgstr "Certifiering"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_partner_form_efaktura
+msgid "Check the address register"
+msgstr "Kontrollera adressregistret"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__code
+msgid "Code"
+msgstr "Kod"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__company_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__company_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__company_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__company_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__company_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__connection_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__connection_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__connection_id
+msgid "Connection"
+msgstr "Anslutning"
+
+#. module: l10n_se_efaktura
+#: model:ir.ui.menu,name:l10n_se_efaktura.menu_efaktura_connections
+msgid "Connections"
+msgstr "Anslutningar"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_report_form
+msgid "Content"
+msgstr "Innehåll"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__create_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__create_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__create_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__create_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__create_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__create_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__create_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__create_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__create_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__create_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__create_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__create_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__create_date
+msgid "Created on"
+msgstr "Skapad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__customer_no
+msgid "Customer Number"
+msgstr "Kundnummer"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_delivery_form
+msgid "Dates"
+msgstr "Datum"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__account_move__efaktura_delivery_state__delivered
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__status__delivered
+msgid "Delivered"
+msgstr "Levererad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__delivered_at
+msgid "Delivered At"
+msgstr "Levererad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__delivery_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__delivery_ids
+#: model:ir.ui.menu,name:l10n_se_efaktura.menu_efaktura_deliveries
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_batch_form
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Deliveries"
+msgstr "Leveranser"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__direction
+msgid "Direction"
+msgstr "Riktning"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__display_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__display_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__display_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__display_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__display_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__display_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__print_policy__none
+msgid "Do not use a printer"
+msgstr "Använd ingen printbyrå"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__document_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__document_id
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__error_level__document
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_report_status__level__document
+msgid "Document"
+msgstr "Dokument"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__document_type
+msgid "Document Type"
+msgstr "Dokumenttyp"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__document_count
+msgid "Documents"
+msgstr "Dokument"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_batch__state__draft
+msgid "Draft"
+msgstr "Utkast"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__environment
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__environment
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__environment
+msgid "Environment"
+msgstr "Miljö"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__error
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_batch__state__error
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification_file__state__error
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_report__state__error
+msgid "Error"
+msgstr "Fel"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__error_code
+msgid "Error Code"
+msgstr "Felkod"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__error_level
+msgid "Error Level"
+msgstr "Felnivå"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__error_text
+msgid "Error Text"
+msgstr "Feltext"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__transport_type__ftps
+msgid "FTPS"
+msgstr "FTPS"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "FTPS connection to %(host)s failed: %(error)s"
+msgstr "FTPS-anslutningen till %(host)s misslyckades: %(error)s"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "FTPS fetch of %(file)s failed: %(error)s"
+msgstr "FTPS-hämtningen av %(file)s misslyckades: %(error)s"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "FTPS upload of %(file)s failed: %(error)s"
+msgstr "FTPS-uppladdningen av %(file)s misslyckades: %(error)s"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__content
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__batch_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__content
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__batch_id
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__error_level__batch
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_report_status__level__batch
+msgid "File"
+msgstr "Fil"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.py:0
+msgid "File %s"
+msgstr "Fil %s"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__file_hash
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__file_hash
+msgid "File Hash"
+msgstr "Filhash"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__file_name
+msgid "File Name"
+msgstr "Filnamn"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__file_name
+msgid "File Name on Disk"
+msgstr "Filnamn på disk"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.py:0
+msgid "File sent to Bankgirot (%s)."
+msgstr "Fil skickad till Bankgirot (%s)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__batch_ids
+#: model:ir.ui.menu,name:l10n_se_efaktura.menu_efaktura_files
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Files"
+msgstr "Filer"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__seal_method__hmac
+msgid "HMAC SHA-256 (TK 00 / TK 99)"
+msgstr "HMAC SHA-256 (TK 00 / TK 99)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__seal_method
+msgid ""
+"HMAC SHA-256 uses a 32 character key and only seal deliveries; Nexus uses 36"
+" digits including a check digit."
+msgstr "HMAC SHA-256 använder en 32-teckennckel och sigillerar bara leveranser; Nexus använder 36 siffror inklusive en checksiffra."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__has_message
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__has_message
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__has_message
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_host
+msgid "Host"
+msgstr "Värd"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_host_key
+msgid "Host Key"
+msgstr "Värdnyckel"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__registry_validity_days
+msgid ""
+"How long a stored registry outcome is valid. Older outcomes are looked up "
+"again before anything is sent."
+msgstr "Hur länge ett sparat registerutfall är giltigt. Äldre utfall slås upp igen innan något skickas."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_needaction
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_needaction
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_needaction
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om ikryssad kräver nya meddelanden din uppmärksamhet."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_has_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_has_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_has_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__message_has_error
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om ikryssad har vissa meddelanden ett leveransfel."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification__source__import
+msgid "Import file"
+msgstr "Importfil"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__imported_at
+msgid "Imported At"
+msgstr "Importerad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__move_id
+msgid "Invoice"
+msgstr "Faktura"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__invoice_sending_method
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__invoice_sending_method
+msgid "Invoice sending"
+msgstr "Fakturautskick"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__delivery_count
+msgid "Invoices"
+msgstr "Fakturor"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikation"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__write_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__write_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__write_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__write_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__write_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__write_uid
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__write_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__write_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__write_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__write_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__write_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__write_date
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__level
+msgid "Level"
+msgstr "Nivå"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification__source__manual
+msgid "Manual"
+msgstr "Manuell"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__batch_max_documents
+msgid "Max Documents per File"
+msgstr "Max antal dokument per fil"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__batch_max_bytes
+msgid "Max File Size (bytes)"
+msgstr "Max filstorlek (byte)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveransfel för meddelande"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__print_policy
+msgid "Missing Address"
+msgstr "Adress saknas"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification_file__state__new
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_report__state__new
+msgid "New"
+msgstr "Ny"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__seal_method__nexus
+msgid "Nexus Elektroniskt Sigill (TK 00 / TK 99)"
+msgstr "Nexus Elektroniskt Sigill (TK 00 / TK 99)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_registry_status__nej
+msgid "No"
+msgstr "Nej"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_delivery.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_delivery.py:0
+msgid "No invoice"
+msgstr "Ingen faktura"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "No transport is configured on %s."
+msgstr "Ingen transport är konfigurerad på %s."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__transport_type__none
+msgid "None (build only)"
+msgstr "Ingen (bygg bara)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_address_verified__not_verified
+msgid "Not verified"
+msgstr "Inte verifierad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__notified_count
+msgid "Notifications"
+msgstr "Anmälningar"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification__state__notified
+msgid "Notified"
+msgstr "Anmäld"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.constraint,message:l10n_se_efaktura.constraint_l10n_se_efaktura_notification_partner_company_uniq
+msgid "One row per recipient and company."
+msgstr "En rad per mottagare och bolag."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__active
+msgid "Only an active connection makes the sending method applicable."
+msgstr "Endast en aktiv anslutning gör sändmetoden tillämplig."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_registry_source__own
+msgid "Own notification register"
+msgstr "Eget anmälningsregister"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_report_form
+msgid "Parse"
+msgstr "Tolka"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification_file__state__parsed
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_report__state__parsed
+msgid "Parsed"
+msgstr "Tolkad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__parsed_at
+msgid "Parsed At"
+msgstr "Tolkad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_password
+msgid "Password"
+msgstr "Lösenord"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__account
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Payment Account"
+msgstr "Betalkonto"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__personnummer
+msgid "Personal Identity Number"
+msgstr "Personnummer"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__payment_method__pg
+msgid "Plusgiro"
+msgstr "Plusgiro"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_port
+msgid "Port"
+msgstr "Port"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_notification_file.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_notification_file.py:0
+msgid "Post %s has no 12 digit personal identity number (%s)."
+msgstr "Post %s saknar ett tolvsiffrigt personnummer (%s)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__line_count
+msgid "Posts"
+msgstr "Poster"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__printed_count
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__account_move__efaktura_delivery_state__printed
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__status__printed
+msgid "Printed"
+msgstr "Printad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__printed_at
+msgid "Printed At"
+msgstr "Printad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__environment__production
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__status_marker__p
+msgid "Production"
+msgstr "Produktion"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__account_move__efaktura_delivery_state__queued
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__status__queued
+msgid "Queued"
+msgstr "I kö"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification_file__direction__in
+msgid "Received"
+msgstr "Mottagen"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__partner_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__partner_id
+msgid "Recipient"
+msgstr "Mottagare"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__reference
+msgid "Reference"
+msgstr "Referens"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_registry_checked_at
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_registry_checked_at
+msgid "Registry Checked"
+msgstr "Register kontrollerat"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_registry_source
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_registry_source
+msgid "Registry Source"
+msgstr "Registerkälla"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__registry_validity_days
+msgid "Registry Validity (days)"
+msgstr "Register giltighetstid (dagar)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__rejected_count
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__account_move__efaktura_delivery_state__rejected
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__status__rejected
+msgid "Rejected"
+msgstr "Avvisad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__rejected_at
+msgid "Rejected At"
+msgstr "Avvisad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_path
+msgid "Remote Path"
+msgstr "Fjärrsökväg"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__removed_count
+msgid "Removals"
+msgstr "Avanmälningar"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification__state__removed
+msgid "Removed"
+msgstr "Avanmäld"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__content
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__report_id
+msgid "Report"
+msgstr "Återrapport"
+
+#. module: l10n_se_efaktura
+#: model:ir.ui.menu,name:l10n_se_efaktura.menu_efaktura_reports
+msgid "Reports"
+msgstr "Återrapporter"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__transport_type__sftp
+msgid "SFTP"
+msgstr "SFTP"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "SFTP connection to %(host)s failed: %(error)s"
+msgstr "SFTP-anslutningen till %(host)s misslyckades: %(error)s"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "SFTP fetch of %(file)s failed: %(error)s"
+msgstr "SFTP-hämtningen av %(file)s misslyckades: %(error)s"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "SFTP needs the python package paramiko."
+msgstr "SFTP kräver python-paketet paramiko."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_type
+msgid ""
+"SFTP or FTPS. Connect:Direct, BgCom and BgLink are agreed alternatives and "
+"are not built."
+msgstr "SFTP eller FTPS. Connect:Direct, BgCom och BgLink är avtalade alternativ och är inte byggda."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_transport.py:0
+msgid "SFTP upload of %(file)s failed: %(error)s"
+msgstr "SFTP-uppladdningen av %(file)s misslyckades: %(error)s"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__file_hash
+msgid ""
+"SHA-256 of the exact bytes of the file the invoice was sent in, so a "
+"transport error can resend the same bytes."
+msgstr "SHA-256 av de exakta byten i filen som fakturan skickades i, så att ett transportfel kan skicka samma byten igen."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Leveransfel för SMS"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Seal"
+msgstr "Sigill"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__seal_key
+msgid "Seal Key"
+msgstr "Sigillnyckel"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__seal_method
+msgid "Seal Method"
+msgstr "Sigillmetod"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__section_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__section_id
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__error_level__section
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_report_status__level__section
+msgid "Section"
+msgstr "Avsnitt"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__section_count
+msgid "Sections"
+msgstr "Avsnitt"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_batch_form
+msgid "Send"
+msgstr "Skicka"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_batch_form
+msgid "Send again"
+msgstr "Skicka igen"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__print_policy__printer
+msgid "Send to the printer on file (printed)"
+msgstr "Skicka till printbyrån enligt avtal (printad)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__account_move__efaktura_delivery_state__sent
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_batch__state__sent
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__status__sent
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_notification_file__direction__out
+msgid "Sent"
+msgstr "Skickad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__sent_at
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__sent_at
+msgid "Sent At"
+msgstr "Skickad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_registry_source__manual
+msgid "Set manually"
+msgstr "Satt manuellt"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_partner__efaktura_address_verified
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_users__efaktura_address_verified
+msgid ""
+"Set to verified only when someone says so; a registry lookup does not change"
+" it."
+msgstr "Sätts till verifierad endast när någon säger det; ett registeruppslag ändrar den inte."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__seal_signed_externally
+msgid "Signed by BgCom"
+msgstr "Signerad av BgCom"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__file_size
+msgid "Size"
+msgstr "Storlek"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__source
+msgid "Source"
+msgstr "Källa"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__batch_max_documents
+msgid "Split into a new file above this (the recommended file size is 60 MB)."
+msgstr "Dela på en ny fil över detta (rekommenderad filstorlek är 60 MB)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__batch_max_bytes
+msgid "Split into a new file above this size."
+msgstr "Dela på en ny fil över denna storlek."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__state
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification__state
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__state
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__state
+msgid "State"
+msgstr "Tillstånd"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__status
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__status_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_report_form
+msgid "Statuses"
+msgstr "Statusar"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__environment__test
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_connection__status_marker__t
+msgid "Test"
+msgstr "Test"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__environment
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__environment
+msgid ""
+"Test and production are two connections: Bankgirot wants separate seal keys "
+"and separate batch/@status."
+msgstr "Test och produktion är två anslutningar: Bankgirot kräver skilda sigillnycklar och skild batch/@status."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report_status__text
+msgid "Text"
+msgstr "Text"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.py:0
+msgid "The HMAC seal key is 32 characters (36 digits is the Nexus seal key)."
+msgstr "HMAC-sigillnyckeln är 32 tecken (36 siffror är Nexus-sigillnyckeln)."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.py:0
+msgid "The Nexus seal key is 36 digits including a check digit."
+msgstr "Nexus-sigillnyckeln är 36 siffror inklusive en checksiffra."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.py:0
+msgid "The agreement Bankgiro must be 10 digits without hyphens."
+msgstr "Avtalsbankgironumret måste vara 10 siffror utan bindestreck."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification__bank_id
+msgid "The bank identity the row was registered with."
+msgstr "Bankidentiteten som raden registrerades med."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_partner__efaktura_bank_code
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_users__efaktura_bank_code
+msgid ""
+"The clearing number (CLNR) of the bank. Filled in from the bank selection "
+"when empty."
+msgstr "Bankens clearingnummer (CLNR). Fylls i från bankvalet när det är tomt."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.py:0
+msgid ""
+"The connection %s has no seal key. A file without change protection is never"
+" sent."
+msgstr "Anslutningen %s saknar sigillnyckel. En fil utan ändringsskydd skickas aldrig."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_batch.py:0
+msgid ""
+"The connection %s has no transport configured (SFTP/FTPS), so the file "
+"cannot be sent."
+msgstr "Anslutningen %s saknar konfigurerad transport (SFTP/FTPS), så filen kan inte skickas."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__customer_no
+msgid "The customer number at Bankgirot/banken."
+msgstr "Kundnumret hos Bankgirot/banken."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_builder.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_builder.py:0
+msgid ""
+"The e-faktura connection %s has no seal key and no electronic signature. A "
+"file without change protection is never sent."
+msgstr "E-faktura-anslutningen %s saknar sigillnyckel och elektronisk signatur. En fil utan ändringsskydd skickas aldrig."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__car_endpoint
+msgid ""
+"The endpoint the bank or technical partner gave you. There is no public CAR "
+"API, so nothing is called until this is set."
+msgstr "Ändpunkten som banken eller den tekniska partnern lämnade. Det finns inget publikt CAR-API, så inget anropas förrän detta är satt."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__content
+msgid "The exact bytes that were (or will be) sent — ISO-8859-1, sealed."
+msgstr "De exakta byten som skickades (eller ska skickas) — ISO-8859-1, sigillerade."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__seal_signed_externally
+msgid ""
+"The file is signed electronically by BgCom (the communication supplier) "
+"instead of being sealed here."
+msgstr "Filen signeras elektroniskt av BgCom (kommunikationsleverantören) i stället för att sigilleras här."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__batch_id
+msgid "The file the report is about, when it can be matched."
+msgstr "Filen som återrapporten gäller, när den kan matchas."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_account_bank_statement_line__efaktura_delivery_state
+#: model:ir.model.fields,help:l10n_se_efaktura.field_account_move__efaktura_delivery_state
+msgid "The last e-faktura delivery of this invoice."
+msgstr "Den senaste e-faktura-leveransen för denna faktura."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_notification_file.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_notification_file.py:0
+msgid ""
+"The notification file has a post of %(length)s characters; every post must "
+"be %(expected)s characters."
+msgstr "Anmälningsfilen har en post på %(length)s tecken; varje post måste vara %(expected)s tecken."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification__reference
+msgid "The payer number (betalarnummer) used for a removal."
+msgstr "Betalarnumret som användes vid avanmälan."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_connection.py:0
+msgid ""
+"The payment account is at most 10 digits without hyphens (it is zero filled "
+"to 10 in the file)."
+msgstr "Betalkontot är högst 10 siffror utan bindestreck (det nollutfylls till 10 i filen)."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__content
+msgid ""
+"The raw report file. Kept so the same file can be read twice without "
+"changing anything."
+msgstr "Den råa återrapporteringsfilen. Bevaras så att samma fil kan läsas två gånger utan att något ändras."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_partner__efaktura_bank_id
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_users__efaktura_bank_id
+msgid ""
+"The recipient's bank, from the bank identities in BGC Invoice 1.3.10 kap. "
+"10.12.1."
+msgstr "Mottagarens bank, ur bankidentiteterna i BGC Invoice 1.3.10 kap. 10.12.1."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.py:0
+msgid "The report file is empty."
+msgstr "Återrapporteringsfilen är tom."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.py:0
+msgid "The report has no status codes; the file is kept unparsed."
+msgstr "Återrapporten saknar statuskoder; filen sparas otolkad."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.constraint,message:l10n_se_efaktura.constraint_l10n_se_efaktura_report_connection_file_uniq
+msgid "The same report file is read once per connection."
+msgstr "Samma återrapporteringsfil läses en gång per anslutning."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__seal_key
+msgid ""
+"The seal key (sigillnyckel). Ordered from the bank; it can only be printed "
+"once. Without it no file is sent."
+msgstr "Sigillnyckeln. Beställs via banken; den kan bara skrivas ut en gång. Utan den skickas ingen fil."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_builder.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_builder.py:0
+msgid "There is nothing to build a file for."
+msgstr "Det finns inget att bygga en fil av."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_type
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__l10n_se_efaktura_delivery__error_level__transport
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "Transport"
+msgstr "Transport"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_registry_status__okant
+msgid "Unknown"
+msgstr "Okänd"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_notification_file.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_notification_file.py:0
+msgid "Unknown post type %s in the notification file."
+msgstr "Okänd posttyp %s i anmälningsfilen."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_user
+msgid "User"
+msgstr "Användare"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_address_verified__ok
+msgid "Verified"
+msgstr "Verifierad"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_connection__waiting_window_days
+msgid "Waiting Window (days)"
+msgstr "Väntefönster (dagar)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_batch__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_delivery__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_l10n_se_efaktura_report__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__website_message_ids
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__website_message_ids
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_notification_file__website_message_ids
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_report__website_message_ids
+msgid "Website communication history"
+msgstr "Webbplatsens kommunikationshistorik"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__print_policy
+msgid ""
+"What Bankgirot does when the recipient cannot be reached. A printed invoice "
+"is marked `printed` and never e-delivered."
+msgstr "Vad Bankgirot gör när mottagaren inte kan nås. En printad faktura markeras `printed` och är aldrig e-levererad."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_partner__efaktura_registry_status
+#: model:ir.model.fields,help:l10n_se_efaktura.field_res_users__efaktura_registry_status
+msgid ""
+"What the address register answered: ja, nej or okänt. `okänt` stops the send"
+" — it is never assumed to be `ja`."
+msgstr "Vad adressregistret svarade: ja, nej eller okänt. `okänt` stoppar utskicket — det antas aldrig vara `ja`."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__transport_path
+msgid "Where the outgoing files are put and the reports are read."
+msgstr "Där de utgående filerna läggs och återrapporterna läses."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__payment_method
+msgid "Which account type to put in seller/accounts/account."
+msgstr "Vilken kontotyp som läggs i seller/accounts/account."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__environment
+msgid ""
+"Which environment the delivery went to — a test delivery must never be "
+"mistaken for a live one."
+msgstr "Vilken miljö leveransen gick till — en testleverans får aldrig förväxlas med en skarp."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__efaktura_registry_status__ja
+msgid "Yes"
+msgstr "Ja"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_batch__status_marker
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_connection__status_marker
+msgid ""
+"`batch/@status` in the file: C (certification), T (test) or P (production). "
+"Test defaults to T, production to P."
+msgstr "`batch/@status` i filen: C (certifiering), T (test) eller P (produktion). Test blir T, produktion blir P."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__document_id
+msgid "document/@id = invoice/@id (the OCR)."
+msgstr "document/@id = invoice/@id (OCR-referensen)."
+
+#. module: l10n_se_efaktura
+#: model:ir.ui.menu,name:l10n_se_efaktura.menu_efaktura_root
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_company_form_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_move_form_efaktura
+msgid "e-faktura"
+msgstr "e-faktura"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_address_verified
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_address_verified
+msgid "e-faktura Address"
+msgstr "e-faktura-adress"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_register
+msgid "e-faktura Address Register (CAR adapter)"
+msgstr "e-faktura-adressregister (CAR-adapter)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_bank_id
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_bank_id
+msgid "e-faktura Bank"
+msgstr "e-faktura-bank"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_bank_code
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_bank_code
+msgid "e-faktura Bank Code"
+msgstr "e-faktura-bankkod"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_bank_name
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_bank_name
+msgid "e-faktura Bank Name"
+msgstr "e-faktura-banknamn"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_connection
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_form
+msgid "e-faktura Connection"
+msgstr "e-faktura-anslutning"
+
+#. module: l10n_se_efaktura
+#: model:res.groups,name:l10n_se_efaktura.group_efaktura_connection_manager
+msgid "e-faktura Connection Manager"
+msgstr "e-faktura-anslutningsansvarig"
+
+#. module: l10n_se_efaktura
+#: model:ir.actions.act_window,name:l10n_se_efaktura.action_l10n_se_efaktura_connection
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_company__efaktura_connection_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_connection_list
+msgid "e-faktura Connections"
+msgstr "e-faktura-anslutningar"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move.py:0
+#: model:ir.actions.act_window,name:l10n_se_efaktura.action_l10n_se_efaktura_delivery
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_account_bank_statement_line__efaktura_delivery_ids
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_account_move__efaktura_delivery_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_delivery_list
+msgid "e-faktura Deliveries"
+msgstr "e-faktura-leveranser"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_account_bank_statement_line__efaktura_delivery_count
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_account_move__efaktura_delivery_count
+msgid "e-faktura Deliveries Count"
+msgstr "Antal e-faktura-leveranser"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_delivery
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_delivery_form
+msgid "e-faktura Delivery"
+msgstr "e-faktura-leverans"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_report
+msgid "e-faktura Error Report"
+msgstr "e-faktura-återrapport"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_batch
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_batch_form
+msgid "e-faktura File"
+msgstr "e-faktura-fil"
+
+#. module: l10n_se_efaktura
+#: model:ir.actions.act_window,name:l10n_se_efaktura.action_l10n_se_efaktura_batch
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_batch_list
+msgid "e-faktura Files"
+msgstr "e-faktura-filer"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_notification_file
+msgid "e-faktura Notification File (anmälningar)"
+msgstr "e-faktura-anmälningsfil (anmälningar)"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_notification
+msgid "e-faktura Notification Register Row"
+msgstr "Rad i e-faktura-anmälningsregistret"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_personnummer
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_personnummer
+msgid "e-faktura Personal Identity Number"
+msgstr "e-faktura-personnummer"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_partner__efaktura_registry_status
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_res_users__efaktura_registry_status
+msgid "e-faktura Registry"
+msgstr "e-faktura-register"
+
+#. module: l10n_se_efaktura
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_report_form
+msgid "e-faktura Report"
+msgstr "e-faktura-återrapport"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_report_status
+msgid "e-faktura Report Status"
+msgstr "e-faktura-återrapportstatus"
+
+#. module: l10n_se_efaktura
+#: model:ir.actions.act_window,name:l10n_se_efaktura.action_l10n_se_efaktura_report
+#: model_terms:ir.ui.view,arch_db:l10n_se_efaktura.view_l10n_se_efaktura_report_list
+msgid "e-faktura Reports"
+msgstr "e-faktura-återrapporter"
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_account_bank_statement_line__efaktura_delivery_state
+#: model:ir.model.fields,field_description:l10n_se_efaktura.field_account_move__efaktura_delivery_state
+msgid "e-faktura Status"
+msgstr "e-faktura-status"
+
+#. module: l10n_se_efaktura
+#: model:ir.model,name:l10n_se_efaktura.model_l10n_se_efaktura_transport
+msgid "e-faktura Transport"
+msgstr "e-faktura-transport"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "e-faktura cannot send %(count)s invoice(s): %(reason)s"
+msgstr "e-faktura kan inte skicka %(count)s faktura(or): %(reason)s"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.py:0
+msgid "e-faktura was rejected by Bankgirot (%(code)s): %(text)s"
+msgstr "e-faktura avvisades av Bankgirot (%(code)s): %(text)s"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.p.py:0
+#: code:addons/l10n_se_efaktura/models/l10n_se_efaktura_report.py:0
+msgid "e-faktura was sent to the printer instead."
+msgstr "e-faktura skickades till printbyrån i stället."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "e-faktura: %s"
+msgstr "e-faktura: %s"
+
+#. module: l10n_se_efaktura
+#: model:ir.actions.server,name:l10n_se_efaktura.ir_cron_efaktura_process_ir_actions_server
+msgid "e-faktura: build and send queued files"
+msgstr "e-faktura: bygg och skicka köade filer"
+
+#. module: l10n_se_efaktura
+#: model:ir.actions.server,name:l10n_se_efaktura.ir_cron_efaktura_reports_ir_actions_server
+msgid "e-faktura: fetch and apply error reports"
+msgstr "e-faktura: hämta och tillämpa återrapporter"
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "only invoices in SEK can be sent as e-faktura."
+msgstr "endast fakturor i SEK kan skickas som e-faktura."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "only outgoing invoices can be sent as e-faktura."
+msgstr "endast utgående fakturor kan skickas som e-faktura."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields,help:l10n_se_efaktura.field_l10n_se_efaktura_delivery__section_id
+msgid "section/@id in the file (max 15 chars)."
+msgstr "section/@id i filen (max 15 tecken)."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid ""
+"the address register has no answer (okänt) — it is never assumed to be yes."
+msgstr "adressregistret har inget svar (okänt) — det antas aldrig vara ja."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "the address register says the recipient does not accept e-faktura."
+msgstr "adressregistret säger att mottagaren inte tar emot e-faktura."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "the invoice already has an e-faktura delivery."
+msgstr "fakturan har redan en e-faktura-leverans."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid ""
+"the recipient has no internet bank address (bank and personal identity "
+"number)."
+msgstr "mottagaren saknar internetbanksadress (bank och personnummer)."
+
+#. module: l10n_se_efaktura
+#. odoo-python
+#: code:addons/l10n_se_efaktura/models/account_move_send.p.py:0
+#: code:addons/l10n_se_efaktura/models/account_move_send.py:0
+msgid "the recipient has no personal identity number."
+msgstr "mottagaren saknar personnummer."
+
+#. module: l10n_se_efaktura
+#: model:ir.model.fields.selection,name:l10n_se_efaktura.selection__res_partner__invoice_sending_method__efaktura
+msgid "via e-faktura"
+msgstr "via e-faktura"
