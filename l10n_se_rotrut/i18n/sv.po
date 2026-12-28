@@ -1,0 +1,1027 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_rotrut
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 13:35+0000\n"
+"PO-Revision-Date: 2026-12-27 13:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "%(move)s has no ROT/RUT work line."
+msgstr "%(move)s saknar ROT/RUT-arbetsrad."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_request_wizard.py:0
+msgid "%(move)s has no work line."
+msgstr "%(move)s saknar arbetsrad."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "%(move)s is not on a ROT/RUT journal."
+msgstr "%(move)s ligger inte på en ROT/RUT-journal."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"%(move)s is not posted. A payout request needs the invoice number, which "
+"Odoo assigns when the invoice is posted."
+msgstr ""
+"%(move)s är inte bokförd. En begäran om utbetalning behöver fakturanumret, "
+"som Odoo tilldelar när fakturan bokförs."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "%(move)s: a payment date is required for the payout request."
+msgstr "%(move)s: betalningsdatum krävs för begäran om utbetalning."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"%(move)s: requested + paid (%(total)s) exceeds the work cost (%(work)s)."
+msgstr ""
+"%(move)s: begärt + betalt (%(total)s) överstiger arbetskostnaden (%(work)s)."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "%(move)s: the amounts cannot be negative."
+msgstr "%(move)s: beloppen kan inte vara negativa."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"%(move)s: the buyer %(partner)s has no personal or organisa-tion number. It "
+"is needed for the payout request."
+msgstr ""
+"%(move)s: köparen %(partner)s saknar person- eller organisationsnummer. Det "
+"behövs för begäran om utbetalning."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"%(move)s: the buyer and the executor have the same number (%(number)s). A "
+"buyer cannot be the executor."
+msgstr ""
+"%(move)s: köparen och utföraren har samma nummer (%(number)s). En köpare kan"
+" inte vara utförare."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"%(move)s: the buyer must be at least 18 years old in the payment year (born "
+"%(number)s)."
+msgstr ""
+"%(move)s: köparen måste vara minst 18 år under betalningsåret (född "
+"%(number)s)."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "%(move)s: the payment date %(date)s is in the future."
+msgstr "%(move)s: betalningsdatumet %(date)s ligger i framtiden."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"%(move)s: the requested amount (%(req)s) is larger than the paid amount "
+"(%(paid)s)."
+msgstr ""
+"%(move)s: begärt belopp (%(req)s) är större än betalt belopp (%(paid)s)."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "%(move)s: the work cost must be whole kronor."
+msgstr "%(move)s: arbetskostnaden måste vara hela kronor."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "'beslut' must be a list in the decision file."
+msgstr "'beslut' måste vara en lista i beslutsfilen."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "A beslut in the decision file is missing '%s'."
+msgstr "Ett beslut i beslutsfilen saknar '%s'."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"A payout request can hold at most %(max)s invoices. Split the selection into"
+" several files."
+msgstr ""
+"En begäran om utbetalning kan innehålla högst %(max)s fakturor. Dela upp "
+"urvalet i flera filer."
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_account_journal_form_rotrut
+msgid "Accounts"
+msgstr "Konton"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request__state__active
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_search
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_approved_amount
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_approved_amount
+msgid "Amount approved by Skatteverket from the decision file."
+msgstr "Belopp som Skatteverket godkänt enligt beslutsfilen."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_requested_amount
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_requested_amount
+msgid "Amount requested from Skatteverket (BegartBelopp)."
+msgstr "Belopp som begärts från Skatteverket (BegartBelopp)."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_paid_amount
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_paid_amount
+msgid "Amount the customer has paid (BetaltBelopp)."
+msgstr "Belopp som kunden har betalat (BetaltBelopp)."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "An arende in the decision file is missing '%s'."
+msgstr "Ett ärende i beslutsfilen saknar '%s'."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_property_designation
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_property_designation
+msgid "Apartment no."
+msgstr "Lägenhetsnummer"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_approved_amount
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_approved_amount
+msgid "Approved amount"
+msgstr "Godkänt belopp"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__attachment_id
+msgid "Attachment"
+msgstr "Bilaga"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_account_journal_form_rotrut
+msgid "BAS 1513, Kundfordringar – delad faktura."
+msgstr "BAS 1513, Kundfordringar – delad faktura."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_1
+msgid "Barnpassning"
+msgstr "Barnpassning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_brf_orgnr
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_brf_orgnr
+msgid "BrfOrgNr."
+msgstr "BrfOrgNr"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut
+msgid "Buyer and executor"
+msgstr "Köpare och utförare"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_1
+msgid "Bygg"
+msgstr "Bygg"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_beslut_import_form
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_wizard_form
+msgid "Cancel"
+msgstr "Avbryt"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__skv_code
+msgid "Code"
+msgstr "Kod"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_l10n_se_rotrut_request_wizard
+msgid "Create a payout request"
+msgstr "Skapa begäran om utbetalning"
+
+#. module: l10n_se_rotrut
+#: model:ir.actions.act_window,name:l10n_se_rotrut.action_l10n_se_rotrut_request_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_wizard_form
+msgid "Create payout request"
+msgstr "Skapa begäran om utbetalning"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_wizard_form
+msgid "Create request"
+msgstr "Skapa begäran"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__create_uid
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__create_uid
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__create_uid
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__create_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__create_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__create_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__create_date
+msgid "Created on"
+msgstr "Skapad"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__data_file
+msgid "Decision file"
+msgstr "Beslutsfil"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_decision_reference
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_decision_reference
+msgid "Decision reference"
+msgstr "Beslutsreferens"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_company_form_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut
+msgid "Deduction"
+msgstr "Avdrag"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move_line__rotrut_percent
+msgid "Deduction percent"
+msgstr "Avdragsprocent"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__default_percent
+msgid "Default percent"
+msgstr "Standardprocent"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__display_name
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__display_name
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__display_name
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "Each beslut must be an object."
+msgstr "Varje beslut måste vara ett objekt."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_2
+msgid "El"
+msgstr "El"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_company_form_rotrut
+msgid "Executor"
+msgstr "Utförare"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_property
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_property
+msgid "Fastighetsbeteckning for ROT work."
+msgstr "Fastighetsbeteckning för ROT-arbete."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__filename
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__filename
+msgid "Filename"
+msgstr "Filnamn"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_2
+msgid "Flyttjänster"
+msgstr "Flyttjänster"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_code__request_type__gron_teknik
+msgid "GRON_TEKNIK"
+msgstr "GRON_TEKNIK"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_3
+msgid "Glas- och plåtarbete"
+msgstr "Glas- och plåtarbete"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_code__type__gron_teknik
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request__request_type__gron_teknik
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request_wizard__request_type__gron_teknik
+msgid "Green technology"
+msgstr "Grön teknik"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move_line__rotrut_hours
+msgid "Hours"
+msgstr "Timmar"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move_line__rotrut_hours
+msgid "Hours worked, sent as AntalTimmar. Left out for lump-sum work."
+msgstr ""
+"Arbetade timmar, skickas som AntalTimmar. Utelämnas för fastprisarbete."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_brf_orgnr
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_brf_orgnr
+msgid "Housing association orgnr"
+msgstr "Bostadsrättsföreningens orgnr"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__id
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__id
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__id
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_3
+msgid "IT-tjänster"
+msgstr "IT-tjänster"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_beslut_import_form
+msgid "Import"
+msgstr "Importera"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_l10n_se_rotrut_beslut_import
+msgid "Import a decision file from Skatteverket"
+msgstr "Importera en beslutsfil från Skatteverket"
+
+#. module: l10n_se_rotrut
+#: model:ir.actions.act_window,name:l10n_se_rotrut.action_l10n_se_rotrut_beslut_import
+#: model:ir.ui.menu,name:l10n_se_rotrut.menu_l10n_se_rotrut_beslut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_beslut_import_form
+msgid "Import decision file"
+msgstr "Importera beslutsfil"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "Imported %(applied)s decisions. Unknown invoices: %(unknown)s"
+msgstr "Importerade %(applied)s beslut. Okända fakturor: %(unknown)s"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_journal__rotrut_material_account_id
+msgid "Income account for the material (BAS 3222 when it exists)."
+msgstr "Intäktskonto för material (BAS 3222 när det finns)."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_journal__rotrut_workcost_account_id
+msgid "Income account for the work cost (BAS 3221 when it exists)."
+msgstr "Intäktskonto för arbetskostnad (BAS 3221 när det finns)."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_gron_1
+msgid "Installation av laddpunkt"
+msgstr "Installation av laddpunkt"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_gron_2
+msgid "Installation av lagring"
+msgstr "Installation av lagring"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_gron_3
+msgid "Installation av solceller"
+msgstr "Installation av solceller"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__move_id
+msgid "Invoice"
+msgstr "Faktura"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__move_ids
+msgid "Invoices"
+msgstr "Fakturor"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_journal__is_rotrut
+msgid "Invoices in this journal show the ROT/RUT section."
+msgstr "Fakturor i denna journal visar ROT/RUT-avsnittet."
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_account_move
+msgid "Journal Entry"
+msgstr "Verifikation"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_account_move_line
+msgid "Journal Item"
+msgstr "Verifikationsrad"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_4
+msgid "Kläd- och textilvård"
+msgstr "Kläd- och textilvård"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_property_designation
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_property_designation
+msgid "LagenhetsNr when the property is a flat."
+msgstr "LagenhetsNr när fastigheten är en lägenhet."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__write_uid
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__write_uid
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__write_uid
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__write_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__write_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__write_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__line_count
+msgid "Line Count"
+msgstr "Antal rader"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_4
+msgid "Mark- och grundarbete"
+msgstr "Mark- och grundarbete"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__matched
+msgid "Matched"
+msgstr "Matchade"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move_line__is_material
+msgid "Material"
+msgstr "Material"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/account_move_line.py:0
+msgid ""
+"Material (%(line)s) cannot be marked without a work code. Material cost can "
+"only be marked on products with work performed — material is claimed "
+"together with the work, never on its own."
+msgstr ""
+"Material (%(line)s) kan inte markeras utan arbetskod. Materialkostnad kan "
+"bara markeras på produkter med utfört arbete — material begärs tillsammans "
+"med arbetet, aldrig separat."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_journal__rotrut_material_account_id
+msgid "Material account"
+msgstr "Materialkonto"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move_line__is_material
+msgid "Material has no deduction and cannot be claimed on its own."
+msgstr "Material ger inget avdrag och kan inte begäras separat."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_6
+msgid "Murning"
+msgstr "Murning"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_5
+msgid "Målning och tapetsering"
+msgstr "Målning och tapetsering"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_5
+msgid "Möblering"
+msgstr "Möblering"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__name
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__name
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__name
+msgid "NamnPaBegaran (max 16 characters)."
+msgstr "NamnPaBegaran (högst 16 tecken)."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_paid_amount
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_paid_amount
+msgid "Paid amount"
+msgstr "Betalt belopp"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_payment_date
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_payment_date
+msgid "Payment date"
+msgstr "Betalningsdatum"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_request_ids
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_request_ids
+#: model:ir.ui.menu,name:l10n_se_rotrut.menu_l10n_se_rotrut_requests
+msgid "Payout requests"
+msgstr "Begäranden om utbetalning"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_6
+msgid "Personlig omsorg"
+msgstr "Personlig omsorg"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_beslut_import__preview
+msgid "Preview"
+msgstr "Förhandsgranskning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_property
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_property
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut
+msgid "Property"
+msgstr "Fastighet"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut_warning
+msgid ""
+"Property details (fastighetsbeteckning) are needed for a\n"
+"                    ROT payout request to Skatteverket."
+msgstr ""
+"Fastighetsuppgifter (fastighetsbeteckning) behövs för en\n"
+"                    ROT-begäran om utbetalning till Skatteverket."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_code__request_type__rot
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_code__type__rot
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request__request_type__rot
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request_wizard__request_type__rot
+msgid "ROT"
+msgstr "ROT"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_l10n_se_rotrut_code__type
+msgid ""
+"ROT (construction), RUT (household services) or GRON_TEKNIK (green "
+"technology)."
+msgstr ""
+"ROT (hantverk), RUT (hushållstjänster) eller GRON_TEKNIK (grön teknik)."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_res_company__rotrut_rot_percent
+msgid "ROT percent"
+msgstr "ROT-procent"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid ""
+"ROT, RUT and green technology cannot be mixed in one request. The selection "
+"contains: %(types)s."
+msgstr ""
+"ROT, RUT och grön teknik kan inte blandas i samma begäran. Urvalet "
+"innehåller: %(types)s."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__is_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__is_rotrut
+#: model:ir.ui.menu,name:l10n_se_rotrut.menu_l10n_se_rotrut_root
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_account_journal_form_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_company_form_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut
+msgid "ROT/RUT"
+msgstr "ROT/RUT"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move_line__rotrut_code_id
+msgid "ROT/RUT code"
+msgstr "ROT/RUT-kod"
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_code_list
+msgid "ROT/RUT codes"
+msgstr "ROT/RUT-koder"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/account_move.py:0
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_amount
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_amount
+msgid "ROT/RUT deduction"
+msgstr "ROT/RUT-avdrag"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move_line__is_rotrut_deduction
+msgid "ROT/RUT deduction line"
+msgstr "ROT/RUT-avdragsrad"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_invoice_ref
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_invoice_ref
+msgid "ROT/RUT invoice reference"
+msgstr "ROT/RUT-fakturareferens"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_journal__is_rotrut
+msgid "ROT/RUT journal"
+msgstr "ROT/RUT-journal"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_res_company__rotrut_orgnr
+msgid "ROT/RUT organisation number"
+msgstr "ROT/RUT-organisationsnummer"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_l10n_se_rotrut_request
+msgid "ROT/RUT payout request"
+msgstr "ROT/RUT-begäran om utbetalning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_journal__rotrut_receivable_account_id
+msgid "ROT/RUT receivable account"
+msgstr "ROT/RUT-kundfordringskonto"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_request_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_form
+msgid "ROT/RUT request"
+msgstr "ROT/RUT-begäran"
+
+#. module: l10n_se_rotrut
+#: model:ir.actions.act_window,name:l10n_se_rotrut.action_l10n_se_rotrut_request
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_list
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut
+msgid "ROT/RUT requests"
+msgstr "ROT/RUT-begäranden"
+
+#. module: l10n_se_rotrut
+#: model:ir.model,name:l10n_se_rotrut.model_l10n_se_rotrut_code
+msgid "ROT/RUT work code"
+msgstr "ROT/RUT-arbetskod"
+
+#. module: l10n_se_rotrut
+#: model:ir.actions.act_window,name:l10n_se_rotrut.action_l10n_se_rotrut_code
+msgid "ROT/RUT work codes"
+msgstr "ROT/RUT-arbetskoder"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_work_lines
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_work_lines
+msgid "ROT/RUT work lines"
+msgstr "ROT/RUT-arbetsrader"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_code__request_type__rut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_code__type__rut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request__request_type__rut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request_wizard__request_type__rut
+msgid "RUT"
+msgstr "RUT"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_res_company__rotrut_rut_percent
+msgid "RUT percent"
+msgstr "RUT-procent"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_journal__rotrut_receivable_account_id
+msgid ""
+"Receivable account for the deduction. BAS 1513, 'Kundfordringar – delad "
+"faktura'."
+msgstr ""
+"Kundfordringskonto för avdraget. BAS 1513, 'Kundfordringar – delad faktura'."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_decision_reference
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_decision_reference
+msgid "Referensnummer from the decision file."
+msgstr "Referensnummer från beslutsfilen."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_7
+msgid "Reparation av vitvaror"
+msgstr "Reparation av vitvaror"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__request_type
+msgid "Request Type"
+msgstr "Begärantyp"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__request_type
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request_wizard__request_type
+msgid "Request type"
+msgstr "Begärantyp"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_requested_amount
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_requested_amount
+msgid "Requested amount"
+msgstr "Begärt belopp"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_request_count
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_request_count
+msgid "Requests"
+msgstr "Begäranden"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/l10n_se_rotrut_validate.py:0
+msgid "Select at least one invoice."
+msgstr "Välj minst en faktura."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_bemanningsforetag
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_bemanningsforetag
+msgid "Sent as Bemanningsforetag. Mandatory in schema 1.1."
+msgstr "Skickas som Bemanningsforetag. Obligatoriskt i schema 1.1."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_underentreprenor
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_underentreprenor
+msgid "Sent as Underentreprenor. Mandatory in schema 1.1."
+msgstr "Skickas som Underentreprenor. Obligatoriskt i schema 1.1."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__sha256
+msgid "Sha256"
+msgstr "Sha256"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move_line__rotrut_percent
+msgid ""
+"Share of the work cost deducted on this line. 30 % ROT, 50 % RUT, 0 % for "
+"material."
+msgstr ""
+"Andel av arbetskostnaden som dras av på raden. 30 % ROT, 50 % RUT, 0 % för "
+"material."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_res_company__rotrut_rot_percent
+msgid ""
+"Share of the work cost that may be deducted for ROT work (Villkor för rot- "
+"och rutavdrag 2026.14: 30 %)."
+msgstr ""
+"Andel av arbetskostnaden som får dras av för ROT-arbete (Villkor för rot- "
+"och rutavdrag 2026.14: 30 %)."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_res_company__rotrut_rut_percent
+msgid ""
+"Share of the work cost that may be deducted for RUT work (Villkor för rot- "
+"och rutavdrag 2026.14: 50 %)."
+msgstr ""
+"Andel av arbetskostnaden som får dras av för RUT-arbete (Villkor för rot- "
+"och rutavdrag 2026.14: 50 %)."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_l10n_se_rotrut_code__default_percent
+msgid ""
+"Share of the work cost that may be deducted with this code. Normally 30 for "
+"ROT and 50 for RUT."
+msgstr ""
+"Andel av arbetskostnaden som får dras av med denna kod. Normalt 30 för ROT "
+"och 50 för RUT."
+
+#. module: l10n_se_rotrut
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_move_form_rotrut
+msgid "Skatteverket"
+msgstr "Skatteverket"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_8
+msgid "Snöskottning"
+msgstr "Snöskottning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_bemanningsforetag
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_bemanningsforetag
+msgid "Staffing company"
+msgstr "Bemanningsföretag"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_request__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_9
+msgid "Städning"
+msgstr "Städning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_underentreprenor
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_underentreprenor
+msgid "Subcontractor"
+msgstr "Underentreprenör"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields.selection,name:l10n_se_rotrut.selection__l10n_se_rotrut_request__state__superseded
+#: model_terms:ir.ui.view,arch_db:l10n_se_rotrut.view_l10n_se_rotrut_request_search
+msgid "Superseded"
+msgstr "Ersatt"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_invoice_ref
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_invoice_ref
+msgid ""
+"The FakturaNr sent in the payout request. Set once, then kept even if the "
+"invoice is renamed."
+msgstr ""
+"FakturaNr som skickades i begäran om utbetalning. Sätts en gång och behålls "
+"även om fakturan byter namn."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/account_move_line.py:0
+msgid "The ROT/RUT deduction belongs on a customer invoice, not on %(move)s."
+msgstr "ROT/RUT-avdraget hör på en kundfaktura, inte på %(move)s."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move_line__rotrut_code_id
+msgid "The Skatteverket work code (schema 1.1) for this line."
+msgstr "Skatteverkets arbetskod (schema 1.1) för raden."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_l10n_se_rotrut_code__request_type
+msgid "The TypAvBegaran the code is sent under."
+msgstr "TypAvBegaran som koden skickas under."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_payment_date
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_payment_date
+msgid "The date the customer paid (Betalningsdatum). Cannot be in the future."
+msgstr ""
+"Datumet då kunden betalade (Betalningsdatum). Får inte ligga i framtiden."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "The decision file is missing the required field '%s'."
+msgstr "Beslutsfilen saknar det obligatoriska fältet '%s'."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "The decision file is not valid JSON: %s"
+msgstr "Beslutsfilen är inte giltig JSON: %s"
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "The decision file must contain a JSON object."
+msgstr "Beslutsfilen måste innehålla ett JSON-objekt."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_res_company__rotrut_orgnr
+msgid ""
+"The executor's organisation number (10 or 12 digits) sent as Utforare in the"
+" payout request. Defaults to the company's registry number."
+msgstr ""
+"Utförarens organisationsnummer (10 eller 12 siffror) som skickas som "
+"Utforare i begäran om utbetalning. Standard är bolagets organisationsnummer."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move_line__is_rotrut_deduction
+msgid ""
+"The negative deduction line generated by the invoice. Not a work line and "
+"not a product."
+msgstr ""
+"Den negativa avdragsraden som fakturan genererar. Inte en arbetsrad och inte"
+" en produkt."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/models/account_move.py:0
+msgid "The payment date (%(date)s) cannot be in the future."
+msgstr "Betalningsdatumet (%(date)s) kan inte ligga i framtiden."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_l10n_se_rotrut_code__skv_code
+msgid "The value sent as TypAvUtfortArbete, e.g. BYGG or STADNING."
+msgstr "Värdet som skickas som TypAvUtfortArbete, t.ex. BYGG eller STADNING."
+
+#. module: l10n_se_rotrut
+#: model:ir.model.constraint,message:l10n_se_rotrut.constraint_l10n_se_rotrut_code_skv_code_uniq
+msgid "The work code must be unique."
+msgstr "Arbetskoden måste vara unik."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_10
+msgid "Tillsyn av bostad"
+msgstr "Tillsyn av bostad"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_12
+msgid "Transport till försäljning"
+msgstr "Transport till försäljning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__is_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__is_rotrut
+msgid "True when the invoice is on a ROT/RUT journal and is a sale document."
+msgstr ""
+"Sant när fakturan ligger på en ROT/RUT-journal och är en "
+"försäljningsdokument."
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_11
+msgid "Trädgårdsarbete"
+msgstr "Trädgårdsarbete"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rut_13
+msgid "Tvätt vid tvättinrättning"
+msgstr "Tvätt vid tvättinrättning"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_l10n_se_rotrut_code__type
+msgid "Type"
+msgstr "Typ"
+
+#. module: l10n_se_rotrut
+#: model:l10n_se.rotrut.code,name:l10n_se_rotrut.rotrut_code_rot_7
+msgid "VVS"
+msgstr "VVS"
+
+#. module: l10n_se_rotrut
+#: model:ir.ui.menu,name:l10n_se_rotrut.menu_l10n_se_rotrut_codes
+msgid "Work codes"
+msgstr "Arbetskoder"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_bank_statement_line__rotrut_workcost
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_move__rotrut_workcost
+msgid "Work cost"
+msgstr "Arbetskostnad"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,field_description:l10n_se_rotrut.field_account_journal__rotrut_workcost_account_id
+msgid "Work cost account"
+msgstr "Arbetskostnadskonto"
+
+#. module: l10n_se_rotrut
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_bank_statement_line__rotrut_workcost
+#: model:ir.model.fields,help:l10n_se_rotrut.field_account_move__rotrut_workcost
+msgid "Work cost for the invoice (Arbetskostnad)."
+msgstr "Arbetskostnad för fakturan (Arbetskostnad)."
+
+#. module: l10n_se_rotrut
+#. odoo-python
+#: code:addons/l10n_se_rotrut/wizard/l10n_se_rotrut_beslut_import.py:0
+msgid "none"
+msgstr "inga"

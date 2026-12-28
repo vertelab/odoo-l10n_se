@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_rotrut_request_list" model="ir.ui.view">
+        <field name="name">l10n_se.rotrut.request.list</field>
+        <field name="model">l10n_se.rotrut.request</field>
+        <field name="arch" type="xml">
+            <list string="ROT/RUT requests">
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="request_type"/>
+                <field name="filename"/>
+                <field name="sha256" optional="hide"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_rotrut_request_form" model="ir.ui.view">
+        <field name="name">l10n_se.rotrut.request.form</field>
+        <field name="model">l10n_se.rotrut.request</field>
+        <field name="arch" type="xml">
+            <form string="ROT/RUT request">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="move_id"/>
+                            <field name="request_type"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="filename"/>
+                            <field name="sha256"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="attachment_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_rotrut_request_search" model="ir.ui.view">
+        <field name="name">l10n_se.rotrut.request.search</field>
+        <field name="model">l10n_se.rotrut.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="request_type"/>
+                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+                <filter string="Superseded" name="superseded" domain="[('state', '=', 'superseded')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_rotrut_request" model="ir.actions.act_window">
+        <field name="name">ROT/RUT requests</field>
+        <field name="res_model">l10n_se.rotrut.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_l10n_se_rotrut_request_search"/>
+    </record>
+</odoo>

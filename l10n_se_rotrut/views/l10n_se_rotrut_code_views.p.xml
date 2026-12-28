@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_rotrut_code_list" model="ir.ui.view">
+        <field name="name">l10n_se.rotrut.code.list</field>
+        <field name="model">l10n_se.rotrut.code</field>
+        <field name="arch" type="xml">
+            <list string="ROT/RUT codes">
+                <field name="skv_code"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="default_percent"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_rotrut_code" model="ir.actions.act_window">
+        <field name="name">ROT/RUT work codes</field>
+        <field name="res_model">l10n_se.rotrut.code</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

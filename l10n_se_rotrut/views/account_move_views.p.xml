@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_rotrut" model="ir.ui.view">
+        <field name="name">account.move.form.rotrut</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='name']" position="after">
+                <field name="rotrut_code_id" optional="show"
+                       invisible="parent.move_type not in ('out_invoice', 'out_refund')"
+                       domain="[('type', 'in', ('rot', 'rut'))]"/>
+                <field name="rotrut_percent" optional="hide"
+                       invisible="not rotrut_code_id and not is_material"/>
+                <field name="is_material" optional="hide"/>
+                <field name="rotrut_hours" optional="hide"
+                       invisible="is_material"/>
+                <field name="is_rotrut_deduction" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="rotrut" string="ROT/RUT"
+                      invisible="not is_rotrut or move_type not in ('out_invoice', 'out_refund')">
+                    <group>
+                        <group string="Deduction">
+                            <field name="rotrut_amount"/>
+                            <field name="rotrut_workcost"/>
+                            <field name="rotrut_requested_amount"/>
+                            <field name="rotrut_paid_amount"/>
+                            <field name="rotrut_payment_date"/>
+                        </group>
+                        <group string="Property">
+                            <field name="rotrut_property"/>
+                            <field name="rotrut_property_designation"/>
+                            <field name="rotrut_brf_orgnr"/>
+                        </group>
+                        <group string="Skatteverket">
+                            <field name="rotrut_invoice_ref" readonly="1"/>
+                            <field name="rotrut_underentreprenor"/>
+                            <field name="rotrut_bemanningsforetag"/>
+                            <field name="rotrut_approved_amount" readonly="1"/>
+                            <field name="rotrut_decision_reference" readonly="1"/>
+                        </group>
+                        <group string="Buyer and executor">
+                            <field name="partner_id" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_rotrut_requests" type="object"
+                        class="oe_stat_button" icon="fa-file-code-o"
+                        invisible="rotrut_request_count == 0">
+                    <field name="rotrut_request_count" widget="statinfo"
+                           string="ROT/RUT requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_rotrut_warning" model="ir.ui.view">
+        <field name="name">account.move.form.rotrut.warning</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert"
+                     invisible="not (is_rotrut and rotrut_work_lines and not rotrut_property)">
+                    Property details (fastighetsbeteckning) are needed for a
+                    ROT payout request to Skatteverket.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

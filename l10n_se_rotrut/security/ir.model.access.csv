@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_se_rotrut_code_user,l10n_se.rotrut.code user,model_l10n_se_rotrut_code,account.group_account_user,1,0,0,0
+access_l10n_se_rotrut_code_manager,l10n_se.rotrut.code manager,model_l10n_se_rotrut_code,account.group_account_manager,1,1,1,1
+access_l10n_se_rotrut_request_user,l10n_se.rotrut.request user,model_l10n_se_rotrut_request,account.group_account_user,1,1,1,1
+access_l10n_se_rotrut_request_manager,l10n_se.rotrut.request manager,model_l10n_se_rotrut_request,account.group_account_manager,1,1,1,1

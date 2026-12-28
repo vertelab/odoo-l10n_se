@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ROT: 30 % of the work cost (Skatteverket schema 1.1) -->
+        <record id="rotrut_code_rot_1" model="l10n_se.rotrut.code">
+            <field name="name">Bygg</field>
+            <field name="skv_code">BYGG</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <record id="rotrut_code_rot_2" model="l10n_se.rotrut.code">
+            <field name="name">El</field>
+            <field name="skv_code">EL</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <record id="rotrut_code_rot_3" model="l10n_se.rotrut.code">
+            <field name="name">Glas- och plåtarbete</field>
+            <field name="skv_code">GLASARBETE</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <record id="rotrut_code_rot_4" model="l10n_se.rotrut.code">
+            <field name="name">Mark- och grundarbete</field>
+            <field name="skv_code">MARKARBETE</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <record id="rotrut_code_rot_5" model="l10n_se.rotrut.code">
+            <field name="name">Målning och tapetsering</field>
+            <field name="skv_code">MALNING_TAPETSERING</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <record id="rotrut_code_rot_6" model="l10n_se.rotrut.code">
+            <field name="name">Murning</field>
+            <field name="skv_code">MURNING</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <record id="rotrut_code_rot_7" model="l10n_se.rotrut.code">
+            <field name="name">VVS</field>
+            <field name="skv_code">VVS</field>
+            <field name="type">rot</field>
+            <field name="default_percent">30.0</field>
+        </record>
+
+        <!-- RUT: 50 % of the work cost -->
+        <record id="rotrut_code_rut_1" model="l10n_se.rotrut.code">
+            <field name="name">Barnpassning</field>
+            <field name="skv_code">BARNPASSNING</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_2" model="l10n_se.rotrut.code">
+            <field name="name">Flyttjänster</field>
+            <field name="skv_code">FLYTTJANSTER</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_3" model="l10n_se.rotrut.code">
+            <field name="name">IT-tjänster</field>
+            <field name="skv_code">IT_TJANSTER</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_4" model="l10n_se.rotrut.code">
+            <field name="name">Kläd- och textilvård</field>
+            <field name="skv_code">KLAD_TEXTILVARD</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_5" model="l10n_se.rotrut.code">
+            <field name="name">Möblering</field>
+            <field name="skv_code">MOBLERING</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_6" model="l10n_se.rotrut.code">
+            <field name="name">Personlig omsorg</field>
+            <field name="skv_code">PERSONLIG_OMSORG</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_7" model="l10n_se.rotrut.code">
+            <field name="name">Reparation av vitvaror</field>
+            <field name="skv_code">REPARATION_VITVAROR</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_8" model="l10n_se.rotrut.code">
+            <field name="name">Snöskottning</field>
+            <field name="skv_code">SNOSKOTTNING</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_9" model="l10n_se.rotrut.code">
+            <field name="name">Städning</field>
+            <field name="skv_code">STADNING</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_10" model="l10n_se.rotrut.code">
+            <field name="name">Tillsyn av bostad</field>
+            <field name="skv_code">TILLSYN_AV_BOSTAD</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_11" model="l10n_se.rotrut.code">
+            <field name="name">Trädgårdsarbete</field>
+            <field name="skv_code">TRADGARDSARBETE</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_12" model="l10n_se.rotrut.code">
+            <field name="name">Transport till försäljning</field>
+            <field name="skv_code">TRANSPORT_TILL_FORSALJNING</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <record id="rotrut_code_rut_13" model="l10n_se.rotrut.code">
+            <field name="name">Tvätt vid tvättinrättning</field>
+            <field name="skv_code">TVATT_VID_TVATTINRATTNING</field>
+            <field name="type">rut</field>
+            <field name="default_percent">50.0</field>
+        </record>
+
+        <!-- Green technology: own rules, 0 % until configured -->
+        <record id="rotrut_code_gron_1" model="l10n_se.rotrut.code">
+            <field name="name">Installation av laddpunkt</field>
+            <field name="skv_code">INSTALLATION_LADDPUNKT</field>
+            <field name="type">gron_teknik</field>
+            <field name="default_percent">0.0</field>
+        </record>
+
+        <record id="rotrut_code_gron_2" model="l10n_se.rotrut.code">
+            <field name="name">Installation av lagring</field>
+            <field name="skv_code">INSTALLATION_LAGRING</field>
+            <field name="type">gron_teknik</field>
+            <field name="default_percent">0.0</field>
+        </record>
+
+        <record id="rotrut_code_gron_3" model="l10n_se.rotrut.code">
+            <field name="name">Installation av solceller</field>
+            <field name="skv_code">INSTALLATION_SOLCELLER</field>
+            <field name="type">gron_teknik</field>
+            <field name="default_percent">0.0</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_l10n_se_rotrut_root"
+              name="ROT/RUT"
+              parent="account.menu_finance_receivables"
+              sequence="40"/>
+
+    <menuitem id="menu_l10n_se_rotrut_requests"
+              name="Payout requests"
+              parent="menu_l10n_se_rotrut_root"
+              action="action_l10n_se_rotrut_request"
+              sequence="10"/>
+
+    <menuitem id="menu_l10n_se_rotrut_codes"
+              name="Work codes"
+              parent="menu_l10n_se_rotrut_root"
+              action="action_l10n_se_rotrut_code"
+              sequence="20"/>
+
+    <menuitem id="menu_l10n_se_rotrut_beslut"
+              name="Import decision file"
+              parent="menu_l10n_se_rotrut_root"
+              action="action_l10n_se_rotrut_beslut_import"
+              sequence="30"/>
+</odoo>
