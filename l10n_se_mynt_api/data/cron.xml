@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+    <record id="ir_cron_mynt_process_events" model="ir.cron">
+        <field name="name">Mynt: process webhook events</field>
+        <field name="model_id" ref="model_l10n_se_mynt_api_event"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_process_events()</field>
+        <field name="interval_number">2</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_mynt_documents" model="ir.cron">
+        <field name="name">Mynt: fetch document PDFs</field>
+        <field name="model_id" ref="model_l10n_se_mynt_api_document"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_fetch_documents()</field>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+    </data>
+</odoo>

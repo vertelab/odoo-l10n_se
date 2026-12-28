@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="l10n_se_mynt_api_connection_view_form" model="ir.ui.view">
+        <field name="name">l10n_se_mynt_api.connection.form</field>
+        <field name="model">l10n_se_mynt_api.connection</field>
+        <field name="arch" type="xml">
+            <form string="Mynt Connection">
+                <header>
+                    <button name="action_mynt_get_onboarding_url" type="object"
+                            string="Get Onboarding URL"
+                            class="btn-primary"/>
+                    <button name="action_mynt_send_onboarding_people" type="object"
+                            string="Send People to Onboarding"/>
+                    <button name="action_mynt_check_kyc" type="object"
+                            string="Refresh KYC Status"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="environment"/>
+                            <field name="level"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="base_url"/>
+                            <field name="onboarding_base_url"/>
+                            <field name="webhook_slug"/>
+                            <field name="webhook_url"/>
+                        </group>
+                    </group>
+                    <group string="Credentials">
+                        <field name="partner_api_token" password="True"/>
+                        <field name="webhook_token" password="True"/>
+                    </group>
+                    <group string="Onboarding">
+                        <field name="mynt_company_id"/>
+                        <field name="last_onboarding_url"/>
+                        <field name="last_onboarding_at"/>
+                    </group>
+                    <group string="KYC and credit">
+                        <field name="kyc_status"/>
+                        <field name="credit_status"/>
+                        <field name="deposit_available"/>
+                        <field name="deposit_info" invisible="not deposit_available"/>
+                    </group>
+                    <notebook>
+                        <page name="transactions" string="Transactions">
+                            <field name="transaction_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="merchant_name"/>
+                                    <field name="amount"/>
+                                    <field name="status"/>
+                                    <field name="state"/>
+                                    <field name="posted_move_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="events" string="Events">
+                            <field name="event_ids" readonly="1">
+                                <list>
+                                    <field name="received_at"/>
+                                    <field name="event_type"/>
+                                    <field name="event_key"/>
+                                    <field name="state"/>
+                                    <field name="processed_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="picks" string="Onboarding Picks">
+                            <field name="pending_pick_ids" readonly="1">
+                                <list>
+                                    <field name="received_at"/>
+                                    <field name="mynt_company_id"/>
+                                    <field name="handled"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_se_mynt_api_connection_view_list" model="ir.ui.view">
+        <field name="name">l10n_se_mynt_api.connection.list</field>
+        <field name="model">l10n_se_mynt_api.connection</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id"/>
+                <field name="environment"/>
+                <field name="level"/>
+                <field name="kyc_status"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_se_mynt_api_connection_action" model="ir.actions.act_window">
+        <field name="name">Mynt Connections</field>
+        <field name="res_model">l10n_se_mynt_api.connection</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

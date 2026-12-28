@@ -43,16 +43,22 @@ class AccountBankStatementImport(models.TransientModel):
 
     @api.model
     def _parse_file(self, statement_file):
-        _logger.warning(f"{request.httprequest.environ['REMOTE_ADDR']=}")
         """Parse a Mynt zip file."""
+        # Not every caller is an HTTP request (the CLI, the cron and the tests
+        # are not), so the client address is optional.
         try:
-            _logger.warning(u"Try parsing with Mynt.")
+            remote = request.httprequest.environ.get('REMOTE_ADDR')
+        except RuntimeError:
+            remote = None
+        _logger.debug("Mynt import from %s", remote)
+        try:
+            _logger.debug("Try parsing with Mynt.")
             return self.extract_zip(statement_file)
         except BadZipfile as e:
-            _logger.warning("Was not a zip file.")
+            _logger.debug("Was not a zip file.")
             return super(AccountBankStatementImport, self)._parse_file(statement_file)
         except ValueError as e:
-            _logger.warning(f"Was a zip file but not a Mynt zip file. {e}")
+            _logger.debug("Was a zip file but not a Mynt zip file. %s", e)
             return super(AccountBankStatementImport, self)._parse_file(statement_file)
 
     def extract_zip(self, statement_file):
@@ -110,57 +116,28 @@ class AccountBankStatementImport(models.TransientModel):
                         _("For Mynt Zip Files, please select a card credit account on the selected Journal"))
 
                 total_amount = 0
-                reverse_move_date = ""
-                first = True
-                _logger.warning(f"{data.namelist()}")
+                reverse_move_date = None
+                account_card_statement_id = self.env["account.card.statement"]
+                booking = self.env['l10n_se_mynt.booking']
                 for row in csv_reader:
-                    if first:
-                        card_statement_date = datetime.strptime(
-                            row.get("Date", row.get("Transaction date")), '%Y-%m-%d').replace(day=1)
-                        card_statement_date_char = datetime.strftime(card_statement_date, '%Y:%m')
-                        account_card_statement_id = self.env["account.card.statement"].create(
-                            {'journal_id': journal_id.id, 'date': card_statement_date,
-                             'name': _('mynt card transaction: %s') % card_statement_date_char})
-                        first = False
-                    if row.get('Amount') == '':
-                        row['Amount'] = '0'
-                    if row.get('Original amount') == '':
-                        row['Original amount'] = '0'
-                    if row.get('VAT amount') == '':
-                        row['VAT amount'] = '0'
+                    transaction = self._mynt_transaction(row)
+                    date = transaction['date']
+                    account_card_statement_id = booking.mynt_statement(
+                        journal_id, date)
+                    account_move = booking.mynt_create_move(
+                        journal_id, transaction)
+                    booking.mynt_create_statement_line(
+                        transaction, account_move, account_card_statement_id)
+                    total_amount += account_move.amount_total
+                    if not reverse_move_date or date > reverse_move_date:
+                        reverse_move_date = date
+                    self._mynt_attach_receipt(
+                        row, account_move, data.namelist(),
+                        lambda name: data.read(name))
 
-                    if float(row["Amount"]) <= 0:  # Is a debit transaction
-                        reverse_move_date = datetime.strptime(row.get("Date", row.get("Transaction date")), '%Y-%m-%d')
-                        account_move = self.create_account_move(row, "debit", journal_id)
-                        self.create_account_card_statement_line(row, account_move, account_card_statement_id)
-                        total_amount += account_move.amount_total
-                    elif float(row["Amount"]) >= 0:  # Is a credit transaction
-                        account_move = self.create_account_move(row, "credit", journal_id)
-                        self.create_account_card_statement_line(row, account_move, account_card_statement_id)
-                        # ~ total_amount += account_move.amount_total
-                    # ~ #Add Attachment
-                    _logger.warning(f'{row["Filename"]=} {row["Filename"] in data.namelist()=}')
-                    _logger.warning(f'{data.namelist()[0] + row["Filename"]}')
-                    if row["Filename"] and row["Filename"] in data.namelist():
-                        self.env['ir.attachment'].create({
-                            'name': row["Filename"],
-                            'type': 'binary',
-                            'res_model': "account.move",
-                            'res_id': account_move.id,
-                            'datas': base64.b64encode(data.read(row["Filename"])),
-                        })
-                    elif row["Filename"] and data.namelist()[0] + row["Filename"] in data.namelist():
-                        self.env['ir.attachment'].create({
-                            'name': row["Filename"],
-                            'type': 'binary',
-                            'res_model': "account.move",
-                            'res_id': account_move.id,
-                            'datas': base64.b64encode(data.read(data.namelist()[0] + row["Filename"])),
-                        })
-                    else:
-                        account_move.to_check = True  # Missing an attachment, set
-
-                reverse_move_date = reverse_move_date.replace(day=5) + relativedelta(months=1)
+                if reverse_move_date:
+                    reverse_move_date = reverse_move_date.replace(
+                        day=5) + relativedelta(months=1)
                 card_credit_account = journal_id.card_credit_account
                 card_debit_account = journal_id.card_debit_account
 
@@ -294,120 +271,51 @@ class AccountBankStatementImport(models.TransientModel):
             }
         return action
 
-    def create_account_card_statement_line(self, row, account_move, account_card_statement_id):
-        currency = self.env['res.currency'].search([('name', '=ilike', row.get('Currency'))])
-        company_id = self._context.get('default_company_id', self.env.company.id)
-        if not currency:
-            currency = self.env.ref('base.main_company').currency_id
+    def _mynt_transaction(self, row):
+        """Map one CSV row to the booking's transaction dict."""
+        def num(key):
+            value = (row.get(key) or '').strip().replace(',', '.')
+            return float(value) if value else 0.0
 
-        account = self.env['account.account'].search([
-            ('name', '=', row.get('Account')), ('company_id', '=', company_id)])
-
-        if not account and float(row.get('Amount')) > 0:
-            account = self.env["account.account"].search([("code", "=", "6061"), ('company_id', '=', company_id)])
-        elif not account:
-            # account = self.env["account.account"].search([("code", "=", "4001")])
-            account = account_card_statement_id.journal_id.card_credit_account  # takes account on journal
-
-        account_card_statement_val_list = {
-            'name': row.get('Date', "No value found") + " " + row.get('Description', "No value found"),
-            'account_move_id': account_move.id,
-            'date': row.get('Date', row.get("Transaction date")),
-            'amount': float(row.get('Amount', 0)),
-            'currency': currency.id,
-            'original_amount': float(row.get('Original amount', 0)),
-            'original_currency': row.get('Original currency', "No value found"),
-            'vat_amount': float(row.get('VAT amount', 0)),
-            'vat_rate': row.get('VAT rate', "No value found"),
-            'reverse_vat': row.get('Reverse VAT', "No value found"),
-            'description': row.get('Description', "No value found"),
-            'account': account.id,
-            'category': row.get('Category', "No value found"),
-            'comment': row.get('Comment', "No value found"),
-            'filename': row.get('Filename', "No value found"),
-            'settlement_status': row.get('Settlement status', "No value found"),
-            'person': row.get('Person', "No value found"),
-            'team': row.get('Team', "No value found"),
-            'card_number': row.get('Card number', "No value found"),
-            'card_name': row.get('Card name', "No value found"),
-            'accounting_status': row.get('Accounting status', "No value found"),
+        rate = (row.get('VAT rate') or '').strip().replace('%', '')
+        date = row.get('Date', row.get('Transaction date'))
+        return {
+            'date': datetime.strptime(date, '%Y-%m-%d').date(),
+            'amount': num('Amount'),
+            'currency': (row.get('Currency') or '').strip(),
+            'original_amount': num('Original amount'),
+            'original_currency': (row.get('Original currency') or '').strip(),
+            'vat_amount': num('VAT amount'),
+            'vat_rate': rate,
+            'reverse_vat': row.get('Reverse VAT') or '',
+            'description': row.get('Description') or '',
+            'account_ref': (row.get('Account') or '').strip(),
+            'category': row.get('Category') or '',
+            'comment': row.get('Comment') or '',
+            'filename': row.get('Filename') or '',
+            'settlement_status': row.get('Settlement status') or '',
+            'person': row.get('Person') or '',
+            'team': row.get('Team') or '',
+            'card_number': row.get('Card number') or '',
+            'card_name': row.get('Card name') or '',
+            'accounting_status': row.get('Accounting status') or '',
         }
-        account_card_statement_line = self.env["account.card.statement.line"].create(account_card_statement_val_list)
-        if row.get('Category', "No value found") != "Top up":
-            account_card_statement_line.account_card_statement_id = account_card_statement_id.id
+
+    def _mynt_attach_receipt(self, row, account_move, names, reader):
+        """Attach the receipt named in the CSV row, or flag the move."""
+        filename = row.get('Filename') or ''
+        found = None
+        if filename and filename in names:
+            found = filename
+        elif filename and names and names[0] + filename in names:
+            found = names[0] + filename
+        if found:
+            self.env['ir.attachment'].create({
+                'name': filename,
+                'type': 'binary',
+                'res_model': 'account.move',
+                'res_id': account_move.id,
+                'raw': reader(found),
+            })
         else:
-            # account_card_statement_id.statement_line_credit_repayment_id = account_card_statement_line.id
-            account_card_statement_line.repayment_account_card_statement_id = account_card_statement_id.id
-
-        return account_card_statement_line
-
-    def create_account_move(self, row, credit_or_debit, journal_id):
-        company_id = self._context.get('default_company_id', self.env.company.id)
-        amount = float(row["Amount"]) - (float(row["VAT amount"]))
-
-        tax_account, tax_amount = self._tax_rate(row)
-
-        if float(row.get('Amount')) > 0:
-            move_type = "in_refund"
-        else:
-            move_type = "in_invoice"
-
-        account_id = self.env["account.account"].search([("code", "=", row.get("Account")),
-                                                         ('company_id', '=', company_id)])
-        if not account_id:
-            account_id = journal_id.card_credit_account
-
-        partner_id = False
-        if row.get('Description'):
-            partner_id = self.env['res.partner'].search([('name', '=', row.get('Description'))], limit=1)
-            if not partner_id:
-                partner_id = self.env['res.partner'].create({'name': row.get('Description'), 'company_type': 'company'})
-
-        # ~ So odoo check before we posts if the combo of partner and ref is unique
-        current_ref = row.get("Comment", "") + "/" + self.env['ir.sequence'].next_by_code('account.move.mynt')
-        account_move = self.env['account.move'].with_context(check_move_validity=False).create({
-            'journal_id': journal_id.id,
-            "move_type": move_type,
-            'ref': current_ref,
-            'invoice_origin': row.get("Person", "") + " " + row.get("Card name", "") + " " + row.get("Card number", ""),
-            'date': row.get("Date", row.get("Transaction date")),
-            'invoice_date': row.get("Date", row.get("Transaction date")),
-            'to_check': True,
-        })
-        account_move.with_context(check_move_validity=False).write({"line_ids": [(0, 0, {
-            'account_id': account_id.id,
-            'credit': abs(amount) if amount > 0 else 0,
-            'debit': abs(amount) if amount < 0 else 0,
-            # 'exclude_from_invoice_tab': False,
-            'name': row.get("Category", "") + " " + row.get("Comment", ""),
-            'tax_ids': tax_account,
-        })]})
-        account_move.partner_id = partner_id
-        # account_move._recompute_dynamic_lines()
-        return account_move
-
-    def _tax_rate(self, row):
-        if row.get("VAT amount", "") == "":
-            row["VAT amount"] = "0.0"
-        tax_amount = float(row.get("VAT amount")) * (-1.0)
-
-        if row.get("VAT rate") == "" and float(row.get('Amount')) > 0:
-            row["VAT rate"] = "0.0"
-        vat_rate = float(row.get("VAT rate").replace("%", ""))
-        _logger.warning(f"{vat_rate=}")
-
-        if vat_rate == 6:
-            tax_account = self.env["account.tax"].search([("name", "=", "I6"), ("amount", "=", "6")])
-        elif vat_rate == 12:
-            tax_account = self.env["account.tax"].search([("name", "=", "I12"), ("amount", "=", "12")])
-        elif vat_rate == 25:
-            tax_account = self.env["account.tax"].search([("name", "=", "I"), ("amount", "=", "25")])
-        else:
-            tax_account = False
-        if not tax_account and not vat_rate == 0.0:
-            raise ValidationError(f"No valid tax account found, for vat rate {vat_rate}")
-
-        if tax_account:
-            tax_account = [(6, 0, [tax_account.id])]
-
-        return tax_account, tax_amount
+            account_move.checked = False

@@ -1,0 +1,192 @@
+# Mynt Partner API — kontraktet modulen bygger på
+
+Verifierat mot <https://docs.mynt.com> 2026-12-28 (sidorna *Get started with
+Mynt Platform*, *Onboarding overview*, *Card transactions*, *P2P
+transactions*, *Top-up*, *Light/Native/White Label integration*). Det här är
+fälten, värdarna och grindarna koden får förlita sig på. Ändrar Mynt något
+ska den här filen uppdateras först.
+
+## Miljöer
+
+| Miljö | API-rot | Webapp |
+|---|---|---|
+| Produktion | `https://partner-api.mynt.se` | `https://app.mynt.com` |
+| Utveckling | `https://partner-api.dev.mynt.se` | `https://app.dev.mynt.com` |
+
+- Header `partner-api-token: <token>`. Tokens är **miljöspecifika** och ges av
+  Mynt vid avtalsstart.
+- Endast JSON in/ut (`application/json`).
+- Produktion kräver **IP-allowlist** — våra utgående IP:er lämnas till Mynt
+  innan produktionssättning.
+- Utvecklingsmiljön **skickar riktiga SMS/e-post** och skapar slumpmässiga
+  testtransaktioner (påverkar inte saldot). Använd bara adresser vi
+  kontrollerar.
+
+### ⚠️ Två värdnamn i dokumentationen (Q1)
+
+| Sida | Värd |
+|---|---|
+| *Get started* (API-rot) | `partner-api.mynt.se` / `partner-api.dev.mynt.se` |
+| *Onboarding overview* | `https://api.mynt.com/v1/companies/generate-onboarding-url` |
+| Resultatet av onboarding-anropet | `https://onboarding.mynt.com/company/<companyId>` |
+
+Båda står i Mynts egen dokumentation. Modulen använder **`partner-api.*` som
+bas för alla anrop** (det är den dokumenterade API-roten) och har
+`onboarding_base_url` som **eget fält** på anslutningen, så värdet kan
+ändras utan kodändring när Mynt bekräftar vilket som gäller.
+**Q1 är alltså inte löst** — den är gjord konfigurerbar i stället.
+
+## Idempotens — `externalId`
+
+Alla skapande anrop tar ett `externalId` som **klienten genererar före
+anropet** och sparar på den lokala resursen:
+
+| Status | Betydelse | Klienten |
+|---|---|---|
+| `201 Created` | resursen skapades | lyckat, spara Mynt-id |
+| `200 OK` | resursen fanns redan (retry) | lyckat, spara Mynt-id |
+| `409 Conflict` | samma `externalId`, andra egenskaper | **stopp** — inget nytt id genereras |
+
+## Versioner
+
+Nya fält och nya optionella parametrar kan tillkomma **utan versionsbump**.
+Klienten ignorerar okända fält och förutsätter aldrig fältordning.
+
+## Resurser
+
+| Resurs | Nyckel | Notering |
+|---|---|---|
+| **Company** | `businessId` + `externalId` | **en** company per partner; `companyId` är Mynts id |
+| **Person** | `externalId` | roller: `ADMIN`, `CARD_HOLDER`, `ACCOUNTANT`, `NONE` |
+| **Card** | `cardId` | `cardType` `virtual` / `physical` |
+| **Account** | — | bolagets konto |
+| **Transaction** | `id` | se nedan |
+
+Minst **en ADMIN** per företag krävs; den första ADMIN blir kontaktperson för
+företagsnotifieringar. Mynt **blockerar** att lägga till användare i webben —
+användare ska skapas via API.
+
+## Onboarding
+
+```
+GET  <api-rot>/v1/companies/generate-onboarding-url   -> länk
+POST https://onboarding.mynt.com/company/<companyId>   {"people": [{externalId, name}]}
+```
+
+Webhooken tillbaka:
+
+```json
+{"event": "card_assignment_requested", "companyId": "cmp_12345abcde",
+ "timestamp": "2023-09-15T14:22:33Z",
+ "data": {"people": [{"externalId": "123", "name": "Example Name", "cardType": "virtual"}]}}
+```
+
+⚠️ **Inget skapas automatiskt** av webhooken: den säger bara vilka personer
+som ska ha kort. Personer och kort skapas av oss via standard-API:t med
+samma `externalId`.
+
+## Transaktionswebhooken
+
+Mynt `POST`ar till **vår** URL: `POST <partner-URL>/…/transaction/{id}`.
+Fullständig URL, headernamn och token lämnas till Mynt vid integrationen —
+**vi väljer headernamnet** (modulen använder `partner-api-token`, samma namn
+som API:et).
+
+| Krav | Värde |
+|---|---|
+| Svar | `200`, `201` eller `204` vid lyckad mottagning |
+| Idempotent | flera identiska anrop ska ge samma resultat |
+| `RESERVED` efter `SETTLED` | ska tålas — reservationen kan kastas |
+| Retry | växande fördröjning, **upp till 4 dagar** |
+| Statusar | `RESERVED`, `SETTLED`, `CANCELLED`, `REJECTED` |
+| Revidering | samma `id` kan komma med **ny `rev`** även efter `SETTLED` |
+
+### Fälten (verifierade mot `docs.mynt.com/card-transactions`)
+
+| Fält | Typ | Betydelse |
+|---|---|---|
+| `id` | uuid | transaktionens id |
+| `rev` | int | revision, högre = nyare |
+| `status` | str | `RESERVED`/`SETTLED`/`CANCELLED`/`REJECTED` |
+| `companyId` | uuid | Mynts bolagsid |
+| `companyExternalId` | str | vårt `externalId` |
+| `personId` | uuid | Mynts personid |
+| `personExternalId` | str | vårt `externalId` |
+| `cardId` | uuid | kortets id |
+| `lastFourDigits` | str | sista fyra |
+| `date` | datetime | terminalens tidszon |
+| `settlementDate` | date/null | svensk tidszon |
+| `totalAmount` | `{value, currency}` | **tecken relativt kontot** — negativt när pengar lämnar kontot |
+| `originalAmount` | `{value, currency}`/null | originalvaluta |
+| `name` | str | merchant |
+| `city`, `country` | str | plats |
+| `mcc` | str | merchant category code |
+| `responseCode`, `responseCodeDescription` | str | svarskod |
+| `fileHandles` | str[] | kvitton |
+| `sourceInvoiceId` | str/null | koppling till faktura |
+
+`description` (visas för användaren) finns på sidan men inte i exemplen.
+
+### `REJECTED`
+
+Ska **inte bokföras** — men sparas för support.
+
+## Kreditfakturor och topup-kvitton
+
+Skickas som webhooks med **referens till PDF**. Externa fakturor (White
+Label-portalen) har `date`, `description`, `amount`, `invoice` (PDF).
+
+## Top-up
+
+`getDepositInfo` returnerar `null` tills KYC är godkänd — **till dess får
+inga påfyllningsuppgifter visas**. Metoder: Bankgiro (SE), SEPA (EUR), FIK
+(DK), KID (NO).
+
+## KYC och kredit
+
+Status: `NOT_STARTED`, `PENDING`, `APPROVED`. Produkt/kredit:
+`ENABLED`/`DISABLED`. Status kommer **bara från Mynt** — sätts aldrig lokalt.
+
+## P2P
+
+Enheten i en P2P-transaktion är ISO 20022:s **externa kodlista**. Exempel
+från dokumentationen: `KILO`, `PIEC`, `METR`, `LITR`, `HOUR`, `KMET`,
+`TONS`, `GRAM`, `SQMI`. Endpoint-sökvägen står inte i den extraherade
+sidtexten — modulens klient använder den centralt definierade sökvägen
+(`/v1/p2p`) och enheten valideras mot listan **före** anropet.
+
+## Priser (D11) — källa och datum
+
+**Slutkundens listpris** (mynt.com/foretagskort/priser, hämtad 2026-12-23):
+
+| Post | Belopp |
+|---|---|
+| Essential | 0 kr/mån (upp till 5 användare) |
+| Premium | 49 kr/mån per användare |
+| Enterprise | Custom |
+| Ersättningskort | 150 kr/kort |
+| Inaktivt kort (12 mån) | 49 kr/mån |
+| Bankomatuttag | 40 kr/uttag |
+| Valutapåslag | 2,45 % |
+| Kreditfaktura (per bolag/mån) | 89 kr (autogiro 0 kr) |
+| Delbetalningsränta | 1,95 %/mån |
+| Kreditlimit | 25 000 / 1 000 000 / 25 000 000 kr per nivå |
+| Räntefria dagar | upp till 40 |
+
+**Partnerns pris för Partner API / Native / White Label är INTE publicerat.**
+Det ska begäras in och dokumenteras med källa — aldrig härledas ur
+listpriset. (Task 0.4: begäran är inte skickad; punkten är öppen hos Mynt.)
+
+## Personmodellen (Q2, task 0.3) — beslut
+
+Mynts `Person` speglas på **`res.partner`**, inte `hr.employee`.
+
+| Skäl | Följd |
+|---|---|
+| Kortinnehavare är inte alltid anställda (konsulter, delägare, praktikanter) | `hr.employee` hade tvingat fram anställningsavtal för en kortinnehavare |
+| `l10n_se_mynt_api` ska inte bero på `hr` | `depends` är `l10n_se_mynt`, `account_journal_card_type` — ingen HR-beroende |
+| Befintliga fält räcker | `mynt_person_id`, `mynt_external_id`, `mynt_role` på `res.partner` |
+| Samma partner kan vara bolagets kontakt | Ingen kopia mellan `hr.employee` och `res.partner` |
+
+Fälten sätts på den `res.partner` som bär kortet. En `hr.employee` som har en
+`work_contact_id` använder sin partners fält; någon egen spegling görs inte.

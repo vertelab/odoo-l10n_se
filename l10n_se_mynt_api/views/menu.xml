@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_l10n_se_mynt_api_root"
+              name="Mynt API"
+              parent="account.menu_finance_configuration"
+              sequence="90"/>
+    <menuitem id="menu_l10n_se_mynt_api_connection"
+              name="Connections"
+              parent="menu_l10n_se_mynt_api_root"
+              action="l10n_se_mynt_api_connection_action"/>
+    <menuitem id="menu_l10n_se_mynt_api_transaction"
+              name="Transactions"
+              parent="menu_l10n_se_mynt_api_root"
+              action="l10n_se_mynt_api_transaction_action"/>
+    <menuitem id="menu_l10n_se_mynt_api_document"
+              name="Documents"
+              parent="menu_l10n_se_mynt_api_root"
+              action="l10n_se_mynt_api_document_action"/>
+    <menuitem id="menu_l10n_se_mynt_api_event"
+              name="Webhook Events"
+              parent="menu_l10n_se_mynt_api_root"
+              action="l10n_se_mynt_api_event_action"/>
+</odoo>

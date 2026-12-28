@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_mynt_api" model="ir.ui.view">
+        <field name="name">res.company.form.mynt.api</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="mynt_api" string="Mynt">
+                    <group>
+                        <field name="mynt_company_id"/>
+                        <field name="mynt_external_id"/>
+                    </group>
+                    <field name="mynt_connection_ids">
+                        <list>
+                            <field name="environment"/>
+                            <field name="level"/>
+                            <field name="kyc_status"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_inherit_mynt_api" model="ir.ui.view">
+        <field name="name">res.partner.form.mynt.api</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="mynt_api" string="Mynt">
+                    <group>
+                        <field name="mynt_person_id"/>
+                        <field name="mynt_external_id"/>
+                        <field name="mynt_role"/>
+                        <field name="mynt_invited_at"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

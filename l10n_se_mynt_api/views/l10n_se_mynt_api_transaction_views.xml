@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="l10n_se_mynt_api_transaction_view_list" model="ir.ui.view">
+        <field name="name">l10n_se_mynt_api.transaction.list</field>
+        <field name="model">l10n_se_mynt_api.transaction</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="merchant_name"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+                <field name="status"/>
+                <field name="rev"/>
+                <field name="state"/>
+                <field name="to_review"/>
+                <field name="posted_move_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_se_mynt_api_transaction_view_form" model="ir.ui.view">
+        <field name="name">l10n_se_mynt_api.transaction.form</field>
+        <field name="model">l10n_se_mynt_api.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Mynt Transaction">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="connection_id"/>
+                            <field name="mynt_transaction_id"/>
+                            <field name="rev"/>
+                            <field name="status"/>
+                            <field name="date"/>
+                            <field name="settlement_date"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="currency_id"/>
+                            <field name="vat_amount"/>
+                            <field name="vat_rate"/>
+                            <field name="merchant_name"/>
+                            <field name="mcc"/>
+                        </group>
+                    </group>
+                    <group string="Linking">
+                        <field name="person_external_id"/>
+                        <field name="card_id"/>
+                        <field name="last_four"/>
+                        <field name="card_model_id"/>
+                        <field name="event_id" invisible="1"/>
+                        <field name="posted_move_id"/>
+                        <field name="state"/>
+                        <field name="to_review"/>
+                        <field name="missing_receipt"/>
+                        <field name="state_message"/>
+                    </group>
+                    <group string="Payload">
+                        <field name="payload_json" widget="text" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_se_mynt_api_transaction_action" model="ir.actions.act_window">
+        <field name="name">Mynt Transactions</field>
+        <field name="res_model">l10n_se_mynt_api.transaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

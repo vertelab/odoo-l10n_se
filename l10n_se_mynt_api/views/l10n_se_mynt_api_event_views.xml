@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="l10n_se_mynt_api_event_view_list" model="ir.ui.view">
+        <field name="name">l10n_se_mynt_api.event.list</field>
+        <field name="model">l10n_se_mynt_api.event</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="received_at"/>
+                <field name="connection_id"/>
+                <field name="event_type"/>
+                <field name="event_key"/>
+                <field name="state"/>
+                <field name="processed_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="l10n_se_mynt_api_event_view_form" model="ir.ui.view">
+        <field name="name">l10n_se_mynt_api.event.form</field>
+        <field name="model">l10n_se_mynt_api.event</field>
+        <field name="arch" type="xml">
+            <form string="Mynt Webhook Event">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="connection_id"/>
+                            <field name="event_type"/>
+                            <field name="event_key"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="received_at"/>
+                            <field name="processed_at"/>
+                        </group>
+                    </group>
+                    <group string="Payload">
+                        <field name="payload_json" widget="text" readonly="1"/>
+                        <field name="error" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="l10n_se_mynt_api_event_action" model="ir.actions.act_window">
+        <field name="name">Mynt Webhook Events</field>
+        <field name="res_model">l10n_se_mynt_api.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

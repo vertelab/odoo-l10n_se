@@ -1,0 +1,1305 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_mynt_api
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261101\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 17:49+0000\n"
+"PO-Revision-Date: 2026-12-28 17:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__to_review
+msgid ""
+"A cancelled transaction that was already booked is flagged for review — it "
+"is never silently reversed."
+msgstr ""
+"En annullerad transaktion som redan bokförts flaggas för granskning — den "
+"makuleras aldrig tyst."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.constraint,message:l10n_se_mynt_api.constraint_l10n_se_mynt_api_card_connection_card_uniq
+msgid "A card is stored once per connection."
+msgstr "Ett kort sparas en gång per anslutning."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.constraint,message:l10n_se_mynt_api.constraint_l10n_se_mynt_api_connection_company_environment_uniq
+msgid "A company can have one Mynt connection per environment."
+msgstr "Ett bolag kan ha en Mynt-anslutning per miljö."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.constraint,message:l10n_se_mynt_api.constraint_l10n_se_mynt_api_document_connection_document_uniq
+msgid "A document is stored once per connection."
+msgstr "Ett dokument sparas en gång per anslutning."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.constraint,message:l10n_se_mynt_api.constraint_l10n_se_mynt_api_transaction_connection_transaction_uniq
+msgid "A transaction is stored once per connection."
+msgstr "En transaktion sparas en gång per anslutning."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__res_partner__mynt_role__accountant
+msgid "Accountant"
+msgstr "Ekonom"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__move_id
+msgid "Accounting Entry"
+msgstr "Verifikat"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_needaction
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_needaction
+msgid "Action Needed"
+msgstr "Åtgärd krävs"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__res_partner__mynt_role__admin
+msgid "Admin"
+msgstr "Administratör"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "Already imported from a CSV/ZIP file; not booked again."
+msgstr "Redan importerad från CSV/ZIP-fil; bokförs inte igen."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__amount
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__amount
+msgid "Amount"
+msgstr "Belopp"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__kyc_status__approved
+msgid "Approved"
+msgstr "Godkänd"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
+msgid ""
+"At least one person must have the role ADMIN before the company and its "
+"persons are sent to Mynt."
+msgstr ""
+"Minst en person måste ha rollen ADMIN innan bolaget och dess personer "
+"skickas till Mynt."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_attachment_count
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_attachment_count
+msgid "Attachment Count"
+msgstr "Antal bilagor"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__base_url
+msgid "Base URL"
+msgstr "Bas-URL"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__status__blocked
+msgid "Blocked"
+msgstr "Blockerat"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__booked
+msgid "Booked"
+msgstr "Bokförd"
+
+#. module: l10n_se_mynt_api
+#: model:res.groups,comment:l10n_se_mynt_api.group_mynt_api_manager
+msgid ""
+"Can read and change the Mynt connection's credentials (partner API token, "
+"webhook token) and choose the integration level."
+msgstr ""
+"Kan läsa och ändra Mynt-anslutningens uppgifter (partner-API-token, webhook-"
+"token) och välja integrationsnivå."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__status__cancelled
+msgid "Cancelled"
+msgstr "Annullerad"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid ""
+"Cancelled after booking — review the entry; it is not reversed "
+"automatically."
+msgstr ""
+"Annullerad efter bokföring — granska verifikatet; det återförs inte "
+"automatiskt."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "Cancelled before booking."
+msgstr "Annullerad före bokföring."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__card_model_id
+msgid "Card"
+msgstr "Kort"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__card_assignment
+msgid "Card Assignment"
+msgstr "Korttilldelning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__res_partner__mynt_role__card_holder
+msgid "Card Holder"
+msgstr "Kortinnehavare"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__journal_id
+msgid "Card Journal"
+msgstr "Kortjournal"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__person_id
+msgid "Cardholder"
+msgstr "Kortinnehavare"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__kyc_status
+msgid "Comes from Mynt only; it can never be set locally."
+msgstr "Kommer bara från Mynt; kan aldrig sättas lokalt."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__file_handles
+msgid "Comma-separated file handles from Mynt."
+msgstr "Kommaseparerade filhandtag från Mynt."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_res_company
+msgid "Companies"
+msgstr "Bolag"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__company_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__company_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__company_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__company_id
+msgid "Company"
+msgstr "Bolag"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__connection_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__connection_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__connection_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__connection_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__connection_id
+msgid "Connection"
+msgstr "Anslutning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_connection
+msgid "Connections"
+msgstr "Anslutningar"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__create_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__create_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__create_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__create_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__create_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__create_uid
+msgid "Created by"
+msgstr "Skapad av"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__create_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__create_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__create_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__create_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__create_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__create_date
+msgid "Created on"
+msgstr "Skapad den"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Credentials"
+msgstr "Uppgifter"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__kind__credit_invoice
+msgid "Credit Invoice"
+msgstr "Kreditfaktura"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__credit_status
+msgid "Credit Status"
+msgstr "Kreditstatus"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__currency_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__date
+msgid "Date"
+msgstr "Datum"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__deposit_available
+msgid "Deposit Available"
+msgstr "Påfyllning tillgänglig"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__deposit_info
+msgid "Deposit Info"
+msgstr "Påfyllningsuppgifter"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__environment__development
+msgid "Development"
+msgstr "Utveckling"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__environment
+msgid ""
+"Development and production have separate URLs, separate tokens and separate "
+"IP allowlists — they are two connections."
+msgstr ""
+"Utveckling och produktion har egna URL:er, egna tokens och egna IP-"
+"allowlistor — de är två anslutningar."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__credit_status__disabled
+msgid "Disabled"
+msgstr "Avstängd"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__display_name
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__display_name
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__display_name
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__display_name
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__display_name
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__display_name
+msgid "Display Name"
+msgstr "Visningsnamn"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__document
+msgid "Document"
+msgstr "Dokument"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__state__fetched
+msgid "Document fetched"
+msgstr "Dokument hämtat"
+
+#. module: l10n_se_mynt_api
+#: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_document
+msgid "Documents"
+msgstr "Dokument"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__state__done
+msgid "Done"
+msgstr "Klar"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__credit_status__enabled
+msgid "Enabled"
+msgstr "Aktiverad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__environment
+msgid "Environment"
+msgstr "Miljö"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__error
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__state__error
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__error
+msgid "Error"
+msgstr "Fel"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__event_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__event_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__event_id
+msgid "Event"
+msgstr "Händelse"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__event_key
+msgid "Event Key"
+msgstr "Händelsenyckel"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__event_type
+msgid "Event Type"
+msgstr "Händelsetyp"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__event_ids
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Events"
+msgstr "Händelser"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__expense_account_id
+msgid "Expense Account"
+msgstr "Kostnadskonto"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
+msgid "Fetch the onboarding URL first."
+msgstr "Hämta onboarding-URL:en först."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_follower_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_follower_ids
+msgid "Followers"
+msgstr "Följare"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_partner_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Följare (partner)"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Get Onboarding URL"
+msgstr "Hämta onboarding-URL"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__handled
+msgid "Handled"
+msgstr "Hanterad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__has_message
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__has_message
+msgid "Has Message"
+msgstr "Har meddelande"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_needaction
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Om markerad kräver nya meddelanden din uppmärksamhet."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_has_error
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_has_sms_error
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_error
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Om markerad har vissa meddelanden leveransfel."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__level
+msgid "Integration Level"
+msgstr "Integrationsnivå"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "Integration level changed from %(old)s to %(new)s."
+msgstr "Integrationsnivå ändrad från %(old)s till %(new)s."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_partner__mynt_invited_at
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_users__mynt_invited_at
+msgid "Invited At"
+msgstr "Inbjuden den"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_is_follower
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_is_follower
+msgid "Is Follower"
+msgstr "Är följare"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__kyc_status
+msgid "KYC Status"
+msgstr "KYC-status"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "KYC and credit"
+msgstr "KYC och kredit"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__kind
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__kind
+msgid "Kind"
+msgstr "Typ"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__last_four
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__last_four
+msgid "Last Four Digits"
+msgstr "Sista fyra siffrorna"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__last_onboarding_at
+msgid "Last Onboarding At"
+msgstr "Senaste onboarding"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__last_onboarding_url
+msgid "Last Onboarding URL"
+msgstr "Senaste onboarding-URL"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__write_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__write_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__write_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__write_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__write_uid
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__write_uid
+msgid "Last Updated by"
+msgstr "Senast uppdaterad av"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__write_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__write_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__write_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__write_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__write_date
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__write_date
+msgid "Last Updated on"
+msgstr "Senast uppdaterad den"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__level__light
+msgid "Light"
+msgstr "Light"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__level
+msgid ""
+"Light (Mynt owns the interface), Native (we build it) or White Label (Mynt's"
+" app in our brand). What a level may do is defined in the level's own "
+"module."
+msgstr ""
+"Light (Mynt äger gränssnittet), Native (vi bygger det) eller White Label "
+"(Mynts app i vårt varumärke). Vad en nivå får göra definieras i nivåns egen "
+"modul."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__linked
+msgid "Linked"
+msgstr "Kopplad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__state__linked
+msgid "Linked to entry"
+msgstr "Kopplad till verifikat"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_transaction_view_form
+msgid "Linking"
+msgstr "Koppling"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__mcc
+msgid "MCC"
+msgstr "MCC"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__merchant_name
+msgid "Merchant"
+msgstr "Butik"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_has_error
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_error
+msgid "Message Delivery error"
+msgstr "Leveransfel för meddelande"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_ids
+msgid "Messages"
+msgstr "Meddelanden"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__missing_receipt
+msgid "Missing Receipt"
+msgstr "Kvitto saknas"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.view_company_form_inherit_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.view_partner_form_inherit_mynt_api
+msgid "Mynt"
+msgstr "Mynt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_root
+msgid "Mynt API"
+msgstr "Mynt-API"
+
+#. module: l10n_se_mynt_api
+#: model:res.groups,name:l10n_se_mynt_api.group_mynt_api_manager
+msgid "Mynt API Manager"
+msgstr "Mynt-API-administratör"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_card
+msgid "Mynt Card"
+msgstr "Mynt-kort"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__card_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__card_id
+msgid "Mynt Card Id"
+msgstr "Mynt-kort-id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_transaction
+msgid "Mynt Card Transaction"
+msgstr "Mynt-korttransaktion"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__mynt_company_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__mynt_company_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_company__mynt_company_id
+msgid "Mynt Company Id"
+msgstr "Mynt-bolags-id"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Mynt Connection"
+msgstr "Mynt-anslutning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.actions.act_window,name:l10n_se_mynt_api.l10n_se_mynt_api_connection_action
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_company__mynt_connection_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_partner__mynt_connection_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_users__mynt_connection_ids
+msgid "Mynt Connections"
+msgstr "Mynt-anslutningar"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_document
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_document_view_form
+msgid "Mynt Document"
+msgstr "Mynt-dokument"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__mynt_document_id
+msgid "Mynt Document Id"
+msgstr "Mynt-dokument-id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.actions.act_window,name:l10n_se_mynt_api.l10n_se_mynt_api_document_action
+msgid "Mynt Documents"
+msgstr "Mynt-dokument"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_company__mynt_external_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_partner__mynt_external_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_users__mynt_external_id
+msgid "Mynt External Id"
+msgstr "Mynt-externt id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_pick
+msgid "Mynt Onboarding Card Pick"
+msgstr "Mynt-onboardingval av kort"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_client
+msgid "Mynt Partner API Client"
+msgstr "Mynt-partner-API-klient"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_connection
+msgid "Mynt Partner API Connection"
+msgstr "Mynt-partner-API-anslutning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_partner__mynt_person_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_users__mynt_person_id
+msgid "Mynt Person Id"
+msgstr "Mynt-person-id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_partner__mynt_role
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_res_users__mynt_role
+msgid "Mynt Role"
+msgstr "Mynt-roll"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_transaction_view_form
+msgid "Mynt Transaction"
+msgstr "Mynt-transaktion"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__mynt_transaction_id
+msgid "Mynt Transaction Id"
+msgstr "Mynt-transaktions-id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.actions.act_window,name:l10n_se_mynt_api.l10n_se_mynt_api_transaction_action
+msgid "Mynt Transactions"
+msgstr "Mynt-transaktioner"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_event
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_event_view_form
+msgid "Mynt Webhook Event"
+msgstr "Mynt-webhookhändelse"
+
+#. module: l10n_se_mynt_api
+#: model:ir.actions.act_window,name:l10n_se_mynt_api.l10n_se_mynt_api_event_action
+msgid "Mynt Webhook Events"
+msgstr "Mynt-webhookhändelser"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.py:0
+msgid ""
+"Mynt could not be reached or failed (%(status)s). Retry with the same "
+"externalId."
+msgstr ""
+"Mynt kunde inte nås eller misslyckades (%(status)s). Försök igen med samma "
+"externalId."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
+msgid "Mynt did not return an onboarding URL."
+msgstr "Mynt returnerade ingen onboarding-URL."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.py:0
+msgid "Mynt rejected the request (%(status)s): %(error)s"
+msgstr "Mynt avvisade begäran (%(status)s): %(error)s"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.py:0
+msgid ""
+"Mynt reports a conflict for externalId %s: the id is already used with other"
+" properties. No new id is generated automatically."
+msgstr ""
+"Mynt rapporterar en konflikt för externalId %s: id:t används redan med andra"
+" egenskaper. Inget nytt id genereras automatiskt."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_token
+msgid "Mynt sends this in the partner-api-token header."
+msgstr "Mynt skickar denna i headern partner-api-token."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_card__person_id
+msgid "Mynt's Person is mirrored on res.partner (Q2)."
+msgstr "Mynts Person speglas på res.partner (Q2)."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__vat_amount
+msgid "Mynt's VAT amount; same sign as the amount."
+msgstr "Mynts momsbelopp; samma tecken som beloppet."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__deposit_info
+msgid ""
+"Mynt's getDepositInfo answer, kept raw. Empty until KYC is approved — no "
+"top-up details are shown before that."
+msgstr ""
+"Mynts svar på getDepositInfo, sparat rått. Tomt tills KYC är godkänd — inga "
+"påfyllningsuppgifter visas före det."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_company__mynt_company_id
+msgid ""
+"Mynt's id for this company. Written when the company is registered at Mynt; "
+"never typed."
+msgstr ""
+"Mynts id för detta bolag. Skrivs när bolaget registreras hos Mynt; skrivs "
+"aldrig för hand."
+
+#. module: l10n_se_mynt_api
+#: model:ir.actions.server,name:l10n_se_mynt_api.ir_cron_mynt_documents_ir_actions_server
+msgid "Mynt: fetch document PDFs"
+msgstr "Mynt: hämta dokument-PDF:er"
+
+#. module: l10n_se_mynt_api
+#: model:ir.actions.server,name:l10n_se_mynt_api.ir_cron_mynt_process_events_ir_actions_server
+msgid "Mynt: process webhook events"
+msgstr "Mynt: bearbeta webhookhändelser"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__name
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__name
+msgid "Name"
+msgstr "Namn"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__level__native
+msgid "Native"
+msgstr "Native"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__to_review
+msgid "Needs Review"
+msgstr "Kräver granskning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__state__to_review
+msgid "Needs review"
+msgstr "Kräver granskning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__new
+msgid "New"
+msgstr "Ny"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "No Mynt card journal is configured on the company."
+msgstr "Ingen Mynt-kortjournal är konfigurerad på bolaget."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
+msgid "No persons to register."
+msgstr "Inga personer att registrera."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
+msgid ""
+"No persons with a Mynt externalId to send. Set mynt_role and "
+"mynt_external_id on the persons first."
+msgstr ""
+"Inga personer med Mynt-externt id att skicka. Sätt mynt_role och "
+"mynt_external_id på personerna först."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__res_partner__mynt_role__none
+msgid "None"
+msgstr "Ingen"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__skip
+msgid "Not booked"
+msgstr "Ej bokförd"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "Not booked: %s"
+msgstr "Ej bokförd: %s"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__kyc_status__not_started
+msgid "Not started"
+msgstr "Ej påbörjad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_needaction_counter
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Antal åtgärder"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_has_error_counter
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_error_counter
+msgid "Number of errors"
+msgstr "Antal fel"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_needaction_counter
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Antal meddelanden som kräver åtgärd"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_has_error_counter
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Antal meddelanden med leveransfel"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__status__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Onboarding"
+msgstr "Onboarding"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__onboarding_base_url
+msgid "Onboarding Base URL"
+msgstr "Onboarding-bas-URL"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Onboarding Picks"
+msgstr "Onboardingval"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__active
+msgid "Only an active connection makes calls to Mynt."
+msgstr "Bara en aktiv anslutning gör anrop till Mynt."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__original_amount
+msgid "Original Amount"
+msgstr "Ursprungligt belopp"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__original_currency_id
+msgid "Original Currency"
+msgstr "Ursprunglig valuta"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_company__mynt_external_id
+msgid ""
+"Our externalId for the company. Set once before the first call and reused on"
+" every retry."
+msgstr ""
+"Vårt externalId för bolaget. Sätts en gång före första anropet och "
+"återanvänds vid varje försök."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_partner__mynt_external_id
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_users__mynt_external_id
+msgid ""
+"Our externalId for this person; set once before the first call and reused on"
+" every retry."
+msgstr ""
+"Vårt externalId för personen; sätts en gång före första anropet och "
+"återanvänds vid varje försök."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__attachment_id
+msgid "PDF"
+msgstr "PDF"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__pdf_url
+msgid "PDF Reference"
+msgstr "PDF-referens"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__partner_api_token
+msgid "Partner API Token"
+msgstr "Partner-API-token"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__payload_json
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__payload_json
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__payload_json
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_event_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_transaction_view_form
+msgid "Payload"
+msgstr "Payload"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__kyc_status__pending
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__state__pending
+msgid "Pending"
+msgstr "Väntar"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__pending_pick_ids
+msgid "Pending Card Picks"
+msgstr "Väntande kortval"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__person_external_id
+msgid "Person External Id"
+msgstr "Personens externa id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__kind__physical
+msgid "Physical"
+msgstr "Fysisk"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__posted_move_id
+msgid "Posted Entry"
+msgstr "Bokfört verifikat"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__status__pre_order
+msgid "Pre-order"
+msgstr "Förbeställning"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__processed_at
+msgid "Processed At"
+msgstr "Bearbetad den"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__environment__production
+msgid "Production"
+msgstr "Produktion"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__onboarding_base_url
+msgid ""
+"Q1: the host for generate-onboarding-url differs from the API root in Mynt's"
+" documentation."
+msgstr ""
+"Q1: värden för generate-onboarding-url skiljer sig från API-roten i Mynts "
+"dokumentation."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__rating_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__rating_ids
+msgid "Ratings"
+msgstr "Betyg"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__file_handles
+msgid "Receipt Files"
+msgstr "Kvittofiler"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__received_at
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_pick__received_at
+msgid "Received At"
+msgstr "Mottagen den"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Refresh KYC Status"
+msgstr "Uppdatera KYC-status"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__kyc_status__rejected
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__status__rejected
+msgid "Rejected"
+msgstr "Avvisad"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "Rejected by the bank; not booked."
+msgstr "Avvisad av banken; bokförs inte."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__kind__reminder
+msgid "Reminder"
+msgstr "Påminnelse"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__status__reserved
+msgid "Reserved"
+msgstr "Reserverad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__rev
+msgid "Revision"
+msgstr "Revision"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_has_sms_error
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Leveransfel för SMS"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Send People to Onboarding"
+msgstr "Skicka personer till onboarding"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid ""
+"Set an expense account on the Mynt connection: the webhook carries no "
+"account, so the booking needs the default one."
+msgstr ""
+"Sätt ett kostnadskonto på Mynt-anslutningen: webhooken saknar konto, så "
+"bokföringen behöver standardkontot."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__base_url
+msgid "Set by the environment; never typed."
+msgstr "Sätts av miljön; skrivs aldrig."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__status__settled
+msgid "Settled"
+msgstr "Avräknad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__settlement_date
+msgid "Settlement Date"
+msgstr "Avräkningsdatum"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__amount
+msgid "Signed relative to the account: negative when money leaves it."
+msgstr "Med tecken relativt kontot: negativt när pengar lämnar det."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__source_invoice_id
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__source_invoice_id
+msgid "Source Invoice Id"
+msgstr "Källfaktura-id"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__state
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__state
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__state
+msgid "State"
+msgstr "Status"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__state_message
+msgid "State Message"
+msgstr "Statusmeddelande"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__status
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__status
+msgid "Status"
+msgstr "Status"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__status__terminated
+msgid "Terminated"
+msgstr "Avslutat"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_url
+msgid "The URL to give Mynt at integration time."
+msgstr "URL:en att ge Mynt vid integrationen."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__expense_account_id
+msgid ""
+"The account a card purchase is booked on. The webhook carries no account "
+"(the CSV has an Account column), so the connection names the default one. "
+"Without it a transaction cannot be booked."
+msgstr ""
+"Kontot ett kortköp bokförs på. Webhooken saknar konto (CSV:n har en Account-"
+"kolumn), så anslutningen anger standardkontot. Utan det kan en transaktion "
+"inte bokföras."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__journal_id
+msgid "The card journal purchases are booked on."
+msgstr "Kortjournalen köp bokförs på."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.constraint,message:l10n_se_mynt_api.constraint_l10n_se_mynt_api_event_connection_event_key_uniq
+msgid "The event is stored once per connection."
+msgstr "Händelsen sparas en gång per anslutning."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"The level %(level)s needs the module %(module)s. Install it before choosing "
+"that level."
+msgstr ""
+"Nivån %(level)s kräver modulen %(module)s. Installera den innan nivån väljs."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_slug
+msgid ""
+"The path segment Mynt posts to: /l10n_se_mynt_api/webhook/<slug>. A random "
+"slug is generated when the connection is created."
+msgstr ""
+"Path-segmentet Mynt postar till: /l10n_se_mynt_api/webhook/<slug>. En "
+"slumpad slug skapas när anslutningen skapas."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_partner__mynt_role
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_users__mynt_role
+msgid "The role Mynt sees for this person."
+msgstr "Rollen Mynt ser för personen."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.py:0
+msgid "The unit %s is not an ISO 20022 unit of measure."
+msgstr "Enheten %s är inte en ISO 20022-måttenhet."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__kind__topup_receipt
+msgid "Top-up Receipt"
+msgstr "Påfyllningskvitto"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__transaction
+msgid "Transaction"
+msgstr "Transaktion"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__transaction_ids
+#: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_transaction
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Transactions"
+msgstr "Transaktioner"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__unknown
+msgid "Unknown"
+msgstr "Okänd"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "Unknown event type; stored only."
+msgstr "Okänd händelsetyp; bara sparas."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__unlinked
+msgid "Unlinked"
+msgstr "Okopplad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__vat_amount
+msgid "VAT Amount"
+msgstr "Momsbelopp"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__vat_rate
+msgid "VAT Rate"
+msgstr "Momssats"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__kind__virtual
+msgid "Virtual"
+msgstr "Virtuellt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__state__waiting
+msgid "Waiting for document"
+msgstr "Väntar på dokument"
+
+#. module: l10n_se_mynt_api
+#: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_event
+msgid "Webhook Events"
+msgstr "Webhookhändelser"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_slug
+msgid "Webhook Slug"
+msgstr "Webhook-slug"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_token
+msgid "Webhook Token"
+msgstr "Webhook-token"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_url
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__website_message_ids
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__website_message_ids
+msgid "Website Messages"
+msgstr "Webbplatsmeddelanden"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__website_message_ids
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__website_message_ids
+msgid "Website communication history"
+msgstr "Webbplatsens kommunikationshistorik"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_partner__mynt_invited_at
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_res_users__mynt_invited_at
+msgid "When the invitation e-mail was sent (re-invitation updates it)."
+msgstr "När inbjudningsmejlet skickades (en ny inbjudan uppdaterar det)."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__level__white_label
+msgid "White Label"
+msgstr "White Label"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "card %s"
+msgstr "kort %s"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__pending_pick_ids
+msgid ""
+"card_assignment_requested payloads. Nothing is created from them "
+"automatically — persons and cards are created by us via the API (spec)."
+msgstr ""
+"card_assignment_requested-payloads. Inget skapas automatiskt från dem — "
+"personer och kort skapas av oss via API:et (spec)."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
+msgid "person %s"
+msgstr "person %s"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_event__event_key
+msgid ""
+"transaction:{id}:{rev} for transactions, the document id for document "
+"events, card_assignment:{companyId}:{timestamp} for the onboarding picks."
+msgstr ""
+"transaction:{id}:{rev} för transaktioner, dokument-id:t för "
+"dokumenthändelser, card_assignment:{companyId}:{timestamp} för "
+"onboardingvalen."
