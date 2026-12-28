@@ -181,14 +181,16 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `bank_statment_import_id` | Prevent duplicate bank statement imports by adding unique_import_id to CAMT … | ok |
 | `l10n_se_account_bank_statement_import` | Base Module for Import of Swedish Account Bank Statements. | ok |
 | `l10n_se_account_closing` | Swedish K2 closing template for OCA account_fiscal_year_closing | ok |
-| `l10n_se_demo_account` | Swedish demo accounting data — journal entries, invoices and partners for a fictional demo company | ok |
 | `l10n_se_account_financial_report` | Sweden - Account Financial Report | ok |
 | `l10n_se_account_lms` | Swedish accounting education — system-independent theory with Odoo practice … | ok |
 | `l10n_se_account_payment_order` | Swedish Payment Order Configuration. | ok |
 | `l10n_se_account_payment_order_lms` | Svensk utbildning om betalorder, pending-state och bankavstämning via … | ok |
+| `l10n_se_accrual` | Sweden - Swedish accrual (prepaid cost) profiles | ok |
 | `l10n_se_agi` | Swedish AGI (Arbetsgivardeklaration individuppgifter) and KU … | ok |
+| `l10n_se_asset_management` | Sweden - Swedish depreciation profiles (BAS accounts) | ok |
 | `l10n_se_bank` | Adds support for swedish bank account formats. | ok |
 | `l10n_se_bank_statement_counterpart` | Book imported bank statement lines directly against a real counterpart account … | ok |
+| `l10n_se_billo` | Sweden - send invoices (and letters) to recipients through Billo | ok |
 | `l10n_se_bokslut` | Sweden - Year-End Closing and Annual Report | ok |
 | `l10n_se_credit_transfer` | Generate ISO 20022 XML payment files for Swedish domestic credit transfers (SEK) | ok |
 | `l10n_se_currency_revaluation` | Unrealised revaluation of open monetary items in foreign currency. | ok |
@@ -196,11 +198,14 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `l10n_se_date_ranges` | Swedish quarter and week date range types for account_fiscal_year_vrtl. | ok |
 | `l10n_se_default_k2` | Satt Vertels K2-kontoplan som standard for svenska foretag. | ok |
 | `l10n_se_default_k3` | Satt BAS K3-kontoplan som standard for svenska foretag. | ok |
+| `l10n_se_demo_account` | Swedish demo accounting data — journal entries, invoices and partners for a … | ok |
 | `l10n_se_demo_company` | Shared demo company for accounting and payroll demo data. | ok |
-| `l10n_se_guard_demo` | Guards Odoo demo data against non-Swedish chart of accounts | ok |
 | `l10n_se_extended` | Sweden - Chart of accounts. | ok |
 | `l10n_se_fiscal_position` | Adds support for Big Business around the globe!. | ok |
+| `l10n_se_guard_demo` | Guards Odoo demo data against non-Swedish chart of accounts | ok |
 | `l10n_se_intrastat_product` | Swedish Intrastat Product Declaration (SCB EDAS XML) | ok |
+| `l10n_se_kivra` | Sweden - send invoices (and letters) to recipients through Kivra | ok |
+| `l10n_se_kivra_edi` | Bridge: send Kivra invoices through the edi.envelope queue | blocked by l10n_se_kivra (core) |
 | `l10n_se_kommun` | Sweden Kommun - Chart of accounts. | ok |
 | `l10n_se_migration_fortnox` | Migrate accounting data from Fortnox (plus Visma/Bokio via SIE) to Odoo. | ok |
 | `l10n_se_mis` | Create Swedish MIS-reports. | ok |
@@ -216,6 +221,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `l10n_se_ocr` | Adds Swedish OCR number support with configurable control levels. | ok |
 | `l10n_se_ocr_reconcile` | Bridge module to match Swedish OCR numbers from bank feeds with invoices via … | ok |
 | `l10n_se_payroll_lms` | Swedish payroll education — system-independent theory with Odoo practice guides. | ok |
+| `l10n_se_reports_lms` | Swedish accounting reports training — balance sheet, P&L, general ledger | ok |
 | `l10n_se_sie` | Module for importing SIE-files. | ok |
 | `l10n_se_sie_minimal` | Module for importing SIE-files. | ok |
 | `l10n_se_skatteverket_api` | Sweden - Shared Skatteverket API module. | ok |
