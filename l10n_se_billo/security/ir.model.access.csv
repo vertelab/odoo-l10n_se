@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_l10n_se_billo_connection_user,l10n_se_billo.connection.user,model_l10n_se_billo_connection,account.group_account_user,1,0,0,0
+access_l10n_se_billo_connection_manager,l10n_se_billo.connection.manager,model_l10n_se_billo_connection,group_billo_connection_manager,1,1,1,1
+access_l10n_se_billo_delivery_user,l10n_se_billo.delivery.user,model_l10n_se_billo_delivery,account.group_account_user,1,0,0,0
+access_l10n_se_billo_delivery_manager,l10n_se_billo.delivery.manager,model_l10n_se_billo_delivery,group_billo_connection_manager,1,1,1,1
+access_l10n_se_billo_webhook_event_user,l10n_se_billo.webhook.event.user,model_l10n_se_billo_webhook_event,account.group_account_user,1,0,0,0
+access_l10n_se_billo_webhook_event_manager,l10n_se_billo.webhook.event.manager,model_l10n_se_billo_webhook_event,group_billo_connection_manager,1,1,1,1

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_billo" model="ir.ui.view">
+        <field name="name">res.partner.form.billo</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="billo_recipient_status" readonly="1"/>
+                <field name="billo_recipient_identifier" readonly="1"
+                       invisible="not billo_recipient_identifier"/>
+                <button name="action_billo_check" type="object"
+                        string="Check Billo"
+                        groups="account.group_account_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

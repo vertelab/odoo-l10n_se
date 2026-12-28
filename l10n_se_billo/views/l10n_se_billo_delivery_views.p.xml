@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_billo_delivery_list" model="ir.ui.view">
+        <field name="name">l10n_se_billo.delivery.list</field>
+        <field name="model">l10n_se_billo.delivery</field>
+        <field name="arch" type="xml">
+            <list string="Billo Deliveries">
+                <field name="name"/>
+                <field name="move_id"/>
+                <field name="environment"/>
+                <field name="message_type"/>
+                <field name="state"/>
+                <field name="object_key"/>
+                <field name="sent_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_billo_delivery_form" model="ir.ui.view">
+        <field name="name">l10n_se_billo.delivery.form</field>
+        <field name="model">l10n_se_billo.delivery</field>
+        <field name="arch" type="xml">
+            <form string="Billo Delivery">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="move_id"/>
+                            <field name="partner_id"/>
+                            <field name="connection_id"/>
+                            <field name="environment"/>
+                            <field name="message_type"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="object_key"/>
+                            <field name="http_status"/>
+                            <field name="attempt_count"/>
+                            <field name="sent_at"/>
+                            <field name="read_at"/>
+                            <field name="paid_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="error_code"/>
+                            <field name="error_message"/>
+                        </group>
+                        <group>
+                            <field name="payload_hash"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payload" name="payload">
+                            <field name="payload_json" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_billo_delivery" model="ir.actions.act_window">
+        <field name="name">Billo Deliveries</field>
+        <field name="res_model">l10n_se_billo.delivery</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

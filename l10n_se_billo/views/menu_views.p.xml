@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_billo_root" name="Billo"
+              parent="account.menu_finance_configuration"
+              sequence="62"/>
+    <menuitem id="menu_billo_connections" name="Connections"
+              parent="menu_billo_root"
+              action="action_l10n_se_billo_connection"
+              groups="l10n_se_billo.group_billo_connection_manager"/>
+    <menuitem id="menu_billo_deliveries" name="Deliveries"
+              parent="menu_billo_root"
+              action="action_l10n_se_billo_delivery"/>
+    <menuitem id="menu_billo_webhook_events" name="Webhook Events"
+              parent="menu_billo_root"
+              action="action_l10n_se_billo_webhook_event"
+              groups="l10n_se_billo.group_billo_connection_manager"/>
+</odoo>

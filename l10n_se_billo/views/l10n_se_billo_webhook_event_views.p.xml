@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_l10n_se_billo_webhook_event_list" model="ir.ui.view">
+        <field name="name">l10n_se_billo.webhook.event.list</field>
+        <field name="model">l10n_se_billo.webhook.event</field>
+        <field name="arch" type="xml">
+            <list string="Billo Webhook Events">
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="document_id"/>
+                <field name="move_id"/>
+                <field name="state"/>
+                <field name="processed_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_l10n_se_billo_webhook_event_form" model="ir.ui.view">
+        <field name="name">l10n_se_billo.webhook.event.form</field>
+        <field name="model">l10n_se_billo.webhook.event</field>
+        <field name="arch" type="xml">
+            <form string="Billo Webhook Event">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="webhook_id"/>
+                            <field name="event_type"/>
+                            <field name="connection_id"/>
+                            <field name="document_id"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="move_id"/>
+                            <field name="delivery_id"/>
+                            <field name="processed_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="remittance_string"/>
+                            <field name="amount"/>
+                            <field name="currency"/>
+                        </group>
+                        <group>
+                            <field name="message"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payload" name="payload">
+                            <field name="payload_json" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_l10n_se_billo_webhook_event" model="ir.actions.act_window">
+        <field name="name">Billo Webhook Events</field>
+        <field name="res_model">l10n_se_billo.webhook.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
