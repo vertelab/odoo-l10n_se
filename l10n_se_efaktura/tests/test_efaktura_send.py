@@ -121,7 +121,6 @@ class TestEfakturaSend(TransactionCase):
 
     def test_04_a_connection_without_a_transport_cannot_send(self):
         self.connection.transport_type = 'none'
-        invoice = self._invoice()
         batch = self.env['l10n_se_efaktura.batch'].create({
             'connection_id': self.connection.id, 'state': 'built',
             'content': base64.b64encode(b'<batch/>')})

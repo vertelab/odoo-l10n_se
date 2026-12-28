@@ -200,6 +200,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `l10n_se_default_k3` | Satt BAS K3-kontoplan som standard for svenska foretag. | ok |
 | `l10n_se_demo_account` | Swedish demo accounting data — journal entries, invoices and partners for a … | ok |
 | `l10n_se_demo_company` | Shared demo company for accounting and payroll demo data. | ok |
+| `l10n_se_efaktura` | Sweden - send invoices as e-faktura in the internet bank (Bankgirot BGC … | ok |
 | `l10n_se_extended` | Sweden - Chart of accounts. | ok |
 | `l10n_se_fiscal_position` | Adds support for Big Business around the globe!. | ok |
 | `l10n_se_guard_demo` | Guards Odoo demo data against non-Swedish chart of accounts | ok |
