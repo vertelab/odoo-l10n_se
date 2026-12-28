@@ -62,6 +62,7 @@
                                 <field name="date_start" string="Reporting Period" widget="daterange" options="{'end_date_field': 'date_stop'}" readonly="not state"/>
                                 <field name="date_stop" invisible="1" />
                                 <field name="move_id"/>
+                                <field name="skattekonto_move_id"/>
                             </group>
                             <group>
                                 <field name="date"/>
