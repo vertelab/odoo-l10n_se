@@ -85,8 +85,6 @@ class TestBilloConnection(TransactionCase):
 
     def test_07_a_delivery_is_stored_per_invoice(self):
         connection = self._connection('sandbox')
-        move = self.env['account.move']
-        self.assertTrue(self.env['l10n_se_billo.delivery']._fields)
         delivery = self.env['l10n_se_billo.delivery'].create({
             'connection_id': connection.id,
             'payload_json': '{"subject": "x"}',
