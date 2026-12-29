@@ -58,6 +58,29 @@ are worth knowing before you read the data:
   linked to its product; the product's cost and price are the medians
   from the purchase and sale invoices. No markup is applied — the
   difference between them is whatever the invoices say.
+- **An article, an expense, a subscription or a consumable.** A line
+  without an article number is classified before it becomes a product
+  (`article_classification.py`, artefact `data/articles.json.gz`). An
+  article is bought and sold and keeps its `default_code` (the article
+  number). An **expense** is one product per type — *Hotellövernattning*,
+  *Parkering*, *Taxi*, *Resa*, *Måltid*, *Fordon*, *Utbildning*, *Utlägg*,
+  coded `UTL-HOTELL` and so on — and is only marked as an expense
+  (`can_be_expensed`, never `sale_ok` or `purchase_ok`); it is what an
+  expense report expects to find. A subscription is one product per
+  supplier (`TJN-GOOGLE`), a consumable one per item (`FOR-KAFFE`).
+- **A person's name is never a product name.** The line text keeps it —
+  `Sina Rezaie: Hotell Oslo` is traceability, not litter, and the text is
+  never rewritten — but the product is `UTL-HOTELL`. Neither the town nor
+  the date becomes a product either: `Hotel Västervik` and `Hotel Kalmar`
+  are the same type. The month is stripped from the product name (the
+  period belongs to the line and the quarter) and is matched only as a
+  whole word at the end, so `Danmark` and `Maria KINLEY` are untouched.
+- **`sale_ok`/`purchase_ok` are derived from the invoices**, not from
+  Odoo's default: a product is saleable only if it occurs on a customer
+  invoice and purchasable only if it occurs on a vendor bill. The flags
+  are recomputed at every quarter load, because they must be true for the
+  whole database. An expense is the exception — never saleable or
+  purchasable, whatever the invoices say.
 - **Purchase orders are confirmed but receive nothing.** One order per
   vendor bill with articles, dated at the bill's date minus the supplier's
   payment term. `qty_received` is 0 by design: the stock movement is
