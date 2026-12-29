@@ -46,7 +46,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 |---|---|---|
 | `bank_statment_import_id` | Prevent duplicate bank statement imports by adding unique_import_id to CAMT … | ok |
 | `l10n_se_account_bank_statement_import` | Base Module for Import of Swedish Account Bank Statements. | ok |
-| `l10n_se_account_closing` | Swedish K2 closing template for OCA account_fiscal_year_closing | blocked by account_fiscal_year_closing (core) |
+| `l10n_se_account_closing` | Swedish K2 closing template for OCA account_fiscal_year_closing | ok |
 | `l10n_se_account_demo` | Swedish demo accounting data — journal entries, invoices, partners from Scalinq … | ok |
 | `l10n_se_account_financial_report` | Sweden - Account Financial Report | ok |
 | `l10n_se_account_lms` | Swedish accounting education — system-independent theory with Odoo practice … | ok |
@@ -58,7 +58,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `l10n_se_bokslut` | Sweden - Year-End Closing and Annual Report | ok |
 | `l10n_se_credit_transfer` | Generate ISO 20022 XML payment files for Swedish domestic credit transfers (SEK) | ok |
 | `l10n_se_currency_revaluation` | Unrealised revaluation of open monetary items in foreign currency. | ok |
-| `l10n_se_currency_riksbank` | Exchange rates from Sveriges Riksbank (REST API). | blocked by currency_rate_update (core) |
+| `l10n_se_currency_riksbank` | Exchange rates from Sveriges Riksbank (REST API). | ok |
 | `l10n_se_date_ranges` | Swedish quarter and week date range types for account_fiscal_year_vrtl. | ok |
 | `l10n_se_default_k2` | Satt Vertels K2-kontoplan som standard for svenska foretag. | ok |
 | `l10n_se_default_k3` | Satt BAS K3-kontoplan som standard for svenska foretag. | ok |
@@ -66,7 +66,7 @@ Genererad av `scripts/porting-status.py` — handredigera inte.
 | `l10n_se_demo_validation` | Guards Odoo demo data against non-Swedish chart of accounts | ok |
 | `l10n_se_extended` | Sweden - Chart of accounts. | ok |
 | `l10n_se_fiscal_position` | Adds support for Big Business around the globe!. | ok |
-| `l10n_se_intrastat_product` | Swedish Intrastat Product Declaration (SCB EDAS XML) | blocked by intrastat_product (core) |
+| `l10n_se_intrastat_product` | Swedish Intrastat Product Declaration (SCB EDAS XML) | ok |
 | `l10n_se_kommun` | Sweden Kommun - Chart of accounts. | ok |
 | `l10n_se_migration_fortnox` | Migrate accounting data from Fortnox (plus Visma/Bokio via SIE) to Odoo. | ok |
 | `l10n_se_mis` | Create Swedish MIS-reports. | ok |
