@@ -2,9 +2,51 @@
 
 Verifierat mot <https://docs.mynt.com> 2026-12-28 (sidorna *Get started with
 Mynt Platform*, *Onboarding overview*, *Card transactions*, *P2P
-transactions*, *Top-up*, *Light/Native/White Label integration*). Det här är
-fälten, värdarna och grindarna koden får förlita sig på. Ändrar Mynt något
-ska den här filen uppdateras först.
+transactions*, *Top-up*, *Light/Native/White Label integration*) och mot
+*Light integration* 2026-12-29. Det här är fälten, värdarna och grindarna
+koden får förlita sig på. Ändrar Mynt något ska den här filen uppdateras
+först.
+
+## Light — ansvarsfördelningen (verifierat 2026-12-29)
+
+Light är **standardnivån**. Mynt äger inloggning, kort och kortens liv:
+
+| Steg | Ägare |
+|---|---|
+| Bolaget uttrycker intresse i vår yta | vi |
+| ``POST /v1/companies`` | vi |
+| ``POST /v1/people`` med roll | vi |
+| Utlöser e-postinbjudan till varje användare | vi |
+| Användaren registrerar sig och loggar in | **Mynt** (webb + app) |
+| KYC, kredit, kortbeställning, aktivering | **Mynt** |
+| SCA, PIN, 3DS-godkännande, tokenisering | **Mynt** |
+| Transaktioner → webhook → bokföring | vi |
+
+- **Inbjudan** är en egen åtgärd och kan köras **flera gånger** (”It can be
+triggered multiple times if needed”). Samma ``externalId``, ingen ny person.
+- **Mynt blockerar** att användare läggs till i Mynts webb — användarlistan
+  ska komma från partnern via API.
+- **Minst en ADMIN** vid företagets första uppsättning: den första ADMIN får
+  aktiveringsguiden i Mynts webb (KYC, pengar/kredit, beställ kort) och blir
+  kontaktperson för företagsnotifieringar. Kontaktperson byts via Mynts
+  support.
+- **Tokenisering** (Apple Pay/Google Pay) kräver korrekt telefonnummer på
+  personen — på Light är det Mynts person, inte vår.
+- **3DS**-köp godkänns i Mynts app.
+
+### Rollerna
+
+| Roll | Rättigheter |
+|---|---|
+| ``CARD_HOLDER`` | Har kort, handlar upp till en gräns; ser **bara egna** transaktioner |
+| ``ACCOUNTANT`` | Ser **alla** transaktioner; kan **inte** konfigurera användare, beställa kort eller ha kort |
+| ``ADMIN`` | Allt: konfigurerar användare, beställer kort, ser alla transaktioner, kan ha kort |
+| ``NONE`` | Sätts bara av Mynts support, aldrig via API |
+
+### Native-funktioner som INTE får anropas på Light
+
+Kortbeställning, kortaktivering och visning av känslig kortdata (PAN/CVV/
+PIN). De avvisas lokalt före nätverksanrop.
 
 ## Miljöer
 

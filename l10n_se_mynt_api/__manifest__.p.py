@@ -21,7 +21,7 @@
 
 {
     'name': 'l10n_se: Mynt Partner API',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'summary': 'Mynt Partner API — card transaction webhook and booking',
     'category': 'Accounting/Localizations',
     'author': 'Vertel Sverige AB',
@@ -38,7 +38,9 @@ Label): a connection per company and environment, a thin idempotent client,
 the transaction webhook and the booking into the same `account.card.statement`
 and `account.move` that the CSV/ZIP import in ``l10n_se_mynt`` creates.
 
-The CSV/ZIP import stays untouched as the fallback. What a level may do is
+Light is the default level: Mynt owns login, cards, SCA and 3DS, and we own
+the company and person creation, the e-mail invitation, the webhook and the
+booking. What a level may do is
 defined in the level's own change — this module only knows which level a
 connection has.
 ''',

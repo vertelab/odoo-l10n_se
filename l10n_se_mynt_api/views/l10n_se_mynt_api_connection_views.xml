@@ -11,6 +11,9 @@
                             class="btn-primary"/>
                     <button name="action_mynt_send_onboarding_people" type="object"
                             string="Send People to Onboarding"/>
+                    <button name="action_mynt_send_invitations" type="object"
+                            string="Send Invitations"
+                            help="Send the e-mail invitation to the persons that exist at Mynt. Run it again to invite the same person once more."/>
                     <button name="action_mynt_check_kyc" type="object"
                             string="Refresh KYC Status"/>
                 </header>
@@ -23,6 +26,7 @@
                             <field name="company_id"/>
                             <field name="environment"/>
                             <field name="level"/>
+                            <field name="is_light" invisible="1"/>
                             <field name="active"/>
                         </group>
                         <group>
@@ -31,6 +35,20 @@
                             <field name="webhook_slug"/>
                             <field name="webhook_url"/>
                         </group>
+                    </group>
+                    <group string="What the level owns">
+                        <field name="level_note" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Cards (Mynt's web and app)"
+                           invisible="not is_light">
+                        <field name="mynt_app_url" widget="url" readonly="1"/>
+                        <div class="text-muted">
+                            On the Light level the card is ordered and activated in Mynt's web and app, and the cardholder logs in there. We never order a card through the API on this level.
+                        </div>
+                    </group>
+                    <group string="Prices — the end customer's list price"
+                           invisible="not is_light">
+                        <field name="light_price_note" nolabel="1" readonly="1"/>
                     </group>
                     <group string="Credentials">
                         <field name="partner_api_token" password="True"/>

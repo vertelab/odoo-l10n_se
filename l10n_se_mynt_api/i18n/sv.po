@@ -2,18 +2,36 @@
 # This file contains the translation of the following modules:
 # 	* l10n_se_mynt_api
 #
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_se_mynt_api
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261101\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 17:49+0000\n"
-"PO-Revision-Date: 2026-12-28 17:49+0000\n"
+"POT-Creation-Date: 2026-12-29 09:50+0000\n"
+"PO-Revision-Date: 2026-12-29 09:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "0 kr/month (up to 5 users)"
+msgstr "0 kr/mån (upp till 5 användare)"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "49 kr/month per user"
+msgstr "49 kr/mån per användare"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__to_review
@@ -173,9 +191,28 @@ msgid "Card Journal"
 msgstr "Kortjournal"
 
 #. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "Card activation above Light is implemented by l10n_se_mynt_api_native."
+msgstr "Kortaktivering över Light implementeras av l10n_se_mynt_api_native."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "Card ordering above Light is implemented by l10n_se_mynt_api_native."
+msgstr "Kortbeställning över Light implementeras av l10n_se_mynt_api_native."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__person_id
 msgid "Cardholder"
 msgstr "Kortinnehavare"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Cards (Mynt's web and app)"
+msgstr "Kort (Mynts webb och app)"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__kyc_status
@@ -261,6 +298,13 @@ msgid "Currency"
 msgstr "Valuta"
 
 #. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "Custom"
+msgstr "Anpassat"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__date
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__date
 msgid "Date"
@@ -329,6 +373,15 @@ msgstr "Klar"
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__credit_status__enabled
 msgid "Enabled"
 msgstr "Aktiverad"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"End customer's list price — not our cost; the partner price for the API is "
+"not published."
+msgstr "Slutkundens listpris — inte vår kostnad; partnerns pris för API:et är inte publicerat."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__environment
@@ -454,6 +507,11 @@ msgid "Is Follower"
 msgstr "Är följare"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__is_light
+msgid "Is Light"
+msgstr "Är Light"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__kyc_status
 msgid "KYC Status"
 msgstr "KYC-status"
@@ -520,6 +578,11 @@ msgstr ""
 "Light (Mynt äger gränssnittet), Native (vi bygger det) eller White Label "
 "(Mynts app i vårt varumärke). Vad en nivå får göra definieras i nivåns egen "
 "modul."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__light_price_note
+msgid "Light Prices"
+msgstr "Light-priser"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__linked
@@ -681,6 +744,11 @@ msgid "Mynt Transactions"
 msgstr "Mynt-transaktioner"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__mynt_app_url
+msgid "Mynt Web App"
+msgstr "Mynts webbapp"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model,name:l10n_se_mynt_api.model_l10n_se_mynt_api_event
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_event_view_form
 msgid "Mynt Webhook Event"
@@ -761,6 +829,13 @@ msgstr ""
 "aldrig för hand."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__light_price_note
+msgid ""
+"Mynt's published list price — the end customer's price, with source and "
+"date. Not our cost."
+msgstr "Mynts publicerade listpris — slutkundens pris, med källa och datum. Inte vår kostnad."
+
+#. module: l10n_se_mynt_api
 #: model:ir.actions.server,name:l10n_se_mynt_api.ir_cron_mynt_documents_ir_actions_server
 msgid "Mynt: fetch document PDFs"
 msgstr "Mynt: hämta dokument-PDF:er"
@@ -802,6 +877,15 @@ msgstr "Ny"
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
 msgid "No Mynt card journal is configured on the company."
 msgstr "Ingen Mynt-kortjournal är konfigurerad på bolaget."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
+msgid ""
+"No person is registered at Mynt yet. Create the company and the persons "
+"first — the invitation is sent to a person Mynt already has."
+msgstr "Ingen person är registrerad hos Mynt än. Skapa företaget och personerna först — inbjudan skickas till en person som Mynt redan har."
 
 #. module: l10n_se_mynt_api
 #. odoo-python
@@ -871,6 +955,23 @@ msgstr "Antal meddelanden med leveransfel"
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__status__ok
 msgid "OK"
 msgstr "OK"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid ""
+"On the Light level the card is ordered and activated in Mynt's web and app, "
+"and the cardholder logs in there. We never order a card through the API on "
+"this level."
+msgstr "På Light-nivån beställs och aktiveras kortet i Mynts webb och app, och kortinnehavaren loggar in där. Vi beställer aldrig ett kort via API:et på den här nivån."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"On the Light level this is handled in Mynt's web and app, not through the "
+"API: %(feature)s (%(url)s). Log in there to handle the card."
+msgstr "På Light-nivån hanteras detta i Mynts webb och app, inte via API:et: %(feature)s (%(url)s). Logga in där för att hantera kortet."
 
 #. module: l10n_se_mynt_api
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
@@ -977,6 +1078,11 @@ msgid "Pre-order"
 msgstr "Förbeställning"
 
 #. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Prices — the end customer's list price"
+msgstr "Priser — slutkundens listpris"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__processed_at
 msgid "Processed At"
 msgstr "Bearbetad den"
@@ -1053,8 +1159,28 @@ msgstr "Leveransfel för SMS"
 
 #. module: l10n_se_mynt_api
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Send Invitations"
+msgstr "Skicka inbjudningar"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
 msgid "Send People to Onboarding"
 msgstr "Skicka personer till onboarding"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid ""
+"Send the e-mail invitation to the persons that exist at Mynt. Run it again "
+"to invite the same person once more."
+msgstr "Skicka e-postinbjudan till de personer som finns hos Mynt. Kör igen för att bjuda in samma person en gång till."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"Sensitive card data above Light is implemented by l10n_se_mynt_api_native."
+msgstr "Känslig kortdata över Light implementeras av l10n_se_mynt_api_native."
 
 #. module: l10n_se_mynt_api
 #. odoo-python
@@ -1092,6 +1218,13 @@ msgstr "Med tecken relativt kontot: negativt när pengar lämnar det."
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__source_invoice_id
 msgid "Source Invoice Id"
 msgstr "Källfaktura-id"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "Source: %(src)s, fetched %(date)s"
+msgstr "Källa: %(src)s, hämtad %(date)s"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__state
@@ -1162,6 +1295,11 @@ msgstr ""
 "slumpad slug skapas när anslutningen skapas."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__level_note
+msgid "The responsibility split of the selected level, in plain words."
+msgstr "Ansvarsfördelningen för vald nivå, i klartext."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_res_partner__mynt_role
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_res_users__mynt_role
 msgid "The role Mynt sees for this person."
@@ -1190,6 +1328,11 @@ msgstr "Transaktion"
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
 msgid "Transactions"
 msgstr "Transaktioner"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__is_light
+msgid "True when the level is Light: Mynt owns the interface."
+msgstr "Sant när nivån är Light: Mynt äger gränssnittet."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__unknown
@@ -1261,15 +1404,39 @@ msgid "Website communication history"
 msgstr "Webbplatsens kommunikationshistorik"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__level_note
+msgid "What the Level Owns"
+msgstr "Vad nivån äger"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "What the level owns"
+msgstr "Vad nivån äger"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_res_partner__mynt_invited_at
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_res_users__mynt_invited_at
 msgid "When the invitation e-mail was sent (re-invitation updates it)."
 msgstr "När inbjudningsmejlet skickades (en ny inbjudan uppdaterar det)."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__mynt_app_url
+msgid ""
+"Where the cardholder logs in to Mynt. On Light the cards are ordered and "
+"activated there — we never order a card."
+msgstr "Var kortinnehavaren loggar in hos Mynt. På Light beställs och aktiveras korten där — vi beställer aldrig ett kort."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__level__white_label
 msgid "White Label"
 msgstr "White Label"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "activating a card"
+msgstr "aktivera ett kort"
 
 #. module: l10n_se_mynt_api
 #. odoo-python
@@ -1289,10 +1456,24 @@ msgstr ""
 
 #. module: l10n_se_mynt_api
 #. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "ordering a card"
+msgstr "beställa ett kort"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.p.py:0
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_event_processing.py:0
 msgid "person %s"
 msgstr "person %s"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid "showing sensitive card data (PAN/CVV/PIN)"
+msgstr "visa känslig kortdata (PAN/CVV/PIN)"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_event__event_key

@@ -95,6 +95,45 @@ class L10nSeMyntApiConnection(models.Model):
         Client.send_onboarding_people(self, self.last_onboarding_url, people)
         return True
 
+    # ── Invitations (L2, task 2.2) ────────────────────────────────────
+
+    def _mynt_invitable_partners(self):
+        """The persons that exist at Mynt and can be invited.
+
+        An invitation is an update of the person Mynt already has, so a
+        partner without a Mynt id cannot be invited — the person is created
+        first. This is why a repeated invitation never creates a second
+        person.
+        """
+        self.ensure_one()
+        return self.env['res.partner'].sudo().search([
+            ('mynt_person_id', '!=', False),
+            ('mynt_role', 'in', ('ADMIN', 'CARD_HOLDER', 'ACCOUNTANT')),
+        ])
+
+    def action_mynt_send_invitations(self):
+        """Send the e-mail invitation to the registered persons.
+
+        Running it again is how an invitation is repeated: the same
+        ``externalId`` is used and Mynt updates the existing person.
+        """
+        self.ensure_one()
+        partners = self._mynt_invitable_partners()
+        if not partners:
+            raise UserError(_(
+                "No person is registered at Mynt yet. Create the company and "
+                "the persons first — the invitation is sent to a person Mynt "
+                "already has."))
+        Client = self.env['l10n_se_mynt_api.client']
+        for partner in partners:
+            Client.invite_person(self, partner.mynt_external_id)
+            partner.write({'mynt_invited_at': fields.Datetime.now()})
+        return True
+
+    def action_mynt_invite_again(self):
+        """Re-send the invitation to the same persons (no new person)."""
+        return self.action_mynt_send_invitations()
+
     def _mynt_people_for_onboarding(self):
         self.ensure_one()
         partners = self.env['res.partner'].sudo().search([

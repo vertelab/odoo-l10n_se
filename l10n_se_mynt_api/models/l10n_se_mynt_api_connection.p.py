@@ -5,7 +5,7 @@ import logging
 import uuid
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -16,6 +16,31 @@ PRODUCTION_URL = 'https://partner-api.mynt.se'
 # without a code change (docs/mynt-kontrakt.md).
 DEVELOPMENT_ONBOARDING_URL = 'https://api.mynt.dev.com'
 PRODUCTION_ONBOARDING_URL = 'https://api.mynt.com'
+
+# Where the cardholder logs in to Mynt (Light) — docs/mynt-kontrakt.md.
+DEVELOPMENT_APP_URL = 'https://app.dev.mynt.com'
+PRODUCTION_APP_URL = 'https://app.mynt.com'
+
+# Light prices (D11/L5): the END CUSTOMER's published list price. The
+# partner's price for the API is not published and is never derived from it.
+# The strings are _()-wrapped where they are used so the export picks them up.
+LIGHT_PRICE_SOURCE = 'https://mynt.com/foretagskort/priser'
+LIGHT_PRICE_FETCHED = '2026-12-23'
+
+# What the level owns, in plain words. Light is the level where Mynt owns the
+# interface — said as a responsibility, not as a missing feature.
+LEVEL_NOTES = {
+    'light': "Mynt owns the interface: the cardholder logs in to Mynt's web "
+             "and app, and Mynt handles login, SCA, 3DS, PIN and "
+             "tokenisation. Cards are ordered and activated there. We create "
+             "the company and its persons through the API, send the e-mail "
+             "invitation, receive the transactions on the webhook and book "
+             "them.",
+    'native': "We own the interface: cards are ordered and activated by us, "
+              "and we carry SCA, 3DS and tokenisation.",
+    'white_label': "Mynt's web and app in our brand, on our domain — Mynt "
+                   "still owns login, SCA and 3DS.",
+}
 
 ENVIRONMENTS = [
     ('development', 'Development'),
@@ -59,6 +84,21 @@ class L10nSeMyntApiConnection(models.Model):
         help="Light (Mynt owns the interface), Native (we build it) or "
              "White Label (Mynt's app in our brand). What a level may do is "
              "defined in the level's own module.")
+    is_light = fields.Boolean(
+        string="Is Light", compute='_compute_is_light', store=True,
+        help="True when the level is Light: Mynt owns the interface.")
+    level_note = fields.Text(
+        string="What the Level Owns", compute='_compute_level_note',
+        help="The responsibility split of the selected level, in plain "
+             "words.")
+    mynt_app_url = fields.Char(
+        string="Mynt Web App", compute='_compute_mynt_app_url',
+        help="Where the cardholder logs in to Mynt. On Light the cards are "
+             "ordered and activated there — we never order a card.")
+    light_price_note = fields.Text(
+        string="Light Prices", compute='_compute_light_price_note',
+        help="Mynt's published list price — the end customer's price, with "
+             "source and date. Not our cost.")
     active = fields.Boolean(
         default=True,
         help="Only an active connection makes calls to Mynt.")
@@ -164,6 +204,41 @@ class L10nSeMyntApiConnection(models.Model):
                 connection.base_url = DEVELOPMENT_URL
                 connection.onboarding_base_url = DEVELOPMENT_ONBOARDING_URL
 
+    @api.depends('environment')
+    def _compute_mynt_app_url(self):
+        for connection in self:
+            if connection.environment == 'production':
+                connection.mynt_app_url = PRODUCTION_APP_URL
+            else:
+                connection.mynt_app_url = DEVELOPMENT_APP_URL
+
+    @api.depends('level')
+    def _compute_is_light(self):
+        for connection in self:
+            connection.is_light = connection.level == 'light'
+
+    @api.depends('level')
+    def _compute_level_note(self):
+        for connection in self:
+            note = LEVEL_NOTES.get(connection.level)
+            connection.level_note = _(note) if note else False
+
+    @api.depends('level')
+    def _compute_light_price_note(self):
+        for connection in self:
+            if connection.level != 'light':
+                connection.light_price_note = False
+                continue
+            lines = [_("End customer's list price — not our cost; the "
+                       "partner price for the API is not published.")]
+            lines.append('- Essential: %s' % _("0 kr/month (up to 5 users)"))
+            lines.append('- Premium: %s' % _("49 kr/month per user"))
+            lines.append('- Enterprise: %s' % _("Custom"))
+            lines.append(_("Source: %(src)s, fetched %(date)s",
+                           src=LIGHT_PRICE_SOURCE,
+                           date=LIGHT_PRICE_FETCHED))
+            connection.light_price_note = '\n'.join(lines)
+
     def _compute_webhook_url(self):
         base = self.env['ir.config_parameter'].sudo().get_param(
             'web.base.url') or ''
@@ -203,6 +278,54 @@ class L10nSeMyntApiConnection(models.Model):
                                "%(new)s.",
                                old=connection.level, new=vals['level']))
         return super().write(vals)
+
+    # ── The Light gate (L1, task 2.5) ─────────────────────────────────
+
+    @api.model
+    def _mynt_native_feature_label(self, feature):
+        labels = {
+            'order_card': _("ordering a card"),
+            'activate_card': _("activating a card"),
+            'card_data': _("showing sensitive card data (PAN/CVV/PIN)"),
+        }
+        return labels.get(feature, feature)
+
+    def _mynt_check_native_level(self, feature):
+        """Refuse a native-only feature on Light before any network call.
+
+        Said as a responsibility ("cards are handled in Mynt's web and "
+        "app"), never as a missing feature.
+        """
+        self.ensure_one()
+        if self.level == 'light':
+            raise UserError(_(
+                "On the Light level this is handled in Mynt's web and app, "
+                "not through the API: %(feature)s (%(url)s). Log in there to "
+                "handle the card.",
+                feature=self._mynt_native_feature_label(feature),
+                url=self.mynt_app_url or PRODUCTION_APP_URL))
+        return True
+
+    def action_mynt_order_card(self):
+        self.ensure_one()
+        self._mynt_check_native_level('order_card')
+        raise UserError(_(
+            "Card ordering above Light is implemented by "
+            "l10n_se_mynt_api_native."))
+
+    def action_mynt_activate_card(self):
+        self.ensure_one()
+        self._mynt_check_native_level('activate_card')
+        raise UserError(_(
+            "Card activation above Light is implemented by "
+            "l10n_se_mynt_api_native."))
+
+    def action_mynt_reveal_card_data(self):
+        self.ensure_one()
+        self._mynt_check_native_level('card_data')
+        raise UserError(_(
+            "Sensitive card data above Light is implemented by "
+            "l10n_se_mynt_api_native."))
 
     @api.model
     def _mynt_check_level_installed(self, level):

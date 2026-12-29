@@ -129,13 +129,94 @@ attachment (cron every 10 minutes) and linked to the entry when the match is
 **unambiguous** — the same ``sourceInvoiceId``, or amount + date. Otherwise it
 waits in ``to_review``.
 
+Light — the default level (verifierat mot docs.mynt.com 2026-12-29)
+-------------------------------------------------------------------
+
+**Light är standardnivån och det är där ansvaret ligger hos Mynt.**
+Ansvarsfördelningen, ordagrant ur Mynts *Light integration*-sida:
+
+| Mynt gör | Vi gör |
+|---|---|
+| Användarens inloggning och registrering (e-postlänk, valfri autentiseringsmetod) | Skapar företaget via ``POST /v1/companies`` |
+| Kortet: beställning, aktivering och kortets liv i Mynts webb och app | Skapar användarna med roller och ``externalId`` |
+| **SCA**, **PIN**, **3DS**-godkännande (i Mynts app) och **tokenisering** (Apple Pay/Google Pay) | Utlöser e-postinbjudan per användare |
+| KYC- och kreditprocessen (svarar bara på status) | Tar emot transaktionerna på webhooken och bokför dem |
+| Kortbeställning — **Mynt blockerar att lägga till användare i sin webb**, eftersom användarlistan ska komma från oss | Visar KYC-, kredit- och påfyllningsstatus |
+
+Vi bygger **ingen egen inloggning och ingen egen kortbeställning** för Light.
+
+``level`` är ``light`` som standard (``is_light`` är True) och
+``level_note`` säger vad nivån äger — formulerat som **vem som ansvarar**,
+inte som att funktioner saknas.
+
+### Inbjudan (``invited_at``)
+
+Inbjudan är en **egen åtgärd**, inte en del av att personen skapas:
+
+- ``action_mynt_send_invitations`` (knappen *Send Invitations*) skickar
+  inbjudan till varje person som finns hos Mynt (har ``mynt_person_id``) och
+  sätter ``mynt_invited_at`` på ``res.partner``.
+- ``action_mynt_invite_again`` upprepar inbjudan till **samma personer**
+  med samma ``externalId`` — Mynt uppdaterar personen, ingen ny skapas.
+  Mynts dokumentation säger uttryckligen att inbjudan *"can be triggered
+  multiple times if needed"*.
+- En person utan ``mynt_person_id`` kan inte bjudas in (inbjudan är en
+  uppdatering av någon Mynt redan har) — skapa personen först.
+
+### Rollerna
+
+| Roll | Rättigheter hos Mynt |
+|---|---|
+| ``CARD_HOLDER`` | Har kort, handlar upp till en gräns; ser bara egna transaktioner |
+| ``ACCOUNTANT`` | Ser alla transaktioner; kan **inte** konfigurera användare, beställa kort eller ha kort |
+| ``ADMIN`` | Allt: konfigurerar användare, beställer kort, ser alla transaktioner, kan ha kort |
+| ``NONE`` | Sätts bara av Mynts support — aldrig av oss |
+
+**Minst en ADMIN** krävs (``_mynt_check_one_admin``, före anropet): den
+första ADMIN blir kontaktperson för företagsnotifieringar och får
+aktiveringsguiden när hen loggar in i Mynts webb.
+
+### Light-gaten
+
+På Light avvisas anrop som hör till Native **före nätverksanrop**, med ett
+fel som hänvisar till Mynts webb och app:
+
+| Åtgärd | Beteende på Light |
+|---|---|
+| ``action_mynt_order_card`` | UserError — korten beställs i Mynts webb/app |
+| ``action_mynt_activate_card`` | UserError — aktivering sker hos Mynt |
+| ``action_mynt_reveal_card_data`` | UserError — PAN/CVV/PIN visas inte av oss |
+
+Gaten bor i ``_mynt_check_native_level``. Funktionerna ovanför Light
+implementeras av ``l10n_se_mynt_api_native``.
+
+### 3DS, SCA och tokenisering
+
+På Light godkänner användaren **3DS i Mynts app**, och Apple Pay/Google Pay
+hanteras av Mynt. Vi lagrar aldrig PIN eller känslig kortdata och behöver
+inte lämna något telefonnummer för tokenisering (det är Mynts person som
+bär numret).
+
+### Priser och KYC i vyn
+
+- ``mynt_app_url`` visar var kortet hanteras (``app.dev.mynt.com`` /
+  ``app.mynt.com``) — ingen egen kortbeställningsknapp.
+- ``light_price_note`` visar Mynts publicerade **listpris** med källa och
+  hämtningsdatum, och säger uttryckligen att det är **slutkundens** pris
+  (partnerns API-pris är inte publicerat).
+- KYC-status, kreditstatus och påfyllningsuppgifter visas som i grunden
+  (KYC och kredit kommer bara från Mynt; påfyllning först när KYC är
+  godkänd).
+
 Card assignment
 ---------------
 
 ``card_assignment_requested`` from the onboarding is stored in
 ``l10n_se_mynt_api.pick`` as information only. Nothing is created from it:
 persons and cards are created by us through the API with the same
-``externalId``.
+``externalId``. On Light this is the whole point — the picks are the
+admin's card wishes made in Mynt's interface, and we never order a card in
+their place.
 
 Onboarding, KYC and deposit
 ---------------------------
@@ -162,3 +243,7 @@ Versions
 
 - 18.0.1.0.0 — first version: connection, client, webhook, booking,
   documents, onboarding picks.
+- 18.0.1.1.0 — the Light level: default level with its responsibility
+  split, the e-mail invitation with ``invited_at`` and a repeatable
+  invitation, the Light gate for native calls, and the end customer's list
+  price with source and date.
