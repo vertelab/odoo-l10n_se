@@ -27,6 +27,7 @@
                             <field name="environment"/>
                             <field name="level"/>
                             <field name="is_light" invisible="1"/>
+                            <field name="is_white_label" invisible="1"/>
                             <field name="active"/>
                         </group>
                         <group>
@@ -49,6 +50,54 @@
                     <group string="Prices — the end customer's list price"
                            invisible="not is_light">
                         <field name="light_price_note" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="White Label — our brand"
+                           invisible="not is_white_label">
+                        <div class="text-muted">
+                            The interface is Mynt's web and mobile app in our brand. The app, the login, SCA and 3DS stay with Mynt — we brand it and point our domain at it. Nothing of our own is built.
+                        </div>
+                        <field name="wl_domain"/>
+                        <field name="wl_domain_target"/>
+                        <field name="wl_domain_state"/>
+                        <field name="wl_domain_confirmed"/>
+                        <field name="wl_domain_confirmed_at" readonly="1"/>
+                        <field name="wl_cname_record" readonly="1"/>
+                        <button name="action_wl_confirm_domain" type="object"
+                                string="Mark Domain Confirmed with Mynt"
+                                class="btn-secondary"/>
+                    </group>
+                    <group string="White Label — assets"
+                           invisible="not is_white_label">
+                        <field name="wl_logo" widget="image" options="{'size': [130, 40]}"/>
+                        <field name="wl_favicon" widget="image" options="{'size': [32, 32]}"/>
+                        <field name="wl_login_image" widget="image" options="{'size': [180, 256]}"/>
+                        <field name="wl_overview_image" widget="image"/>
+                        <field name="wl_physical_card_image" widget="image"/>
+                        <field name="wl_missing_assets" readonly="1"/>
+                    </group>
+                    <group string="White Label — colours and type"
+                           invisible="not is_white_label">
+                        <field name="wl_color_primary" placeholder="#2A73FF"/>
+                        <field name="wl_color_secondary" placeholder="#000000"/>
+                        <field name="wl_color_background" placeholder="#F8F8F7"/>
+                        <field name="wl_color_menu_background" placeholder="#F8F8F7"/>
+                        <field name="wl_color_virtual_card" placeholder="#2A73FF"/>
+                        <field name="wl_color_text_primary" placeholder="#1C1B1F"/>
+                        <field name="wl_color_text_secondary" placeholder="#68676A"/>
+                        <field name="wl_font_primary"/>
+                        <field name="wl_font_secondary"/>
+                        <field name="wl_button_radius"/>
+                    </group>
+                    <group string="White Label — modules"
+                           invisible="not is_white_label">
+                        <div class="text-muted">
+                            Mynt says the partner chooses the modules, but the catalogue is not documented. Write the selection here; nothing is enabled until it is confirmed with Mynt.
+                        </div>
+                        <field name="wl_modules" placeholder="one module per line"/>
+                        <field name="wl_modules_verified"/>
+                        <button name="action_wl_apply_modules" type="object"
+                                string="Note the Module Selection"
+                                class="btn-secondary"/>
                     </group>
                     <group string="Credentials">
                         <field name="partner_api_token" password="True"/>

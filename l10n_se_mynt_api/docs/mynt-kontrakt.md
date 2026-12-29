@@ -48,6 +48,77 @@ triggered multiple times if needed”). Samma ``externalId``, ingen ny person.
 Kortbeställning, kortaktivering och visning av känslig kortdata (PAN/CVV/
 PIN). De avvisas lokalt före nätverksanrop.
 
+## White Label — Mynts app i vårt varumärke (verifierat 2026-12-29)
+
+Källor: `docs.mynt.com/white-label-integration`, `docs.mynt.com/web-mobile`,
+`docs.mynt.com/option-overview`, `docs.mynt.com/strong-customer-authentication`.
+Verifierat mot asset-paketet `white-label-assets.zip` (hämtat 2026-12-29).
+
+> "native mobile and web applications, all under your brand" —
+> "you choose the modules, features, and integrations"
+
+### Domän
+
+1. Lägg en **CNAME-post** i din DNS.
+2. Peka den mot domänen din **Mynt-tekniska kontakt** ger dig.
+3. **Bekräfta konfigurationen med Mynt.**
+
+### Assets — format och mått
+
+| Asset | Format | Mått |
+|---|---|---|
+| Logo | SVG (föredraget) | 130 × 40 px |
+| Favicon | ICO | 32 × 32 px |
+| Login page image | WEBP | 720 × 1024 px |
+| Overview image | WEBP | 900 × 250 px |
+| Physical card | SVG | 234 × 141 px |
+
+⚠️ **Två avvikelser i Mynts eget paket** (kontrollerat 2026-12-29):
+`favicon-32x32.svg` (guiden säger ICO) och kortbilden `235 × 140`
+(guiden säger 234 × 141). Guiden är kontraktet; paketet är exempel.
+
+### Färgpalett (Mynts standardvärden)
+
+| Område | Default |
+|---|---|
+| Primary color | `#2A73FF` |
+| Secondary color | `#000000` |
+| Main background | `#F8F8F7` |
+| Menu background | `#F8F8F7` |
+| Virtual card color | `#2A73FF` |
+| Primary text color | `#1C1B1F` |
+| Secondary text color | `#68676A` |
+
+### Knappar och typsnitt
+
+| Attribut | Default |
+|---|---|
+| Button corner radius | 8 px (slider) |
+| Primary font | `Mynt Sans Display` |
+| Secondary font | `Inter` |
+
+### SCA och 3DS
+
+> "Mynt offers a fully integrated white-label app for card management,
+> which includes full SCA functionality."
+
+> "partners can rely on Mynt's infrastructure to manage SCA and 3DS
+> authentication. It can be used either as a permanent solution or as an
+> interim step…"
+
+**På White Label bygger vi inget eget SCA-flöde, ingen egen 3DS-webhook och
+ingen egen callback.**
+
+### Öppna frågor (påstås inte)
+
+| Fråga | Status |
+|---|---|
+| W-q1 — vem beställer/aktiverar kort? | **Ej dokumenterat.** Option-overview säger att användare hanterar kort och utgifter i Mynts anpassningsbara webb/mobil; kortbeställning/aktivering är inte bekräftad |
+| W-q2 — 3DS/SCA-ansvaret | **Besvarad** (se ovan) |
+| W-q3 — vilka API:er/mottagning? | **Ej dokumenterat** |
+| W-q4 — partnertariff för White Label? | **Ej publicerat** |
+| W-q5 — modulkatalogen och hur valet skickas? | **Ej dokumenterat** |
+
 ## Miljöer
 
 | Miljö | API-rot | Webapp |

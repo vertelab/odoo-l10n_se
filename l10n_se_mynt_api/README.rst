@@ -39,6 +39,10 @@ The level field
 a level whose own module is not installed is **refused** with a message that
 names the missing module (D9). The change is logged on the connection.
 
+The gate only names **native** (``l10n_se_mynt_api_native``). White Label's
+behaviour lives in this module, so there is no separate module to wait for —
+the level can be chosen directly. Light is the default and needs no gate.
+
 Credentials
 -----------
 
@@ -208,6 +212,124 @@ bär numret).
   (KYC och kredit kommer bara från Mynt; påfyllning först när KYC är
   godkänd).
 
+White Label — Mynt's app in our brand (verifierat 2026-12-29)
+------------------------------------------------------------
+
+Nivån ``white_label``: **Mynts färdiga webb- och mobilappar, vitmärkta till
+vårt varumärke.** Vi bygger **ingen egen app, ingen egen inloggning och
+ingen egen frontend** — vi konfigurerar och brandar Mynts plattform.
+
+> "native mobile and web applications, all under your brand" — "you choose
+> the modules, features, and integrations"
+> (*docs.mynt.com/white-label-integration*)
+
+**Sammanfattning:** gränssnittet är Mynts, varumärket är vårt. Nivån säger
+sitt ansvar i ``level_note`` (formulerat som *vem som ansvarar*, inte som
+saknade funktioner).
+
+### Domän — CNAME (W2)
+
+Mynts instruktion: **lägg en CNAME-post i din DNS, peka till domänen din
+Mynt-tekniska kontakt ger dig, bekräfta konfigurationen med Mynt.**
+
+| Fält | Betydelse |
+|---|---|
+| ``wl_domain`` | vår domän, t.ex. ``kort.vertel.se`` |
+| ``wl_domain_target`` | måldomänen från Mynt — aldrig gissad |
+| ``wl_domain_confirmed`` | bekräftad med Mynt |
+| ``wl_domain_state`` | ``not_set`` / ``pending`` / ``confirmed`` |
+| ``wl_cname_record`` | den post som ska läggas i PowerDNS |
+
+**Ingen användare hänvisas till domänen förrän den är bekräftad.**
+Själva DNS-posten och certifikatet läggs i vår vanliga hantering
+(PowerDNS + Caddy) — ``wl_cname_record`` är den text som ska läggas in;
+anropet från Odoo gör det inte.
+
+### Assets, färger och typsnitt (W3)
+
+Formaten är Mynts (``docs.mynt.com/web-mobile``, verifierade 2026-12-29
+mot deras asset-paket ``white-label-assets.zip``):
+
+| Fält | Format | Mått |
+|---|---|---|
+| ``wl_logo`` | SVG | 130 × 40 |
+| ``wl_favicon`` | ICO | 32 × 32 |
+| ``wl_login_image`` | WEBP | 720 × 1024 |
+| ``wl_overview_image`` | WEBP | 900 × 250 |
+| ``wl_physical_card_image`` | SVG | 234 × 141 |
+
+⚠️ **I paketet är favicon SVG** (``favicon-32x32.svg``) medan guiden säger
+ICO — båda fungerar i webbläsaren, men ICO är vad guiden kräver. Kortbilden
+i paketet är 235 × 140 mot guidens 234 × 141 (1 px skillnad).
+
+Färgpaletten och typsnitten har **Mynts standardvärden som default** — de
+är vad Mynt visar när inget är satt, inte en rekommendation:
+
+| Fält | Default |
+|---|---|
+| ``wl_color_primary`` | ``#2A73FF`` |
+| ``wl_color_secondary`` | ``#000000`` |
+| ``wl_color_background`` | ``#F8F8F7`` |
+| ``wl_color_menu_background`` | ``#F8F8F7`` |
+| ``wl_color_virtual_card`` | ``#2A73FF`` |
+| ``wl_color_text_primary`` | ``#1C1B1F`` |
+| ``wl_color_text_secondary`` | ``#68676A`` |
+| ``wl_font_primary`` | ``Mynt Sans Display`` |
+| ``wl_font_secondary`` | ``Inter`` |
+| ``wl_button_radius`` | ``8`` (px) |
+
+``wl_missing_assets`` räknar upp vilka av de fem assets som ännu saknas.
+
+### Modulvalet är uttalat och INTE verifierat (W3)
+
+Mynt säger att partnern väljer moduler, funktioner och integrationer — men
+**katalogen är inte dokumenterad** (öppen fråga W-q5). Därför:
+
+- ``wl_modules`` lagrar valet som text, en modul per rad.
+- ``wl_modules_verified`` är **false som standard**.
+- ``action_wl_apply_modules`` avvisar allt tills flaggan är satt, och
+  avvisar **även då** med hänvisning till W-q5 (hur valet skickas till Mynt
+  är inte dokumenterat). Inget slås på, inget skickas.
+
+**Att gissa katalogen vore samma sorts antagande som att gissa partnerns
+pris.**
+
+### Öppna ansvarspunkter (W4) — står som öppna, påstås inte
+
+| Fråga | Status |
+|---|---|
+| Vem beställer/aktiverar kort på White Label? | **Ej dokumenterat** (W-q1) — option-overview säger att användare hanterar kort i Mynts anpassningsbara webb/mobil, men kortbeställning/aktivering är inte bekräftad |
+| Flyttar 3DS/SCA-ansvaret till oss? | **Besvarad 2026-12-28:** white label-appen har "full SCA functionality" och partnern kan "rely on Mynt's infrastructure to manage SCA and 3DS authentication" — permanent eller interim |
+| Vilka API:er/mottagning gäller? | **Ej dokumenterat** (W-q3) |
+| Finns separat partnertariff för White Label? | **Ej publicerat** (W-q4) |
+| Modulkatalogen | **Ej dokumenterad** (W-q5) |
+
+**White Label är den verkliga "slipp bygga SCA"-vägen — inte Native:**
+
+| | Native | White Label |
+|---|---|---|
+| SCA för PAN/CVV | **vi** bygger | Mynts app (inbyggt) |
+| 3DS-webhook + callback | **vi** bygger | Mynts app |
+| Tokenisering | **vi** bygger | Mynts app |
+| Varumärke | vårt | vårt (CNAME + assets) |
+
+En kund som vill "egen UI men slippa SCA" har ingen sådan väg: valet är
+**Native (vi bär SCA)** eller **White Label (Mynts app i vårt brand, med
+SCA)**.
+
+### Procedur — sätta upp en White Label-instans
+
+1. Mynt ger **måldomänen** för CNAME:n → sätt ``wl_domain_target``.
+2. Sätt ``wl_domain`` och lägg posten ``wl_cname_record`` i PowerDNS;
+certifikatet följer domänen via Caddy.
+3. Ladda upp assets (logo, favicon, bilder) och sätt färger/typsnitt/
+knappradie efter varumärket.
+4. Bekräfta konfigurationen med Mynt → ``action_wl_confirm_domain`` sätter
+``wl_domain_confirmed`` + tidpunkten; först då är ``wl_domain_state``
+``confirmed``.
+5. Moduler: skriv önskelistan i ``wl_modules``, lämna ``wl_modules_verified``
+av tills Mynt har svarat på W-q5.
+
 Card assignment
 ---------------
 
@@ -247,3 +369,7 @@ Versions
   split, the e-mail invitation with ``invited_at`` and a repeatable
   invitation, the Light gate for native calls, and the end customer's list
   price with source and date.
+- 18.0.1.2.0 — the White Label level: brand domain with CNAME and
+  confirmation, the five assets with Mynt's formats, the colour palette,
+  fonts and button radius with Mynt's defaults, and the module selection
+  (explicit, never applied before Mynt confirms the catalogue).

@@ -10,14 +10,34 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261101\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 09:50+0000\n"
-"PO-Revision-Date: 2026-12-29 09:50+0000\n"
+"POT-Creation-Date: 2026-12-29 11:32+0000\n"
+"PO-Revision-Date: 2026-12-29 11:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "#1C1B1F"
+msgstr "#1C1B1F"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "#2A73FF"
+msgstr "#2A73FF"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "#68676A"
+msgstr "#68676A"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "#F8F8F7"
+msgstr "#F8F8F7"
 
 #. module: l10n_se_mynt_api
 #. odoo-python
@@ -102,6 +122,11 @@ msgid "Amount"
 msgstr "Belopp"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_physical_card_image
+msgid "Appearance of the physical card in the app. SVG, 234 x 141 px."
+msgstr "Fysiska kortets utseende i appen. SVG, 234 x 141 px."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__kyc_status__approved
 msgid "Approved"
 msgstr "Godkänd"
@@ -137,6 +162,31 @@ msgstr "Blockerat"
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__state__booked
 msgid "Booked"
 msgstr "Bokförd"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain
+msgid "Brand Domain"
+msgstr "Varumärkesdomän"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_favicon
+msgid "Browser tab icon. ICO, 32 x 32 px."
+msgstr "Flikikon. ICO, 32 x 32 px."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_button_radius
+msgid "Button Corner Radius"
+msgstr "Knappars hörnradie"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_primary
+msgid "Buttons, links, highlights and icons."
+msgstr "Knappar, länkar, markeringar och ikoner."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain_target
+msgid "CNAME Target"
+msgstr "CNAME-mål"
 
 #. module: l10n_se_mynt_api
 #: model:res.groups,comment:l10n_se_mynt_api.group_mynt_api_manager
@@ -238,6 +288,21 @@ msgid "Company"
 msgstr "Bolag"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__wl_domain_state__confirmed
+msgid "Confirmed"
+msgstr "Bekräftad tidpunkt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain_confirmed_at
+msgid "Confirmed At"
+msgstr "Bekräftad tidpunkt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain_confirmed
+msgid "Confirmed with Mynt"
+msgstr "Bekräftad med Mynt"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__connection_id
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__connection_id
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__connection_id
@@ -305,6 +370,11 @@ msgid "Custom"
 msgstr "Anpassat"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_cname_record
+msgid "DNS Record"
+msgstr "DNS-post"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__date
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__date
 msgid "Date"
@@ -350,6 +420,11 @@ msgid "Display Name"
 msgstr "Visningsnamn"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_virtual_card
+msgid "Distinguishes virtual cards from physical ones."
+msgstr "Skiljer virtuella kort från fysiska."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__document
 msgid "Document"
 msgstr "Dokument"
@@ -363,6 +438,11 @@ msgstr "Dokument hämtat"
 #: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_document
 msgid "Documents"
 msgstr "Dokument"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain_state
+msgid "Domain Status"
+msgstr "Domänstatus"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__state__done
@@ -424,6 +504,11 @@ msgid "Expense Account"
 msgstr "Kostnadskonto"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_favicon
+msgid "Favicon"
+msgstr "Favicon"
+
+#. module: l10n_se_mynt_api
 #. odoo-python
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
@@ -443,6 +528,16 @@ msgid "Followers (Partners)"
 msgstr "Följare (partner)"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_background
+msgid "General background of the application UI."
+msgstr "Appens allmänna bakgrund."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_font_secondary
+msgid "General content and supporting text."
+msgstr "Löpande text och stödjande text."
+
+#. module: l10n_se_mynt_api
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
 msgid "Get Onboarding URL"
 msgstr "Hämta onboarding-URL"
@@ -457,6 +552,21 @@ msgstr "Hanterad"
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__has_message
 msgid "Has Message"
 msgstr "Har meddelande"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_overview_image
+msgid "Hero image in the overview section. WEBP, 900 x 250 px."
+msgstr "Huvudbild i översiktsvyn. WEBP, 900 x 250 px."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_text_secondary
+msgid "Hints, labels and less prominent text."
+msgstr "Tips, etiketter och mindre framträdande text."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_button_radius
+msgid "How rounded the button edges are, in pixels."
+msgstr "Hur rundade knapparnas kanter är, i pixlar."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_card__id
@@ -481,6 +591,11 @@ msgstr "Om markerad kräver nya meddelanden din uppmärksamhet."
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_document__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Om markerad har vissa meddelanden leveransfel."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_login_image
+msgid "Image on the login screen. WEBP, 720 x 1024 px."
+msgstr "Bild på inloggningssidan. WEBP, 720 x 1024 px."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__level
@@ -510,6 +625,11 @@ msgstr "Är följare"
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__is_light
 msgid "Is Light"
 msgstr "Är Light"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__is_white_label
+msgid "Is White Label"
+msgstr "Är White Label"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__kyc_status
@@ -600,9 +720,44 @@ msgid "Linking"
 msgstr "Koppling"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_login_image
+msgid "Login Page Image"
+msgstr "Inloggningsbild"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_logo
+msgid "Logo"
+msgstr "Logotyp"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__mcc
 msgid "MCC"
 msgstr "MCC"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_background
+msgid "Main Background"
+msgstr "Huvudbakgrund"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_font_primary
+msgid "Main headings and prominent UI labels."
+msgstr "Huvudrubriker och framträdande etiketter."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_text_primary
+msgid "Main text for content and important UI elements."
+msgstr "Huvudtext för innehåll och viktiga element."
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Mark Domain Confirmed with Mynt"
+msgstr "Markera domänen bekräftad med Mynt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_menu_background
+msgid "Menu Background"
+msgstr "Menybakgrund"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__merchant_name
@@ -622,9 +777,24 @@ msgid "Messages"
 msgstr "Meddelanden"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_missing_assets
+msgid "Missing Assets"
+msgstr "Saknade filer"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__missing_receipt
 msgid "Missing Receipt"
 msgstr "Kvitto saknas"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_modules
+msgid "Modules"
+msgstr "Moduler"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_modules_verified
+msgid "Modules Verified with Mynt"
+msgstr "Moduler verifierade med Mynt"
 
 #. module: l10n_se_mynt_api
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.view_company_form_inherit_mynt_api
@@ -779,6 +949,18 @@ msgstr "Mynt returnerade ingen onboarding-URL."
 
 #. module: l10n_se_mynt_api
 #. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"Mynt owns the interface: the cardholder logs in to Mynt's web and app, and "
+"Mynt handles login, SCA, 3DS, PIN and tokenisation. Cards are ordered and "
+"activated there. We create the company and its persons through the API, send"
+" the e-mail invitation, receive the transactions on the webhook and book "
+"them."
+msgstr "Mynt äger gränssnittet: kortinnehavaren loggar in i Mynts webb och app, och Mynt sköter inloggning, SCA, 3DS, PIN och tokenisering. Korten beställs och aktiveras där. Vi skapar företaget och dess personer via API:et, skickar e-postinbjudan, tar emot transaktionerna på webhooken och bokför dem."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.p.py:0
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_client.py:0
 msgid "Mynt rejected the request (%(status)s): %(error)s"
@@ -794,6 +976,22 @@ msgid ""
 msgstr ""
 "Mynt rapporterar en konflikt för externalId %s: id:t används redan med andra"
 " egenskaper. Inget nytt id genereras automatiskt."
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid ""
+"Mynt says the partner chooses the modules, but the catalogue is not "
+"documented. Write the selection here; nothing is enabled until it is "
+"confirmed with Mynt."
+msgstr "Mynt säger att partnern väljer moduler, men katalogen är inte dokumenterad. Skriv valet här; inget slås på förrän det är bekräftat med Mynt."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_modules
+msgid ""
+"Mynt says the partner chooses the modules, features and integrations. The "
+"catalogue is NOT documented: write the modules we want here, one per line. "
+"Nothing is enabled before it is confirmed with Mynt."
+msgstr "Mynt säger att partnern väljer moduler, funktioner och integrationer. Katalogen är INTE dokumenterad: skriv modulerna vi vill ha här, en per rad. Inget slås på förrän det är bekräftat med Mynt."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_token
@@ -834,6 +1032,15 @@ msgid ""
 "Mynt's published list price — the end customer's price, with source and "
 "date. Not our cost."
 msgstr "Mynts publicerade listpris — slutkundens pris, med källa och datum. Inte vår kostnad."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"Mynt's web and mobile app in our brand, on our domain — Mynt still owns the "
+"app, the login, SCA and 3DS. Nothing of our own is built."
+msgstr "Mynts webb- och mobilapp i vårt varumärke, på vår domän — Mynt äger fortfarande appen, inloggningen, SCA och 3DS. Inget eget byggs."
 
 #. module: l10n_se_mynt_api
 #: model:ir.actions.server,name:l10n_se_mynt_api.ir_cron_mynt_documents_ir_actions_server
@@ -880,6 +1087,13 @@ msgstr "Ingen Mynt-kortjournal är konfigurerad på bolaget."
 
 #. module: l10n_se_mynt_api
 #. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.py:0
+msgid "No modules are written down."
+msgstr "Inga moduler är nedskrivna."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.p.py:0
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection_api.py:0
 msgid ""
@@ -923,9 +1137,24 @@ msgid "Not booked: %s"
 msgstr "Ej bokförd: %s"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__wl_domain_state__pending
+msgid "Not confirmed"
+msgstr "Ej bekräftad"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__wl_domain_state__not_set
+msgid "Not set"
+msgstr "Ej satt"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_connection__kyc_status__not_started
 msgid "Not started"
 msgstr "Ej påbörjad"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "Note the Module Selection"
+msgstr "Notera modulvalet"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__message_needaction_counter
@@ -994,6 +1223,11 @@ msgid "Only an active connection makes calls to Mynt."
 msgstr "Bara en aktiv anslutning gör anrop till Mynt."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_menu_background
+msgid "Optional background colour for the sidebar/menu."
+msgstr "Valfri bakgrundsfärg för sidomenyn."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__original_amount
 msgid "Original Amount"
 msgstr "Ursprungligt belopp"
@@ -1021,6 +1255,18 @@ msgid ""
 msgstr ""
 "Vårt externalId för personen; sätts en gång före första anropet och "
 "återanvänds vid varje försök."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain
+msgid ""
+"Our own domain for the white-labelled app, e.g. kort.vertel.se. Point it to "
+"Mynt's target with a CNAME record."
+msgstr "Vår egen domän för den vitmärkta appen, t.ex. kort.vertel.se. Peka den mot Mynts mål med en CNAME-post."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_overview_image
+msgid "Overview Image"
+msgstr "Översiktsbild"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_document__attachment_id
@@ -1068,6 +1314,11 @@ msgid "Physical"
 msgstr "Fysisk"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_physical_card_image
+msgid "Physical Card Image"
+msgstr "Fysiskt kort"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__posted_move_id
 msgid "Posted Entry"
 msgstr "Bokfört verifikat"
@@ -1081,6 +1332,21 @@ msgstr "Förbeställning"
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
 msgid "Prices — the end customer's list price"
 msgstr "Priser — slutkundens listpris"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_primary
+msgid "Primary Color"
+msgstr "Primärfärg"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_font_primary
+msgid "Primary Font"
+msgstr "Primärt typsnitt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_text_primary
+msgid "Primary Text Color"
+msgstr "Primär textfärg"
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_event__processed_at
@@ -1158,6 +1424,21 @@ msgid "SMS Delivery error"
 msgstr "Leveransfel för SMS"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_secondary
+msgid "Secondary Color"
+msgstr "Sekundärfärg"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_font_secondary
+msgid "Secondary Font"
+msgstr "Sekundärt typsnitt"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_text_secondary
+msgid "Secondary Text Color"
+msgstr "Sekundär textfärg"
+
+#. module: l10n_se_mynt_api
 #: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
 msgid "Send Invitations"
 msgstr "Skicka inbjudningar"
@@ -1199,6 +1480,13 @@ msgid "Set by the environment; never typed."
 msgstr "Sätts av miljön; skrivs aldrig."
 
 #. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.py:0
+msgid "Set the brand domain and the CNAME target from Mynt before confirming."
+msgstr "Sätt varumärkesdomänen och CNAME-målet från Mynt innan du bekräftar."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_transaction__status__settled
 msgid "Settled"
 msgstr "Avräknad"
@@ -1207,6 +1495,11 @@ msgstr "Avräknad"
 #: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__settlement_date
 msgid "Settlement Date"
 msgstr "Avräkningsdatum"
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_logo
+msgid "Shown in the UI. SVG preferred, 130 x 40 px."
+msgstr "Visas i gränssnittet. SVG föredras, 130 x 40 px."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_transaction__amount
@@ -1245,6 +1538,11 @@ msgid "Status"
 msgstr "Status"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_secondary
+msgid "Supporting accents or less prominent UI elements."
+msgstr "Stödjande accenter eller mindre framträdande element."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_card__status__terminated
 msgid "Terminated"
 msgstr "Avslutat"
@@ -1266,14 +1564,41 @@ msgstr ""
 "inte bokföras."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_missing_assets
+msgid "The assets Mynt still requires before the branding is complete."
+msgstr "De filer Mynt ännu kräver innan vitmärkningen är komplett."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__journal_id
 msgid "The card journal purchases are booked on."
 msgstr "Kortjournalen köp bokförs på."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain_confirmed
+msgid ""
+"The configuration is confirmed with Mynt. Until then the instance is not "
+"active and no user is sent there."
+msgstr "Konfigurationen är bekräftad med Mynt. Tills dess är instansen inte aktiv och ingen användare hänvisas dit."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_domain_target
+msgid ""
+"The domain Mynt's technical contact gives us. Never guessed — it comes from "
+"Mynt."
+msgstr "Domänen Mynts tekniska kontakt ger oss. Aldrig gissad — den kommer från Mynt."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.constraint,message:l10n_se_mynt_api.constraint_l10n_se_mynt_api_event_connection_event_key_uniq
 msgid "The event is stored once per connection."
 msgstr "Händelsen sparas en gång per anslutning."
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid ""
+"The interface is Mynt's web and mobile app in our brand. The app, the login,"
+" SCA and 3DS stay with Mynt — we brand it and point our domain at it. "
+"Nothing of our own is built."
+msgstr "Gränssnittet är Mynts webb- och mobilapp i vårt varumärke. Appen, inloggningen, SCA och 3DS stannar hos Mynt — vi brandar den och pekar vår domän mot den. Inget eget byggs."
 
 #. module: l10n_se_mynt_api
 #. odoo-python
@@ -1286,6 +1611,23 @@ msgstr ""
 "Nivån %(level)s kräver modulen %(module)s. Installera den innan nivån väljs."
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_modules_verified
+msgid ""
+"The module catalogue and the selection are confirmed with Mynt. Until then "
+"the selection never activates anything."
+msgstr "Modulkatalogen och valet är bekräftade med Mynt. Tills dess slår valet aldrig på något."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.py:0
+msgid ""
+"The module catalogue is not verified with Mynt. Nothing is enabled before "
+"the selection is confirmed — set 'Modules Verified with Mynt' when Mynt has "
+"confirmed it."
+msgstr "Modulkatalogen är inte verifierad med Mynt. Inget slås på förrän valet är bekräftat — sätt 'Moduler verifierade med Mynt' när Mynt har bekräftat det."
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__webhook_slug
 msgid ""
 "The path segment Mynt posts to: /l10n_se_mynt_api/webhook/<slug>. A random "
@@ -1293,6 +1635,13 @@ msgid ""
 msgstr ""
 "Path-segmentet Mynt postar till: /l10n_se_mynt_api/webhook/<slug>. En "
 "slumpad slug skapas när anslutningen skapas."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_cname_record
+msgid ""
+"The record to create in our DNS (PowerDNS). Applying it and the certificate "
+"is an infrastructure step, not done from Odoo."
+msgstr "Posten att lägga i vår DNS (PowerDNS). Att lägga den och certifikatet är ett infrastruktursteg, inte gjort från Odoo."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__level_note
@@ -1304,6 +1653,15 @@ msgstr "Ansvarsfördelningen för vald nivå, i klartext."
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_res_users__mynt_role
 msgid "The role Mynt sees for this person."
 msgstr "Rollen Mynt ser för personen."
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_white_label.py:0
+msgid ""
+"The selection is noted but cannot be applied: how a module selection is sent"
+" to Mynt is not documented yet (open question W-q5)."
+msgstr "Valet är noterat men kan inte tillämpas: hur ett modulval skickas till Mynt är inte dokumenterat än (öppen fråga W-q5)."
 
 #. module: l10n_se_mynt_api
 #. odoo-python
@@ -1333,6 +1691,12 @@ msgstr "Transaktioner"
 #: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__is_light
 msgid "True when the level is Light: Mynt owns the interface."
 msgstr "Sant när nivån är Light: Mynt äger gränssnittet."
+
+#. module: l10n_se_mynt_api
+#: model:ir.model.fields,help:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__is_white_label
+msgid ""
+"True when the level is White Label: Mynt's web and mobile app in our brand."
+msgstr "Sant när nivån är White Label: Mynts webb- och mobilapp i vårt varumärke."
 
 #. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_event__event_type__unknown
@@ -1367,9 +1731,23 @@ msgid "Virtual"
 msgstr "Virtuellt"
 
 #. module: l10n_se_mynt_api
+#: model:ir.model.fields,field_description:l10n_se_mynt_api.field_l10n_se_mynt_api_connection__wl_color_virtual_card
+msgid "Virtual Card Color"
+msgstr "Virtuellt kort-färg"
+
+#. module: l10n_se_mynt_api
 #: model:ir.model.fields.selection,name:l10n_se_mynt_api.selection__l10n_se_mynt_api_document__state__waiting
 msgid "Waiting for document"
 msgstr "Väntar på dokument"
+
+#. module: l10n_se_mynt_api
+#. odoo-python
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
+#: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
+msgid ""
+"We own the interface: cards are ordered and activated by us, and we carry "
+"SCA, 3DS and tokenisation."
+msgstr "Vi äger gränssnittet: korten beställs och aktiveras av oss, och vi bär SCA, 3DS och tokenisering."
 
 #. module: l10n_se_mynt_api
 #: model:ir.ui.menu,name:l10n_se_mynt_api.menu_l10n_se_mynt_api_event
@@ -1432,6 +1810,26 @@ msgid "White Label"
 msgstr "White Label"
 
 #. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "White Label — assets"
+msgstr "White Label — filer"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "White Label — colours and type"
+msgstr "White Label — färger och typografi"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "White Label — modules"
+msgstr "White Label — moduler"
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "White Label — our brand"
+msgstr "White Label — vårt varumärke"
+
+#. module: l10n_se_mynt_api
 #. odoo-python
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.p.py:0
 #: code:addons/l10n_se_mynt_api/models/l10n_se_mynt_api_connection.py:0
@@ -1453,6 +1851,11 @@ msgid ""
 msgstr ""
 "card_assignment_requested-payloads. Inget skapas automatiskt från dem — "
 "personer och kort skapas av oss via API:et (spec)."
+
+#. module: l10n_se_mynt_api
+#: model_terms:ir.ui.view,arch_db:l10n_se_mynt_api.l10n_se_mynt_api_connection_view_form
+msgid "one module per line"
+msgstr "en modul per rad"
 
 #. module: l10n_se_mynt_api
 #. odoo-python

@@ -29,18 +29,10 @@ LIGHT_PRICE_FETCHED = '2026-12-23'
 
 # What the level owns, in plain words. Light is the level where Mynt owns the
 # interface — said as a responsibility, not as a missing feature.
-LEVEL_NOTES = {
-    'light': "Mynt owns the interface: the cardholder logs in to Mynt's web "
-             "and app, and Mynt handles login, SCA, 3DS, PIN and "
-             "tokenisation. Cards are ordered and activated there. We create "
-             "the company and its persons through the API, send the e-mail "
-             "invitation, receive the transactions on the webhook and book "
-             "them.",
-    'native': "We own the interface: cards are ordered and activated by us, "
-              "and we carry SCA, 3DS and tokenisation.",
-    'white_label': "Mynt's web and app in our brand, on our domain — Mynt "
-                   "still owns login, SCA and 3DS.",
-}
+#
+# The strings are looked up through a dict when the field is computed, so the
+# translation export cannot see them. They live here as literals wrapped in
+# _() in _compute_level_note instead — the keys are the level codes.
 
 ENVIRONMENTS = [
     ('development', 'Development'),
@@ -55,10 +47,12 @@ LEVELS = [
     ('white_label', 'White Label'),
 ]
 
-# The module that defines what each level may do.
+# The module that defines what each level may do. White Label is NOT
+# listed: its behaviour lives in this module (l10n_se_mynt_api_white_label),
+# so there is no separate module to wait for. Native still has its own change
+# because it carries the SCA/3DS work (D9).
 LEVEL_MODULES = {
     'native': 'l10n_se_mynt_api_native',
-    'white_label': 'l10n_se_mynt_api_white_label',
 }
 
 
@@ -220,8 +214,25 @@ class L10nSeMyntApiConnection(models.Model):
     @api.depends('level')
     def _compute_level_note(self):
         for connection in self:
-            note = LEVEL_NOTES.get(connection.level)
-            connection.level_note = _(note) if note else False
+            if connection.level == 'light':
+                connection.level_note = _(
+                    "Mynt owns the interface: the cardholder logs in to "
+                    "Mynt's web and app, and Mynt handles login, SCA, 3DS, "
+                    "PIN and tokenisation. Cards are ordered and activated "
+                    "there. We create the company and its persons through "
+                    "the API, send the e-mail invitation, receive the "
+                    "transactions on the webhook and book them.")
+            elif connection.level == 'native':
+                connection.level_note = _(
+                    "We own the interface: cards are ordered and activated "
+                    "by us, and we carry SCA, 3DS and tokenisation.")
+            elif connection.level == 'white_label':
+                connection.level_note = _(
+                    "Mynt's web and mobile app in our brand, on our domain "
+                    "— Mynt still owns the app, the login, SCA and 3DS. "
+                    "Nothing of our own is built.")
+            else:
+                connection.level_note = False
 
     @api.depends('level')
     def _compute_light_price_note(self):

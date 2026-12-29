@@ -7,3 +7,4 @@ from . import l10n_se_mynt_api_client
 from . import l10n_se_mynt_api_event_processing
 from . import l10n_se_mynt_api_connection_api
 from . import res_company
+from . import l10n_se_mynt_api_white_label

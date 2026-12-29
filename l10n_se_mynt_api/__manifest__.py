@@ -21,7 +21,7 @@
 
 {
     'name': 'l10n_se: Mynt Partner API',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.2.0',
     'summary': 'Mynt Partner API — card transaction webhook and booking',
     'category': 'Accounting/Localizations',
     'author': 'Vertel Sverige AB',
@@ -40,9 +40,10 @@ and `account.move` that the CSV/ZIP import in ``l10n_se_mynt`` creates.
 
 Light is the default level: Mynt owns login, cards, SCA and 3DS, and we own
 the company and person creation, the e-mail invitation, the webhook and the
-booking. What a level may do is
-defined in the level's own change — this module only knows which level a
-connection has.
+booking. On White Label Mynt's web and mobile app is delivered in our brand —
+we set the brand domain, the assets, the colours and the fonts, and the
+module selection is kept explicit until Mynt's catalogue is verified. What a
+level may do is defined in the level's own change.
 ''',
     'depends': [
         'l10n_se_mynt',
