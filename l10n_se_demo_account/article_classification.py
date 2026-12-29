@@ -222,8 +222,8 @@ def classify(text, account_code=None, first_names=None):
     # 4b. A person's name at the start of the line, without a colon:
     #     "Jimmy Biltvätt", "Björn Karlsson Train ticket". The name is the
     #     person who paid; the rest is what for. Only the first word has to
-    #     be a known first name -- "Maria KINLEY" is a supplier, so a
-    #     second name word alone is not enough.
+    #     be a known first name -- a second name word alone is not enough,
+    #     so a supplier whose name starts with a first name is not caught.
     if person and person.match(raw + ' '):
         return EXPENSE, 'UTL-' + expense_type(raw, account_code), 'person-name'
     # 5. An expense word even without a person or an expense account.

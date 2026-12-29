@@ -41,12 +41,17 @@ INVOICE_TYPES = ('in_invoice', 'in_refund', 'out_invoice', 'out_refund')
 # reader can see it is not a guess:
 #
 #   Sina 246, Sven-Erik 226, Patrik 158, Jimmy 155, Mats 88,
-#   Reino 18, Björn 7, Mehdi 2   (as "Firstname Lastname:" prefixes)
+#   Reino 18, Björn 7, Maria 16, Mehdi 2   (as "Firstname Lastname:" prefixes)
+#
+# Maria was missing until 2026-12-29, so "Maria KINLEY- Computer glasses for
+# work" and "Maria ny dator" became products named after her instead of
+# UTL-*. She is staff: the payroll texts on 7212/7412/7312 and the travel
+# expenses on 5890 carry her name (92 journal entry lines in account18_test).
 #
 # The bare-first-name form ("Sina", "Jimmy") is handled by the same list.
 FIRST_NAMES = [
     'Sina', 'Sven-Erik', 'Patrik', 'Jimmy', 'Mats',
-    'Reino', 'Björn', 'Mehdi',
+    'Reino', 'Björn', 'Maria', 'Mehdi',
 ]
 
 
