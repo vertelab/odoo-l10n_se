@@ -153,7 +153,10 @@ for ln in lines:
         cls, key, _rule = ac.classify(raw, ln.account_id.code, FIRST_NAMES)
         name = ac.strip_period(raw)
         if not key:
-            key = 'TXT:' + normalise(raw).casefold()
+            # The key is the stripped name, not the raw text (design D3):
+            # "KIN" and "KIN december" are the same product, and a key that
+            # kept the month made one product per month.
+            key = 'TXT:' + normalise(name).casefold()
     if not name:
         skipped['tom text'] += 1
         continue
