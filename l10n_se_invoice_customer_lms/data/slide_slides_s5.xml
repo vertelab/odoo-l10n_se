@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 5: Manuellt test -->
+    <record id="slide_category_s5" model="slide.slide">
+        <field name="name">5. Manuellt test</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="sequence">200</field>
+    </record>
+
+    <record id="slide_s5_01" model="slide.slide">
+        <field name="name">Övning: en hel kundfaktura från order till betalning</field>
+        <field name="sequence">210</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb32">
+    <div class="container s_allow_columns">
+        <h2>Övning</h2>
+        <p>Gör det här i ett demobolag (eller i din egen miljö) — fem steg, ett steg per bild.</p>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>1. Öppna Orders to Invoice</h3>
+                <p>Gå till <strong>Sales → To Invoice</strong>. Varje order här har kvantitet kvar att fakturera.
+                Öva på en order i status <em>Sales Order</em>.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/11_to_invoice.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Orders to Invoice — ordrar som har något att fakturera"/>
+                    <figcaption class="text-muted small mt-2">Orders to Invoice — ordrar som har något att fakturera</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h3>2. Skapa ett utkast</h3>
+                <p>Öppna ordern och klicka <strong>Create Invoice</strong>. Välj <em>Regular invoice</em> och
+                <strong>Create Draft</strong>. Utkastet öppnas — kontrollera kund, datum och rader innan du bokför.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/12_skapa_faktura.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Wizarden Create invoice(s) — Regular invoice"/>
+                    <figcaption class="text-muted small mt-2">Wizarden Create invoice(s) — Regular invoice</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>3. Bokför och läs konteringen</h3>
+                <p>Klicka <strong>Confirm</strong>. Fakturan får nu nummer och datum.
+                Gå till fliken <em>Journal Items</em> och kontrollera att debet = kredit, och att
+                utgående moms (2611) stämmer med momssumman.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/03_faktura_kontering.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Journal Items — konteringsraderna"/>
+                    <figcaption class="text-muted small mt-2">Journal Items — konteringsraderna</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h3>4. Läs den utskrivna fakturan</h3>
+                <p>Klicka <strong>Preview</strong>. Kontrollera att fälten 1–10 i ML 17 kap 24§ finns:
+                datum, nummer, momsnummer, adresser, rad, momssats och momsbelopp.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/04_faktura_pdf.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 760px; height: auto;"
+                         alt="Utskriven faktura"/>
+                    <figcaption class="text-muted small mt-2">Utskriven faktura</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb32">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>5. Registrera en betalning</h3>
+                <p>Klicka <strong>Pay</strong>. Wizarden öppnas — välj journal, betalmedel och belopp.
+                Vill du öva delbetalning sätter du ett lägre belopp: resten blir kvar som kundfordran.</p>
+                <p><strong>När du är klar:</strong> du har gjort en hel kundfaktura från order till
+                betalning — och vet var du kontrollerar momsen och balansen.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/13_betalning.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Betalningswizarden — journal, betalmedel, belopp och datum"/>
+                    <figcaption class="text-muted small mt-2">Betalningswizarden — journal, betalmedel, belopp och datum</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+        </field>
+        <field name="description">Praktisk övning: säljorder → utkast → bokförd faktura → kontering → utskrift → betalning.</field>
+    </record>
+
+    </data>
+</odoo>

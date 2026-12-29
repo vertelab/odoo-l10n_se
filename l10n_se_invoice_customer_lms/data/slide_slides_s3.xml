@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 3: Kreditnota och betalning -->
+    <record id="slide_category_s3" model="slide.slide">
+        <field name="name">3. Kreditnota och betalning</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="slide_s3_01" model="slide.slide">
+        <field name="name">Kreditfaktura — när originalet var fel</field>
+        <field name="sequence">110</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Kreditfakturan rättar, den tar inte bort</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/08_kreditfaktura.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Kreditfaktura RINV/2027/09/1947"/>
+            <figcaption class="text-muted small mt-2">Kreditfaktura RINV/2027/09/1947</figcaption>
+        </figure>
+
+        <p>En bokförd faktura <strong>raderas aldrig</strong>. Den rättas med en kreditfaktura
+        (ML 17 kap 22–23§, formellt <em>ändringsfaktura</em>). Kreditfakturan är ett eget dokument med:</p>
+        <ul>
+            <li>eget nummer ur en egen serie (<strong>RINV/…</strong> i Odoo)</li>
+            <li>egen fakturadatum</li>
+            <li><strong>hänvisning till originalfakturans nummer</strong></li>
+            <li>vad som ändras — och belopp med <strong>negativt tecken</strong></li>
+            <li>moms angiven per momssats, från originalet</li>
+        </ul>
+        <p>I Odoo: öppna fakturan → <strong>Credit Note</strong> → välj <em>Reverse</em>.
+        Väljer du <em>Reverse and Create Invoice</em> rättas originalet och en ny faktura
+        skapas i samma veva — praktiskt när beloppet var fel.</p>
+        <p><strong>Fällan:</strong> att i stället ändra en bokförd faktura (eller radera den)
+        bryter mot bokföringslagens krav på obruten spårbarhet — och momsbeloppet hinner redan
+        ha rapporterats i en deklaration.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Varför en bokförd faktura aldrig raderas — och vad en kreditfaktura måste innehålla.</field>
+    </record>
+
+    <record id="slide_s3_02" model="slide.slide">
+        <field name="name">Delbetalning — kvar att betala</field>
+        <field name="sequence">120</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>När kunden betalar en del</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/07_faktura_delbetald.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Delbetald faktura — INV/2027/09/1942"/><figcaption class="text-muted small mt-2">Delbetald faktura — INV/2027/09/1942</figcaption>
+        </figure>
+
+        <p>Fakturan på 10 313,03 kr har fått en inbetalning: <strong>8 250,42 kr kvar</strong>.
+        Odoo visar två belopp som är lätta att blanda ihop:</p>
+        <table class="table table-bordered">
+            <tr><th>Fält</th><th>Betyder</th></tr>
+            <tr><td><strong>Total</strong></td><td>Fakturans ursprungliga belopp</td></tr>
+            <tr><td><strong>Amount Due</strong> (residual)</td><td>Vad kunden faktiskt är skyldig just nu</td></tr>
+        </table>
+        <p><strong>Rapportkopplingen:</strong> Amount Due är det som hamnar i <em>Kundreskontra</em>
+        och i åldersanalysen (0–30, 31–60, 61–90 dagar). Fakturan ligger kvar i reskontran tills
+        residualen är 0.</p>
+        <p><strong>Fällan:</strong> att registrera betalningen direkt på bankkontot utan att matcha den mot
+        fakturan ger en kundfordran som aldrig stängs, trots att pengarna kommit in.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Skillnaden mellan Total och Amount Due — och varför delbetalningen ligger kvar i reskontran.</field>
+    </record>
+
+    <record id="slide_s3_03" model="slide.slide">
+        <field name="name">Registrera betalningen</field>
+        <field name="sequence">130</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Pay — betalningswizarden</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/13_betalning.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Betalningswizarden — journal, betalmedel, belopp och datum"/>
+            <figcaption class="text-muted small mt-2">Betalningswizarden — journal, betalmedel, belopp och datum</figcaption>
+        </figure>
+
+        <p><strong>Pay</strong> öppnar en wizard med:</p>
+        <table class="table table-bordered">
+            <tr><th>Fält</th><th>Vad du väljer</th></tr>
+            <tr><td>Journal</td><td>Bank eller kassa — vilken pengar som kom in</td></tr>
+            <tr><td>Payment Method</td><td>Betalmedel (t.ex. Bank, Swish)</td></tr>
+            <tr><td>Amount</td><td>Det inbetalade beloppet — kan vara delbelopp</td></tr>
+            <tr><td>Payment Date</td><td>Datum pengarna kom in</td></tr>
+            <tr><td>Memo</td><td>Fritext, t.ex. OCR-referens</td></tr>
+        </table>
+        <p><strong>Observa:</strong> Amount är en <em>delbetalning</em> om den är mindre än Amount Due.
+        Odoo matchar automatiskt och lägger resten kvar som fordran.</p>
+        <p>Går betalningen i stället in via bankavstämningen (camt.053 eller bankfil) matchas
+        den mot fakturan där — se kursen <strong>Bankavstämning</strong>.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Betalningswizarden: journal, betalmedel, belopp och datum — och hur en delbetalning matchas.</field>
+    </record>
+
+    </data>
+</odoo>

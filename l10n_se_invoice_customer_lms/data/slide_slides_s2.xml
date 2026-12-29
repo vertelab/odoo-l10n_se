@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 2: Manuell kundfaktura -->
+    <record id="slide_category_s2" model="slide.slide">
+        <field name="name">2. Manuell kundfaktura</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="slide_s2_01" model="slide.slide">
+        <field name="name">Formuläret — så läser du det</field>
+        <field name="sequence">60</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Fakturaformuläret</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/02_faktura_formular.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Fakturaformuläret för INV/2027/08/1075, Ulvsjö Service AB"/>
+            <figcaption class="text-muted small mt-2">Fakturaformuläret för INV/2027/08/1075, Ulvsjö Service AB</figcaption>
+        </figure>
+
+        <p>Överst finns åtgärderna — <em>Send</em>, <em>Pay</em>, <em>Preview</em>, <em>Credit Note</em>,
+        <em>Reset to Draft</em>. Under dem <strong>statusraden</strong>: Draft → Posted.
+        Den visar var fakturan är i livscykeln, inte vad den är värd.</p>
+
+        <table class="table table-bordered">
+            <tr><th>Fält</th><th>Vad det styr</th></tr>
+            <tr><td><strong>Customer</strong></td><td>Kund, adress och momsnummer hämtas från kundkortet</td></tr>
+            <tr><td><strong>Invoice Date</strong></td><td>Fakturadatum — bestämmer momsperiod och förfallodag</td></tr>
+            <tr><td><strong>Due Date</strong></td><td>Räknas fram ur betalningsvillkoren</td></tr>
+            <tr><td><strong>Payment Reference</strong></td><td>OCR-referens som kunden anger vid betalning</td></tr>
+            <tr><td><strong>Journal</strong></td><td>Bestämmer nummerserien (Customer Invoices)</td></tr>
+        </table>
+        <p><strong>Observa:</strong> ändrar du kund eller datum på en bokförd faktura måste den först
+        <em>Reset to Draft</em> — en bokförd verifikation ändras inte i efterhand.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Fakturaformulärets fält och vad var och en styr.</field>
+    </record>
+
+    <record id="slide_s2_02" model="slide.slide">
+        <field name="name">Skapa en manuell faktura</field>
+        <field name="sequence">70</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Nytt utkast — steg för steg</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/05_ny_faktura.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Nytt fakturautkast — tomt formulär väntar på kund"/>
+            <figcaption class="text-muted small mt-2">Nytt fakturautkast — tomt formulär väntar på kund</figcaption>
+        </figure>
+
+        <ol>
+            <li><strong>New</strong> — ett utkast skapas, helt tomt.</li>
+            <li><strong>Välj kund.</strong> Adress, momsnummer och betalningsvillkor fylls i automatiskt från kundkortet.</li>
+            <li><strong>Lägg rader.</strong> Produkt (sätter konto och momssats), antal och pris.
+                Har du ingen produkt kan du skriva en fritextrad — men då måste du själv välja konto och moms.</li>
+            <li><strong>Kontrollera summan.</strong> Momsen ska stämma med momssatsen: 25 % av underlaget.</li>
+            <li><strong>Confirm.</strong> Fakturan bokförs, får nummer och en verifikation.</li>
+        </ol>
+        <p><strong>Observa:</strong> ett utkast är helt fritt att ändra och har varken datum eller nummer.
+        Först vid <em>Confirm</em> blir det en faktura.</p>
+        <p>Raderna kan sorteras och ha sektionsrubriker (<em>Add section</em>) — bra för fakturor med flera
+        delar, t.ex. material och arbete.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Stegen för att skapa en manuell kundfaktura från tomt utkast till bokförd faktura.</field>
+    </record>
+
+    <record id="slide_s2_03" model="slide.slide">
+        <field name="name">Konteringen — vad bokföringen får</field>
+        <field name="sequence">80</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt24 pb40">
+    <div class="container s_allow_columns">
+        <h2>Verifikationen bakom fakturan</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/03_faktura_kontering.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Journal Items-fliken — konteringsraderna för INV/2027/08/1075"/>
+            <figcaption class="text-muted small mt-2">Journal Items-fliken — konteringsraderna för INV/2027/08/1075</figcaption>
+        </figure>
+
+        <p>Fakturan <strong>INV/2027/08/1075</strong> (Ulvsjö Service AB) är 21 350,09 kr exklusive moms.
+        Fliken <em>Journal Items</em> visar vad som bokfördes:</p>
+
+        <table class="table table-bordered">
+            <tr><th>Konto</th><th>Namn</th><th>Debet</th><th>Kredit</th></tr>
+            <tr><td><strong>1510</strong></td><td>Kundfordringar</td><td>26 687,61</td><td></td></tr>
+            <tr><td><strong>3000</strong></td><td>Försäljning inom Sverige</td><td></td><td>18 487,95</td></tr>
+            <tr><td><strong>3000</strong></td><td>Försäljning inom Sverige</td><td></td><td>2 862,14</td></tr>
+            <tr><td><strong>2611</strong></td><td>Utgående moms 25 %</td><td></td><td>5 337,52</td></tr>
+        </table>
+        <p><strong>Debet = kredit:</strong> 26 687,61 = 18 487,95 + 2 862,14 + 5 337,52.</p>
+        <p>Raderna 1459/4000 är <em>varukostnad</em> (cogs) — de kommer från lagerhanteringen och
+        heter <code>display_type = cogs</code>. De hör till samma verifikation men är inte fakturarader.</p>
+        <p><strong>Princip:</strong> momsen bokförs alltid på 26xx (utgående moms). Att kolla att 2611
+        stämmer med momssumman på fakturan är det snabbaste avstämningstecknet.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Konteringsraderna en kundfaktura skapar: 1510 kundfordran, 3000 försäljning, 2611 utgående moms.</field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 4: Säljorder till faktura -->
+    <record id="slide_category_s4" model="slide.slide">
+        <field name="name">4. Säljorder till faktura</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="sequence">150</field>
+    </record>
+
+    <record id="slide_s4_01" model="slide.slide">
+        <field name="name">Säljordern — offerten som blev en order</field>
+        <field name="sequence">160</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Ordern — vad som ska faktureras</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/09_saljorder_lista.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Säljorderlistan — Aronssons Montage AB"/>
+            <figcaption class="text-muted small mt-2">Säljorderlistan — Aronssons Montage AB</figcaption>
+        </figure>
+
+        <p>En säljorder är en <strong>offert som kunden accepterat</strong>. Den har tre statusar som
+        är avgörande för faktureringen:</p>
+        <table class="table table-bordered">
+            <tr><th>Status</th><th>Betyder</th><th>Kan faktureras?</th></tr>
+            <tr><td>Quotation</td><td>Offert — inget åtagande än</td><td>Nej (först när den bekräftas)</td></tr>
+            <tr><td>Sales Order</td><td>Bekräftad order</td><td>Ja</td></tr>
+            <tr><td>Sent / Cancelled</td><td>Skickad eller avbruten</td><td>Se status</td></tr>
+        </table>
+        <p><strong>Invoice Status</strong> (kolumnen längst upp till höger) säger vad som återstår:</p>
+        <ul>
+            <li><em>Nothing to invoice</em> — allt är fakturerat</li>
+            <li><em>To invoice</em> — det finns kvantitet kvar att fakturera</li>
+            <li><em>Invoiced</em> — fakturan är skapad och kopplad</li>
+        </ul>
+        <p><strong>Princip:</strong> säljordern är spårbarheten. Fakturan vet vilken order den kom från
+        — och ordern vet hur mycket som fakturerats (kolumnen <em>Invoiced</em>).</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Säljorderns statusar och Invoice Status — vad som återstår att fakturera.</field>
+    </record>
+
+    <record id="slide_s4_02" model="slide.slide">
+        <field name="name">Kvantitet kvar att fakturera</field>
+        <field name="sequence">170</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Orderraden — levererat och fakturerat</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/10_saljorder_33.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Säljorder S00033 — orderrader med Levererat och Fakturerat"/>
+            <figcaption class="text-muted small mt-2">Säljorder S00033 — orderrader med Levererat och Fakturerat</figcaption>
+        </figure>
+
+        <p>Varje orderrad har tre kvantiteter:</p>
+        <table class="table table-bordered">
+            <tr><th>Kolumn</th><th>Betyder</th></tr>
+            <tr><td><strong>Quantity</strong></td><td>Beställt antal</td></tr>
+            <tr><td><strong>Delivered</strong></td><td>Levererat antal (från lager/frakt)</td></tr>
+            <tr><td><strong>Invoiced</strong></td><td>Fakturerat antal så här långt</td></tr>
+        </table>
+        <p>Säljorder <strong>S00033</strong> (Lars Sandberg) har två rader — Frakt Sverige 5 st och Helpall 8 st —
+        där Invoiced är 0. Hela ordern är med andra ord <em>obefakturerad</em>.</p>
+        <p><strong>Fällan:</strong> att fakturera hela ordern på en gång när kunden vill ha delvis fakturering.
+        Odoo kan fakturera en rad i taget — <em>Create Invoice</em> på raden — eller allt med
+        <em>Create Invoice</em> i huvudet.</p>
+        <p>Fakturerar du för mycket (Invoiced &gt; Delivered) varnar Odoo när du bekräftar säljordern.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Orderradens tre kvantiteter — beställt, levererat och fakturerat.</field>
+    </record>
+
+    <record id="slide_s4_03" model="slide.slide">
+        <field name="name">Skapa fakturan — Orders to Invoice</field>
+        <field name="sequence">180</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_invoice_customer_lms.slide_channel_invoice_customer"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Från order till faktura</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/11_to_invoice.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Orders to Invoice — ordrar som har något att fakturera"/>
+            <figcaption class="text-muted small mt-2">Orders to Invoice — ordrar som har något att fakturera</figcaption>
+        </figure>
+
+        <p>Under <strong>Sales → To Invoice</strong> listas exakt de ordrar som har något kvar att fakturera.
+        Det är här månadens fakturor skapas.</p>
+
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_invoice_customer_lms/static/src/img/invoice/12_skapa_faktura.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Wizarden Create invoice(s) — Regular invoice"/>
+            <figcaption class="text-muted small mt-2">Wizarden Create invoice(s) — Regular invoice</figcaption>
+        </figure>
+
+        <table class="table table-bordered">
+            <tr><th>Val i wizarden</th><th>Betyder</th></tr>
+            <tr><td><strong>Regular invoice</strong></td><td>Hela beloppet faktureras</td></tr>
+            <tr><td><strong>Down payment (percentage)</strong></td><td>Delbetalning / förskott i procent</td></tr>
+            <tr><td><strong>Down payment (fixed)</strong></td><td>Förskott med fast belopp</td></tr>
+        </table>
+        <p><strong>Create Draft</strong> skapar ett utkast — du kan granska raderna innan du bokför.
+        <strong>Create and view</strong> bokför direkt och öppnar fakturan.</p>
+        <p><strong>God sed:</strong> välj <em>Create Draft</em>. Kostnaden för att granska ett utkast är noll.
+        Kostnaden för att ha bokfört en felaktig faktura är en kreditfaktura.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Orders to Invoice-listan och wizarden Create invoice(s) — Regular invoice, förskott, utkast.</field>
+    </record>
+
+    </data>
+</odoo>
