@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 4: Arbetsgivardeklaration (AGI) -->
+    <record id="slide_category_s4" model="slide.slide">
+        <field name="name">4. Arbetsgivardeklaration (AGI)</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="sequence">150</field>
+    </record>
+
+    <record id="slide_s4_01" model="slide.slide">
+        <field name="name">Vad är AGI?</field>
+        <field name="sequence">160</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Arbetsgivardeklaration — per anställd</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/06_agi_lista.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="AGI-deklarationer — listan"/>
+            <figcaption class="text-muted small mt-2">AGI-deklarationer — listan</figcaption>
+        </figure>
+
+        <p>Agi står för <strong>arbetsgivardeklaration — individuppgifter</strong>. Den redovisar, per
+        anställd och per månad:</p>
+        <table class="table table-bordered">
+            <tr><th>Ruta</th><th>Innehåll</th></tr>
+            <tr><td><strong>50</strong></td><td>Bruttolön (kontant lön)</td></tr>
+            <tr><td><strong>51</strong></td><td>Förmåner</td></tr>
+            <tr><td><strong>52</strong></td><td>Avdrag</td></tr>
+            <tr><td><strong>81</strong></td><td>Skatteavdragsunderlag</td></tr>
+            <tr><td><strong>82</strong></td><td>Avdragen skatt (preliminärskatt)</td></tr>
+            <tr><td><strong>56–62</strong></td><td>Arbetsgivaravgifter (per ålderskategori)</td></tr>
+        </table>
+        <p><strong>Frist:</strong> den 12:e månaden efter löneutbetalningen. Förseningsavgift 625 kr per
+        deklaration och tillfälle.</p>
+        <p>I Odoo genereras XML som laddas upp till Skatteverket, eller skickas direkt via API.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Vad AGI är: rutor per anställd, frist och förseningsavgift.</field>
+    </record>
+
+    <record id="slide_s4_02" model="slide.slide">
+        <field name="name">Skapa AGI från en lönekörning</field>
+        <field name="sequence">170</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>AGI:n bygger på lönekörningen</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/07_agi_form.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="AGI-formuläret — period och Payslip Run"/>
+            <figcaption class="text-muted small mt-2">AGI-formuläret — period och Payslip Run</figcaption>
+        </figure>
+
+        <p>Stegen är:</p>
+        <ol>
+            <li><strong>Skapa en AGI-deklaration</strong> (<em>New</em>) och sätt perioden — månaden.</li>
+            <li><strong>Välj <em>Payslip Run</em></strong> — lönekörningen för samma månad.</li>
+            <li><strong>Calculate</strong> — varje anställd får en rad med sina rutor.</li>
+        </ol>
+        <p><strong>Varför Payslip Run är avgörande:</strong> utan den faller Odoo tillbaka på att
+        summera konton 70xx–76xx ur bokföringen. Den vägen ger utkast, inte riktiga siffror per
+        anställd — och den kräver att kontonumren är rätt satta.</p>
+        <p><strong>Fällan:</strong> att beräkna en AGI innan lönekörningen är <em>confirmed/done</em>.
+        Bara slutförda lönespecifikationer räknas.</p>
+        <p>Efter <em>Calculate</em> går deklarationen till status <strong>Confirmed</strong> och
+        knapparna <em>Generate XML</em>, <em>Send to Skatteverket</em> och <em>Generate KU10</em>
+        visas.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Så skapas AGI från lönekörningen: period, Payslip Run och Calculate.</field>
+    </record>
+
+    <record id="slide_s4_03" model="slide.slide">
+        <field name="name">Så ser en beräknad AGI ut</field>
+        <field name="sequence">180</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Resultatet — en rad per anställd</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/08_agi_beraknad.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Beräknad AGI — 7 anställda, Confirmed"/>
+            <figcaption class="text-muted small mt-2">Beräknad AGI — 7 anställda, Confirmed</figcaption>
+        </figure>
+
+        <p>Den beräknade deklarationen visar <strong>Employees: 7</strong> — en rad per anställd med
+        brutolön (ruta 50), förmåner (51), avdrag (52), skatteavdragsunderlag (81) och avdragen
+        skatt (82).</p>
+
+        <table class="table table-bordered">
+            <tr><th>Flik</th><th>Innehåll</th></tr>
+            <tr><td><strong>Employees</strong></td><td>Raderna — en per anställd</td></tr>
+            <tr><td><strong>XML File</strong></td><td>Den genererade AGI-filen</td></tr>
+        </table>
+        <p><strong>Kontrollera innan du skickar:</strong></p>
+        <ul>
+            <li>att antalet anställda stämmer med lönekörningen</li>
+            <li>att <strong>ruta 82 (avdragen skatt) inte är noll</strong> för någon med skattepliktig lön</li>
+            <li>att ruta 81 = ruta 50 + 51 − 52</li>
+        </ul>
+        <p><strong>En nolla i ruta 82 är ett larm, inte ett resultat.</strong> Noll avdragen skatt
+        betyder att skattetabell saknas på medarbetaravtalet — kontrollera avtalet innan du
+        deklarerar.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">En beräknad AGI: en rad per anställd, kontroll av ruta 82 och 81.</field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 5: Manuellt test -->
+    <record id="slide_category_s5" model="slide.slide">
+        <field name="name">5. Manuellt test</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="sequence">200</field>
+    </record>
+
+    <record id="slide_s5_01" model="slide.slide">
+        <field name="name">Övning: en momsdeklaration från kontroll till ruta 49</field>
+        <field name="sequence">210</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.75</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb32">
+    <div class="container s_allow_columns">
+        <h2>Övning</h2>
+        <p>Gör det här i ett demobolag (eller i din egen miljö) — fem steg, ett steg per bild.</p>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>1. Kontrollera kontoplanen</h3>
+                <p>Öppna <strong>Bokföring → Kontoplan</strong> och sök på <em>26</em>. Kontrollera att
+                momskontona finns (2611, 2621, 2631, 2641 och 2650). Utan dem kan momsen inte bokföras.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_vat_agi_lms/static/src/img/vat/10_konto_26xx.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Kontoplanen — kontona 26xx, moms"/>
+                    <figcaption class="text-muted small mt-2">Kontoplanen — kontona 26xx, moms</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h3>2. Öppna momsrapporten</h3>
+                <p>Gå till <strong>Bokföring → Rapportering → OCA bokföringsrapporter → Momsrapport</strong>.
+                Välj perioden och <em>All Posted Entries</em>. Titta på momskoderna se_05, se_10 och se_48.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_vat_agi_lms/static/src/img/vat/03_momsrapport_vy.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Momsrapporten — kod, namn, netto och moms"/>
+                    <figcaption class="text-muted small mt-2">Momsrapporten — kod, namn, netto och moms</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>3. Skapa deklarationen</h3>
+                <p>Öppna <strong>Momsdeklaration</strong>, klicka <em>New</em>, sätt perioden och klicka
+                <strong>Beräkna</strong>. Summorna Utgående, Ingående och att betala ska nu vara ifyllda.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_vat_agi_lms/static/src/img/vat/04_momsdekl_form.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Momsdeklarationen — formuläret"/>
+                    <figcaption class="text-muted small mt-2">Momsdeklarationen — formuläret</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb24">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2">
+                <h3>4. Läs deklarationen ruta för ruta</h3>
+                <p>Klicka <strong>Show Report</strong>. Kontrollera att ruta 49 = ruta 10 − ruta 48, och att
+                beloppet stämmer mot konto 2650 i huvudboken.</p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_vat_agi_lms/static/src/img/vat/05_momsdekl_rapport.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Momsdeklarationen ruta för ruta"/>
+                    <figcaption class="text-muted small mt-2">Momsdeklarationen ruta för ruta</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="s_text_image pt24 pb32">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>5. Kör AGI:n</h3>
+                <p>Öppna <strong>AGI</strong>, skapa en ny deklaration för en månad, välj lönekörningen och
+                klicka <strong>Calculate</strong>. Kontrollera att antalet anställda stämmer och att
+                ruta 82 inte är noll.</p>
+                <p><strong>När du är klar:</strong> du kan ta fram en momsdeklaration och en AGI — och
+                veta var du kontrollerar att de stämmer med bokföringen.</p>
+            </div>
+            <div class="col-lg-6">
+                <figure class="o_slide_figure mb-0" style="text-align: center;">
+                    <img src="/l10n_se_vat_agi_lms/static/src/img/vat/08_agi_beraknad.png"
+                         class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                         alt="Beräknad AGI — 7 anställda"/>
+                    <figcaption class="text-muted small mt-2">Beräknad AGI — 7 anställda</figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+        </field>
+        <field name="description">Praktisk övning: momsrapport → deklaration → Beräkna → ruta för ruta → AGI.</field>
+    </record>
+
+    </data>
+</odoo>

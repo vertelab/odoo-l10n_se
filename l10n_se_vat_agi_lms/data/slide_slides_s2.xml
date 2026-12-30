@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 2: Momsrapporten -->
+    <record id="slide_category_s2" model="slide.slide">
+        <field name="name">2. Momsrapporten</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="slide_s2_01" model="slide.slide">
+        <field name="name">Momsrapporten — perioden och utgångspunkten</field>
+        <field name="sequence">60</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Rapporten svarar på: hur mycket ska betalas?</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/02_momsrapport_wizard.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Wizarden VAT Report — datumintervall och utgångspunkt"/>
+            <figcaption class="text-muted small mt-2">Wizarden VAT Report — datumintervall och utgångspunkt</figcaption>
+        </figure>
+
+        <p><strong>Momsrapport</strong> (under <em>Bokföring → Rapportering → OCA bokföringsrapporter</em>)
+        visar sammanställningen per momskod. Wizarden har tre val:</p>
+        <table class="table table-bordered">
+            <tr><th>Fält</th><th>Vad du väljer</th></tr>
+            <tr><td><strong>Date range</strong></td><td>Perioden — kvartal, månad eller år</td></tr>
+            <tr><td><strong>Target Moves</strong></td><td><em>All Posted Entries</em> — bara bokförda verifikationer</td></tr>
+            <tr><td><strong>Based On</strong></td><td><strong>Tax Tags</strong> — momskoderna (rekommenderat) eller konton</td></tr>
+        </table>
+        <p><strong>Princip:</strong> välj <em>All Posted Entries</em>. Ett utkast är inte en affärshändelse —
+        det ska inte ingå i en momsdeklaration.</p>
+        <p><strong>Fällan:</strong> <em>Based On = Accounts</em> kan ge ett annat resultat än <em>Tax Tags</em>
+        om kontoplanen har moms på andra konton än de förväntade. Använd Tax Tags — det är vad
+        Skatteverkets rutor bygger på.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Wizarden VAT Report: datumintervall, Target Moves och Based On.</field>
+    </record>
+
+    <record id="slide_s2_02" model="slide.slide">
+        <field name="name">Rapportens innehåll — kod, netto och moms</field>
+        <field name="sequence">70</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Raderna i momsrapporten</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/03_momsrapport_vy.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Momsrapporten — kod, namn, netto och moms"/>
+            <figcaption class="text-muted small mt-2">Momsrapporten — kod, namn, netto och moms</figcaption>
+        </figure>
+
+        <p>Rapporten grupperar på <strong>momskod</strong> (tax tag). Varje rad visar <em>Code</em>,
+        <em>Name</em>, <em>Net</em> och <em>Tax</em>:</p>
+        <table class="table table-bordered">
+            <tr><th>Kod</th><th>Betyder</th><th>Motsvarar ruta</th></tr>
+            <tr><td><strong>se_05</strong></td><td>Momspliktig försäljning</td><td>Fält 05</td></tr>
+            <tr><td><strong>se_10</strong></td><td>Utgående moms 25 %</td><td>Fält 10</td></tr>
+            <tr><td><strong>se_48</strong></td><td>Ingående moms att dra av</td><td>Fält 48</td></tr>
+        </table>
+        <p>Negativa belopp på försäljningsraderna är normalt — de visar <strong>kredit</strong>
+        (försäljning redovisas som kredit i bokföringen).</p>
+        <p><strong>God sed:</strong> stäm av rapportens <strong>Tax</strong>-kolumn mot kontona 2611
+        och 2641 innan du deklarerar. Stämmer inte summan är det oftast en rad som bokförts med fel
+        momssats eller utan moms.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Momsrapportens rader: momskod, netto, moms — och vilka rutor de motsvarar.</field>
+    </record>
+
+    </data>
+</odoo>

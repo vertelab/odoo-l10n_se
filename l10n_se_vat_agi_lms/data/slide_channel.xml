@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <record id="slide_channel_vat_agi" model="slide.channel">
+        <field name="name">Moms och arbetsgivardeklaration</field>
+        <field name="description">
+Utbildning i svensk momsredovisning och arbetsgivardeklaration i Odoo:
+momsens grunder, momssatser och 26xx-konton, momsrapporten,
+momsdeklarationen ruta för ruta och AGI — med skärmbilder från ett demobolag.
+        </field>
+        <field name="channel_type">training</field>
+        <field name="enroll">public</field>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    </data>
+</odoo>

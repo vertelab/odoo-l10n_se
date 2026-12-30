@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 3: Momsdeklarationen -->
+    <record id="slide_category_s3" model="slide.slide">
+        <field name="name">3. Momsdeklarationen</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="slide_s3_01" model="slide.slide">
+        <field name="name">Deklarationen — ett dokument per period</field>
+        <field name="sequence">110</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Momsdeklarationen i Odoo</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/01_momsdekl_lista.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Momsdeklarationer — listan med deklarationer per period"/>
+            <figcaption class="text-muted small mt-2">Momsdeklarationer — listan med deklarationer per period</figcaption>
+        </figure>
+
+        <p>Under <strong>Bokföring → Myndighetsrapportering → Momsdeklaration</strong> ligger deklarationerna
+        — en per period. Från listan skapas en ny med <em>New</em>, eller så genereras perioderna
+        automatiskt från räkenskapsåret.</p>
+
+        <p><strong>Förkunskap som måste vara på plats:</strong> bolaget måste ha en
+        <strong>redovisningsmetod</strong> satt under <em>Bokföring → Inställningar</em>:</p>
+        <table class="table table-bordered">
+            <tr><th>Val</th><th>Betyder</th></tr>
+            <tr><td><strong>Faktureringsmetod</strong></td><td>Momsen redovisas när fakturan bokförs</td></tr>
+            <tr><td><strong>Kontantmetod</strong></td><td>Momsen redovisas när kunden betalar</td></tr>
+        </table>
+        <p>Utan redovisningsmetod vägrar Odoo beräkna deklarationen — och säger att inställningen saknas.
+        Det är avsiktligt: metoden styr <em>vilken period</em> momsen hamnar i.</p>
+        <p><strong>Periodicitet:</strong> momsdeklarationen lämnas varje månad, kvartal eller år beroende på
+        bolagets omsättning. Periodiciteten ställs också in under Inställningar.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Momsdeklarationer i Odoo, redovisningsmetoden och periodiciteten.</field>
+    </record>
+
+    <record id="slide_s3_02" model="slide.slide">
+        <field name="name">Beräkna och visa rapporten</field>
+        <field name="sequence">120</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Från period till belopp</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/04_momsdekl_form.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Momsdeklarationen — formuläret med period, belopp och knapparna Beräkna och Show Report"/>
+            <figcaption class="text-muted small mt-2">Momsdeklarationen — formuläret med period, belopp och knapparna Beräkna och Show Report</figcaption>
+        </figure>
+
+        <p>Deklarationens formulär har tre saker att göra:</p>
+        <ol>
+            <li><strong>Sätt perioden</strong> — <em>Reporting Period</em> (date_start och date_stop).</li>
+            <li><strong>Beräkna</strong> — summerar momsen för perioden och fyller i beloppen.</li>
+            <li><strong>Show Report</strong> — visar deklarationen ruta för ruta (SKV 4700).</li>
+        </ol>
+        <p>Formuläret visar tre summeringar:</p>
+        <table class="table table-bordered">
+            <tr><th>Fält</th><th>Betyder</th></tr>
+            <tr><td><strong>Utgående</strong></td><td>Utgående moms att redovisa</td></tr>
+            <tr><td><strong>Ingående</strong></td><td>Ingående moms att dra av</td></tr>
+            <tr><td><strong>VAT to pay (+) or reclaim (−)</strong></td><td>Skillnaden — det som ska betalas eller fås tillbaka</td></tr>
+        </table>
+        <p><strong>Fällan:</strong> att hoppa över <em>Beräkna</em> och fylla i beloppen manuellt.
+        Då finns ingen koppling till bokföringen — och avvikelsen syns först vid revisionen.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Så beräknas momsdeklarationen: period, Beräkna, Show Report och de tre beloppen.</field>
+    </record>
+
+    <record id="slide_s3_03" model="slide.slide">
+        <field name="name">Ruta för ruta — SKV 4700</field>
+        <field name="sequence">130</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.75</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Deklarationen — block för block</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/05_momsdekl_rapport.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Momsdeklarationen ruta för ruta — block A till G"/>
+            <figcaption class="text-muted small mt-2">Momsdeklarationen ruta för ruta — block A till G</figcaption>
+        </figure>
+
+        <p><strong>Block A – Momspliktig försäljning</strong></p>
+        <table class="table table-bordered">
+            <tr><th>Ruta</th><th>Innehåll</th></tr>
+            <tr><td><strong>05</strong></td><td>Momspliktig försäljning/exklusive moms — huvudrubriken</td></tr>
+            <tr><td><strong>06</strong></td><td>Momspliktiga uttag</td></tr>
+            <tr><td><strong>07</strong></td><td>Beskattningsunderlag vid vinstmarginalbeskattning</td></tr>
+            <tr><td><strong>08</strong></td><td>Hyresinkomster vid frivillig skattskyldighet</td></tr>
+        </table>
+
+        <p><strong>Block B – Utgående moms</strong>: ruta <strong>10</strong> (25 %), <strong>11</strong> (12 %),
+        <strong>12</strong> (6 %).</p>
+
+        <p><strong>Block C/D – Omvänd skattskyldighet</strong>: ruta <strong>20–24</strong> (inköp) och
+        <strong>30–32</strong> (utgående moms på inköpen).</p>
+
+        <p><strong>Block E – Undantagen försäljning</strong>: ruta <strong>35</strong> (EU-varor),
+        <strong>36</strong> (utanför EU), <strong>39</strong> (EU-tjänster), <strong>41</strong>
+        (köparen skattskyldig i Sverige), <strong>42</strong> (övrigt).</p>
+
+        <p><strong>Block F – Ingående moms</strong>: ruta <strong>48</strong> — moms att dra av.</p>
+
+        <p><strong>Block G – Att betala</strong>: ruta <strong>49</strong> = utgående − ingående.</p>
+
+        <p><strong>Kontroll:</strong> ruta 49 ska stämma mot konto 2650. Stämmer de inte är
+        deklarationen inte färdig.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Momsdeklarationens rutor 05–49 block för block — vad varje ruta innehåller.</field>
+    </record>
+
+    <record id="slide_s3_04" model="slide.slide">
+        <field name="name">EU-handel och omvänd betalningsskyldighet</field>
+        <field name="sequence">140</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>När momsen inte ligger på fakturan</h2>
+
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/12_omvand_2614.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Kontot 2614 — Utgående moms, omvänd betalningsskyldighet 25 %"/>
+            <figcaption class="text-muted small mt-2">Kontot 2614 — Utgående moms, omvänd betalningsskyldighet 25 %</figcaption>
+        </figure>
+
+        <p>Vid handel mellan företag i olika EU-länder och vid vissa tjänster inom Sverige gäller
+        <strong>omvänd betalningsskyldighet</strong>: momsen redovisas av köparen, inte av säljaren.
+        Fakturan har då ingen moms — men en text som säger varför.</p>
+
+        <table class="table table-bordered">
+            <tr><th>Situation</th><th>Text på fakturan</th><th>Rutor</th></tr>
+            <tr><td>Byggtjänster inom Sverige</td><td>Omvänd betalningsskyldighet</td><td>41 (säljare), 24 + 30 (köpare)</td></tr>
+            <tr><td>Tjänster, EU, huvudregeln</td><td>Reverse charge</td><td>39 (säljare)</td></tr>
+            <tr><td>Varor till annat EU-land</td><td>Unionsintern leverans</td><td>35</td></tr>
+            <tr><td>Export utanför EU</td><td>Export</td><td>36</td></tr>
+        </table>
+
+        <p><strong>Konton:</strong> 2614 (utgående moms vid omvänd betalningsskyldighet), 2645
+        (beräknad ingående moms på förvärv från utlandet), 3231 (försäljning byggsektorn).</p>
+
+        <p><strong>Fällan:</strong> att lägga moms på en faktura som ska vara momsfri — eller tvärtom.
+        Då blir både deklarationen och kundens avdrag fel. <strong>Båda parter</strong> måste ha
+        rätt momsregistreringsnummer på fakturan.</p>
+
+        <p><strong>Periodisk sammanställning</strong> (under samma meny) rapporterar EU-handeln
+        separat — den kräver att momsregistreringsnumret är kontrollerat mot VIES.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Omvänd betalningsskyldighet, EU-handel och vilka rutor de hamnar i.</field>
+    </record>
+
+    </data>
+</odoo>

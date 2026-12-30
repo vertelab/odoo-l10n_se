@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <!-- SEKTION 1: Momsens grunder -->
+    <record id="slide_category_s1" model="slide.slide">
+        <field name="name">1. Momsens grunder</field>
+        <field name="is_category" eval="True"/>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="sequence">0</field>
+    </record>
+
+    <record id="slide_s1_01" model="slide.slide">
+        <field name="name">Vad är moms?</field>
+        <field name="sequence">10</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="True"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_cover parallax o_cc o_cc5 pt200 pb200" data-scroll-background-ratio="1">
+    <span class="s_parallax_bg oe_img_bg" style="background-color: #2c5282;"/>
+    <div class="container">
+        <h1 class="display-3-fs" style="text-align: center;">Moms och AGI</h1>
+        <p class="lead" style="text-align: center;">Momsen är inte en kostnad — den är ett uppdrag åt staten.</p>
+    </div>
+</section>
+
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Momsen är någon annans pengar</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/11_journal_2611.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Journal Items — utgående moms bokförd på 2611"/>
+            <figcaption class="text-muted small mt-2">Journal Items — utgående moms bokförd på 2611</figcaption>
+        </figure>
+
+        <p>När du säljer lägger du moms <strong>ovanpå</strong> priset och redovisar den vidare.
+        När du köper drar du av momsen. Skillnaden betalar du till Skatteverket — eller får tillbaka.</p>
+
+        <table class="table table-bordered">
+            <tr><th>Begrepp</th><th>Vad det är</th><th>Konto</th></tr>
+            <tr><td><strong>Utgående moms</strong></td><td>Moms du tar ut av kunden</td><td>26xx (26 1x)</td></tr>
+            <tr><td><strong>Ingående moms</strong></td><td>Moms du betalar på inköp</td><td>264x</td></tr>
+            <tr><td><strong>Moms att betala</strong></td><td>Utgående − ingående</td><td>2650</td></tr>
+        </table>
+        <p><strong>Princip:</strong> momsen är aldrig din intäkt eller kostnad. Den är en mellanhandspost —
+        därför bokförs den alltid på egna konton i klass 26, aldrig bland intäkterna.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Vad moms är, utgående och ingående moms, och varför den bokförs i klass 26.</field>
+    </record>
+
+    <record id="slide_s1_02" model="slide.slide">
+        <field name="name">Momssatserna och 26xx-kontona</field>
+        <field name="sequence">20</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.5</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Kontoplanen — klass 26</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/10_konto_26xx.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Kontoplanen — kontona 26xx, moms"/>
+            <figcaption class="text-muted small mt-2">Kontoplanen — kontona 26xx, moms</figcaption>
+        </figure>
+
+        <p>Momsen bokförs på konton i <strong>klass 26</strong>. De vanligaste:</p>
+        <table class="table table-bordered">
+            <tr><th>Konto</th><th>Namn</th><th>Används till</th></tr>
+            <tr><td><strong>2611</strong></td><td>Utgående moms 25 %</td><td>Försäljning inom Sverige</td></tr>
+            <tr><td><strong>2621</strong></td><td>Utgående moms 12 %</td><td>Livsmedel, hotell</td></tr>
+            <tr><td><strong>2631</strong></td><td>Utgående moms 6 %</td><td>Böcker, kultur, resor</td></tr>
+            <tr><td><strong>2614</strong></td><td>Utgående moms, omvänd betalningsskyldighet</td><td>Byggtjänster, EU-tjänster</td></tr>
+            <tr><td><strong>2641</strong></td><td>Ingående moms</td><td>Inköp inom Sverige</td></tr>
+            <tr><td><strong>2650</strong></td><td>Redovisningskonto för moms</td><td>Avstämning mot deklarationen</td></tr>
+        </table>
+        <p><strong>Observa:</strong> 2650 är kontot som ska stämma mot deklarationens <em>fält 49</em>.
+        Om 2650 inte är noll efter deklarationen har något gått fel.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">De vanligaste 26xx-kontona och vilken momssats de hör till.</field>
+    </record>
+
+    <record id="slide_s1_03" model="slide.slide">
+        <field name="name">Momssatserna i Odoo</field>
+        <field name="sequence">30</field>
+        <field name="slide_category">article</field>
+        <field name="channel_id" ref="l10n_se_vat_agi_lms.slide_channel_vat_agi"/>
+        <field name="is_published" eval="True"/>
+        <field name="is_preview" eval="False"/>
+        <field name="completion_time">0.25</field>
+        <field name="html_content" type="html">
+<section class="s_text_block pt64 pb40">
+    <div class="container s_allow_columns">
+        <h2>Skattesatser — inte skattetyper</h2>
+        <figure class="o_slide_figure mb-4" style="text-align: center;">
+            <img src="/l10n_se_vat_agi_lms/static/src/img/vat/09_momssatser.png"
+                 class="img-fluid o_we_custom_image border rounded" style="width: 100%; max-width: 900px; height: auto;"
+                 alt="Skattesatser i Odoo — 25 %, 12 % och 6 %"/>
+            <figcaption class="text-muted small mt-2">Skattesatser i Odoo — 25 %, 12 % och 6 %</figcaption>
+        </figure>
+
+        <p>Varje skattesats finns i två smaker — <strong>försäljning</strong> och <strong>inköp</strong> —
+        och i två slags varor:</p>
+        <table class="table table-bordered">
+            <tr><th>Kod</th><th>Betyder</th></tr>
+            <tr><td><strong>G</strong></td><td>Varor (goods)</td></tr>
+            <tr><td><strong>S</strong></td><td>Tjänster (services)</td></tr>
+            <tr><td><strong>Sale</strong> / <strong>Purchase</strong></td><td>Utgående / ingående moms</td></tr>
+        </table>
+        <p>Alltså: <em>25% GVAT</em> = 25 % på varuförsäljning. <em>25% SVAT Purchases</em> = 25 %
+        på tjänsteinköp.</p>
+        <p><strong>Fällan:</strong> att välja fel sats på en rad — t.ex. 25 % på hotell (12 %) eller
+        på böcker (6 %). Odoo rättar aldrig i efterhand; momsen bokförs på det konto raden pekar på.</p>
+        <p>Skattesatserna nås under <strong>Bokföring → Inställningar → Skatter</strong>.</p>
+    </div>
+</section>
+        </field>
+        <field name="description">Hur momssatserna är uppbyggda i Odoo: G/S, Sale/Purchase och vad koderna betyder.</field>
+    </record>
+
+    </data>
+</odoo>
